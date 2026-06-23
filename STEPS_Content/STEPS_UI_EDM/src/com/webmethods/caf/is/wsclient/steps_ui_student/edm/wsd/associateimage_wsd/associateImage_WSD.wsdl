@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/EDM/WSD/associateImage_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="associateImage_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/EDM/WSD/associateImage_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/EDM/WSD/associateImage_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/EDM/WSD/associateImage_WSD">
+          <xsd:complexType name="associateImage">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="edmImage" nillable="true" type="tns:EDMImage"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="EDMImage">
+            <xsd:sequence>
+              <xsd:element name="unique_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="viewed_doc" nillable="true" type="xsd:string"/>
+              <xsd:element name="source_db" nillable="true" type="xsd:string"/>
+              <xsd:element name="annot" nillable="true" type="xsd:string"/>
+              <xsd:element name="attachment_type_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="batch_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="batch_type_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_type_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_type_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_type_count" nillable="true" type="xsd:string"/>
+              <xsd:element name="envelope_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="object_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="raw_data_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="req_original" nillable="true" type="xsd:string"/>
+              <xsd:element name="rescan" nillable="true" type="xsd:string"/>
+              <xsd:element name="rescan_req" nillable="true" type="xsd:string"/>
+              <xsd:element name="rescan_request_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="scan_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="session_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="upload_date" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="associateImageResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="associateImage" type="tns:associateImage"/>
+			<xsd:element name="associateImageResponse" type="tns:associateImageResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="associateImage_WSD_PortType_associateImage">
+    <wsdl:part name="parameters" element="tns:associateImage">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="associateImage_WSD_PortType_associateImageResponse">
+    <wsdl:part name="parameters" element="tns:associateImageResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="associateImage_WSD_PortType">
+    <wsdl:operation name="associateImage">
+      <wsdl:input message="tns:associateImage_WSD_PortType_associateImage">
+    </wsdl:input>
+      <wsdl:output message="tns:associateImage_WSD_PortType_associateImageResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_EDM_WSD_associateImage_WSD_Binder" type="tns:associateImage_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="associateImage">
+      <soap:operation soapAction="STEPS_UI_Student_EDM_WSD_associateImage_WSD_Binder_associateImage" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="associateImage_WSD">
+    <wsdl:port name="STEPS_UI_Student_EDM_WSD_associateImage_WSD_Port" binding="tns:STEPS_UI_Student_EDM_WSD_associateImage_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:associateImage_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

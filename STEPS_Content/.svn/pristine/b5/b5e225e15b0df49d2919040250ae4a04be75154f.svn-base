@@ -1,0 +1,8 @@
+eclipse.preferences.version=1
+encoding//WebContent/Dsa/attachNominee.view=UTF-8
+encoding//WebContent/Dsa/default.view=UTF-8
+encoding//WebContent/Dsa/disabilityDetails.view=UTF-8
+encoding//WebContent/Dsa/dsaDetails.view=UTF-8
+encoding//WebContent/Dsa/payments.view=UTF-8
+encoding//WebContent/Dsa/summary.view=UTF-8
+instance/org.eclipse.core.net/org.eclipse.core.net.hasMigrated=true

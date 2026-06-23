@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<ui:composition>
+	<caf_f:view pageManagedBean="ShellLettersDefaultviewView"
+		preferencesBean="ShellLetters">
+		<caf_f:design-time-attribute name="portlet" value="ShellLetters"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="convertedFile" value="true"></caf_f:design-time-attribute>
+		<caf_h:form onmousemove=" " onmouseup=" " defaultFocus="_first"
+			onmouseover=" " id="shellLettersForm" onkeydown=" " onclick=" "
+			onkeyup=" " onkeypress=" " ondblclick=" " onmouseout=" "
+			onmousedown=" ">
+			<caf_h:asyncCommandHidden
+				refresh="shellLettersForm:clientSideErrorBlockPanel"
+				action="#{ShellLettersDefaultviewView.createClientSideMessage}"
+				id="clientSideMessageHiddenCmd"></caf_h:asyncCommandHidden>
+			<caf_h:panelBlock id="clientSideErrorBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<h:inputHidden id="hiddenClientSideErrorTitle"
+					value="#{ShellLettersDefaultviewView.clientSideError.title}"></h:inputHidden>
+				<h:inputHidden id="hiddenClientSideErrorStyle"
+					value="#{ShellLettersDefaultviewView.clientSideError.style}"></h:inputHidden>
+				<h:inputHidden id="hiddenClientSideErrorMessage"
+					value="#{ShellLettersDefaultviewView.clientSideError.message}"></h:inputHidden>
+				<caf_h:scriptBlock id="createErrorTagScript"
+					value="#{ShellLettersDefaultviewView.createErrorTag.result.sharedMessage}"></caf_h:scriptBlock>
+			</caf_h:panelBlock>
+			<caf_h:panelBlock id="errorBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<caf_h:scriptBlock
+					rendered='#{ShellLettersDefaultviewView.getShellConfig.result.error_boolean == "true"}'
+					id="getShellConfigErrorScript"
+					value="#{ShellLettersDefaultviewView.getShellConfig.result.error_text}"></caf_h:scriptBlock>
+				<caf_h:scriptBlock
+					rendered='#{ShellLettersDefaultviewView.getShellList.result.error_boolean == "true"}'
+					id="getShellListErrorScript"
+					value="#{ShellLettersDefaultviewView.getShellList.result.error_text}"></caf_h:scriptBlock>
+				<caf_h:scriptBlock
+					rendered='#{ShellLettersDefaultviewView.getLatestStudAddress.result.error_boolean == "true"}'
+					id="getLatestStudAddressErrorScript"
+					value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.error_text}"></caf_h:scriptBlock>
+				<caf_h:scriptBlock
+					rendered='#{ShellLettersDefaultviewView.attachShellEDM.result.error_boolean == "true"}'
+					id="attachShellEDMErrorScript"
+					value="#{ShellLettersDefaultviewView.attachShellEDM.result.error_text}"></caf_h:scriptBlock>
+				<caf_h:scriptBlock
+					rendered='#{ShellLettersDefaultviewView.unattachedFiles.result.error_boolean == "true"}'
+					id="unattachedFilesErrorScript"
+					value="#{ShellLettersDefaultviewView.unattachedFiles.result.error_text}"></caf_h:scriptBlock>
+				<caf_h:scriptBlock
+					rendered="#{ShellLettersDefaultviewView.isClientSideMessageRequested == true}"
+					id="clientSideErrorScript"
+					value="CAF.model('#{activePageBean.clientIds[&quot;clientSideErrorBlockPanel&quot;]}').refresh();"></caf_h:scriptBlock>
+				<caf_h:scriptBlock
+					rendered='#{ShellLettersDefaultviewView.getCatShellList.result.error_boolean == "true"}'
+					id="catShellListErrorScript"
+					value="#{ShellLettersDefaultviewView.getCatShellList.result.error_text}"></caf_h:scriptBlock>
+			</caf_h:panelBlock>
+			<caf_h:panelPropertyGroup id="propertyGroup1" label="Shell Letters">
+				<f:facet name="label"></f:facet>
+				<caf_h:panelStaticRow id="staticRow">
+					<caf_h:panelStaticCell width="45%" id="staticCell">
+						<caf_h:panelPropertySubGroup id="propertySubGroup1"
+							label="Create new shell letters">
+							<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+							<f:facet name="label"></f:facet>
+							<caf_h:dataTree
+								rowClasses="portlet-section-body,portlet-section-alternate"
+								id="tree"
+								value="#{ShellLettersDefaultviewView.letterListProvider}"
+								var="shellLetterList" headerClass="portlet-section-subheader"
+								footerClass="portlet-section-footer"
+								selectedRowClass="portlet-section-selected" width="100%">
+								<f:facet name="caption"></f:facet>
+								<f:facet name="header"></f:facet>
+								<f:facet name="footer"></f:facet>
+								<f:facet name="empty"></f:facet>
+								<caf_h:dataTreeToggle id="treeControl">
+									<f:facet name="header"></f:facet>
+									<caf_h:outputText id="htmlOutputText"
+										value="#{ShellLettersDefaultviewView.letterListProvider.cat_description}"></caf_h:outputText>
+								</caf_h:dataTreeToggle>
+								<caf_h:columnHidden id="hiddenParentId">
+									<f:facet name="header"></f:facet>
+									<caf_h:outputText id="htmlOutputText1"
+										value="#{shellLetterList.parentId}"></caf_h:outputText>
+								</caf_h:columnHidden>
+								<caf_h:columnStandard label="Doc Name"
+									sort="#{shellLetterList.docName}">
+									<f:facet name="header">
+										<caf_h:outputText value="Title"></caf_h:outputText>
+									</f:facet>
+									<caf_h:asyncCommandLink id="docLink"
+										value="#{shellLetterList.docName}" refresh="shellLettersForm">
+										<caf_h:scriptCustom
+											code="if ( typeof targetfile == &quot;undefined&quot; ) {&#10;	var targetfile;&#10;}&#10;&#10;if ( typeof targetdirectory == &quot;undefined&quot; ) {&#10;	var targetdirectory;&#10;}&#10;&#10;if ( typeof filetype == &quot;undefined&quot; ) {&#10;	var filetype;&#10;}&#10;&#10;if ( typeof timestamp == &quot;undefined&quot; ) {&#10;	var timestamp;&#10;	today = new Date();&#10;	seconds = today.getSeconds();&#10;	minutes = today.getMinutes();&#10;	hours = today.getHours();&#10;	day = today.getDate();&#10;	month = today.getMonth()+1;&#10;	year = today.getFullYear();&#10;	year = (year - 2000);&#10;	if(day&lt;10) day = &quot;0&quot; + day;&#10;	if(month&lt;10) month = &quot;0&quot; + month;&#10;	if(year&lt;10) year = &quot;0&quot; + year;&#10;	if(hours&lt;10) hours = &quot;0&quot; + hours;&#10;	if(minutes&lt;10) minutes = &quot;0&quot; + minutes;&#10;	if(seconds&lt;10) seconds = &quot;0&quot; + seconds;&#10;	timestamp = &quot;&quot; + day + month + year + hours + minutes + seconds;	&#10;}&#10;&#10;if (typeof stud_ref_no == &quot;undefined&quot;) {&#10;	var stud_ref_no;&#10;}&#10;&#10;if (typeof stud_ref_no2 == &quot;undefined&quot;) {&#10;	var stud_ref_no2;&#10;}&#10;&#10;if (typeof title1 == &quot;undefined&quot;) {&#10;	var title1;&#10;}&#10;&#10;if (typeof title2 == &quot;undefined&quot;) {&#10;	var title2;&#10;}&#10;&#10;if (typeof forenames == &quot;undefined&quot;) {&#10;	var forenames;&#10;}&#10;&#10;if (typeof forenames2 == &quot;undefined&quot;) {&#10;	var forenames2;&#10;}&#10;&#10;if (typeof surname1 == &quot;undefined&quot;) {&#10;	var surname1;&#10;}&#10;&#10;if (typeof surname2 == &quot;undefined&quot;) {&#10;	var surname2;&#10;}&#10;&#10;if (typeof surname3 == &quot;undefined&quot;) {&#10;	var surname3;&#10;}&#10;if (typeof dob == &quot;undefined&quot;) {&#10;	var dob;&#10;}&#10;&#10;if (typeof care_exp_foster == &quot;undefined&quot;) {&#10;	var care_exp_foster;&#10;}&#10;if (typeof care_exp_res == &quot;undefined&quot;) {&#10;	var care_exp_res;&#10;}&#10;if (typeof care_exp_kinship_la == &quot;undefined&quot;) {&#10;	var care_exp_kinship_la;&#10;}&#10;if (typeof care_exp_kinship_no_la == &quot;undefined&quot;) {&#10;	var care_exp_kinship_no_la;&#10;}&#10;if (typeof care_exp_home == &quot;undefined&quot;) {&#10;	var care_exp_home;&#10;}&#10;if (typeof care_exp_other == &quot;undefined&quot;) {&#10;	var care_exp_other;&#10;}&#10;if (typeof care_exp_other_details == &quot;undefined&quot;) {&#10;	var care_exp_other_details;&#10;}&#10;if (typeof care_exp_start_age == &quot;undefined&quot;) {&#10;	var care_exp_start_age;&#10;}&#10;if (typeof care_exp_end_age == &quot;undefined&quot;) {&#10;	var care_exp_end_age;&#10;}&#10;if (typeof house == &quot;undefined&quot;) {&#10;	var house;&#10;}&#10;&#10;if (typeof addr1 == &quot;undefined&quot;) {&#10;	var addr1;&#10;}&#10;&#10;if (typeof addr2 == &quot;undefined&quot;) {&#10;	var addr2;&#10;}&#10;&#10;if (typeof addr3 == &quot;undefined&quot;) {&#10;	var addr3;&#10;}&#10;&#10;if (typeof addr4 == &quot;undefined&quot;) {&#10;	var addr4;&#10;}&#10;&#10;if (typeof postcode == &quot;undefined&quot;) {&#10;	var postcode;&#10;}&#10;&#10;if (typeof username == &quot;undefined&quot;) {&#10;	var username;&#10;}&#10;&#10;if (typeof email == &quot;undefined&quot;) {&#10;	var email;&#10;}&#10;&#10;&#10;&#10;if (typeof sourcefile == &quot;undefined&quot;) {&#10;	alert (&quot;There is no location for template document of this Shell Letter&quot;);&#10;} else {&#10;	writeShellLetters(sourcefile,  targetfile, targetdirectory, filetype, timestamp, &#10;						stud_ref_no, stud_ref_no2, title1, title2, forenames, forenames2, surname1, &#10;						surname2, surname3, dob, care_exp_foster, care_exp_res, care_exp_kinship_la, &#10;						care_exp_kinship_no_la, care_exp_home, care_exp_other, care_exp_other_details, &#10;						care_exp_start_age, care_exp_end_age, addr1, addr2, addr3, addr4, postcode, house, username, email);&#10;&#10;}&#10;&#10;function writeShellLetters(sourcefile,  targetfile, targetdirectory, filetype, timestamp, &#10;							stud_ref_no, stud_ref_no2, title1, title2, forenames, forenames2, surname1, &#10;							surname2, surname3, dob, care_exp_foster, care_exp_res, care_exp_kinship_la, &#10;							care_exp_kinship_no_la, care_exp_home, care_exp_other, care_exp_other_details, &#10;							care_exp_start_age, care_exp_end_age, addr1, addr2, addr3, addr4, postcode, house, username, email)&#10;&#10;{&#10;			var objWord;		    		&#10;        	objWord = new ActiveXObject('Word.Application');	&#10;			objWord.visible = true;&#10;			var saveas = targetdirectory + targetfile.toUpperCase() + &quot;_&quot; + stud_ref_no + &quot;_&quot; + timestamp + &quot;.&quot; + filetype.toLowerCase();&#10;&#10;			try {&#10;	&#10;				objWord.Documents.Open(sourcefile);&#10;				objWord.ActiveDocument.SaveAs(saveas);&#10;				&#10;			} catch(err) {	&#10;		&#10;				CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorTitle&quot;]}').setValue(&quot;Shell Letters&quot;);&#10;				CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorStyle&quot;]}').setValue(&quot;error&quot;);&#10;				CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorMessage&quot;]}').setValue(err.message);&#10;				CAF.model('#{activePageBean.clientIds[&quot;clientSideMessageHiddenCmd&quot;]}').raise();&#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;stud_ref_no&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;stud_ref_no&quot;).Select();&#10;				objWord.Selection.Text = stud_ref_no;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;stud_ref_no&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;stud_ref_no2&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;stud_ref_no2&quot;).Select();&#10;				objWord.Selection.Text = stud_ref_no2;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;stud_ref_no2&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;title1&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;title1&quot;).Select();&#10;				objWord.Selection.Text = title1;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;title1&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;title2&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;title2&quot;).Select();&#10;				objWord.Selection.Text = title2;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;title2&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;forenames&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;forenames&quot;).Select();&#10;				objWord.Selection.Text = forenames;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;forenames&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;forenames2&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;forenames2&quot;).Select();&#10;				objWord.Selection.Text = forenames2;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;forenames2&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;surname1&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;surname1&quot;).Select();&#10;				objWord.Selection.Text = surname1;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;surname1&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;surname2&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;surname2&quot;).Select();&#10;				objWord.Selection.Text = surname2;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;surname2&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;surname3&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;surname3&quot;).Select();&#10;				objWord.Selection.Text = surname3;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;surname3&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;dob&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;dob&quot;).Select();&#10;				objWord.Selection.Text = dob;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;dob&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;care_exp_foster&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;care_exp_foster&quot;).Select();&#10;				objWord.Selection.Text = care_exp_foster;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;care_exp_foster&quot;,objWord.Selection); &#10;			}			&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;care_exp_res&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;care_exp_res&quot;).Select();&#10;				objWord.Selection.Text = care_exp_res;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;care_exp_res&quot;,objWord.Selection); &#10;			}						&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;care_exp_kinship_la&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;care_exp_kinship_la&quot;).Select();&#10;				objWord.Selection.Text = care_exp_kinship_la;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;care_exp_kinship_la&quot;,objWord.Selection); &#10;			}									&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;care_exp_kinship_no_la&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;care_exp_kinship_no_la&quot;).Select();&#10;				objWord.Selection.Text = care_exp_kinship_no_la;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;care_exp_kinship_no_la&quot;,objWord.Selection); &#10;			}												&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;care_exp_home&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;care_exp_home&quot;).Select();&#10;				objWord.Selection.Text = care_exp_home;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;care_exp_home&quot;,objWord.Selection); &#10;			}															&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;care_exp_other&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;care_exp_other&quot;).Select();&#10;				objWord.Selection.Text = care_exp_other;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;care_exp_other&quot;,objWord.Selection); &#10;			}																		&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;care_exp_other_details&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;care_exp_other_details&quot;).Select();&#10;				objWord.Selection.Text = care_exp_other_details;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;care_exp_other_details&quot;,objWord.Selection); &#10;			}		&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;care_exp_start_age&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;care_exp_start_age&quot;).Select();&#10;				objWord.Selection.Text = care_exp_start_age;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;care_exp_start_age&quot;,objWord.Selection); &#10;			}																					&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;care_exp_end_age&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;care_exp_end_age&quot;).Select();&#10;				objWord.Selection.Text = care_exp_end_age;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;care_exp_end_age&quot;,objWord.Selection); &#10;			}																																	&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;addr1&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;addr1&quot;).Select();&#10;				objWord.Selection.Text = addr1;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;addr1&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;addr2&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;addr2&quot;).Select();&#10;				objWord.Selection.Text = addr2;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;addr2&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;addr3&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;addr3&quot;).Select();&#10;				objWord.Selection.Text = addr3;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;addr3&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;addr4&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;addr4&quot;).Select();&#10;				objWord.Selection.Text = addr4;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;addr4&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;postcode&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;postcode&quot;).Select();&#10;				objWord.Selection.Text = postcode;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;postcode&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;house&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;house&quot;).Select();&#10;				objWord.Selection.Text = house;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;house&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;username&quot;)){&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;username&quot;).Select();&#10;				objWord.Selection.Text = username;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;username&quot;,objWord.Selection); &#10;			}&#10;			if(objWord.ActiveDocument.Bookmarks.Exists(&quot;email&quot;)){&#10;			    var emailLower = email.toLowerCase();&#10;				objWord.ActiveDocument.Bookmarks.Item(&quot;email&quot;).Select();&#10;				objWord.Selection.Text = emailLower;&#10;				objWord.ActiveDocument.Bookmarks.Add(&quot;email&quot;,objWord.Selection); &#10;			}&#10;			try {&#10;				objWord.ActiveDocument.SaveAs(saveas);			&#10;			} catch(err) {&#10;				CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorTitle&quot;]}').setValue(&quot;Shell Letters&quot;);&#10;				CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorStyle&quot;]}').setValue(&quot;error&quot;);&#10;				CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorMessage&quot;]}').setValue(err.message);&#10;				CAF.model('#{activePageBean.clientIds[&quot;clientSideMessageHiddenCmd&quot;]}').raise();&#10;			}&#10;}&#10;&#10;"
+											id="customClientScript" event="onclick">
+											<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+											<caf_h:scriptParameter valueType="string" name="sourcefile"
+												value="#{ShellLettersDefaultviewView.getShellConfig.result.shellconfig.shell_path_out}/#{shellLetterList.docName}.#{ShellLettersDefaultviewView.getShellConfig.result.shellconfig.shell_type_out}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string"
+												name="targetdirectory"
+												value="#{ShellLettersDefaultviewView.getShellConfig.result.shellconfig.shell_client_target_out}#{facesContext.externalContext.userPrincipal.name}\shells\">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="targetfile"
+												value="#{shellLetterList.docName}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="filetype"
+												value="#{ShellLettersDefaultviewView.getShellConfig.result.shellconfig.shell_type_out}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="stud_ref_no"
+												value="#{ShellLettersDefaultviewView.stud_ref_no}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="stud_ref_no2"
+												value="#{ShellLettersDefaultviewView.stud_ref_no}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="title1"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.TITLE}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="title2"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.TITLE}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="forenames"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.FORENAMES}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="forenames2"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.FORENAMES}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="surname1"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.SURNAME}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="surname2"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.SURNAME}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="surname3"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.SURNAME}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="dob"
+												value="#{ShellLettersDefaultviewView.getPersonalDetails.result.personal.dob}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string"
+												name="care_exp_foster"
+												value="#{ShellLettersDefaultviewView.cesbFlags.care_exp_foster}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="care_exp_res"
+												value="#{ShellLettersDefaultviewView.cesbFlags.care_exp_res}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string"
+												name="care_exp_kinship_la"
+												value="#{ShellLettersDefaultviewView.cesbFlags.care_exp_kinship_la}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string"
+												name="care_exp_kinship_no_la"
+												value="#{ShellLettersDefaultviewView.cesbFlags.care_exp_kinship_no_la}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string"
+												name="care_exp_home"
+												value="#{ShellLettersDefaultviewView.cesbFlags.care_exp_home}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string"
+												name="care_exp_other"
+												value="#{ShellLettersDefaultviewView.cesbFlags.care_exp_other}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string"
+												name="care_exp_other_details"
+												value="#{ShellLettersDefaultviewView.getCESBFlags.result.CESBFlags.other_details}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string"
+												name="care_exp_start_age"
+												value="#{ShellLettersDefaultviewView.getCESBFlags.result.CESBFlags.care_start_age}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string"
+												name="care_exp_end_age"
+												value="#{ShellLettersDefaultviewView.getCESBFlags.result.CESBFlags.care_end_age}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											<caf_h:scriptParameter valueType="string" name="house"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.HOUSE_NO_NAME}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="addr1"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.ADDR_L1}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="addr2"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.ADDR_L2}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="addr3"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.ADDR_L3}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="addr4"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.ADDR_L4}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="postcode"
+												value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.POST_CODE}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+
+											<caf_h:scriptParameter valueType="string" name="username"
+												value="#{ShellLettersDefaultviewView.userName}">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+											
+											<caf_h:scriptParameter valueType="string" name="email" 
+											value="#{ShellLettersDefaultviewView.getLatestStudAddress.result.latestStudAddress.EMAIL_ADDR}">
+											<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<f:facet name="value"></f:facet>
+											</caf_h:scriptParameter>
+										</caf_h:scriptCustom>
+									</caf_h:asyncCommandLink>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard label="Doc_description"
+									sort="#{shellLetterList.doc_description}">
+									<f:facet name="header">
+										<caf_h:outputText value="Description"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{shellLetterList.doc_description}"></caf_h:outputText>
+								</caf_h:columnStandard>
+							</caf_h:dataTree>
+						</caf_h:panelPropertySubGroup>
+					</caf_h:panelStaticCell>
+					<caf_h:panelStaticCell width="45%" id="staticCell1">
+						<caf_h:panelBlock id="myFilesBlockPanel">
+							<caf_h:panelPropertySubGroup
+								rendered='#{ShellLettersDefaultviewView.myFilesPresent == "true"}'
+								id="myFilesPropertySubGroup"
+								label="My Files for #{ShellLettersDefaultviewView.stud_ref_no}">
+								<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+								<f:facet name="label"></f:facet>
+								<caf_h:dataAsyncTable onmousemove=" " onmouseup=" "
+									rowClasses="portlet-section-body,portlet-section-alternate"
+									onmouseover=" " id="myFilesTable" onkeydown=" "
+									value="#{ShellLettersDefaultviewView.myfilesProvider}"
+									var="myfile" onclick=" " onkeyup=" " rows="10"
+									headerClass="portlet-section-subheader" onkeypress=" "
+									ondblclick=" " footerClass="portlet-section-footer"
+									selectedRowClass="portlet-section-selected" onmouseout=" "
+									width="100%" onmousedown=" ">
+									<f:facet name="caption"></f:facet>
+									<f:facet name="header"></f:facet>
+									<f:facet name="footer">
+										<caf_h:dataPrevNext id="prevNext">
+											<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+												<caf_h:dataTotal
+													emptyMsg="You have no Shell Letters for this student"
+													id="dataTotal"></caf_h:dataTotal>
+											</caf_h:panelBlock>
+										</caf_h:dataPrevNext>
+									</f:facet>
+									<f:facet name="empty"></f:facet>
+									<caf_h:columnHidden id="hiddenColumn">
+										<f:facet name="header"></f:facet>
+										<caf_h:outputText id="htmlOutputText"
+											value="#{myfile.fullName}"></caf_h:outputText>
+										<caf_h:dataSelectRowOnClick multiple="false"
+											id="selectRowOnClick"></caf_h:dataSelectRowOnClick>
+									</caf_h:columnHidden>
+									<caf_h:columnStandard label="Name" sort="#{myfile.name}"
+										id="htmlTableColumn3">
+										<f:facet name="header">
+											<caf_h:outputText id="htmlOutputText2" value="Name"></caf_h:outputText>
+										</f:facet>
+										<caf_h:outputText id="htmlOutputText1" value="#{myfile.name}"></caf_h:outputText>
+									</caf_h:columnStandard>
+									<caf_h:columnStandard label="Created" sort="#{myfile.created}"
+										id="htmlTableColumn4">
+										<f:facet name="header">
+											<caf_h:outputText id="htmlOutputText4" value="Created"></caf_h:outputText>
+										</f:facet>
+										<caf_h:outputText id="htmlOutputText3"
+											value="#{myfile.created}"></caf_h:outputText>
+									</caf_h:columnStandard>
+									<caf_h:columnStandard id="htmlTableColumn1">
+										<f:facet name="header"></f:facet>
+										<caf_h:asyncCommandLink id="editLink" value="Edit" onclick=" "
+											refresh="shellLettersForm:myFilesPropertyGroup">
+											<caf_h:scriptCustom
+												code="	var objWord&#10;	objWord = new ActiveXObject('Word.Application');&#10;	objWord.visible = true;&#10;	fileName = fileName.substr(serverDir.length,fileName.length);&#10;	openFile = clientDir + fileName;&#10;	try&#10;	{&#10;		objWord.Documents.Open(openFile);&#10;	}&#10;	catch(err)&#10;	{&#10;		createClientSideMessage(&quot;Shell Letters&quot;, &quot;error&quot;, err);&#10;	}"
+												id="customClientScript" event="onclick">
+												<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+												<caf_h:scriptParameter valueType="string" name="serverDir"
+													value="#{ShellLettersDefaultviewView.getShellConfig.result.shellconfig.shell_server_target_out}#{facesContext.externalContext.userPrincipal.name}\shells\">
+													<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+													<f:facet name="value"></f:facet>
+												</caf_h:scriptParameter>
+												<caf_h:scriptParameter valueType="string" name="clientDir"
+													value="#{ShellLettersDefaultviewView.getShellConfig.result.shellconfig.shell_client_target_out}#{facesContext.externalContext.userPrincipal.name}\shells\">
+													<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+													<f:facet name="value"></f:facet>
+												</caf_h:scriptParameter>
+												<caf_h:scriptParameter valueType="string" name="fileName"
+													value="#{myfile.fullName}">
+													<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+													<f:facet name="value"></f:facet>
+												</caf_h:scriptParameter>
+											</caf_h:scriptCustom>
+										</caf_h:asyncCommandLink>
+									</caf_h:columnStandard>
+									<caf_h:columnStandard id="htmlTableColumn">
+										<f:facet name="header"></f:facet>
+										<caf_h:asyncCommandLink onmousemove=" " onfocus=" "
+											onmouseup=" " onmouseover=" "
+											action="#{ShellLettersDefaultviewView.attachShell}"
+											id="attachLink" onkeydown=" " value="Attach" onblur=" "
+											onclick=" " onkeyup=" " onkeypress=" " ondblclick=" "
+											onmouseout=" " onmousedown=" "></caf_h:asyncCommandLink>
+									</caf_h:columnStandard>
+									<caf_h:columnStandard id="htmlTableColumn2">
+										<f:facet name="header"></f:facet>
+										<caf_h:asyncCommandLink
+											action="#{ShellLettersDefaultviewView.deleteFile_refreshMyFiles}"
+											id="deleteLink" value="Delete"
+											refresh="shellLettersForm:myFilesPropertyGroup"></caf_h:asyncCommandLink>
+									</caf_h:columnStandard>
+								</caf_h:dataAsyncTable>
+							</caf_h:panelPropertySubGroup>
+						</caf_h:panelBlock>
+					</caf_h:panelStaticCell>
+				</caf_h:panelStaticRow>
+			</caf_h:panelPropertyGroup>
+			<caf_h:panelBlock id="blockPanel">
+				<caf_h:asyncCommandHidden
+					refresh="shellLettersForm:myFilesBlockPanel"
+					action="#{ShellLettersDefaultviewView.refreshMyFiles}"
+					id="refreshMyFilesHiddenCmd"></caf_h:asyncCommandHidden>
+				<caf_h:scriptBlock id="script"
+					value="var refreshmyfilescmd = CAF.model(&quot;#{activePageBean.clientIds[&quot;refreshMyFilesHiddenCmd&quot;]}&quot;);&#10;refreshmyfilescmd.raise();&#10;if(CAF.model('#{activePageBean.clientIds[&quot;errorBlockPanel&quot;]}') != null) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;errorBlockPanel&quot;]}').refresh();&#10;}"></caf_h:scriptBlock>
+			</caf_h:panelBlock>
+		</caf_h:form>
+		<caf_h:formattedMessages></caf_h:formattedMessages>
+	</caf_f:view>
+</ui:composition>
+</html>

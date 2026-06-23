@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getDebtInfo_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getDebtInfo_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getDebtInfo_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getDebtInfo_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getDebtInfo_WSD">
+          <xsd:complexType name="getDebtInfo">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getDebtInfoResponse">
+            <xsd:sequence>
+              <xsd:element name="debt_amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="deferred_amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="debt_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="total_debt" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getDebtInfo" type="tns:getDebtInfo"/>
+			<xsd:element name="getDebtInfoResponse" type="tns:getDebtInfoResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getDebtInfo_WSD_PortType_getDebtInfo">
+    <wsdl:part name="parameters" element="tns:getDebtInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getDebtInfo_WSD_PortType_getDebtInfoResponse">
+    <wsdl:part name="parameters" element="tns:getDebtInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getDebtInfo_WSD_PortType">
+    <wsdl:operation name="getDebtInfo">
+      <wsdl:input message="tns:getDebtInfo_WSD_PortType_getDebtInfo">
+    </wsdl:input>
+      <wsdl:output message="tns:getDebtInfo_WSD_PortType_getDebtInfoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Award_WSD_getDebtInfo_WSD_Binder" type="tns:getDebtInfo_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getDebtInfo">
+      <soap:operation soapAction="STEPS_UI_Student_Award_WSD_getDebtInfo_WSD_Binder_getDebtInfo" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getDebtInfo_WSD">
+    <wsdl:port name="STEPS_UI_Student_Award_WSD_getDebtInfo_WSD_Port" binding="tns:STEPS_UI_Student_Award_WSD_getDebtInfo_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Award.WSD:getDebtInfo_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

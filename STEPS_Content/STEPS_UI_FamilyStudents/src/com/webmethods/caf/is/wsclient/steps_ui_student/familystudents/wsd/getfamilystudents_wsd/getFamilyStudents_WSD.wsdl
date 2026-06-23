@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/FamilyStudents/WSD/getFamilyStudents_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getFamilyStudents_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/FamilyStudents/WSD/getFamilyStudents_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/FamilyStudents/WSD/getFamilyStudents_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/FamilyStudents/WSD/getFamilyStudents_WSD">
+          
+          <xsd:complexType name="getFamilyStudents">
+            <xsd:sequence>
+              <xsd:element name="studSessionId" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getFamilyStudentsResponse">
+            <xsd:sequence>
+              <xsd:element name="FamilyStudents" nillable="true" type="tns:ArrayOfFamilyStudent"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="FamilyStudent">
+            <xsd:sequence>
+              <xsd:element name="studRefNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="forenames" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="gender" nillable="true" type="xsd:string"/>
+              <xsd:element name="dateOfBirth" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfFamilyStudent">
+<xsd:sequence>
+			<xsd:element name="ArrayOfFamilyStudentItem" type="tns:FamilyStudent" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getFamilyStudents" type="tns:getFamilyStudents"/>
+			<xsd:element name="getFamilyStudentsResponse" type="tns:getFamilyStudentsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getFamilyStudents_WSD_PortType_getFamilyStudents">
+    <wsdl:part name="parameters" element="tns:getFamilyStudents">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getFamilyStudents_WSD_PortType_getFamilyStudentsResponse">
+    <wsdl:part name="parameters" element="tns:getFamilyStudentsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getFamilyStudents_WSD_PortType">
+    <wsdl:operation name="getFamilyStudents">
+      <wsdl:input message="tns:getFamilyStudents_WSD_PortType_getFamilyStudents">
+    </wsdl:input>
+      <wsdl:output message="tns:getFamilyStudents_WSD_PortType_getFamilyStudentsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_FamilyStudents_WSD_getFamilyStudents_WSD_Binder" type="tns:getFamilyStudents_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getFamilyStudents">
+      <soap:operation soapAction="STEPS_UI_Student_FamilyStudents_WSD_getFamilyStudents_WSD_Binder_getFamilyStudents" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getFamilyStudents_WSD">
+    <wsdl:port name="STEPS_UI_Student_FamilyStudents_WSD_getFamilyStudents_WSD_Port" binding="tns:STEPS_UI_Student_FamilyStudents_WSD_getFamilyStudents_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.FamilyStudents.WSD:getFamilyStudents_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

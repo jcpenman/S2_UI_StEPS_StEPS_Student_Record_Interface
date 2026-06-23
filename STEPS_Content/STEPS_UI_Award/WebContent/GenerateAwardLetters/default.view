@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='GenerateAwardLettersDefaultviewView' />
+  <property name='preferencesBean' value='GenerateAwardLetters' />
+  <design-time-attribute name='portlet' value='GenerateAwardLetters' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='generateAwardLettersForm' />
+    <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+      <property name='action' value='#{GenerateAwardLettersDefaultviewView.runAwardLettersJob}' signature='java.lang.String action()' />
+      <property name='id' value='generateAwardLettersButton' />
+      <property name='onclick' value='alert(&apos;Award Letter job started ...&apos;);' />
+      <property name='value' value='Run Award Letters' />
+    </control>
+  </control>
+</view>

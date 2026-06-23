@@ -1,0 +1,220 @@
+<!-- Task definition file -->
+<CONFIG taskId="2F833062-F1E1-75CF-F8A4-D8E322E50B9F" displayName="Student Task" clientBeanName="StudentTask" ruleContextBeanName="StudentTaskRuleContext" ruleSets="">
+
+
+    <!-- Setup rules storage -->
+    <CONTEXT alias="task.rules.storage">
+        <folder name="Student Task Rules" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.rules.storage">
+            <folder name="Assignment" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.routing.rules.storage"/>
+            <folder name="Filters" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.filter.rules.storage"/>
+            <folder name="Change Rules" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.change.rules.storage"/>
+            <folder name="Schedule" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.schedule.rules.storage"/>
+            <folder name="Delegation" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.delegation.rules.storage"/>
+            <folder name="Rule Editing Context Storage" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.context.storage"/>
+        </folder>
+    </CONTEXT>
+    
+    <!-- saved search storage -->
+    <CONTEXT alias="folder.search.saved">
+    	<folder name="Student Task Saved Searches" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.saved.search.storage">
+    		<folder name="Global Searches" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.saved.search.global.storage"/>
+    	</folder>
+    </CONTEXT>
+
+	<!-- subscription storage -->
+	<CONTEXT alias="task.subscriptions.storage">
+		<Mode type="sync">
+	        <folder name="Student Task Subscriptions" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.subscriptions.storage">
+			</folder>
+		</Mode>    
+    </CONTEXT>
+
+    <!-- setup test task application -->
+    <CONTEXT alias="task.definition.storage">
+        <wm_xt_task_definition 
+        	name="2F833062-F1E1-75CF-F8A4-D8E322E50B9F"
+        	description="Student Task" 
+        	alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F,2F833062-F1E1-75CF-F8A4-D8E322E50B9F.definition" 
+        	audit_options="65535" 
+        	task_data_impl_class="com.webmethods.caf.taskclient.StudentTask$TaskData"
+            isEnabled="true" 
+            distr_rules_folder_uri="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.routing.rules.storage" 
+            distr_filter_folder_uri="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.filter.rules.storage" 
+            trigger_rules_folder_uri="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.change.rules.storage" 
+            schedule_rules_folder_uri="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.schedule.rules.storage"
+            delegation_rules_folder_uri="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.delegation.rules.storage" 
+            task_client_name="StudentTask"
+            subscriptions_folder="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.subscriptions.storage"
+			task_app_name="steps_ui_studentapplicationtask"
+			task_type_id="2F833062-F1E1-75CF-F8A4-D8E322E50B9F"
+         view_task_portlet_uri="/portlet/STEPS_UI_StudentApplicationTask___studenttaskview" queue_task_portlet_uri="/portlet/steps_ui_studentapplicationtask___studenttaskstart"/>
+    </CONTEXT>
+
+    <!-- Setup Rule editing contexts -->
+    <CONTEXT alias="folder.rule.contexts">
+        <wm_task_rule_editing_context 
+        	name="Student Task Assignment" 
+        	alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distrib.rule.editing.context" 
+        	ruleType="distribution"
+            taskDefinitionURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.definition" 
+            rulesStorageFolder="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.routing.rules.storage"/>
+            
+        <wm_task_rule_editing_context 
+        	name="Student Task Filters" 
+        	alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distrib.filter.rule.editing.context" 
+        	ruleType="distribution.filter"
+            taskDefinitionURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.definition" 
+            rulesStorageFolder="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.filter.rules.storage"/>
+
+        <wm_task_rule_editing_context 
+        	name="Student Task Change Rules" 
+        	alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.trigger.rule.editing.context" 
+        	ruleType="trigger"
+            taskDefinitionURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.definition" 
+            rulesStorageFolder="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.change.rules.storage"/>
+        
+        <wm_task_rule_editing_context 
+        	name="Student Task Schedule" 
+        	alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.schedule.rule.editing.context" 
+        	ruleType="schedule"
+            taskDefinitionURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.definition" 
+            rulesStorageFolder="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.schedule.rules.storage"/>
+
+        <wm_task_rule_editing_context 
+        	name="Student Task Delegation" 
+        	alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.delegation.rule.editing.context" 
+        	ruleType="delegation"
+            taskDefinitionURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.definition" 
+            rulesStorageFolder="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.delegation.rules.storage"/>
+
+    </CONTEXT>
+
+    <!-- include task rules file -->
+	<include include="/WEB-INF/tasks/2F833062-F1E1-75CF-F8A4-D8E322E50B9F/taskRules.xml"/>
+
+	<!-- Publish Task pages -->
+	<CONTEXT alias="webm.apps.workflow">
+		<folder name="Student Task" description="" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app" isTaskFolder="true"/>
+    </CONTEXT>
+
+	<CONTEXT alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app">
+	    <!-- Setup Rule Admins -->
+        <folder name="Manage Assignments" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distribution.rules.admin.page">
+          <page>
+            <row>
+              <column>
+          	    <wm_ruleadmin name="Manage Assignments"
+	  		  	    alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distribution.rules.admin"
+              		ruleFolderURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.routing.rules.storage"
+                    ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+                    viewRulesTextKey="text.taskrule.viewrules"
+                    evalOrderTextKey="text.taskrule.evalorder"
+                    addRuleTextKey="text.taskrule.addrule"
+                    modifyRuleTextKey="text.taskrule.modifyrule"
+                    cloneRuleTextKey="text.taskrule.clonerule"
+                    ruleEditingContextURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distrib.rule.editing.context">
+                </wm_ruleadmin>
+            	<wm_task_search___returnurlbutton name="Return Button" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distribution.rules.return">
+                  <layout name="titlebar" value="false"/> 
+                  <layout name="border" value="false"/>            			
+            	</wm_task_search___returnurlbutton>
+              </column>
+            </row>
+            <hobos/>
+          </page>
+        </folder>
+        <folder name="Manage Filters" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distribution.filter.rules.admin.page">
+          <page>
+            <row>
+              <column>
+          		<wm_ruleadmin name="Manage Filters"
+					alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distribution.filter.rules.admin"
+		            ruleFolderURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.filter.rules.storage"
+        		    ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+		            viewRulesTextKey="text.taskrule.viewrules"
+		            evalOrderTextKey="text.taskrule.evalorder"
+		            addRuleTextKey="text.taskrule.addrule"
+		            modifyRuleTextKey="text.taskrule.modifyrule"
+		            cloneRuleTextKey="text.taskrule.clonerule"
+		            ruleEditingContextURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distrib.filter.rule.editing.context">
+        		</wm_ruleadmin>        
+            	<wm_task_search___returnurlbutton name="Return Button" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.distribution.filter.rules.return">
+                  <layout name="titlebar" value="false"/> 
+                  <layout name="border" value="false"/>            			
+            	</wm_task_search___returnurlbutton>
+              </column>
+            </row>
+            <hobos/>
+          </page>
+        </folder>
+        <folder name="Manage Change Rules" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.trigger.rules.admin.page">
+          <page>
+            <row>
+              <column>
+		        <wm_ruleadmin name="Manage Change Rules"
+					alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.trigger.rules.admin"
+		            ruleFolderURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.change.rules.storage"
+		            ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+		            viewRulesTextKey="text.taskrule.viewrules"
+		            evalOrderTextKey="text.taskrule.evalorder"
+		            addRuleTextKey="text.taskrule.addrule"
+		            modifyRuleTextKey="text.taskrule.modifyrule"
+		            cloneRuleTextKey="text.taskrule.clonerule"
+		            ruleEditingContextURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.trigger.rule.editing.context">
+		        </wm_ruleadmin>
+            	<wm_task_search___returnurlbutton name="Return Button" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.trigger.rules.return">
+                  <layout name="titlebar" value="false"/> 
+                  <layout name="border" value="false"/>            			
+            	</wm_task_search___returnurlbutton>
+              </column>
+            </row>
+            <hobos/>
+          </page>
+        </folder>
+        <folder name="Manage Schedules" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.schedule.rules.admin.page">
+          <page>
+            <row>
+              <column>
+		        <wm_ruleadmin name="Manage Schedules"
+					alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.schedule.rules.admin"
+		            ruleFolderURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.schedule.rules.storage"
+		            ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+		            viewRulesTextKey="text.taskrule.viewrules"
+		            evalOrderTextKey="text.taskrule.evalorder"
+		            addRuleTextKey="text.taskrule.addrule"
+		            modifyRuleTextKey="text.taskrule.modifyrule"
+		            cloneRuleTextKey="text.taskrule.clonerule"
+		            ruleEditingContextURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.schedule.rule.editing.context">
+		        </wm_ruleadmin>
+            	<wm_task_search___returnurlbutton name="Return Button" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.schedule.rules.return">
+                  <layout name="titlebar" value="false"/> 
+                  <layout name="border" value="false"/>            			
+            	</wm_task_search___returnurlbutton>
+              </column>
+            </row>
+            <hobos/>
+          </page>
+        </folder>
+        <wm_ruleadmin name="Manage Delegations" 
+			alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.delegation.rules.admin"
+            ruleFolderURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.delegation.rules.storage"
+            ruleTextResourceBundle="com.webmethods.portal.portlet.wm_ruleadmin.resources.RuleadminResources"
+            viewRulesTextKey="text.taskrule.viewrules"
+            evalOrderTextKey="text.taskrule.evalorder"
+            addRuleTextKey="text.taskrule.addrule"
+            modifyRuleTextKey="text.taskrule.modifyrule"
+            cloneRuleTextKey="text.taskrule.clonerule"
+            ruleEditingContextURI="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.delegation.rule.editing.context">
+        </wm_ruleadmin>
+    </CONTEXT>
+
+	<!-- Start Task -->
+	<include include="/WEB-INF/tasks/2F833062-F1E1-75CF-F8A4-D8E322E50B9F/taskStart.xml"/>
+	
+	<!-- Custom Task Details -->
+	<include include="/WEB-INF/tasks/2F833062-F1E1-75CF-F8A4-D8E322E50B9F/taskDetails.xml"/>
+	
+	<!-- Custom Inbox Page -->
+	<include include="/WEB-INF/tasks/2F833062-F1E1-75CF-F8A4-D8E322E50B9F/taskInbox.xml"/>
+	
+</CONFIG>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ShellLetters/WSD/getShellConfig_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getShellConfig_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ShellLetters/WSD/getShellConfig_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ShellLetters/WSD/getShellConfig_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ShellLetters/WSD/getShellConfig_WSD">
+          <xsd:complexType name="getShellConfig">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getShellConfigResponse">
+            <xsd:sequence>
+              <xsd:element name="shellconfig" nillable="true" type="tns:ShellConfig"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ShellConfig">
+            <xsd:sequence>
+              <xsd:element name="shell_path_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="shell_type_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="shell_client_target_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="shell_server_target_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="shell_tele_no_out" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getShellConfig" type="tns:getShellConfig"/>
+			<xsd:element name="getShellConfigResponse" type="tns:getShellConfigResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getShellConfig_WSD_PortType_getShellConfig">
+    <wsdl:part name="parameters" element="tns:getShellConfig">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getShellConfig_WSD_PortType_getShellConfigResponse">
+    <wsdl:part name="parameters" element="tns:getShellConfigResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getShellConfig_WSD_PortType">
+    <wsdl:operation name="getShellConfig">
+      <wsdl:input message="tns:getShellConfig_WSD_PortType_getShellConfig">
+    </wsdl:input>
+      <wsdl:output message="tns:getShellConfig_WSD_PortType_getShellConfigResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_ShellLetters_WSD_getShellConfig_WSD_Binder" type="tns:getShellConfig_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getShellConfig">
+      <soap:operation soapAction="STEPS_UI_Student_ShellLetters_WSD_getShellConfig_WSD_Binder_getShellConfig" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getShellConfig_WSD">
+    <wsdl:port name="STEPS_UI_Student_ShellLetters_WSD_getShellConfig_WSD_Port" binding="tns:STEPS_UI_Student_ShellLetters_WSD_getShellConfig_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.ShellLetters.WSD:getShellConfig_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

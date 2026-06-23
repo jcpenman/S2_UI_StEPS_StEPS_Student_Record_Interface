@@ -1,0 +1,7 @@
+com.webmethods.caf
+com.webmethods.caf.attendancedata
+com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.attendancedata.wsd.getattendancedatainfo_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.attendancedata.wsd.getprocattdatarec_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.attendancedata.wsd.overrideattendancedata_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.attendancedata.wsd.updateattendancedata_wsd

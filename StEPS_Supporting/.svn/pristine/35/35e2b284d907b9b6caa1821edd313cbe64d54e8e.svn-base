@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/setSuspendSession_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="setSuspendSession_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/setSuspendSession_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/setSuspendSession_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/setSuspendSession_WSD">
+          <xsd:complexType name="setSuspendSession">
+            <xsd:sequence>
+              <xsd:element name="SESSION_SUSPEND" nillable="true" type="xsd:string"/>
+              <xsd:element name="STUD_SESSION_ID" nillable="true" type="xsd:string"/>
+              <xsd:element name="employee_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setSuspendSessionResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setSuspendSession" type="tns:setSuspendSession"/>
+			<xsd:element name="setSuspendSessionResponse" type="tns:setSuspendSessionResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setSuspendSession_WSD_PortType_setSuspendSessionResponse">
+    <wsdl:part name="parameters" element="tns:setSuspendSessionResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setSuspendSession_WSD_PortType_setSuspendSession">
+    <wsdl:part name="parameters" element="tns:setSuspendSession">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setSuspendSession_WSD_PortType">
+    <wsdl:operation name="setSuspendSession">
+      <wsdl:input message="tns:setSuspendSession_WSD_PortType_setSuspendSession">
+    </wsdl:input>
+      <wsdl:output message="tns:setSuspendSession_WSD_PortType_setSuspendSessionResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Navigation_WSD_setSuspendSession_WSD_Binder" type="tns:setSuspendSession_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setSuspendSession">
+      <soap:operation soapAction="STEPS_UI_Student_Navigation_WSD_setSuspendSession_WSD_Binder_setSuspendSession" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setSuspendSession_WSD">
+    <wsdl:port name="STEPS_UI_Student_Navigation_WSD_setSuspendSession_WSD_Port" binding="tns:STEPS_UI_Student_Navigation_WSD_setSuspendSession_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:setSuspendSession_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

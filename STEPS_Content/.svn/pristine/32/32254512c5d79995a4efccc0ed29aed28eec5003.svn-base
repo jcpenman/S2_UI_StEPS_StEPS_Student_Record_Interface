@@ -1,0 +1,1286 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='LoanDefaultviewView' />
+  <property name='preferencesBean' value='Loan' />
+  <design-time-attribute name='portlet' value='Loan' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='studentLoanForm' />
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='script1' />
+      <property name='value' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;hideablePanel_refresh&apos;]}&quot;).refresh();&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;hideablePanel_errormessage&apos;]}&quot;).refresh();&#13;&#10;' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+      <property name='id' value='hideablePanel_refresh' />
+      <property name='progressDelay' value='-1' />
+      <property name='progressFlashOnComplete' value='false' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='sharedMessagingBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow_top' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell' />
+            <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+              <property name='id' value='commonFunctionalityScript' />
+              <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;&#13;&#10;validateAndShow=function(postcode,panel){&#13;&#10; if(postcode!=null){&#13;&#10;&#9;var pValue = postcode.getValue();&#13;&#10;&#9;if(pValue == &apos;&apos; || pValue==null){&#13;&#10;&#9;&#9;window.sharedMessaging(&quot;Loan&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#13;&#10;&#9;&#9;return false;&#13;&#10;&#9;}&#13;&#10;&#9;else{&#13;&#10;&#9;&#9;if(pValue.trim().length &lt;= 0){&#13;&#10;&#9;&#9;&#9;window.sharedMessaging(&quot;Loan&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#13;&#10;&#9;&#9;&#9;return false;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;else{&#13;&#10;&#9;&#9;&#9;&#9;&#9;panel.setVisible(true);&#13;&#10;&#9;&#9;}&#9;&#9;&#9;&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;else{&#13;&#10;&#9;window.sharedMessaging(&quot;Loan&quot;,&quot;warning&quot;,&quot;Postcode filed not found&quot;);&#13;&#10;&#9;return false;&#13;&#10;}&#9;&#13;&#10;}&#13;&#10;&#13;&#10;' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+              <property name='action' value='#{LoanDefaultviewView.createClientSideError}' signature='java.lang.String action()' />
+              <property name='id' value='clientSideMessageHiddenCmd' />
+              <property name='refresh' value='studentLoanForm:clientSideErrorBlockPanel' />
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='clientSideErrorBlockPanel' />
+          <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+            <property name='id' value='hiddenClientSideErrorTitle' />
+            <property name='value' value='#{LoanDefaultviewView.clientSideError.title}' />
+          </control>
+          <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+            <property name='id' value='hiddenClientSideErrorStyle' />
+            <property name='value' value='#{LoanDefaultviewView.clientSideError.style}' />
+          </control>
+          <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+            <property name='id' value='hiddenClientSideErrorMessage' />
+            <property name='value' value='#{LoanDefaultviewView.clientSideError.message}' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+            <property name='id' value='sharedMessageTagScript' />
+            <property name='value' value='#{LoanDefaultviewView.createErrorTag.result.sharedMessage}' />
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='errorBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+            <property name='id' value='addressLookupWrapperErrorScript' />
+            <property name='rendered' value='#{LoanDefaultviewView.addressLookupWrapper.result.error_boolean==&apos;true&apos;}' />
+            <property name='value' value='#{LoanDefaultviewView.addressLookupWrapper.result.error_text}' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+            <property name='id' value='firstLineAddressWrapperErrorScript' />
+            <property name='rendered' value='#{LoanDefaultviewView.firstLineAddressWrapper.result.error_boolean==&apos;true&apos;}' />
+            <property name='value' value='#{LoanDefaultviewView.firstLineAddressWrapper.result.error_text}' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+            <property name='id' value='getCompleteLoanDetailsErrorScript' />
+            <property name='rendered' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.error_boolean==&apos;true&apos;}' />
+            <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.error_text}' />
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='contentBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='contentPropertyGroup' />
+          <property name='label' value='Student Loan' />
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='loanContactsBlockPanel' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <property name='id' value='loanContactsStaticRow' />
+              <property name='width' value='100%' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='contactOneStaticCell' />
+                <property name='width' value='50%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='disabled' value='#{LoanDefaultviewView.loan.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+                  <property name='id' value='loanContactOnePropertySubGroup' />
+                  <property name='label' value='Loan Contact One' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine10' />
+                    <property name='label' value='Name' />
+                    <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                        <property name='customErrorMsg' value='Only letters &amp; spaces up to a maximum of 60' />
+                        <property name='pattern' value='^([a-zA-Z\s&apos;-]{1,60})$' />
+                      </validator>
+                      <property name='id' value='loanContactOneName' />
+                      <property name='maxlength' value='60' />
+                      <property name='required' value='' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOne.contact_name}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine11' />
+                    <property name='label' value='Relationship' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='loanContactOneRel' />
+                      <property name='onblur' value=' ' />
+                      <property name='onchange' value=' ' />
+                      <property name='onclick' value=' ' />
+                      <property name='ondblclick' value=' ' />
+                      <property name='onfocus' value=' ' />
+                      <property name='onkeydown' value=' ' />
+                      <property name='onkeypress' value=' ' />
+                      <property name='onkeyup' value=' ' />
+                      <property name='onmousedown' value=' ' />
+                      <property name='onmousemove' value=' ' />
+                      <property name='onmouseout' value=' ' />
+                      <property name='onmouseover' value=' ' />
+                      <property name='onmouseup' value=' ' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOne.relationship}' />
+                      <property name='width' value='input20' />
+                      <control component-type='javax.faces.SelectItem' renderer-type=''>
+                        <property name='id' value='selectItem4' />
+                      </control>
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='selectItems3' />
+                        <property name='value' value='#{LoanDefaultviewView.contactRelationDDProvider}' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine12' />
+                    <property name='label' value='Post Code' />
+                    <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                        <property name='customErrorMsg' value='Postcode must be in this format - AN NAA, ANN NAA, AAN NAA, AANN NAA, ANA NAA or AANA NAA' />
+                        <property name='pattern' value='^([A-Za-z]{1,2})([\d]{1,2})([A-Za-z]{0,1})\s(\d[A-Za-z]{2})$' />
+                      </validator>
+                      <property name='id' value='contactOnePostCode' />
+                      <property name='maxlength' value='8' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOne.postcode}' />
+                      <property name='width' value='input20' />
+                    </control>
+                    <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                      <property name='action' value='#{LoanDefaultviewView.fetchFirstLineAddress}' signature='java.lang.String action()' />
+                      <property name='id' value='button' />
+                      <property name='onclick' value='var postcode = CAF.model(&apos;#{activePageBean.clientIds[&apos;studentLoanForm:contactOnePostCode&apos;]}&apos;);&#13;&#10;var panel =  CAF.model(&apos;#{activePageBean.clientIds[&apos;studentLoanForm:loanContOneHideablePanel&apos;]}&apos;);&#13;&#10;var Loan1Menu = CAF.model(&apos;#{activePageBean.clientIds[&apos;loanContOneAddrMenu&apos;]}&apos;);&#13;&#10;Loan1Menu.selectNone();&#13;&#10;window.validateAndShow(postcode,panel);' />
+                      <property name='refresh' value='studentLoanForm:loanContOneSelectAddrPropertyLine,studentLoanForm:errorBlockPanel' />
+                      <property name='value' value='Get Address' />
+                      <control component-type='javax.faces.Parameter' renderer-type=''>
+                        <property name='name' value='loanContact' />
+                        <property name='value' value='1' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+                    <property name='id' value='loanContOneHideablePanel' />
+                    <property name='visible' value='false' />
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <property name='id' value='loanContOneSelectAddrPropertyLine' />
+                      <property name='label' value='SelectAddress' />
+                      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+                        <property name='action' value='#{LoanDefaultviewView.fetchCompleteAddress}' signature='java.lang.String action()' />
+                        <property name='id' value='fetchCompleteAddressContactOne' />
+                        <property name='refresh' value='studentLoanForm:contactOneAddressLinesBlockPanel' />
+                        <control component-type='javax.faces.Parameter' renderer-type=''>
+                          <property name='name' value='loanContact' />
+                          <property name='value' value='1' />
+                        </control>
+                      </control>
+                      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                        <property name='id' value='htmlInputHidden1' />
+                        <property name='value' value='#{LoanDefaultviewView.addressRequestBean.premiseContactOne}' />
+                      </control>
+                      <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                        <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                          <property name='pattern' value='^.*$' />
+                        </validator>
+                        <property name='disabledClass' value='disabled' />
+                        <property name='enabledClass' value='enabled' />
+                        <property name='id' value='loanContOneAddrMenu' />
+                        <property name='onchange' value='var num = this.selectedIndex;&#13;&#10;var labelText = this.options[num].text;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;htmlInputHidden1&apos;]}&apos;).setValue(labelText);&#13;&#10;var Loan1Menu = CAF.model(&apos;#{activePageBean.clientIds[&apos;loanContOneAddrMenu&apos;]}&apos;);&#13;&#10;Loan1Menu.selectNone();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;fetchCompleteAddressContactOne&apos;]}&apos;).raise();&#13;&#10;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;studentLoanForm:loanContOneHideablePanel&apos;]}&apos;).setVisible(false);' />
+                        <property name='useClientSideValidation' value='false' />
+                        <property name='width' value='input20' />
+                        <control component-type='javax.faces.SelectItem' renderer-type=''>
+                          <property name='id' value='nullSelectItemLoanContactOne' />
+                          <property name='itemLabel' value='Please select ....' />
+                        </control>
+                        <control component-type='javax.faces.SelectItems' renderer-type=''>
+                          <property name='id' value='residentialPremisesLoanContactOne' />
+                          <property name='value' value='#{LoanDefaultviewView.residentialPremisesProvider}' />
+                        </control>
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <design-time-attribute name='rolledUp' value='false' />
+                    <property name='id' value='contactOneAddressLinesBlockPanel' />
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <design-time-attribute name='rolledUp' value='false' />
+                      <property name='id' value='propertyLine1' />
+                      <property name='label' value='Address Line 1' />
+                      <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                        <property name='id' value='loanContactOneAddrLineOne' />
+                        <property name='maxlength' value='60' />
+                        <property name='onblur' value=' ' />
+                        <property name='onchange' value=' ' />
+                        <property name='onclick' value=' ' />
+                        <property name='ondblclick' value=' ' />
+                        <property name='onfocus' value=' ' />
+                        <property name='onkeydown' value=' ' />
+                        <property name='onkeypress' value=' ' />
+                        <property name='onkeyup' value=' ' />
+                        <property name='onmousedown' value=' ' />
+                        <property name='onmousemove' value=' ' />
+                        <property name='onmouseout' value=' ' />
+                        <property name='onmouseover' value=' ' />
+                        <property name='onmouseup' value=' ' />
+                        <property name='onselect' value=' ' />
+                        <property name='useClientSideValidation' value='false' />
+                        <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOne.addrl1}' />
+                        <property name='width' value='input20' />
+                      </control>
+                    </control>
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <property name='id' value='propertyLine2' />
+                      <property name='label' value='Address Line 2' />
+                      <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                        <property name='id' value='loanContactOneAddrLineTwo' />
+                        <property name='maxlength' value='60' />
+                        <property name='useClientSideValidation' value='false' />
+                        <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOne.addrl2}' />
+                        <property name='width' value='input20' />
+                      </control>
+                    </control>
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <property name='id' value='propertyLine3' />
+                      <property name='label' value='Address Line 3' />
+                      <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                        <property name='id' value='loanContactOneAddrLineThree' />
+                        <property name='maxlength' value='60' />
+                        <property name='onblur' value=' ' />
+                        <property name='onchange' value=' ' />
+                        <property name='onclick' value=' ' />
+                        <property name='ondblclick' value=' ' />
+                        <property name='onfocus' value=' ' />
+                        <property name='onkeydown' value=' ' />
+                        <property name='onkeypress' value=' ' />
+                        <property name='onkeyup' value=' ' />
+                        <property name='onmousedown' value=' ' />
+                        <property name='onmousemove' value=' ' />
+                        <property name='onmouseout' value=' ' />
+                        <property name='onmouseover' value=' ' />
+                        <property name='onmouseup' value=' ' />
+                        <property name='onselect' value=' ' />
+                        <property name='useClientSideValidation' value='false' />
+                        <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOne.addrl3}' />
+                        <property name='width' value='input20' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='telephoneLoan1PropertyLine' />
+                    <property name='label' value='Telephone Number' />
+                    <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                        <property name='pattern' value='^.*$' />
+                      </validator>
+                      <property name='id' value='Loan1Telnum' />
+                      <property name='maxlength' value='14' />
+                      <property name='onblur' value=' ' />
+                      <property name='onchange' value=' ' />
+                      <property name='onclick' value=' ' />
+                      <property name='ondblclick' value=' ' />
+                      <property name='onfocus' value=' ' />
+                      <property name='onkeydown' value=' ' />
+                      <property name='onkeypress' value=' ' />
+                      <property name='onkeyup' value=' ' />
+                      <property name='onmousedown' value=' ' />
+                      <property name='onmousemove' value=' ' />
+                      <property name='onmouseout' value=' ' />
+                      <property name='onmouseover' value=' ' />
+                      <property name='onmouseup' value=' ' />
+                      <property name='onselect' value=' ' />
+                      <property name='useClientSideValidation' value='false' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOne.tele_no}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+                    <property name='id' value='blockEdgePanelContactOne' />
+                    <facet name='leftEdge'>
+                      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                        <property name='id' value='blockPanelConatctOne' />
+                        <property name='style' value='width: 157px' />
+                        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                          <property name='action' value='#{LoanDefaultviewView.updateLoanContacts}' signature='java.lang.String action()' />
+                          <property name='id' value='updateLoanContactOneButton' />
+                          <property name='refresh' value='studentLoanForm:loanContactOnePropertySubGroup, studentLoanForm:scriptBlockPanel' />
+                          <property name='rendered' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOneRecordCount!=&apos;0&apos;}' />
+                          <property name='value' value='UPDATE' />
+                          <control component-type='javax.faces.Parameter' renderer-type=''>
+                            <property name='name' value='loanContact' />
+                            <property name='value' value='1' />
+                          </control>
+                        </control>
+                        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                          <property name='action' value='#{LoanDefaultviewView.addLoanContact}' signature='java.lang.String action()' />
+                          <property name='id' value='addLoanContactOneButton' />
+                          <property name='onblur' value=' ' />
+                          <property name='onclick' value=' ' />
+                          <property name='ondblclick' value=' ' />
+                          <property name='onfocus' value=' ' />
+                          <property name='onkeydown' value=' ' />
+                          <property name='onkeypress' value=' ' />
+                          <property name='onkeyup' value=' ' />
+                          <property name='onmousedown' value=' ' />
+                          <property name='onmousemove' value=' ' />
+                          <property name='onmouseout' value=' ' />
+                          <property name='onmouseover' value=' ' />
+                          <property name='onmouseup' value=' ' />
+                          <property name='refresh' value='studentLoanForm:loanContactOnePropertySubGroup, studentLoanForm:scriptBlockPanel' />
+                          <property name='rendered' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOneRecordCount!=&apos;1&apos;}' />
+                          <property name='value' value='INSERT' />
+                          <control component-type='javax.faces.Parameter' renderer-type=''>
+                            <property name='name' value='loanContact' />
+                            <property name='value' value='1' />
+                          </control>
+                        </control>
+                      </control>
+                    </facet>
+                    <facet name='rightEdge'>
+                      <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                        <property name='action' value='#{LoanDefaultviewView.delLoanContact}' signature='java.lang.String action()' />
+                        <property name='id' value='deleteButtonOne' />
+                        <property name='refresh' value='studentLoanForm:loanContactOnePropertySubGroup, studentLoanForm:scriptBlockPanel' />
+                        <property name='rendered' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOneRecordCount==&apos;1&apos; &amp;&amp; LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactOneRecordCount==&apos;1&apos;}' />
+                        <property name='title' value='Delete' />
+                        <property name='value' value='DELETE' />
+                        <control component-type='javax.faces.Parameter' renderer-type=''>
+                          <property name='name' value='loanContact' />
+                          <property name='value' value='1' />
+                        </control>
+                      </control>
+                    </facet>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='contactTwoStaticCell' />
+                <property name='width' value='50%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='disabled' value='#{LoanDefaultviewView.loan.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+                  <property name='id' value='loanContactTwoPropertySubGroup' />
+                  <property name='label' value='Loan Contact Two' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine22' />
+                    <property name='label' value='Name' />
+                    <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                        <property name='customErrorMsg' value='Only letters &amp; spaces up to a maximum of 60' />
+                        <property name='pattern' value='^([a-zA-Z\s&apos;-]{1,60})$' />
+                      </validator>
+                      <property name='id' value='loanContactTwoName' />
+                      <property name='maxlength' value='60' />
+                      <property name='onclick' value=' ' />
+                      <property name='required' value='' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactTwo.contact_name}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine23' />
+                    <property name='label' value='Post Code' />
+                    <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                        <property name='customErrorMsg' value='Postcode must be in this format - AN NAA, ANN NAA, AAN NAA, AANN NAA, ANA NAA or AANA NAA' />
+                        <property name='pattern' value='^([A-Za-z]{1,2})([\d]{1,2})([A-Za-z]{0,1})\s(\d[A-Za-z]{2})$' />
+                      </validator>
+                      <property name='id' value='contactTwoPostCode' />
+                      <property name='maxlength' value='8' />
+                      <property name='onblur' value=' ' />
+                      <property name='onchange' value=' ' />
+                      <property name='onclick' value=' ' />
+                      <property name='ondblclick' value=' ' />
+                      <property name='onfocus' value=' ' />
+                      <property name='onkeydown' value=' ' />
+                      <property name='onkeypress' value=' ' />
+                      <property name='onkeyup' value=' ' />
+                      <property name='onmousedown' value=' ' />
+                      <property name='onmousemove' value=' ' />
+                      <property name='onmouseout' value=' ' />
+                      <property name='onmouseover' value=' ' />
+                      <property name='onmouseup' value=' ' />
+                      <property name='onselect' value=' ' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactTwo.postcode}' />
+                      <property name='width' value='input20' />
+                    </control>
+                    <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                      <property name='action' value='#{LoanDefaultviewView.fetchFirstLineAddress}' signature='java.lang.String action()' />
+                      <property name='id' value='button1' />
+                      <property name='onclick' value='var postcode = CAF.model(&apos;#{activePageBean.clientIds[&apos;studentLoanForm:contactTwoPostCode&apos;]}&apos;);&#13;&#10;var panel =  CAF.model(&apos;#{activePageBean.clientIds[&apos;studentLoanForm:loanContTwoHideablePanel&apos;]}&apos;);&#13;&#10;var Loan2Menu = CAF.model(&apos;#{activePageBean.clientIds[&apos;loanContTwoAddrMenu&apos;]}&apos;);&#13;&#10;Loan2Menu.selectNone();&#13;&#10;window.validateAndShow(postcode,panel);' />
+                      <property name='refresh' value='studentLoanForm:loanContTwoSelectAddrPropertyLine,studentLoanForm:errorBlockPanel' />
+                      <property name='value' value='Get Address' />
+                      <control component-type='javax.faces.Parameter' renderer-type=''>
+                        <property name='name' value='loanContact' />
+                        <property name='value' value='2' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+                    <property name='id' value='loanContTwoHideablePanel' />
+                    <property name='visible' value='false' />
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <property name='id' value='loanContTwoSelectAddrPropertyLine' />
+                      <property name='label' value='SelectAddress' />
+                      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+                        <property name='action' value='#{LoanDefaultviewView.fetchCompleteAddress}' signature='java.lang.String action()' />
+                        <property name='id' value='fetchCompleteAddressContactTwo' />
+                        <property name='refresh' value='studentLoanForm:contactTwoAddressLinesBlockPanel' />
+                        <control component-type='javax.faces.Parameter' renderer-type=''>
+                          <property name='name' value='loanContact' />
+                          <property name='value' value='2' />
+                        </control>
+                      </control>
+                      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                        <property name='id' value='htmlInputHidden' />
+                        <property name='value' value='#{LoanDefaultviewView.addressRequestBean.premiseContactTwo}' />
+                      </control>
+                      <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                        <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                          <property name='pattern' value='^.*$' />
+                        </validator>
+                        <property name='disabledClass' value='disabled' />
+                        <property name='enabledClass' value='enabled' />
+                        <property name='id' value='loanContTwoAddrMenu' />
+                        <property name='onblur' value=' ' />
+                        <property name='onchange' value='var num = this.selectedIndex;&#13;&#10;var labelText = this.options[num].text;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;htmlInputHidden&apos;]}&apos;).setValue(labelText);&#13;&#10;var Loan2Menu = CAF.model(&apos;#{activePageBean.clientIds[&apos;loanContTwoAddrMenu&apos;]}&apos;);&#13;&#10;Loan2Menu.selectNone();&#13;&#10;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;fetchCompleteAddressContactTwo&apos;]}&apos;).raise();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;studentLoanForm:loanContTwoHideablePanel&apos;]}&apos;).setVisible(false);' />
+                        <property name='onclick' value=' ' />
+                        <property name='ondblclick' value=' ' />
+                        <property name='onfocus' value=' ' />
+                        <property name='onkeydown' value=' ' />
+                        <property name='onkeypress' value=' ' />
+                        <property name='onkeyup' value=' ' />
+                        <property name='onmousedown' value=' ' />
+                        <property name='onmousemove' value=' ' />
+                        <property name='onmouseout' value=' ' />
+                        <property name='onmouseover' value=' ' />
+                        <property name='onmouseup' value=' ' />
+                        <property name='useClientSideValidation' value='false' />
+                        <property name='width' value='input20' />
+                        <control component-type='javax.faces.SelectItem' renderer-type=''>
+                          <property name='id' value='nullSelectItemLoanContactTwo' />
+                          <property name='itemLabel' value='Please select ....' />
+                        </control>
+                        <control component-type='javax.faces.SelectItems' renderer-type=''>
+                          <property name='id' value='residentialPremisesLoanContactTwo' />
+                          <property name='value' value='#{LoanDefaultviewView.residentialPremisesProvider}' />
+                        </control>
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='id' value='contactTwoAddressLinesBlockPanel' />
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <property name='id' value='propertyLine8' />
+                      <property name='label' value='Address Line 1' />
+                      <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                        <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                          <property name='customErrorMsg' value='Address line is in wrong format' />
+                          <property name='pattern' value='^.*$' />
+                        </validator>
+                        <property name='id' value='loanContactTwoAddrLineOne' />
+                        <property name='maxlength' value='60' />
+                        <property name='onblur' value=' ' />
+                        <property name='onchange' value=' ' />
+                        <property name='onclick' value=' ' />
+                        <property name='ondblclick' value=' ' />
+                        <property name='onfocus' value=' ' />
+                        <property name='onkeydown' value=' ' />
+                        <property name='onkeypress' value=' ' />
+                        <property name='onkeyup' value=' ' />
+                        <property name='onmousedown' value=' ' />
+                        <property name='onmousemove' value=' ' />
+                        <property name='onmouseout' value=' ' />
+                        <property name='onmouseover' value=' ' />
+                        <property name='onmouseup' value=' ' />
+                        <property name='onselect' value=' ' />
+                        <property name='useClientSideValidation' value='false' />
+                        <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactTwo.addrl1}' />
+                        <property name='width' value='input20' />
+                      </control>
+                    </control>
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <property name='id' value='propertyLine7' />
+                      <property name='label' value='Address Line 2' />
+                      <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                        <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                          <property name='customErrorMsg' value='Address line is in wrong format' />
+                          <property name='pattern' value='^.*$' />
+                          <property name='showCAFErrorMsg' value='true' />
+                        </validator>
+                        <property name='id' value='loanContactTwoAddrLineTwo' />
+                        <property name='maxlength' value='60' />
+                        <property name='onclick' value='&#13;&#10;' />
+                        <property name='useClientSideValidation' value='false' />
+                        <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactTwo.addrl2}' />
+                        <property name='width' value='input20' />
+                      </control>
+                    </control>
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <property name='id' value='propertyLine5' />
+                      <property name='label' value='Address Line 3' />
+                      <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                        <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                          <property name='customErrorMsg' value='Address line is in wrong format' />
+                          <property name='pattern' value='^.*$' />
+                        </validator>
+                        <property name='id' value='loanContactTwoAddrLineThree' />
+                        <property name='maxlength' value='60' />
+                        <property name='useClientSideValidation' value='false' />
+                        <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactTwo.addrl3}' />
+                        <property name='width' value='input20' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='telephoneLoan2PropertyLine' />
+                    <property name='label' value='Telephone Number' />
+                    <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlInputText' />
+                      <property name='maxlength' value='14' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactTwo.tele_no}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+                    <property name='id' value='blockEdgePanelContactTwo' />
+                    <facet name='leftEdge'>
+                      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                        <property name='id' value='blockPanel3' />
+                        <property name='style' value='width: 159px' />
+                        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                          <property name='action' value='#{LoanDefaultviewView.updateLoanContacts}' signature='java.lang.String action()' />
+                          <property name='id' value='updateLoanContactTwoButton' />
+                          <property name='onblur' value=' ' />
+                          <property name='ondblclick' value=' ' />
+                          <property name='onfocus' value=' ' />
+                          <property name='onkeydown' value=' ' />
+                          <property name='onkeypress' value=' ' />
+                          <property name='onkeyup' value=' ' />
+                          <property name='onmousedown' value=' ' />
+                          <property name='onmousemove' value=' ' />
+                          <property name='onmouseout' value=' ' />
+                          <property name='onmouseover' value=' ' />
+                          <property name='onmouseup' value=' ' />
+                          <property name='refresh' value='studentLoanForm:loanContactTwoPropertySubGroup, studentLoanForm:scriptBlockPanel' />
+                          <property name='rendered' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactTwoRecordCount!=&apos;0&apos;}' />
+                          <property name='value' value='UPDATE' />
+                          <control component-type='javax.faces.Parameter' renderer-type=''>
+                            <property name='name' value='loanContact' />
+                            <property name='value' value='2' />
+                          </control>
+                        </control>
+                        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                          <property name='action' value='#{LoanDefaultviewView.addLoanContact}' signature='java.lang.String action()' />
+                          <property name='id' value='addLoanContactTwoButton' />
+                          <property name='onblur' value=' ' />
+                          <property name='onclick' value=' ' />
+                          <property name='ondblclick' value=' ' />
+                          <property name='onfocus' value=' ' />
+                          <property name='onkeydown' value=' ' />
+                          <property name='onkeypress' value=' ' />
+                          <property name='onkeyup' value=' ' />
+                          <property name='onmousedown' value=' ' />
+                          <property name='onmousemove' value=' ' />
+                          <property name='onmouseout' value=' ' />
+                          <property name='onmouseover' value=' ' />
+                          <property name='onmouseup' value=' ' />
+                          <property name='refresh' value='studentLoanForm:loanContactTwoPropertySubGroup, studentLoanForm:scriptBlockPanel' />
+                          <property name='rendered' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactTwoRecordCount!=&apos;1&apos;}' />
+                          <property name='value' value='INSERT' />
+                          <control component-type='javax.faces.Parameter' renderer-type=''>
+                            <property name='name' value='loanContact' />
+                            <property name='value' value='2' />
+                          </control>
+                        </control>
+                      </control>
+                    </facet>
+                    <facet name='rightEdge'>
+                      <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                        <property name='action' value='#{LoanDefaultviewView.delLoanContact}' signature='java.lang.String action()' />
+                        <property name='id' value='deleteButtonTwo' />
+                        <property name='refresh' value='studentLoanForm:loanContactTwoPropertySubGroup, studentLoanForm:scriptBlockPanel' />
+                        <property name='rendered' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.loanContactTwoRecordCount ==&apos;1&apos;}' />
+                        <property name='value' value='DELETE' />
+                        <control component-type='javax.faces.Parameter' renderer-type=''>
+                          <property name='name' value='loanContact' />
+                          <property name='value' value='2' />
+                        </control>
+                      </control>
+                    </facet>
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+            <property name='id' value='horizontalRule' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='loanDetailsStaticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell2' />
+              <property name='width' value='49%' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='loanDetailsBlockPanel' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='disabled' value='#{LoanDefaultviewView.loan.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+                  <property name='id' value='loanDetsPropertySubGroup' />
+                  <property name='label' value='Loan Details' />
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='id' value='maxLoanBlockPanel' />
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <property name='id' value='propertyLine' />
+                      <property name='label' value='Maximum Loan' />
+                      <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                        <property name='disabled' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.loan_given == &quot;A&quot; || LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.loan_amount &gt; &quot;0&quot;}' />
+                        <property name='id' value='maximumLoan' />
+                        <property name='onclick' value='var maximumLoan = CAF.model(&quot;#{activePageBean.clientIds[&apos;maximumLoan&apos;]}&quot;).getValue();&#13;&#10;&#13;&#10;if (maximumLoan != &quot;&quot;)&#13;&#10;{&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;loanAmount&apos;]}&quot;).setValue(&quot;&quot;);&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;loanAmount&apos;]}&quot;).setDisabled(&quot;true&quot;);&#13;&#10;} &#13;&#10;if (maximumLoan == &quot;&quot;)&#13;&#10;{&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;propertyLine14&apos;]}&quot;).refresh();&#13;&#10;}' />
+                        <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.maximum_loan}' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine13' />
+                    <property name='label' value='Loan Given' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabled' value='true' />
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='loanGiven' />
+                      <property name='onchange' value='var loanGiven = CAF.model(&quot;#{activePageBean.clientIds[&apos;loanGiven&apos;]}&quot;).getValue();&#13;&#10;var maximumLoan = CAF.model(&quot;#{activePageBean.clientIds[&apos;maximumLoan&apos;]}&quot;);&#13;&#10;&#13;&#10;if (loanGiven == &quot;A&quot;)&#13;&#10;{&#13;&#10;maximumLoan.setValue(false);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;maxLoanBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;if (loanGiven != &quot;A&quot;)&#13;&#10;{&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;maxLoanBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}' />
+                      <property name='onclick' value=' ' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.loan_given}' />
+                      <property name='width' value='input20' />
+                      <control component-type='javax.faces.SelectItem' renderer-type=''>
+                        <property name='id' value='selectItem' />
+                      </control>
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='selectItems4' />
+                        <property name='value' value='#{LoanDefaultviewView.otherLoanDDProvider}' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine14' />
+                    <property name='label' value='Loan Amount' />
+                    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                      <property name='id' value='loanAmountBlockPanel' />
+                      <property name='rendered' value='false' />
+                    </control>
+                    <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                        <property name='customErrorMsg' value='Must be Numeric Only (Maximum 5)' />
+                        <property name='pattern' value='^([1-9]{1}[0-9]{0,4}|0)$' />
+                      </validator>
+                      <property name='disabled' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.maximum_loan==&apos;true&apos;}' />
+                      <property name='id' value='loanAmount' />
+                      <property name='onchange' value='var loanAmount = CAF.model(&quot;#{activePageBean.clientIds[&apos;loanAmount&apos;]}&quot;).getValue();&#13;&#10;if (loanAmount != &quot;&quot;)&#13;&#10;{&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;maximumLoan&apos;]}&quot;).setDisabled(&quot;true&quot;);&#13;&#10;}&#13;&#10;else&#13;&#10;{&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;maxLoanBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.loan_amount}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine15' />
+                    <property name='label' value='Loan Signature Date' />
+                    <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                      <property name='id' value='loanSignDate' />
+                      <property name='pattern' value='dd/MM/yyyy' />
+                      <property name='showTime' value='false' />
+                      <property name='showTimezone' value='false' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.loan_sign_date}' />
+                      <property name='valuePattern' value='dd/MM/yyyy' />
+                      <property name='width' value='input10' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine16' />
+                    <property name='label' value='No National Insurance Number Reason' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabled' value='#{!empty LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.nino}' />
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='htmlSelectOneMenu2' />
+                      <property name='onclick' value=' ' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.no_nino_reason}' />
+                      <property name='width' value='input20' />
+                      <control component-type='javax.faces.SelectItem' renderer-type=''>
+                        <property name='id' value='selectItem5' />
+                      </control>
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='selectItems' />
+                        <property name='value' value='#{LoanDefaultviewView.noNinoDDProvider}' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine17' />
+                    <property name='label' value='Bankrupt' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <property name='id' value='htmlSelectBooleanCheckbox' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.studentLoanDetails.bankrupt}' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <property name='action' value='#{LoanDefaultviewView.updateLoanDetails}' signature='java.lang.String action()' />
+                    <property name='id' value='updateLoanDetailsButton' />
+                    <property name='onclick' value='var maximumLoan = CAF.model(&quot;#{activePageBean.clientIds[&apos;maximumLoan&apos;]}&quot;);&#13;&#10;var loanGiven = CAF.model(&quot;#{activePageBean.clientIds[&apos;loanGiven&apos;]}&quot;).getValue();&#13;&#10;var loanAmount = CAF.model(&quot;#{activePageBean.clientIds[&apos;loanAmount&apos;]}&quot;).getValue();&#13;&#10;&#13;&#10;if (maximumLoan == &quot;true&quot; &amp;&amp; loanGiven == &quot;A&quot;)&#13;&#10;{&#13;&#10;window.sharedMessaging(&quot;Loan&quot;,&quot;warning&quot;,&quot;Maximum Loan cannot be checked if Loan given is Non Loan bearing&quot;);&#13;&#10;return false;&#13;&#10;}&#13;&#10;&#13;&#10;if (maximumLoan == &quot;true&quot; &amp;&amp; loanAmount != &quot;&quot;)&#13;&#10;{&#13;&#10;window.sharedMessaging(&quot;Loan&quot;,&quot;warning&quot;,&quot;Maximum Loan cannot be checked if Loan Amount is entered&quot;);&#13;&#10;return false;&#13;&#10;}&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;' />
+                    <property name='refresh' value='studentLoanForm:loanDetailsBlockPanel, studentLoanForm:scriptBlockPanel' />
+                    <property name='value' value='UPDATE' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell3' />
+              <property name='width' value='49%' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='feeLoanDetailsBlockPanel' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='disabled' value='#{LoanDefaultviewView.loan.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+                  <property name='id' value='FeeLoanPropertySubGroup' />
+                  <property name='label' value='Fee Loan' />
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='id' value='maxFeeLoanBlockPanel' />
+                    <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                      <property name='id' value='propertyLine181' />
+                      <property name='label' value='Maximum Fee Loan' />
+                      <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                        <property name='disabled' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanDetails.commence_session &lt; &quot;2006&quot; || LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanDetails.fee_loan_given == &quot;A&quot; || LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanDetails.fee_loan_amt &gt; &quot;0&quot;}' />
+                        <property name='id' value='maximumFeeLoan' />
+                        <property name='onclick' value='var feeLoanAmount = CAF.model(&quot;#{activePageBean.clientIds[&apos;feeLoanAmount&apos;]}&quot;).getValue();&#13;&#10;var maximumFeeLoan = CAF.model(&quot;#{activePageBean.clientIds[&apos;maximumFeeLoan&apos;]}&quot;).getValue();&#13;&#10;&#13;&#10;if (maximumFeeLoan != &quot;&quot;)&#13;&#10;{&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;feeLoanAmount&apos;]}&quot;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;feeLoanAmount&apos;]}&quot;).setDisabled(&quot;true&quot;);&#13;&#10;}&#13;&#10;if (maximumFeeLoan == &quot;&quot;)&#13;&#10;{&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;propertyLine19&apos;]}&quot;).refresh();&#13;&#10;}' />
+                        <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanDetails.max_fee_loan}' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine19' />
+                    <property name='label' value='Fee Loan Amount' />
+                    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                      <property name='id' value='feeLoanAmountBlockPanel' />
+                      <property name='rendered' value='false' />
+                    </control>
+                    <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                        <property name='customErrorMsg' value='Must be Numeric Only' />
+                        <property name='pattern' value='^(([-]?([1-9]{1}[0-9]{0,}(\.[0-9]{0,2})?|0(\.[0-9]{0,2})?|\.[0-9]{1,2}))?)$' />
+                      </validator>
+                      <property name='disabled' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanDetails.max_fee_loan==&apos;true&apos;}' />
+                      <property name='id' value='feeLoanAmount' />
+                      <property name='onchange' value='var feeLoanAmount = CAF.model(&quot;#{activePageBean.clientIds[&apos;feeLoanAmount&apos;]}&quot;).getValue();&#13;&#10;if (feeLoanAmount != &quot;&quot;)&#13;&#10;{&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;maximumFeeLoan&apos;]}&quot;).setDisabled(&quot;true&quot;);&#13;&#10;}&#13;&#10;else&#13;&#10;{&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;maxFeeLoanBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanDetails.fee_loan_amt}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine9' />
+                    <property name='label' value='Fee Loan Charged' />
+                    <property name='rendered' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.session_code&gt;=&apos;2011&apos;}' />
+                    <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                        <property name='customErrorMsg' value='Must be Numeric Only' />
+                        <property name='pattern' value='^(([-]?([1-9]{1}[0-9]{0,}(\.[0-9]{0,2})?|0(\.[0-9]{0,2})?|\.[0-9]{1,2}))?)$' />
+                      </validator>
+                      <property name='id' value='htmlInputText1' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanDetails.fee_loan_charged}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine20' />
+                    <property name='label' value='Fee Loan Given' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabled' value='true' />
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='htmlSelectOneMenu3' />
+                      <property name='onblur' value=' ' />
+                      <property name='onchange' value=' ' />
+                      <property name='onclick' value=' ' />
+                      <property name='ondblclick' value=' ' />
+                      <property name='onfocus' value=' ' />
+                      <property name='onkeydown' value=' ' />
+                      <property name='onkeypress' value=' ' />
+                      <property name='onkeyup' value=' ' />
+                      <property name='onmousedown' value=' ' />
+                      <property name='onmousemove' value=' ' />
+                      <property name='onmouseout' value=' ' />
+                      <property name='onmouseover' value=' ' />
+                      <property name='onmouseup' value=' ' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanDetails.fee_loan_given}' />
+                      <property name='width' value='input20' />
+                      <control component-type='javax.faces.SelectItem' renderer-type=''>
+                        <property name='id' value='selectItem1' />
+                      </control>
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='selectItems5' />
+                        <property name='value' value='#{LoanDefaultviewView.feeLoanDDProvider}' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine21' />
+                    <property name='label' value='Fee Loan Signature Date' />
+                    <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                      <property name='id' value='dateInput' />
+                      <property name='pattern' value='dd/MM/yyyy' />
+                      <property name='showTime' value='false' />
+                      <property name='showTimezone' value='false' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanDetails.fee_loan_sign_date}' />
+                      <property name='valuePattern' value='dd/MM/yyyy' />
+                      <property name='width' value='input10' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <property name='action' value='#{LoanDefaultviewView.updateFeeLoanDetails}' signature='java.lang.String action()' />
+                    <property name='id' value='updateFeeLoanDetailsButton' />
+                    <property name='refresh' value='studentLoanForm:feeLoanDetailsBlockPanel, studentLoanForm:scriptBlockPanel' />
+                    <property name='value' value='UPDATE' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+            <property name='id' value='horizontalRule1' />
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='slcBlockPanel' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='disabled' value='#{LoanDefaultviewView.loan.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+              <property name='id' value='studLoanCompanyPropertySubGroup' />
+              <property name='label' value='Student Loan Company - Loan' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='slcReferencePropertyLine' />
+                <property name='label' value='SLC Reference Number' />
+                <property name='labelWidth' value='32%' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='slcRef' />
+                  <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.slc_ref_num}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='slcDetailsStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='loanAssessmentStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine27' />
+                    <property name='label' value='Loan Assessment First Sent' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                      <property name='id' value='dateInput2' />
+                      <property name='pattern' value='dd/MM/yyyy' />
+                      <property name='readonly' value='true' />
+                      <property name='showTime' value='false' />
+                      <property name='showTimezone' value='false' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_ass_first_sent}' />
+                      <property name='valuePattern' value='dd/MM/yyyy' />
+                      <property name='width' value='input10' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine25' />
+                    <property name='label' value='Loan Assessment Last Sent' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                      <property name='id' value='dateInput1' />
+                      <property name='pattern' value='dd/MM/yyyy' />
+                      <property name='readonly' value='true' />
+                      <property name='showTime' value='false' />
+                      <property name='showTimezone' value='false' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_ass_last_sent}' />
+                      <property name='valuePattern' value='dd/MM/yyyy' />
+                      <property name='width' value='input10' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine26' />
+                    <property name='label' value='Loan Assessment Status' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabled' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_ass_status==&apos;&apos;}' />
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='loanAssStatus' />
+                      <property name='onchange' value='// Defect 292&#13;&#10;// Validation on allowable status changes&#13;&#10;var loanAssStatus = CAF.model(&quot;#{caf:cid(&apos;loanAssStatus&apos;)}&quot;).getValue();&#13;&#10;var loanAssStatusOldValue = CAF.model(&quot;#{caf:cid(&apos;loanAssStatusOldValue&apos;)}&quot;);&#13;&#10;console.log(&quot;loanAssStatusOldValue &quot; + loanAssStatusOldValue);&#13;&#10;console.log(&quot;loanAssStatus &quot; + loanAssStatus);&#13;&#10;&#13;&#10;if (loanAssStatusOldValue == &quot;R&quot; &amp;&amp; loanAssStatus != &quot;C&quot;) {&#13;&#10;&#9;CAF.model(&quot;#{caf:cid(&apos;loanAssStatus&apos;)}&quot;).setValue(&quot;R&quot;);&#13;&#10;&#9;sharedMessaging(&apos;Student Loan Company &apos;, &apos;Warning&apos;, &apos;The Loan Assessment Status can only be moved from Rejected to Corrected.&apos; );&#13;&#10;} else  if (loanAssStatusOldValue == &quot;E&quot; &amp;&amp; loanAssStatus != &quot;C&quot;){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;loanAssStatus&apos;)}&quot;).setValue(&quot;E&quot;);&#13;&#10;&#9;&#9;&#9;&#9;sharedMessaging(&apos;Student Loan Company &apos;, &apos;Warning&apos;, &apos;The Loan Assessment Status can only be moved from Data Error to Corrected&apos; );&#13;&#10;} else  if (loanAssStatusOldValue == &quot;S&quot; &amp;&amp; (loanAssStatus != &quot;C&quot; &amp;&amp; loanAssStatus != &quot;R&quot; )){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;loanAssStatus&apos;)}&quot;).setValue(&quot;S&quot;);&#13;&#10;&#9;&#9;&#9;&#9;sharedMessaging(&apos;Student Loan Company &apos;, &apos;Warning&apos;, &apos;The Loan Assessment Status can only be moved from Sent to Corrected or Rejected&apos; );&#13;&#10;} else  if (loanAssStatusOldValue == &quot;C&quot; ){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;loanAssStatus&apos;)}&quot;).setValue(&quot;C&quot;);&#13;&#10;&#9;&#9;&#9;&#9;sharedMessaging(&apos;Student Loan Company&apos;, &apos;Warning&apos;, &apos;The Loan Assessment Status cannot be moved from Corrected&apos; );&#13;&#10;}&#13;&#10;&#13;&#10;// Re-assign value after any changes above&#13;&#10;loanAssStatus = CAF.model(&quot;#{caf:cid(&apos;loanAssStatus&apos;)}&quot;).getValue();&#13;&#10;console.log(&quot;loanAssStatus after &quot; + loanAssStatus);&#13;&#10;&#13;&#10;// Disable/enable resubmit button&#13;&#10; if (loanAssStatus == &quot;C&quot; || (loanAssStatusOldValue == &quot;S&quot; &amp;&amp; loanAssStatus == &quot;R&quot;)){&#13;&#10;&#9;  CAF.model(&quot;#{caf:cid(&apos;resubmitLoanButton&apos;)}&quot;).setDisabled(false);&#13;&#10;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;resubmitLoanButton&apos;)}&quot;).setDisabled(true); &#13;&#10;}&#13;&#10;&#13;&#10;&#13;&#10;' />
+                      <property name='onclick' value=' // Grab original value on click &amp; assign to hidden input&#13;&#10;CAF.model(&quot;#{caf:cid(&apos;loanAssStatusOldValue&apos;)}&quot;).setValue(CAF.model(&quot;#{caf:cid(&apos;loanAssStatus&apos;)}&quot;).getValue());' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_ass_status}' />
+                      <property name='width' value='input10' />
+                      <control component-type='javax.faces.SelectItem' renderer-type=''>
+                        <property name='id' value='selectItem3' />
+                      </control>
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='selectItems6' />
+                        <property name='value' value='#{LoanDefaultviewView.loanStatusDDProvider}' />
+                      </control>
+                    </control>
+                    <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                      <property name='id' value='loanAssStatusOldValue' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='loanApplicationStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine30' />
+                    <property name='label' value='Loan Application First Sent' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                      <property name='id' value='dateInput4' />
+                      <property name='pattern' value='dd/MM/yyyy' />
+                      <property name='readonly' value='true' />
+                      <property name='showTime' value='false' />
+                      <property name='showTimezone' value='false' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_app_first_sent}' />
+                      <property name='valuePattern' value='dd/MM/yyyy' />
+                      <property name='width' value='input10' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine28' />
+                    <property name='label' value='Loan Application Last Sent' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                      <property name='id' value='dateInput3' />
+                      <property name='pattern' value='dd/MM/yyyy' />
+                      <property name='readonly' value='true' />
+                      <property name='showTime' value='false' />
+                      <property name='showTimezone' value='false' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_app_last_sent}' />
+                      <property name='valuePattern' value='dd/MM/yyyy' />
+                      <property name='width' value='input10' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine29' />
+                    <property name='label' value='Loan Application Status' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabled' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_app_status==&apos;&apos;}' />
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='loanAppStatus' />
+                      <property name='immediate' value='' />
+                      <property name='onchange' value='// Defect 292&#13;&#10;// Validation on allowable status changes&#13;&#10;var loanAppStatus = CAF.model(&quot;#{caf:cid(&apos;loanAppStatus&apos;)}&quot;).getValue();&#13;&#10;var loanAppStatusOldValue = CAF.model(&quot;#{caf:cid(&apos;loanAppStatusOldValue&apos;)}&quot;);&#13;&#10;console.log(&quot;loanAppStatusOldValue &quot; + loanAppStatusOldValue);&#13;&#10;console.log(&quot;loanAppStatus &quot; + loanAppStatus);&#13;&#10;&#13;&#10;if (loanAppStatusOldValue == &quot;R&quot; &amp;&amp; loanAppStatus != &quot;C&quot;) {&#13;&#10;&#9;CAF.model(&quot;#{caf:cid(&apos;loanAppStatus&apos;)}&quot;).setValue(&quot;R&quot;);&#13;&#10;&#9;sharedMessaging(&apos;Student Loan Company &apos;, &apos;Warning&apos;, &apos;The Loan Application Status can only be moved from Rejected to Corrected.&apos; );&#13;&#10;} else  if (loanAppStatusOldValue == &quot;E&quot; &amp;&amp; loanAppStatus != &quot;C&quot;){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;loanAppStatus&apos;)}&quot;).setValue(&quot;E&quot;);&#13;&#10;&#9;&#9;&#9;&#9;sharedMessaging(&apos;Student Loan Company &apos;, &apos;Warning&apos;, &apos;The Loan Application Status can only be moved from Data Error to Corrected&apos; );&#13;&#10;} else  if (loanAppStatusOldValue == &quot;S&quot; &amp;&amp; (loanAppStatus != &quot;C&quot; &amp;&amp; loanAppStatus != &quot;R&quot; )){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;loanAppStatus&apos;)}&quot;).setValue(&quot;S&quot;);&#13;&#10;&#9;&#9;&#9;&#9;sharedMessaging(&apos;Student Loan Company &apos;, &apos;Warning&apos;, &apos;The Loan Application Status can only be moved from Sent to Corrected or Rejected&apos; );&#13;&#10;} else  if (loanAppStatusOldValue == &quot;C&quot; ){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;loanAppStatus&apos;)}&quot;).setValue(&quot;C&quot;);&#13;&#10;&#9;&#9;&#9;&#9;sharedMessaging(&apos;Student Loan Company&apos;, &apos;Warning&apos;, &apos;The Loan Application Status cannot be moved from Corrected&apos; );&#13;&#10;}&#13;&#10;&#13;&#10;// Re-assign value after any changes above&#13;&#10;loanAppStatus = CAF.model(&quot;#{caf:cid(&apos;loanAppStatus&apos;)}&quot;).getValue();&#13;&#10;console.log(&quot;loanAppStatus after &quot; + loanAppStatus);&#13;&#10;&#13;&#10;// Disable/enable resubmit button&#13;&#10; if (loanAppStatus == &quot;C&quot; || (loanAppStatusOldValue == &quot;S&quot; &amp;&amp; loanAppStatus == &quot;R&quot;)){&#13;&#10;&#9;  CAF.model(&quot;#{caf:cid(&apos;resubmitLoanButton&apos;)}&quot;).setDisabled(false);&#13;&#10;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;resubmitLoanButton&apos;)}&quot;).setDisabled(true); &#13;&#10;}&#13;&#10;&#13;&#10;&#13;&#10;' />
+                      <property name='onclick' value='// Grab original value on click &amp; assign to hidden input&#13;&#10;CAF.model(&quot;#{caf:cid(&apos;loanAppStatusOldValue&apos;)}&quot;).setValue(CAF.model(&quot;#{caf:cid(&apos;loanAppStatus&apos;)}&quot;).getValue());' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_app_status}' />
+                      <property name='width' value='input10' />
+                      <control component-type='javax.faces.SelectItem' renderer-type=''>
+                        <property name='id' value='selectItem2' />
+                      </control>
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='selectItems7' />
+                        <property name='value' value='#{LoanDefaultviewView.loanStatusDDProvider}' />
+                      </control>
+                    </control>
+                    <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                      <property name='id' value='loanAppStatusOldValue' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                <property name='action' value='#{LoanDefaultviewView.resubmitLoan}' signature='java.lang.String action()' />
+                <property name='disabled' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_ass_status != &apos;C&apos; &amp;&amp; LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.loan_app_status != &apos;C&apos;}' />
+                <property name='id' value='resubmitLoanButton' />
+                <property name='refresh' value='studentLoanForm:studLoanCompanyPropertySubGroup, studentLoanForm:scriptBlockPanel' />
+                <property name='value' value='RESUBMIT LOAN' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+            <property name='id' value='horizontalRule2' />
+            <property name='rendered' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.feeLoanRecordCount &gt; 0}' />
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='slcFeeLoanBlockPanel' />
+            <property name='rendered' value='false' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='disabled' value='#{LoanDefaultviewView.loan.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+              <property name='id' value='slcFeeLoanPropertySubGroup' />
+              <property name='label' value='Student Loan Company - Fee Loan' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='slcFeeLoanReferencePropertyLine' />
+                <property name='label' value='SLC Reference Number' />
+                <property name='labelWidth' value='32%' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='slcFeeLoanRef' />
+                  <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCDetails.slc_ref_num}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='slcDetailsStaticRow1' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='loanAssessmentStaticCell1' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine251' />
+                    <property name='label' value='Fee Loan Assessment Sent' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                      <property name='id' value='feeLoanAssDateSent' />
+                      <property name='pattern' value='dd/MM/yyyy' />
+                      <property name='readonly' value='true' />
+                      <property name='showTime' value='false' />
+                      <property name='showTimezone' value='false' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCFeeLoanDetails.fee_loan_ass_sent_date}' />
+                      <property name='valuePattern' value='dd/MM/yyyy' />
+                      <property name='width' value='input10' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='loanApplicationStaticCell1' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine301' />
+                    <property name='label' value='Fee Loan Application Sent' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                      <property name='id' value='feeLoanAppDateSent' />
+                      <property name='pattern' value='dd/MM/yyyy' />
+                      <property name='readonly' value='true' />
+                      <property name='showTime' value='false' />
+                      <property name='showTimezone' value='false' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCFeeLoanDetails.fee_loan_app_sent_date}' />
+                      <property name='valuePattern' value='dd/MM/yyyy' />
+                      <property name='width' value='input10' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine291' />
+                    <property name='label' value='Fee Loan Application Status' />
+                    <property name='labelWidth' value='32%' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabled' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCFeeLoanDetails.fee_loan_status == &apos;&apos;}' />
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='FeeLoanAppStatus' />
+                      <property name='onchange' value='//CR 310&#13;&#10;// Validation on allowable status changes&#13;&#10;var feeLoanAppStatus = CAF.model(&quot;#{caf:cid(&apos;FeeLoanAppStatus&apos;)}&quot;).getValue();&#13;&#10;var feeLoanAppStatusOldValue = CAF.model(&quot;#{caf:cid(&apos;feeLoanAppStatusOldValue&apos;)}&quot;);&#13;&#10;console.log(&quot;feeLoanAppStatusOldValue &quot; + feeLoanAppStatusOldValue);&#13;&#10;console.log(&quot;feeLoanAppStatus &quot; + feeLoanAppStatus);&#13;&#10;&#13;&#10;if (feeLoanAppStatusOldValue == &quot;R&quot; &amp;&amp; feeLoanAppStatus != &quot;C&quot;) {&#13;&#10;&#9;CAF.model(&quot;#{caf:cid(&apos;FeeLoanAppStatus&apos;)}&quot;).setValue(&quot;R&quot;);&#13;&#10;&#9;sharedMessaging(&apos;Student Loan Company - Fee Loan&apos;, &apos;Warning&apos;, &apos;The Fee Loan Application Status can only be moved from Rejected to Corrected.&apos; );&#13;&#10;} else  if (feeLoanAppStatusOldValue == &quot;E&quot; &amp;&amp; feeLoanAppStatus != &quot;C&quot;){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;FeeLoanAppStatus&apos;)}&quot;).setValue(&quot;E&quot;);&#13;&#10;&#9;&#9;&#9;&#9;sharedMessaging(&apos;Student Loan Company - Fee Loan&apos;, &apos;Warning&apos;, &apos;The Fee Loan Application Status can only be moved from Data Error to Corrected&apos; );&#13;&#10;} else  if (feeLoanAppStatusOldValue == &quot;S&quot; &amp;&amp; (feeLoanAppStatus != &quot;C&quot; &amp;&amp; feeLoanAppStatus != &quot;R&quot; )){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;FeeLoanAppStatus&apos;)}&quot;).setValue(&quot;S&quot;);&#13;&#10;&#9;&#9;&#9;&#9;sharedMessaging(&apos;Student Loan Company - Fee Loan&apos;, &apos;Warning&apos;, &apos;The Fee Loan Application Status can only be moved from Sent to Corrected or Rejected&apos; );&#13;&#10;} else  if (feeLoanAppStatusOldValue == &quot;C&quot; ){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;FeeLoanAppStatus&apos;)}&quot;).setValue(&quot;C&quot;);&#13;&#10;&#9;&#9;&#9;&#9;sharedMessaging(&apos;Student Loan Company - Fee Loan&apos;, &apos;Warning&apos;, &apos;The Fee Loan Application Status cannot be moved from Corrected&apos; );&#13;&#10;}&#13;&#10;&#13;&#10;// Re-assign value after any changes above&#13;&#10;feeLoanAppStatus = CAF.model(&quot;#{caf:cid(&apos;FeeLoanAppStatus&apos;)}&quot;).getValue();&#13;&#10;console.log(&quot;feeLoanAppStatus after &quot; + feeLoanAppStatus);&#13;&#10;&#13;&#10;// Disable/enable resubmit button&#13;&#10; if (feeLoanAppStatus == &quot;C&quot; || (feeLoanAppStatusOldValue == &quot;S&quot; &amp;&amp; feeLoanAppStatus == &quot;R&quot;)){&#13;&#10;&#9;  CAF.model(&quot;#{caf:cid(&apos;resubmitFeeLoanButton&apos;)}&quot;).setDisabled(false);&#13;&#10;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{caf:cid(&apos;resubmitFeeLoanButton&apos;)}&quot;).setDisabled(true); &#13;&#10;}&#13;&#10;&#13;&#10;&#13;&#10;' />
+                      <property name='onclick' value='// Grab original value on click &amp; assign to hidden input&#13;&#10;CAF.model(&quot;#{caf:cid(&apos;feeLoanAppStatusOldValue&apos;)}&quot;).setValue(CAF.model(&quot;#{caf:cid(&apos;FeeLoanAppStatus&apos;)}&quot;).getValue());' />
+                      <property name='value' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCFeeLoanDetails.fee_loan_status}' />
+                      <property name='width' value='input10' />
+                      <control component-type='javax.faces.SelectItem' renderer-type=''>
+                        <property name='id' value='selectItem21' />
+                      </control>
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='selectItems71' />
+                        <property name='value' value='#{LoanDefaultviewView.loanStatusDDProvider}' />
+                      </control>
+                    </control>
+                    <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                      <property name='id' value='feeLoanAppStatusOldValue' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                <property name='action' value='#{LoanDefaultviewView.resubmitFeeLoan}' signature='java.lang.String action()' />
+                <property name='disabled' value='#{LoanDefaultviewView.getCompleteLoanDetails.result.completeLoanDetails.SLCFeeLoanDetails.fee_loan_status != &apos;C&apos;}' />
+                <property name='id' value='resubmitFeeLoanButton' />
+                <property name='refresh' value='studentLoanForm:slcFeeLoanPropertySubGroup, studentLoanForm:scriptBlockPanel' />
+                <property name='value' value='RESUBMIT FEE LOAN' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='validationModalDialog' />
+        <facet name='title'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='validationModalTitle' />
+            <property name='value' value='Validation Errors' />
+          </control>
+        </facet>
+        <facet name='cancel'>
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{LoanDefaultviewView.clearValidationMessage}' signature='java.lang.String action()' />
+            <property name='id' value='validationToggleButton' />
+            <property name='refresh' value='_none' />
+            <property name='toggle' value='studentLoanForm:validationModalDialog' />
+            <property name='value' value='Ok' />
+          </control>
+        </facet>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='validationBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='loanContactValidationTable' />
+            <property name='rendered' value='#{LoanDefaultviewView.validateLoanContact.result.isValidLoanContact==&apos;false&apos;}' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{LoanDefaultviewView.loanContactValidationMessagesProvider}' />
+            <property name='var' value='loanContactValidationMessage' />
+            <property name='width' value='100%' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='#{LoanDefaultviewView.loanContactValidationMessagesProvider.rowCount} Loan Contact Validation Messages' />
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column' />
+              <property name='label' value='Loan Contact Validation Message' />
+              <property name='sort' value='#{loanContactValidationMessage}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText1' />
+                  <property name='value' value='Loan Contact Validation Message' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='#{loanContactValidationMessage}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='loanDetailsValidationTable' />
+            <property name='rendered' value='#{LoanDefaultviewView.validateLoan.result.isValidLoan==&apos;false&apos;}' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{LoanDefaultviewView.loanValidationMessagesProvider}' />
+            <property name='var' value='loanValidationMessage' />
+            <property name='width' value='100%' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='#{LoanDefaultviewView.loanValidationMessagesProvider.rowCount} Loan Validation Messages' />
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column' />
+              <property name='label' value='Loan Validation Message' />
+              <property name='sort' value='#{loanValidationMessage}' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='#{loanValidationMessage}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='feeLoanValidationTable' />
+            <property name='rendered' value='#{LoanDefaultviewView.validateFeeLoan.result.isValidFeeLoan==&apos;false&apos;}' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{LoanDefaultviewView.feeLoanValidationMessagesProvider}' />
+            <property name='var' value='feeLoanValidationMessage' />
+            <property name='width' value='100%' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='#{LoanDefaultviewView.feeLoanValidationMessagesProvider.rowCount} Fee Loan Validation Messages' />
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column' />
+              <property name='label' value='Fee Loan Validation Message' />
+              <property name='sort' value='#{feeLoanValidationMessage}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText1' />
+                  <property name='value' value='Fee Loan Validation Message' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='#{feeLoanValidationMessage}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='slcValidationTable' />
+            <property name='rendered' value='#{LoanDefaultviewView.validateSLC.result.isValidLoan==&apos;false&apos;}' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{LoanDefaultviewView.slcValidationMessagesProvider}' />
+            <property name='var' value='loanValidationMessage' />
+            <property name='width' value='100%' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='#{LoanDefaultviewView.slcValidationMessagesProvider.rowCount} SLC Validation Messages' />
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column' />
+              <property name='label' value='Loan Validation Message' />
+              <property name='sort' value='#{loanValidationMessage}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText1' />
+                  <property name='value' value='Loan Validation Message' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='#{loanValidationMessage}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='addrPanelHiddenBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='addrPanelHidden' />
+          <property name='value' value='#{LoanDefaultviewView.addressRequestBean.addressPanel}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='scriptBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='showValidationErrorsScript' />
+          <property name='rendered' value='#{LoanDefaultviewView.validateLoanContact.result.isValidLoanContact==&apos;false&apos; || LoanDefaultviewView.validateLoan.result.isValidLoan==&apos;false&apos; || LoanDefaultviewView.validateFeeLoan.result.isValidFeeLoan==&apos;false&apos; || LoanDefaultviewView.validateSLC.result.isValidLoan==&apos;false&apos;}' />
+          <property name='value' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&quot;).show();&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&quot;).refresh();&#13;&#10;' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='blockPanel_initilize' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='initialiseLoanAmountControlsScript' />
+          <property name='value' value='&#13;&#10;var feeLoanAmount = CAF.model(&quot;#{activePageBean.clientIds[&apos;feeLoanAmount&apos;]}&quot;);&#13;&#10;var loanAmount = CAF.model(&quot;#{activePageBean.clientIds[&apos;loanAmount&apos;]}&quot;);&#13;&#10;&#13;&#10;if(loanAmount!=null) {&#13;&#10;&#9;if (loanAmount != &quot;&quot;) {&#13;&#10;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;maximumLoan&apos;]}&quot;).setDisabled(&quot;true&quot;);&#13;&#10;&#9;&#9;&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;if(feeLoanAmount!=null) {&#13;&#10;&#9;if (feeLoanAmount != &quot;&quot;) {&#13;&#10;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;maximumFeeLoan&apos;]}&quot;).setDisabled(&quot;true&quot;);&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;var loanGiven = CAF.model(&quot;#{activePageBean.clientIds[&apos;loanGiven&apos;]}&quot;).getValue();&#13;&#10;&#13;&#10;if(loanGiven == &quot;A&quot;){&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;maximumLoan&apos;]}&quot;).setDisabled(&quot;true&quot;);&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;loanAmount&apos;]}&quot;).setValue(&quot;0&quot;);&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;loanSignDate&apos;]}&quot;).setValue(&quot;&quot;);&#13;&#10;}&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;' />
+        </control>
+      </control>
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+    <property name='id' value='hideablePanel_errormessage' />
+    <property name='progressDelay' value='-1' />
+    <property name='progressFlashOnComplete' value='false' />
+    <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+      <property name='id' value='errorMessages' />
+      <property name='redisplay' value='false' />
+    </control>
+  </control>
+</view>

@@ -1,0 +1,9 @@
+com.webmethods.caf
+com.webmethods.caf.benefactorincome
+com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getbenefactorincomeinfo_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getincomemenuinfo_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.insertbenefactorincome_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.setbenefactorincome_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.validatebenefactorincome_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.checkprovisionalincome_wsd

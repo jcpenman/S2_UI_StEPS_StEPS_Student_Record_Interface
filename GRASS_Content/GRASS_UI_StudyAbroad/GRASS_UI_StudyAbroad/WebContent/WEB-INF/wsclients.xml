@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.StudyAbroad.WSD:getStudyAbroad_WSD" name="getStudyAbroad_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.studyabroad.wsd.getstudyabroad_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/studyabroad/wsd/getstudyabroad_wsd/getStudyAbroad_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.StudyAbroad.WSD:getStudyAbroad_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.studyabroad.wsd.getstudyabroad_wsd.IgetStudyAbroad_WSD_PortType">
+<wsclient managedBean="GetStudyAbroad" operation="getStudyAbroad"/>
+</wsproxy>
+</webservice>
+</wsclients>

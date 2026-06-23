@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="validateCESBFlags_WSD" targetNamespace="http://saas204/STEPS_UI_Student.Income.Flow.Student" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://saas204/STEPS_UI_Student.Income.Flow.Student" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas204/STEPS_UI_Student.Income.Flow.Student" xmlns:tns="http://saas204/STEPS_UI_Student.Income.Flow.Student" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="validateCESBFlags" type="tns:validateCESBFlags"/>
+          <xsd:element name="validateCESBFlagsResponse" type="tns:validateCESBFlagsResponse"/>
+          <xsd:complexType name="validateCESBFlags">
+            <xsd:sequence>
+              <xsd:element name="Stud_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="ValidateCESBFlags" nillable="true" type="tns:CESBFlags"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CESBFlags">
+            <xsd:sequence>
+              <xsd:element name="forster_care" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="res_care" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="kinship_care_la" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="kinship_care_no_la" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="home_care" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="other_care" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="evid_received_care" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="other_details" nillable="true" type="xsd:string"/>
+              <xsd:element name="care_start_age" nillable="true" type="xsd:string"/>
+              <xsd:element name="care_end_age" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateCESBFlagsResponse">
+            <xsd:sequence>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element maxOccurs="unbounded" name="validationMessages" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateCESBFlags_WSD_PortType_validateCESBFlags">
+    <wsdl:part name="parameters" element="tns:validateCESBFlags">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateCESBFlags_WSD_PortType_validateCESBFlagsResponse">
+    <wsdl:part name="parameters" element="tns:validateCESBFlagsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateCESBFlags_WSD_PortType">
+    <wsdl:operation name="validateCESBFlags">
+      <wsdl:input message="tns:validateCESBFlags_WSD_PortType_validateCESBFlags">
+    </wsdl:input>
+      <wsdl:output message="tns:validateCESBFlags_WSD_PortType_validateCESBFlagsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Income_Flow_Student_validateCESBFlags_WSD_Binder" type="tns:validateCESBFlags_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateCESBFlags">
+      <soap:operation soapAction="STEPS_UI_Student_Income_Flow_Student_validateCESBFlags_WSD_Binder_validateCESBFlags" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.Income.WSD.validateCESBFlags_WSD">
+    <wsdl:port name="STEPS_UI_Student_Income_Flow_Student_validateCESBFlags_WSD_Port" binding="tns:STEPS_UI_Student_Income_Flow_Student_validateCESBFlags_WSD_Binder">
+      <soap:address location="http://saas204:5555/ws/STEPS_UI_Student.Income.WSD:validateCESBFlags_WSD/STEPS_UI_Student_Income_Flow_Student_validateCESBFlags_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

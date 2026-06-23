@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12482694549650" configfile="/STEPS_UI_EDM/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="Edm/*" x="122" y="178" id="pf12482789800030" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf12482789800041" path="Edm/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="Edm/default.view" x="338" y="178" id="pf12482789800042" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf12482789800041" path="/Edm/default.view"/>
+  <links id="pf12482789800041" target="pf12482789800042" source="pf12482789800030" outcome="default"/>
+</pageflow:Pageflow>

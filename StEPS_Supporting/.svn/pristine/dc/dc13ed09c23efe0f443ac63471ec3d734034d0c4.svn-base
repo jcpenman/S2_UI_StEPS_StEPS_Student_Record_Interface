@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='StudentReferencePickerDefaultviewView' />
+  <property name='preferencesBean' value='StudentReferencePicker' />
+  <design-time-attribute name='portlet' value='StudentReferencePicker' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='defaultForm' />
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <property name='id' value='propertyGroup' />
+      <property name='label' value='Student Reference Picker' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine' />
+        <property name='label' value='Student Reference' />
+        <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='htmlInputText' />
+          <property name='value' value='#{StudentReferencePickerDefaultviewView.studentReferencePicker.studRefNo}' />
+          <property name='width' value='input20' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+        <property name='id' value='blockEdgePanel' />
+        <facet name='leftEdge'>
+          <control component-type='javax.faces.HtmlCommandButton' renderer-type='javax.faces.Button'>
+            <property name='action' value='#{StudentReferencePickerDefaultviewView.select}' />
+            <property name='id' value='htmlCommandButton' />
+            <property name='value' value='Select' />
+          </control>
+        </facet>
+        <facet name='rightEdge'>
+          <control component-type='javax.faces.HtmlCommandButton' renderer-type='javax.faces.Button'>
+            <property name='action' value='#{StudentReferencePickerDefaultviewView.clear}' />
+            <property name='id' value='htmlCommandButton1' />
+            <property name='value' value='Clear' />
+          </control>
+        </facet>
+      </control>
+    </control>
+  </control>
+</view>

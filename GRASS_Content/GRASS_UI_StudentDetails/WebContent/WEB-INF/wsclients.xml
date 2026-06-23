@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.StudentDetails.WSD:getPersonalDetails_WSD" name="getPersonalDetails_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.studentdetails.wsd.getpersonaldetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/studentdetails/wsd/getpersonaldetails_wsd/getPersonalDetails_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.StudentDetails.WSD:getPersonalDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.studentdetails.wsd.getpersonaldetails_wsd.IgetPersonalDetails_WSD_PortType">
+<wsclient managedBean="GetPersonalDetails" operation="getPersonalDetails"/>
+</wsproxy>
+</webservice>
+</wsclients>

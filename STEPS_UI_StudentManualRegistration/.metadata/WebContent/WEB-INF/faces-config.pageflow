@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf14068007073460" configfile="/STEPS_UI_StudentManualRegistration/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="StudentManualRegistration/*" x="122" y="178" id="pf14068007268431" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf14068007268432" path="StudentManualRegistration/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentManualRegistration/default.view" x="338" y="178" id="pf14068007268433" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf14068007268432" path="/StudentManualRegistration/default.view"/>
+  <links id="pf14068007268432" target="pf14068007268433" source="pf14068007268431" outcome="default"/>
+</pageflow:Pageflow>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getStudNominees_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getStudNominees_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getStudNominees_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getStudNominees_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getStudNominees_WSD">
+          
+          <xsd:complexType name="getStudNominees">
+            <xsd:sequence>
+              <xsd:element name="StudRefNo" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudNomineesResponse">
+            <xsd:sequence>
+              <xsd:element name="StudNominees" nillable="true" type="tns:ArrayOfStudNominee"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudNominee">
+            <xsd:sequence>
+              <xsd:element name="nominee_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="forename" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="company_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="house_no_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l1" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l2" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l3" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l4" nillable="true" type="xsd:string"/>
+              <xsd:element name="post_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="account_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="sort_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="payment_method" nillable="true" type="xsd:string"/>
+              <xsd:element name="telephone_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="last_updated_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="last_updated_on" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfStudNominee">
+<xsd:sequence>
+			<xsd:element name="ArrayOfStudNomineeItem" type="tns:StudNominee" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getStudNominees" type="tns:getStudNominees"/>
+			<xsd:element name="getStudNomineesResponse" type="tns:getStudNomineesResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudNominees_WSD_PortType_getStudNominees">
+    <wsdl:part name="parameters" element="tns:getStudNominees">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudNominees_WSD_PortType_getStudNomineesResponse">
+    <wsdl:part name="parameters" element="tns:getStudNomineesResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudNominees_WSD_PortType">
+    <wsdl:operation name="getStudNominees">
+      <wsdl:input message="tns:getStudNominees_WSD_PortType_getStudNominees">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudNominees_WSD_PortType_getStudNomineesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_WSD_getStudNominees_WSD_Binder" type="tns:getStudNominees_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudNominees">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_WSD_getStudNominees_WSD_Binder_getStudNominees" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudNominees_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_WSD_getStudNominees_WSD_Port" binding="tns:STEPS_UI_Student_DSA_WSD_getStudNominees_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.DSA.WSD:getStudNominees_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

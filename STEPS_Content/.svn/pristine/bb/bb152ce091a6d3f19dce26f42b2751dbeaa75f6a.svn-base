@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12922481728700" configfile="/STEPS_UI_Award/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="Award/*" x="122" y="178" id="pf16256717650810" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf16256717650821" path="Award/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="Award/default.view" x="338" y="178" id="pf16256717650822" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf16256717650821" path="/Award/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="GenerateAwardLetters/*" x="122" y="562" id="pf16256717650833" referenceLink="//@navigationRule.1/@fromViewId|" outlinks="pf16256717650844" path="GenerateAwardLetters/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="GenerateAwardLetters/default.view" x="338" y="562" id="pf16256717650845" referenceLink="//@navigationRule.1/@navigationCase.0/@toViewId|" inlinks="pf16256717650844" path="/GenerateAwardLetters/default.view"/>
+  <links id="pf16256717650821" target="pf16256717650822" source="pf16256717650810" outcome="default"/>
+  <links id="pf16256717650844" target="pf16256717650845" source="pf16256717650833" outcome="default"/>
+</pageflow:Pageflow>

@@ -1,0 +1,366 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='Nmsbplacementexpensesdefaultviewview' />
+  <property name='preferencesBean' value='Nmsbplacementexpenses' />
+  <design-time-attribute name='portlet' value='NMSBPlacementExpenses' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='NMSBPlacementExpensesForm' />
+    <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+      <property name='action' value='#{Nmsbplacementexpensesdefaultviewview.createClientSideError}' signature='java.lang.String action()' />
+      <property name='id' value='clientSideMessageHiddenCmd' />
+      <property name='refresh' value='NMSBPlacementExpensesForm:clientSideErrorBlockPanel' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='commonFunctionalityScript' />
+      <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;' />
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='clientSideErrorBlockPanel' />
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+        <property name='id' value='hiddenClientSideErrorTitle' />
+        <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.clientSideError.title}' />
+      </control>
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+        <property name='id' value='hiddenClientSideErrorStyle' />
+        <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.clientSideError.style}' />
+      </control>
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+        <property name='id' value='hiddenClientSideErrorMessage' />
+        <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.clientSideError.message}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='createErrorTagScript' />
+        <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.createErrorTag.result.sharedMessage}' />
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='errorBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='getPlacementExpErrorScript' />
+        <property name='rendered' value='#{Nmsbplacementexpensesdefaultviewview.getPlacementExp.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.getPlacementExp.result.error_text}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='addPlacementExpErrorScript' />
+        <property name='rendered' value='#{Nmsbplacementexpensesdefaultviewview.addPlacementExp.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.addPlacementExp.result.error_text}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='getNMSBDebtErrorScript' />
+        <property name='rendered' value='#{Nmsbplacementexpensesdefaultviewview.getNMSBDebt.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.getNMSBDebt.result.error_text}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='removePlacementExpenseErrorScript' />
+        <property name='rendered' value='#{Nmsbplacementexpensesdefaultviewview.removePlacementExpense.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.removePlacementExpense.result.error_text}' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <property name='disabled' value='#{Nmsbplacementexpensesdefaultviewview.nmsbplacementexpenses.editMode!=&apos;true&apos; || (securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;]) || !securityRoles[&quot;STEPSNMSBWQ&quot;])}' />
+      <property name='id' value='nmsbPlacementExpensesPropertyGroup' />
+      <property name='label' value='NMSB Placement Expenses' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='NMSBPlacementExpBlockPanel' />
+        <property name='rendered' value='#{Nmsbplacementexpensesdefaultviewview.expensesPresent==&apos;true&apos;}' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='placementExpTable' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='style' value='border-right-color: Gainsboro; border-right-style: solid; border-bottom-color: Gainsboro; border-top-color: Gainsboro; border-bottom-style: solid; border-right-width: thin; border-left-width: thin; border-left-style: solid; border-top-style: none; border-left-color: Gainsboro; border-bottom-width: thin' />
+          <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.placementExpProvider}' />
+          <property name='var' value='placementExpOutput' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText13' />
+              <property name='value' value='Processed Expenses' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <property name='id' value='prevNext' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='blockPanel' />
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  <property name='id' value='dataTotal' />
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='hiddenColumn' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{placementExpOutput.award_instalment_id}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn' />
+            <property name='label' value='Payment_due_date' />
+            <property name='sort' value='#{placementExpOutput.payment_due_date}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='Payment_due_date' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='#{placementExpOutput.payment_due_date}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn1' />
+            <property name='label' value='Award' />
+            <property name='sort' value='#{placementExpOutput.award}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText4' />
+                <property name='value' value='Award' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText3' />
+              <property name='value' value='#{placementExpOutput.award}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn2' />
+            <property name='label' value='Debt_recovered' />
+            <property name='sort' value='#{placementExpOutput.debt_recovered}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText6' />
+                <property name='value' value='Debt_recovered' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='value' value='#{placementExpOutput.debt_recovered}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn3' />
+            <property name='label' value='Payment' />
+            <property name='sort' value='#{placementExpOutput.payment}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText8' />
+                <property name='value' value='Payment' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='value' value='#{placementExpOutput.payment}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn4' />
+            <property name='label' value='Payee_reference' />
+            <property name='sort' value='#{placementExpOutput.payee_reference}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText10' />
+                <property name='value' value='Payee_reference' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText9' />
+              <property name='value' value='#{placementExpOutput.payee_reference}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn5' />
+            <property name='label' value='Status' />
+            <property name='sort' value='#{placementExpOutput.status}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText12' />
+                <property name='value' value='Status' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText11' />
+              <property name='value' value='#{placementExpOutput.status}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column' />
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{Nmsbplacementexpensesdefaultviewview.requestRemovePlacementExpense}' signature='java.lang.String action()' />
+              <property name='id' value='removeExpenseButton' />
+              <property name='refresh' value='_none' />
+              <property name='rendered' value='#{placementExpOutput.status==&apos;U&apos;}' />
+              <property name='toggle' value='NMSBPlacementExpensesForm:confirmRemoveModalDialog' />
+              <property name='value' value='Remove' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='awardInstalmentId' />
+                <property name='value' value='#{placementExpOutput.award_instalment_id}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='blockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.HtmlButton' renderer-type='com.webmethods.caf.faces.Button'>
+          <property name='disabled' value='#{Nmsbplacementexpensesdefaultviewview.nmsbplacementexpenses.editMode!=&apos;true&apos; || (securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;]) || !securityRoles[&quot;STEPSNMSBWQ&quot;])}' />
+          <property name='id' value='htmlButton' />
+          <property name='label' value='Create Placement Expenses' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value='//Set all the fields to blank value&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;paymentDueDate&quot;]}&apos;).setValue(&quot;&quot;); &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;amount&quot;]}&apos;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;debtRecovered&quot;]}&apos;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;payeeRef&quot;]}&apos;).setValue(&quot;&quot;);&#13;&#10;&#13;&#10;//To show up the Add modal dialog &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;addmodalDialog&quot;]}&apos;).setVisible(true);' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='defaultFocus' value='studrefnoAdd' />
+          <property name='id' value='addmodalDialog' />
+          <facet name='title'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='CREATE NMSB PLACEMENT EXPENSES' />
+            </control>
+          </facet>
+          <facet name='submit'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{Nmsbplacementexpensesdefaultviewview.createPlacementExp}' signature='java.lang.String action()' />
+              <property name='disabled' value='#{Nmsbplacementexpensesdefaultviewview.nmsbplacementexpenses.editMode!=&apos;true&apos; &amp;&amp; (securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;]) || !securityRoles[&quot;STEPSNMSBPWQ&quot;])}' />
+              <property name='id' value='button' />
+              <property name='onclick' value='//var now  =  CAF.model(&apos;#{activePageBean.clientIds[&quot;todayText&quot;]}&apos;).getValue();&#13;&#10;//var paymentDueDate =  CAF.model(&apos;#{activePageBean.clientIds[&quot;paymentDueDate&quot;]}&apos;);&#13;&#10;//var paymentDueDateValue = paymentDueDate.getValue();&#13;&#10;var amount =  CAF.model(&apos;#{activePageBean.clientIds[&quot;amount&quot;]}&apos;).getValue();&#13;&#10;var debtRecovered =  CAF.model(&apos;#{activePageBean.clientIds[&quot;debtRecovered&quot;]}&apos;).getValue();&#13;&#10;var snb_overpayment =  CAF.model(&apos;#{activePageBean.clientIds[&quot;snb_overpayment&quot;]}&apos;).getValue();&#13;&#10;var paymentDueDateNew = CAF.model(&apos;#{activePageBean.clientIds[&quot;paymentDueDate&quot;]}&apos;).getValue();&#13;&#10;&#13;&#10;&#13;&#10;//Validate Payment Due Date Field&#13;&#10;if(typeof paymentDueDateNew == &apos;undefined&apos;)&#13;&#10;{&#13;&#10;&#9;sharedMessaging(&quot;NMSB Placement Expenses&quot;, &quot;warning&quot;, &quot;Please enter Payment Due Date. These details have not been saved.&quot;);&#13;&#10;&#9;return false;&#13;&#10;}&#13;&#10;&#13;&#10;var X = new Date(paymentDueDateNew);&#13;&#10;var Y = new Date();&#13;&#10;Y.setHours(0,0,0,0);&#13;&#10;&#13;&#10;if(X &lt; Y)&#13;&#10;{&#13;&#10;&#9;sharedMessaging(&quot;NMSB Placement Expenses&quot;, &quot;warning&quot;, &quot;The date entered for placement expenses is in the past. Please amend. These details have not been saved.&quot;);&#13;&#10;&#9;return false;&#13;&#10;}&#13;&#10;&#13;&#10;//Validate amount field.&#13;&#10;if(amount &lt;= 0)&#13;&#10;{&#13;&#10;&#9;sharedMessaging(&quot;NMSB Placement Expenses&quot;, &quot;warning&quot;, &quot;The amount must be greater than zero. Please Amend. These details have not been saved.&quot;);&#13;&#10;&#9;return false;&#13;&#10;}&#13;&#10;&#13;&#10;//Validate Debt Recoverd Field&#13;&#10;if(debtRecovered == &quot;&quot;)&#13;&#10;{&#13;&#10;&#9;sharedMessaging(&quot;NMSB Placement Expenses&quot;, &quot;warning&quot;, &quot;Please enter debt recovered value or input 0.00.  These details have not been saved.&quot;);&#13;&#10;&#9;return false;&#13;&#10;}&#13;&#10;&#13;&#10;if(debtRecovered &gt; amount)&#13;&#10;{&#13;&#10;&#9;sharedMessaging(&quot;NMSB Placement Expenses&quot;, &quot;warning&quot;, &quot;The debt recovered is greater than the placement expenses. Please amend. These details have not been saved.&quot;);&#13;&#10;&#9;return false;&#13;&#10;}&#13;&#10;&#13;&#10;if(debtRecovered &gt; 0 &amp;&amp; debtRecovered &gt; snb_overpayment)&#13;&#10;{&#13;&#10;&#9;sharedMessaging(&quot;NMSB Placement Expenses&quot;, &quot;warning&quot;, &quot;The debt recovered is greater than the Student&apos;s Overpayment. Please Amend. These details have not been saved.&quot;);&#13;&#10;&#9;return false;&#13;&#10;}' />
+              <property name='toggle' value='NMSBPlacementExpensesForm:addmodalDialog' />
+              <property name='value' value='Commit' />
+            </control>
+          </facet>
+          <facet name='cancel'>
+            <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+              <property name='for' value='addmodalDialog' />
+              <property name='id' value='oneWayToggleButton' />
+              <property name='value' value='Cancel' />
+              <property name='way' value='hide' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+            <property name='disabled' value='#{Nmsbplacementexpensesdefaultviewview.nmsbplacementexpenses.editMode!=&apos;true&apos; &amp;&amp; (securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;]) || !securityRoles[&quot;STEPSNMSBWQ&quot;])}' />
+            <property name='id' value='addDependantsPropertyGroup' />
+            <facet name='label'>
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='todayText' />
+                <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.today}' />
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine' />
+              <property name='label' value='Payment Due Date' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='paymentDueDate' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.addPlacementExp.parameters.addPlacementExp.payment_due_date_in}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input8' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine1' />
+              <property name='label' value='Award' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='You must enter an amount greater than 0 and less than 10,000.' />
+                  <property name='pattern' value='^([0-9][0-9]?[0-9]?[0-9]?(\.[0-9]?[0-9]?)?)$' />
+                </validator>
+                <property name='id' value='amount' />
+                <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.addPlacementExp.parameters.addPlacementExp.amount_in}' />
+                <property name='width' value='input8' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine2' />
+              <property name='label' value='Debt Recovered' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                  <property name='pattern' value='^\d+\.?\d{2}$' />
+                </validator>
+                <property name='id' value='debtRecovered' />
+                <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.addPlacementExp.parameters.addPlacementExp.debt_recovered_in}' />
+                <property name='width' value='input8' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine3' />
+              <property name='label' value='Payee Reference' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='payeeRef' />
+                <property name='maxlength' value='50' />
+                <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.addPlacementExp.parameters.addPlacementExp.payee_ref_in}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+            <property name='id' value='snb_overpayment' />
+            <property name='value' value='#{Nmsbplacementexpensesdefaultviewview.getNMSBDebt.result.SNB_OVERPAYMENT}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='confirmRemoveModalDialog' />
+          <property name='width' value='500px' />
+          <facet name='title'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='Remove Expense Confirmation' />
+            </control>
+          </facet>
+          <facet name='submit'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{Nmsbplacementexpensesdefaultviewview.removePlacementExpense}' signature='java.lang.String action()' />
+              <property name='id' value='confirmRemoveExpenseButton' />
+              <property name='toggle' value='NMSBPlacementExpensesForm:confirmRemoveModalDialog' />
+              <property name='value' value='Confirm' />
+            </control>
+          </facet>
+          <facet name='cancel'>
+            <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+              <property name='for' value='NMSBPlacementExpensesForm:confirmRemoveModalDialog' />
+              <property name='id' value='oneWayToggleButton1' />
+              <property name='value' value='Cancel' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText2' />
+            <property name='value' value='Please confirm that you wish to remove this Placement Expense record' />
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+</view>

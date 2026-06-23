@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='Dsadefaultviewview' />
+  <property name='preferencesBean' value='Dsa' />
+  <design-time-attribute name='portlet' value='DSA' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+    <property name='id' value='msgComp' />
+    <property name='rendered' value='false' />
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='dsaDefaultForm' />
+    <control component-type='com.webmethods.caf.faces.list.Tabs' renderer-type='com.webmethods.caf.faces.list.Tabs'>
+      <property name='id' value='tabs' />
+      <property name='rows' value='0' />
+      <property name='selected' value='#{row[0] == Dsadefaultviewview.displayedView}' />
+      <property name='value' value='#{Dsadefaultviewview.views}' />
+      <property name='var' value='row' />
+      <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+        <property name='id' value='link' />
+        <property name='value' value='#{row[1]}' />
+        <control component-type='com.webmethods.caf.faces.component.script.CustomClientScript' renderer-type='com.webmethods.caf.faces.render.html.script.CustomClientScriptRenderer'>
+          <property name='code' value='if ( typeof selectedViewParameter == &quot;undefined&quot; ) {&#13;&#10;&#9;var selectedViewParameter;&#13;&#10;}&#13;&#10;&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;selectedViewHiddenInput&apos;]}&quot;).setValue(selectedViewParameter);&#13;&#10;' />
+          <property name='event' value='onclick' />
+          <property name='id' value='customClientScript' />
+          <control component-type='com.webmethods.caf.faces.component.script.ScriptParameter' renderer-type='com.webmethods.caf.faces.render.html.script.ScriptParameterRenderer'>
+            <property name='name' value='selectedViewParameter' />
+            <property name='value' value='#{row[0]}' />
+            <property name='valueType' value='string' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+      <property name='id' value='selectedViewHiddenInput' />
+      <property name='value' value='#{Dsadefaultviewview.displayedView}' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.logic.ImportTemplate' renderer-type=''>
+      <property name='id' value='importTemplateDSA' />
+      <property name='value' value='#{Dsadefaultviewview.displayedView}' />
+    </control>
+  </control>
+</view>

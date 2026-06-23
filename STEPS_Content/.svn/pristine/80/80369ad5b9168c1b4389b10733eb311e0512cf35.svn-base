@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<ui:composition>
+	<caf_f:view pageManagedBean="AllUnattachedFilesDefaultviewView"
+		preferencesBean="AllUnattachedFiles">
+		<caf_f:design-time-attribute name="portlet" value="AllUnattachedFiles"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="convertedFile" value="true"></caf_f:design-time-attribute>
+		<caf_h:formattedMessages></caf_h:formattedMessages>
+		<caf_h:form defaultFocus="_first" id="defaultForm">
+			<caf_h:panelPropertyGroup id="propertyGroup"
+				label="Unattached shell letters">
+				<f:facet name="label"></f:facet>
+				<caf_h:panelBlock
+					rendered='#{AllUnattachedFilesDefaultviewView.unattachedFilesPresent != "true"}'
+					id="noUnattachedFilesBlockPanel">
+					<caf_h:outputText id="htmlOutputText"
+						value="You currently have no unattached shell letters"></caf_h:outputText>
+				</caf_h:panelBlock>
+				<caf_h:panelBlock
+					rendered='#{AllUnattachedFilesDefaultviewView.unattachedFilesPresent == "true"}'
+					id="unattachedFilesBlockPanel">
+					<caf_h:dataAsyncTree onmousemove=" " onmouseup=" "
+						rowClasses="portlet-section-body,portlet-section-alternate"
+						onmouseover=" " id="asyncTree" onkeydown=" "
+						value="#{AllUnattachedFilesDefaultviewView.allUnattachedShellLettersProvider}"
+						var="allUnattachedShellLetter" onclick=" " onkeyup=" "
+						headerClass="portlet-section-subheader" onkeypress=" "
+						ondblclick=" " footerClass="portlet-section-footer"
+						selectedRowClass="portlet-section-selected" onmouseout=" "
+						width="100%" onmousedown=" ">
+						<f:facet name="caption"></f:facet>
+						<f:facet name="header">
+							<caf_h:outputText
+								style="#{AllUnattachedFilesDefaultviewView.unattachedShellCountColour}"
+								id="htmlOutputText9"
+								value="You have #{AllUnattachedFilesDefaultviewView.unattachedShellCount} unattached shell letters"></caf_h:outputText>
+						</f:facet>
+						<f:facet name="footer">
+							<caf_h:dataPrevNext id="prevNext">
+								<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+									<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+								</caf_h:panelBlock>
+							</caf_h:dataPrevNext>
+						</f:facet>
+						<f:facet name="empty"></f:facet>
+						<caf_h:dataTreeToggle id="treeControl"
+							sort="#{allUnattachedShellLetter.nodeName}">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText4" value="Stud Ref No"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText id="htmlOutputText2"
+								value="#{allUnattachedShellLetter.nodeName}"></caf_h:outputText>
+						</caf_h:dataTreeToggle>
+						<caf_h:columnHidden id="hiddenColumn">
+							<f:facet name="header"></f:facet>
+							<caf_h:outputText id="htmlOutputText1"
+								value="#{allUnattachedShellLetter.rowID}"></caf_h:outputText>
+						</caf_h:columnHidden>
+						<caf_h:columnHidden id="hiddenColumn1">
+							<f:facet name="header"></f:facet>
+							<caf_h:outputText id="htmlOutputText3"
+								value="#{allUnattachedShellLetter.parentRowID}"></caf_h:outputText>
+						</caf_h:columnHidden>
+						<caf_h:columnHidden id="hiddenColumn2">
+							<f:facet name="header"></f:facet>
+							<caf_h:outputText id="htmlOutputText5"
+								value="#{allUnattachedShellLetter.studRefNo}"></caf_h:outputText>
+						</caf_h:columnHidden>
+						<caf_h:columnHidden id="hiddenColumn3">
+							<f:facet name="header"></f:facet>
+							<caf_h:outputText id="htmlOutputText"
+								value="#{allUnattachedShellLetter.fullName}"></caf_h:outputText>
+						</caf_h:columnHidden>
+						<caf_h:column id="column">
+							<f:facet name="header"></f:facet>
+							<f:facet name="footer"></f:facet>
+							<caf_h:outputText id="htmlOutputText6"
+								value="#{allUnattachedShellLetter.name}"></caf_h:outputText>
+						</caf_h:column>
+						<caf_h:column label="Created"
+							sort="#{allUnattachedShellLetter.created}" id="column1">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText7" value="Created"></caf_h:outputText>
+							</f:facet>
+							<f:facet name="footer"></f:facet>
+							<caf_h:outputText id="htmlOutputText8"
+								value="#{allUnattachedShellLetter.created}"></caf_h:outputText>
+						</caf_h:column>
+					</caf_h:dataAsyncTree>
+				</caf_h:panelBlock>
+			</caf_h:panelPropertyGroup>
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

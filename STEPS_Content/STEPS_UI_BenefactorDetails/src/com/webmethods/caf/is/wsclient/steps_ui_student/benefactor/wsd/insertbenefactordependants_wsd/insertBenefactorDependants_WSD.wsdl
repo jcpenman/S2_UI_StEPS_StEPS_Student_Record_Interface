@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/insertBenefactorDependants_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="insertBenefactorDependants_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/insertBenefactorDependants_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/insertBenefactorDependants_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/insertBenefactorDependants_WSD">
+          <xsd:complexType name="insertBenefactorDependants">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dob_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="rel_type_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="user_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="insertBenefactorDependantsResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="row_count" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="insertBenefactorDependants" type="tns:insertBenefactorDependants"/>
+			<xsd:element name="insertBenefactorDependantsResponse" type="tns:insertBenefactorDependantsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="insertBenefactorDependants_WSD_PortType_insertBenefactorDependantsResponse">
+    <wsdl:part name="parameters" element="tns:insertBenefactorDependantsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="insertBenefactorDependants_WSD_PortType_insertBenefactorDependants">
+    <wsdl:part name="parameters" element="tns:insertBenefactorDependants">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="insertBenefactorDependants_WSD_PortType">
+    <wsdl:operation name="insertBenefactorDependants">
+      <wsdl:input message="tns:insertBenefactorDependants_WSD_PortType_insertBenefactorDependants">
+    </wsdl:input>
+      <wsdl:output message="tns:insertBenefactorDependants_WSD_PortType_insertBenefactorDependantsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Benefactor_WSD_insertBenefactorDependants_WSD_Binder" type="tns:insertBenefactorDependants_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="insertBenefactorDependants">
+      <soap:operation soapAction="STEPS_UI_Student_Benefactor_WSD_insertBenefactorDependants_WSD_Binder_insertBenefactorDependants" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="insertBenefactorDependants_WSD">
+    <wsdl:port name="STEPS_UI_Student_Benefactor_WSD_insertBenefactorDependants_WSD_Port" binding="tns:STEPS_UI_Student_Benefactor_WSD_insertBenefactorDependants_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Benefactor.WSD:insertBenefactorDependants_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

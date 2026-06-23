@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:setEnquiryViewed_WSD?WSDL" isService="STEPS_UI_Student.StudentEnquiry.WSD:setEnquiryViewed_WSD" name="setEnquiryViewed_WSD" package="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.setenquiryviewed_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/studentenquiry/wsd/setenquiryviewed_wsd/setEnquiryViewed_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:setEnquiryViewed_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.setenquiryviewed_wsd.IsetEnquiryViewed_WSD_PortType">
+<wsclient managedBean="SetEnquiryViewed" operation="setEnquiryViewed"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\setenquiryviewed_wsd\IsetEnquiryViewed_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\setenquiryviewed_wsd\setEnquiryViewed_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\setenquiryviewed_wsd\setViewed.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\setenquiryviewed_wsd\setViewedResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\setenquiryviewed_wsd\setEnquiryViewed_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.EDM.WSD:getEDMConfigData_WSD" name="getEDMConfigData_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.getedmconfigdata_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/edm/wsd/getedmconfigdata_wsd/getEDMConfigData_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:getEDMConfigData_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.getedmconfigdata_wsd.IgetEDMConfigData_WSD_PortType">
+<wsclient managedBean="GetEDMConfigData" operation="getEDMConfigData"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.EDM.WSD:getFileFromEistream_WSD" name="getFileFromEistream_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.getfilefromeistream_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/edm/wsd/getfilefromeistream_wsd/getFileFromEistream_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:getFileFromEistream_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.getfilefromeistream_wsd.IgetFileFromEistream_WSD_PortType">
+<wsclient managedBean="GetFileFromEistream" operation="getFileFromEistream"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentMessages.WSD:addStudentMessage?WSDL" isService="STEPS_UI_Student.StudentMessages.WSD:addStudentMessage" name="addStudentMessage" package="com.webmethods.caf.wsclient.steps_ui_student.studentmessages.wsd.addstudentmessage" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/studentmessages/wsd/addstudentmessage/addStudentMessage.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentMessages.WSD:addStudentMessage?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.studentmessages.wsd.addstudentmessage.IaddStudentMessage_PortType">
+<wsclient managedBean="AddStudentMessage" operation="addStudentMessage"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\addstudentmessage\IaddStudentMessage_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\addstudentmessage\addStudentMessageHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\addstudentmessage\StudMessage.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\addstudentmessage\addStudentMessageResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\addstudentmessage\addStudentMessage.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\addstudentmessage\addStudentMessage.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.EDM.WSD:addDocEistream_WSD" name="addDocEistream_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.adddoceistream_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/edm/wsd/adddoceistream_wsd/addDocEistream_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:addDocEistream_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.adddoceistream_wsd.IaddDocEistream_WSD_PortType">
+<wsclient managedBean="AddDocEistream" operation="addDocEistream"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.EDM.WSD:insertPickList_WSD" name="insertPickList_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.insertpicklist_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/edm/wsd/insertpicklist_wsd/insertPickList_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:insertPickList_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.insertpicklist_wsd.IinsertPickList_WSD_PortType">
+<wsclient managedBean="InsertPickList" operation="insertPickList"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.EDM.WSD:getDocType_WSD" name="getDocType_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.getdoctype_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/edm/wsd/getdoctype_wsd/getDocType_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:getDocType_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.getdoctype_wsd.IgetDocType_WSD_PortType">
+<wsclient managedBean="GetDocType" operation="getDocType"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.EDM.WSD:updateEDMImage_WSD" name="updateEDMImage_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.updateedmimage_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/edm/wsd/updateedmimage_wsd/updateEDMImage_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:updateEDMImage_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.updateedmimage_wsd.IupdateEDMImage_WSD_PortType">
+<wsclient managedBean="UpdateEDMImage" operation="updateEDMImage"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.EDM.WSD:setViewed_WSD" name="setViewed_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.setviewed_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/edm/wsd/setviewed_wsd/setViewed_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:setViewed_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.setviewed_wsd.IsetViewed_WSD_PortType">
+<wsclient managedBean="SetViewed" operation="setViewed"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquiriesForSRN_WSD?WSDL" isService="STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquiriesForSRN_WSD" name="getStudEnquiriesForSRN_WSD" package="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.getstudenquiriesforsrn_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/studentenquiry/wsd/getstudenquiriesforsrn_wsd/getStudEnquiriesForSRN_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquiriesForSRN_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.getstudenquiriesforsrn_wsd.IgetStudEnquiriesForSRN_WSD_PortType">
+<wsclient managedBean="GetStudEnquiriesForSRN" operation="getStudEnquiriesForSRN"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriesforsrn_wsd\IgetStudEnquiriesForSRN_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriesforsrn_wsd\getStudEnquiriesForSRN_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriesforsrn_wsd\getStudEnquiriesForSRN.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriesforsrn_wsd\StudentEnquiry.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriesforsrn_wsd\getStudEnquiriesForSRN_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Shared.WSD:getAvailableSessions_WSD" name="getAvailableSessions_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getavailablesessions_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/wsd/getavailablesessions_wsd/getAvailableSessions_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Shared.WSD:getAvailableSessions_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getavailablesessions_wsd.IgetAvailableSessions_WSD_PortType">
+<wsclient managedBean="GetAvailableSessions" operation="getAvailableSessions"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquiriesCountForSRN_WSD?WSDL" isService="STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquiriesCountForSRN_WSD" name="getStudEnquiriesCountForSRN_WSD" package="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.getstudenquiriescountforsrn_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/studentenquiry/wsd/getstudenquiriescountforsrn_wsd/getStudEnquiriesCountForSRN_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquiriesCountForSRN_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.getstudenquiriescountforsrn_wsd.IgetStudEnquiriesCountForSRN_WSD_PortType">
+<wsclient managedBean="GetStudEnquiriesCountForSRN" operation="getStudEnquiriesCountForSRN"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriescountforsrn_wsd\IgetStudEnquiriesCountForSRN_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriescountforsrn_wsd\getStudEnquiriesCountForSRN_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriescountforsrn_wsd\getStudEnquiriesCountForSRN.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriescountforsrn_wsd\getStudEnquiriesCountForSRNResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquiriescountforsrn_wsd\getStudEnquiriesCountForSRN_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:updateStudentEnquiry_WSD?WSDL" isService="STEPS_UI_Student.StudentEnquiry.WSD:updateStudentEnquiry_WSD" name="updateStudentEnquiry_WSD" package="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.updatestudentenquiry_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/studentenquiry/wsd/updatestudentenquiry_wsd/updateStudentEnquiry_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:updateStudentEnquiry_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.updatestudentenquiry_wsd.IupdateStudentEnquiry_WSD_PortType">
+<wsclient managedBean="UpdateStudentEnquiry" operation="updateStudentEnquiry"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\updatestudentenquiry_wsd\IupdateStudentEnquiry_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\updatestudentenquiry_wsd\updateStudentEnquiry_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\updatestudentenquiry_wsd\updateStudentEnquiry.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\updatestudentenquiry_wsd\updateStudentEnquiryResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\updatestudentenquiry_wsd\updateStudentEnquiry_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentMessages.WSD:getStudentMessage_WSD?WSDL" isService="STEPS_UI_Student.StudentMessages.WSD:getStudentMessage_WSD" name="getStudentMessage_WSD" package="com.webmethods.caf.wsclient.steps_ui_student.studentmessages.wsd.getstudentmessage_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/studentmessages/wsd/getstudentmessage_wsd/getStudentMessage_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentMessages.WSD:getStudentMessage_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.studentmessages.wsd.getstudentmessage_wsd.IgetStudentMessage_WSD_PortType">
+<wsclient managedBean="GetStudentMessage" operation="getStudentMessage"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getstudentmessage_wsd\IgetStudentMessage_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getstudentmessage_wsd\getStudentMessage_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getstudentmessage_wsd\getStudentMessageResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getstudentmessage_wsd\StudentMessages.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getstudentmessage_wsd\getStudentMessage.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getstudentmessage_wsd\getStudentMessage_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentMessages.WSD:updateStudentMessage?WSDL" isService="STEPS_UI_Student.StudentMessages.WSD:updateStudentMessage" name="updateStudentMessage" package="com.webmethods.caf.wsclient.steps_ui_student.studentmessages.wsd.updatestudentmessage" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/studentmessages/wsd/updatestudentmessage/updateStudentMessage.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentMessages.WSD:updateStudentMessage?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.studentmessages.wsd.updatestudentmessage.IupdateStudentMessage_PortType">
+<wsclient managedBean="UpdateStudentMessage" operation="UpdateStudentMessage"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\updatestudentmessage\IupdateStudentMessage_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\updatestudentmessage\updateStudentMessageHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\updatestudentmessage\UpdateStudentMessage.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\updatestudentmessage\StudMessage.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\updatestudentmessage\UpdateStudentMessageResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\updatestudentmessage\updateStudentMessage.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.EDM.WSD:associateImage_WSD" name="associateImage_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.associateimage_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/edm/wsd/associateimage_wsd/associateImage_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:associateImage_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.associateimage_wsd.IassociateImage_WSD_PortType">
+<wsclient managedBean="AssociateImage" operation="associateImage"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.3:5555" isService="StEPS_EIStream.WSD:loadFile_WSD" name="loadFile_WSD" package="com.webmethods.caf.is.wsclient.steps_eistream.wsd.loadfile_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_eistream/wsd/loadfile_wsd/loadFile_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/StEPS_EIStream.WSD:loadFile_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_eistream.wsd.loadfile_wsd.IloadFile_WSD_PortType">
+<wsclient managedBean="LoadFile" operation="loadFile"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.EDM.WSD:getEDMImages_WSD" name="getEDMImages_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.getedmimages_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/edm/wsd/getedmimages_wsd/getEDMImages_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:getEDMImages_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.edm.wsd.getedmimages_wsd.IgetEDMImages_WSD_PortType">
+<wsclient managedBean="GetEDMImages" operation="getEDMImages"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Shared.WSD:getStudCrseYearPKeys_WSD" name="getStudCrseYearPKeys_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getstudcrseyearpkeys_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/wsd/getstudcrseyearpkeys_wsd/getStudCrseYearPKeys_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Shared.WSD:getStudCrseYearPKeys_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getstudcrseyearpkeys_wsd.IgetStudCrseYearPKeys_WSD_PortType">
+<wsclient managedBean="GetStudCrseYearPkeys" operation="getStudCrseYearPkeys"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentMessages.WSD:getMessageMenuInfo_WSD?WSDL" isService="STEPS_UI_Student.StudentMessages.WSD:getMessageMenuInfo_WSD" name="getMessageMenuInfo_WSD" package="com.webmethods.caf.wsclient.steps_ui_student.studentmessages.wsd.getmessagemenuinfo_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/studentmessages/wsd/getmessagemenuinfo_wsd/getMessageMenuInfo_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentMessages.WSD:getMessageMenuInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.studentmessages.wsd.getmessagemenuinfo_wsd.IgetMessageMenuInfo_WSD_PortType">
+<wsclient managedBean="GetMessageMenuInfo" operation="getMessageMenuInfo"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getmessagemenuinfo_wsd\IgetMessageMenuInfo_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getmessagemenuinfo_wsd\getMessageMenuInfo_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getmessagemenuinfo_wsd\GenericDD.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getmessagemenuinfo_wsd\getMessageMenuInfo.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getmessagemenuinfo_wsd\getMessageMenuInfoResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentmessages\wsd\getmessagemenuinfo_wsd\getMessageMenuInfo_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquirySupportInfo_WSD?WSDL" isService="STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquirySupportInfo_WSD" name="getStudEnquirySupportInfo_WSD" package="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.getstudenquirysupportinfo_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/studentenquiry/wsd/getstudenquirysupportinfo_wsd/getStudEnquirySupportInfo_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquirySupportInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.studentenquiry.wsd.getstudenquirysupportinfo_wsd.IgetStudEnquirySupportInfo_WSD_PortType">
+<wsclient managedBean="GetStudEnquirySupportInfo" operation="getStudEnquirySupportInfo"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquirysupportinfo_wsd\IgetStudEnquirySupportInfo_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquirysupportinfo_wsd\getStudEnquirySupportInfo_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquirysupportinfo_wsd\getStudEnquirySupportInfoResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquirysupportinfo_wsd\getStudEnquirySupportInfo.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquirysupportinfo_wsd\GenericDD.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\studentenquiry\wsd\getstudenquirysupportinfo_wsd\getStudEnquirySupportInfo_WSD.map</generatedfile>
+</webservice>
+</wsclients>

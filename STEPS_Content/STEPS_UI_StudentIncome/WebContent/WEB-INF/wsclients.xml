@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice authenticationMethod="-1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:setIncomeFlags_WSD?WSDL" isService="STEPS_UI_Student.Income.WSD:setIncomeFlags_WSD" name="setIncomeFlags_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.setincomeflags_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/setincomeflags_wsd/setIncomeFlags_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:setIncomeFlags_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.setincomeflags_wsd.IsetIncomeFlags_WSD_PortType">
+<wsclient annotated="true" managedBean="SetIncomeFlags" operation="setIncomeFlags"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setincomeflags_wsd\IsetIncomeFlags_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setincomeflags_wsd\setIncomeFlags_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setincomeflags_wsd\ComplexStudentIncomeFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setincomeflags_wsd\setIncomeFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setincomeflags_wsd\setIncomeFlagsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setincomeflags_wsd\setIncomeFlags_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:deleteStudentIncome_WSD" name="deleteStudentIncome_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.deletestudentincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/deletestudentincome_wsd/deleteStudentIncome_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:deleteStudentIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.deletestudentincome_wsd.IdeleteStudentIncome_WSD_PortType">
+<wsclient annotated="true" managedBean="DeleteStudentIncome" operation="deleteStudentIncome"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:insertStudentIncome_WSD" name="insertStudentIncome_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.insertstudentincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/insertstudentincome_wsd/insertStudentIncome_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:insertStudentIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.insertstudentincome_wsd.IinsertStudentIncome_WSD_PortType">
+<wsclient annotated="true" managedBean="InsertStudentIncome" operation="insertStudentIncome"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:validateCESBFlags_WSD?WSDL" isService="STEPS_UI_Student.Income.WSD:validateCESBFlags_WSD" name="validateCESBFlags_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.validatecesbflags_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/validatecesbflags_wsd/validateCESBFlags_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:validateCESBFlags_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.validatecesbflags_wsd.IvalidateCESBFlags_WSD_PortType">
+<wsclient annotated="true" managedBean="ValidateCESBFlags" operation="validateCESBFlags"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatecesbflags_wsd\IvalidateCESBFlags_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatecesbflags_wsd\validateCESBFlags_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatecesbflags_wsd\CESBFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatecesbflags_wsd\validateCESBFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatecesbflags_wsd\validateCESBFlagsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatecesbflags_wsd\validateCESBFlags_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:setStudentIncome_WSD" name="setStudentIncome_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.setstudentincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/setstudentincome_wsd/setStudentIncome_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:setStudentIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.setstudentincome_wsd.IsetStudentIncome_WSD_PortType">
+<wsclient annotated="true" managedBean="SetStudentIncome" operation="setStudentIncome"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:getStudentIncomeMenuInfo_WSD" name="getStudentIncomeMenuInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getstudentincomemenuinfo_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/getstudentincomemenuinfo_wsd/getStudentIncomeMenuInfo_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:getStudentIncomeMenuInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getstudentincomemenuinfo_wsd.IgetStudentIncomeMenuInfo_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudentIncomeMenuInfo" operation="getStudentIncomeMenuInfo"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient annotated="true" managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:getStudentIncomeInfo_WSD?WSDL" isService="STEPS_UI_Student.Income.WSD:getStudentIncomeInfo_WSD" name="getStudentIncomeInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getstudentincomeinfo_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/getstudentincomeinfo_wsd/getStudentIncomeInfo_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:getStudentIncomeInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getstudentincomeinfo_wsd.IgetStudentIncomeInfo_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudentIncomeInfo" operation="getStudentIncomeInfo"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getstudentincomeinfo_wsd\IgetStudentIncomeInfo_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getstudentincomeinfo_wsd\getStudentIncomeInfo_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getstudentincomeinfo_wsd\getStudentIncomeInfoResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getstudentincomeinfo_wsd\getStudentIncomeInfo.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getstudentincomeinfo_wsd\ComplexStudentIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getstudentincomeinfo_wsd\ComplexStudentIncomeFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getstudentincomeinfo_wsd\getStudentIncomeInfo_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:setCESBFlags_WSD?WSDL" isService="STEPS_UI_Student.Income.WSD:setCESBFlags_WSD" name="setCESBFlags_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.setcesbflags_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/setcesbflags_wsd/setCESBFlags_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:setCESBFlags_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.setcesbflags_wsd.IsetCESBFlags_WSD_PortType">
+<wsclient annotated="true" managedBean="SetCESBFlags" operation="setCESBFlags"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setcesbflags_wsd\IsetCESBFlags_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setcesbflags_wsd\setCESBFlags_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setcesbflags_wsd\CESBFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setcesbflags_wsd\setCESBFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setcesbflags_wsd\setCESBFlagsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setcesbflags_wsd\setCESBFlags_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:getBenIdsFromStudSession_WSD?WSDL" isService="STEPS_UI_Student.Income.WSD:getBenIdsFromStudSession_WSD" name="getBenIdsFromStudSession_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getbenidsfromstudsession_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/getbenidsfromstudsession_wsd/getBenIdsFromStudSession_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:getBenIdsFromStudSession_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getbenidsfromstudsession_wsd.IgetBenIdsFromStudSession_WSD_PortType">
+<wsclient annotated="true" managedBean="GetBenIdsFromStudSession" operation="getBenIdsFromStudSession"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenidsfromstudsession_wsd\IgetBenIdsFromStudSession_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenidsfromstudsession_wsd\getBenIdsFromStudSession_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenidsfromstudsession_wsd\getBenIdsFromStudSessionResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenidsfromstudsession_wsd\getBenIdsFromStudSession.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenidsfromstudsession_wsd\getBenIdsFromStudSession_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:validateStudentIncome_WSD" name="validateStudentIncome_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.validatestudentincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/validatestudentincome_wsd/validateStudentIncome_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:validateStudentIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.validatestudentincome_wsd.IvalidateStudentIncome_WSD_PortType">
+<wsclient annotated="true" managedBean="ValidateStudentIncome" operation="validateStudentIncome"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://localhost:5555" name="validateIncomeFlags_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.validateincomeflags_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/validateincomeflags_wsd/validateIncomeFlags_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:validateIncomeFlags_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.validateincomeflags_wsd.IvalidateIncomeFlags_WSD_PortType">
+<wsclient annotated="true" managedBean="ValidateIncomeFlags" operation="validateIncomeFlags"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validateincomeflags_wsd\IvalidateIncomeFlags_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validateincomeflags_wsd\validateIncomeFlags_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validateincomeflags_wsd\ComplexStudentIncomeFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validateincomeflags_wsd\validateIncomeFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validateincomeflags_wsd\validateIncomeFlagsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validateincomeflags_wsd\validateIncomeFlags_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:getCESBFlags_WSD?WSDL" isService="STEPS_UI_Student.Income.WSD:getCESBFlags_WSD" name="getCESBFlags_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getcesbflags_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/getcesbflags_wsd/getCESBFlags_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:getCESBFlags_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getcesbflags_wsd.IgetCESBFlags_WSD_PortType">
+<wsclient annotated="true" managedBean="GetCESBFlags" operation="getCESBFlags"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getcesbflags_wsd\IgetCESBFlags_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getcesbflags_wsd\getCESBFlags_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getcesbflags_wsd\CESBFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getcesbflags_wsd\getCESBFlagsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getcesbflags_wsd\getCESBFlags.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getcesbflags_wsd\getCESBFlags_WSD.map</generatedfile>
+</webservice>
+</wsclients>

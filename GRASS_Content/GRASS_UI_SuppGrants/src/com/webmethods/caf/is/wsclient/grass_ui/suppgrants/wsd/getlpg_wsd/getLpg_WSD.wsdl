@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getLpg_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getLpg_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getLpg_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getLpg_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getLpg_WSD">
+          
+          <xsd:complexType name="getLpg">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getLpgResponse">
+            <xsd:sequence>
+              <xsd:element name="LoneParentGrant" nillable="true" type="tns:ArrayOfLPG"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="LPG">
+            <xsd:sequence>
+              <xsd:element name="forename" nillable="true" type="xsd:string"/>
+              <xsd:element name="dob" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="relationship" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfLPG">
+<xsd:sequence>
+			<xsd:element name="ArrayOfLPGItem" type="tns:LPG" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getLpg" type="tns:getLpg"/>
+			<xsd:element name="getLpgResponse" type="tns:getLpgResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getLpg_WSD_PortType_getLpgResponse">
+    <wsdl:part name="parameters" element="tns:getLpgResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getLpg_WSD_PortType_getLpg">
+    <wsdl:part name="parameters" element="tns:getLpg">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getLpg_WSD_PortType">
+    <wsdl:operation name="getLpg">
+      <wsdl:input message="tns:getLpg_WSD_PortType_getLpg">
+    </wsdl:input>
+      <wsdl:output message="tns:getLpg_WSD_PortType_getLpgResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GRASS_UI_SuppGrants_WSD_getLpg_WSD_Binder" type="tns:getLpg_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getLpg">
+      <soap:operation soapAction="GRASS_UI_SuppGrants_WSD_getLpg_WSD_Binder_getLpg" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getLpg_WSD">
+    <wsdl:port name="GRASS_UI_SuppGrants_WSD_getLpg_WSD_Port" binding="tns:GRASS_UI_SuppGrants_WSD_getLpg_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/GRASS_UI.SuppGrants.WSD:getLpg_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

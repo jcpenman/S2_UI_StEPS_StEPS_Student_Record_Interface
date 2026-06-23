@@ -1,0 +1,1929 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='IncomeDefaultviewView' />
+  <property name='preferencesBean' value='Income' />
+  <design-time-attribute name='portlet' value='Income' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='incomeForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='script' />
+        <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{IncomeDefaultviewView.createClientSideMessage}' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='incomeForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{IncomeDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{IncomeDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{IncomeDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{IncomeDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='errorScriptBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getIncomeInfoErrorScript' />
+          <property name='rendered' value='#{IncomeDefaultviewView.getIncomeInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setIncomeErrorScript' />
+          <property name='rendered' value='#{IncomeDefaultviewView.setIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{IncomeDefaultviewView.setIncome.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setBenefactorIncomeErrorScript' />
+          <property name='rendered' value='#{IncomeDefaultviewView.setBenefactorIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{IncomeDefaultviewView.setBenefactorIncome.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='insertBenefactorIncomeErrorScript' />
+          <property name='rendered' value='#{IncomeDefaultviewView.insertBenefactorIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{IncomeDefaultviewView.insertBenefactorIncome.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='validateBenefactorIncomeErrorScript' />
+          <property name='rendered' value='#{IncomeDefaultviewView.validateBenefactorIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{IncomeDefaultviewView.validateBenefactorIncome.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setProvisionalFlagErrorScript' />
+          <property name='rendered' value='#{IncomeDefaultviewView.setProvisionalFlag.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{IncomeDefaultviewView.setProvisionalFlag.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='checkProvisionalIncomeErrorScript' />
+          <property name='rendered' value='#{IncomeDefaultviewView.checkProvisionalIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{IncomeDefaultviewView.checkProvisionalIncome.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='disabled' value='#{IncomeDefaultviewView.income.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+      <property name='id' value='propertyGroup' />
+      <property name='label' value='INCOME' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='studentIncomeSubGroup' />
+        <property name='label' value='STUDENT INCOME DETAILS' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow2' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell3' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='propertySubGroup' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine92' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='studHEIBursaryConsentCheckBox' />
+                  <property name='label' value='Student HEI Bursary Consent' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.stud_hei_bursary_consent}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine93' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benContCheckBox' />
+                  <property name='label' value='Benefactor Contribution Exempt' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.parent_contrib_exempt}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine94' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='ysbOverrideCheckBox' />
+                  <property name='label' value='YSB Override' />
+                  <property name='onclick' value='var ysbOverrideCheckBox = CAF.model(&apos;#{activePageBean.clientIds[&apos;ysbOverrideCheckBox&apos;]}&apos;);&#13;&#10;var isbOverrideCheckBox = CAF.model(&apos;#{activePageBean.clientIds[&apos;isbOverrideCheckBox&apos;]}&apos;);&#13;&#10;&#13;&#10;if(ysbOverrideCheckBox.getValue() == &apos;true&apos;) {&#13;&#10;&#9;isbOverrideCheckBox.setValue(&apos;&apos;);&#13;&#10;}' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.pay_ysb}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine104' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <property name='id' value='isbOverrideCheckBox' />
+                  <property name='label' value='ISB Override' />
+                  <property name='onclick' value='var ysbOverrideCheckBox = CAF.model(&apos;#{activePageBean.clientIds[&apos;ysbOverrideCheckBox&apos;]}&apos;);&#13;&#10;var isbOverrideCheckBox = CAF.model(&apos;#{activePageBean.clientIds[&apos;isbOverrideCheckBox&apos;]}&apos;);&#13;&#10;&#13;&#10;if(isbOverrideCheckBox.getValue() == &apos;true&apos;) {&#13;&#10;&#9;ysbOverrideCheckBox.setValue(&apos;&apos;);&#13;&#10;}' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.pay_isb}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow3' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell4' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='propertySubGroup1' />
+              <property name='label' value='Student Income' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine95' />
+                <property name='label' value='Trust Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='trustIncomeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.trust_income}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine96' />
+                <property name='label' value='Pension Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='pensionInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.pension_income}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine97' />
+                <property name='label' value='Unearned Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='netIncomeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.net_income}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine98' />
+                <property name='label' value='Working Tax Credit' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='workingTaxCreditInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.working_tax_credit}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell5' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='propertySubGroup2' />
+              <property name='label' value='Student Benefits and Support' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine99' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='jobseekersAllowanceCheckBox' />
+                  <property name='label' value='Jobseekers Allowance' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.jobseekers_allowance}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine100' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='invalidityBenefitCheckBox' />
+                  <property name='label' value='Invalidity Benefit' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.invalidity_benefit}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine101' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='incomeSupportCheckBox' />
+                  <property name='label' value='Income Support' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.income_support}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine102' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='incapacityBenefitCheckBox' />
+                  <property name='label' value='Incapacity Benefit' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.incapacity_benefit}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine103' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='employeeSupportCheckBox' />
+                  <property name='label' value='Employment Support Allowance' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.studentIncome.emp_supp_allowance}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell' />
+            <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+              <property name='id' value='blockEdgePanel' />
+              <facet name='leftEdge'>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{IncomeDefaultviewView.updateStudentIncome}' />
+                  <property name='id' value='updateStudentIncomeButton' />
+                  <property name='onblur' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='refresh' value='incomeForm:studentIncomeSubGroup' />
+                  <property name='value' value='Update' />
+                </control>
+              </facet>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+        <property name='id' value='horizontalRule' />
+        <property name='title' value='Benefactor Income' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='benefactorIncomeSubGroup' />
+        <property name='label' value='BENEFACTOR INCOME DETAILS' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='benefactorIncomeStaticRow' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='benefactorOneStaicCell' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='benefactorOneIncomeSubGroup' />
+              <property name='label' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.benefactorOneIncome.benefactor_name}' />
+              <property name='rendered' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.renderIncomePanels.renderBenOneIncome==&apos;true&apos;}' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine59' />
+                <property name='rendered' value='#{IncomeDefaultviewView.synchroniseBenefactorIncome.benefactorOne!=&apos;true&apos;}' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='benOneSynchronisedMessage' />
+                  <property name='style' value='font-size: 10px; color: #FF0000; font-weight: bold; font-style: italic' />
+                  <property name='value' value='Changes not saved' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                  <property name='id' value='benefactorOneValidationErrorsScript' />
+                  <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationErrorsModalDialog&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationErrorsModalDialog&apos;]}&quot;).show();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validateUpdateBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validateUpdateBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine3' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneBenHEIConsentCheckbox' />
+                  <property name='label' value='Benefactor HEI Bursary Consent' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.benHEIBursaryConsent}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine6' />
+                <property name='label' value='Income Status' />
+                <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='benOneIncomeStatusDD' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.incomeStatus}' />
+                  <property name='width' value='input10' />
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems2' />
+                    <property name='value' value='#{IncomeDefaultviewView.benefactorIncomeStatusDDProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine1' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneDocumentsRecievedCheckbox' />
+                  <property name='label' value='Documents Received' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.documentsReceived}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine4' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneReqDeductsCheckbox' />
+                  <property name='label' value='Request Deductions Evidence' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.requestDeductionsEvidence}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine2' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneSuppressReminderCheckbox' />
+                  <property name='label' value='Suppress Reminder' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.suppressReminder}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine5' />
+                <property name='label' value='Document Request Sent Date' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlInputText' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.documentRequestSentDate}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine7' />
+                <property name='label' value='Income Type' />
+                <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='benOneIncomeTypeDD' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.incomeType}' />
+                  <property name='width' value='input10' />
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems3' />
+                    <property name='value' value='#{IncomeDefaultviewView.benefactorIncomeTypeDDProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine8' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneRetiredCheckbox' />
+                  <property name='label' value='Retired' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.retired}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine9' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneUnemployedCheckbox' />
+                  <property name='label' value='Unemployed' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.unemployed}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine10' />
+                <property name='label' value='Paye Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOnePayeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.payeIncome}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine11' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneP60Checkbox' />
+                  <property name='label' value='P60 Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.p60}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine12' />
+                <property name='label' value='Self Employment' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOneSelfEmpInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.selfEmployment}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine13' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneSelfAssessmentCheckbox' />
+                  <property name='label' value='Self Assessment Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.selfAssessment}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine14' />
+                <property name='label' value='Property Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOnePropertyInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.propertyIncome}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine61' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOnePropertyIncomeCheckbox' />
+                  <property name='label' value='Property Income Documents Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.propertyIncomeDocumentsRequested}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine15' />
+                <property name='label' value='Pension' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOnePensionInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.pension}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine16' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOnePensionCheckbox' />
+                  <property name='label' value='Pension Documents Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.pensionDocumentsRequired}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine17' />
+                <property name='label' value='Benefit' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOneBenefitInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.benefit}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine18' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneBenefitCheckbox' />
+                  <property name='label' value='Benefit Documents Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.benefitRequired}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine19' />
+                <property name='label' value='National Savings' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOneNatSavingsInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.nationalSavings}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine20' />
+                <property name='label' value='Bank Interest' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOneBankIncomeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.bankInterest}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine21' />
+                <property name='label' value='Dividends' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOneDividendsInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.dividends}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine22' />
+                <property name='label' value='Other Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOneOtherIncomeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.otherIncome}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine23' />
+                <property name='label' value='Other Deductions' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOneOtherDeductionInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.otherDeductions}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine24' />
+                <property name='label' value='Working Tax Credit' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benOneWorkingTaxCreditInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='onblur' value=' ' />
+                  <property name='onchange' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='onselect' value=' ' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.workingTaxCredit}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine25' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneEmployeeSupportCheckbox' />
+                  <property name='label' value='Employment Support Allowance' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.employmentSupportAllowance}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine26' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneIncapacityBenefitCheckbox' />
+                  <property name='label' value='Incapacity Benefit' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.incapacityBenefit}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine27' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneIncomeSupportCheckbox' />
+                  <property name='label' value='Income Support' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.incomeSupport}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine28' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneInvalidityBenefitCheckbox' />
+                  <property name='label' value='Invalidity Benefit' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.invalidityBenefit}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine29' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benOneJobseekersAllowanceCheckbox' />
+                  <property name='label' value='Jobseekers Allowance' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorOneIncome.jobseekersAllowance}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+                <property name='id' value='blockEdgePanel1' />
+                <facet name='leftEdge'>
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <property name='action' value='#{IncomeDefaultviewView.updateBenefactorIncome}' />
+                    <property name='id' value='updateBenefactorOneIncomeButton' />
+                    <property name='onblur' value=' ' />
+                    <property name='onclick' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;updateBenefactorOneIncomeButton&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;updateBenefactorOneIncomeButton&apos;]}&quot;).setDisabled(true);&#13;&#10;} ' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='refresh' value='incomeForm:benefactorOneIncomeSubGroup, incomeForm:householdIncomePropertySubGroup' />
+                    <property name='value' value='Update' />
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='benefactorNumber' />
+                      <property name='value' value='1' />
+                    </control>
+                  </control>
+                </facet>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='benefactorOneNoIncomeSubGroup' />
+              <property name='label' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.benefactorOneIncome.benefactor_name}' />
+              <property name='rendered' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.renderIncomePanels.renderBenOneNoIncome==&apos;true&apos;}' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow7' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell8' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText2' />
+                    <property name='value' value='No income record found for this benefactor in this session. To add income, please click the &apos;Add Income&apos; button' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow8' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell9' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow9' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell10' />
+                  <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+                    <property name='id' value='blockEdgePanel3' />
+                    <facet name='leftEdge'>
+                      <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                        <property name='action' value='#{IncomeDefaultviewView.requestAddNewBenefactorIncome}' />
+                        <property name='id' value='addBenOneIncomeButton' />
+                        <property name='refresh' value='incomeForm:newBenefactorIncomePropertyGroup' />
+                        <property name='toggle' value='incomeForm:addBenefactorIncomeModalDialog' />
+                        <property name='value' value='Add Income' />
+                        <control component-type='javax.faces.Parameter' renderer-type=''>
+                          <property name='name' value='benefactorNumber' />
+                          <property name='value' value='1' />
+                        </control>
+                      </control>
+                    </facet>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='noBenefactorOneSubGroup' />
+              <property name='label' value='Benefactor One' />
+              <property name='rendered' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.renderIncomePanels.renderNoBenOne==&apos;true&apos;}' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='No benefactor record exists for Benefactor One in this session. To add benefactor income details a benefactor record must be present' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='benefactorTwoStaticCell' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='benefactorTwoIncomeSubGroup' />
+              <property name='label' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.benefactorTwoIncome.benefactor_name}' />
+              <property name='rendered' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.renderIncomePanels.renderBenTwoIncome==&apos;true&apos;}' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine60' />
+                <property name='rendered' value='#{IncomeDefaultviewView.synchroniseBenefactorIncome.benefactorTwo!=&apos;true&apos;}' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText5' />
+                  <property name='style' value='font-size: 10px; color: #FF0000; font-weight: bold; font-style: italic' />
+                  <property name='value' value='Changes not saved' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                  <property name='id' value='benefactorTwoValidationErrorsScript' />
+                  <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationErrorsModalDialog&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationErrorsModalDialog&apos;]}&quot;).show();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validateUpdateBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validateUpdateBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine32' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoBenHEIConsentCheckbox' />
+                  <property name='label' value='Benefactor HEI Bursary Consent' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.benHEIBursaryConsent}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine35' />
+                <property name='label' value='Income Status' />
+                <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='benTwoIncomeStatusDD' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.incomeStatus}' />
+                  <property name='width' value='input10' />
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems4' />
+                    <property name='value' value='#{IncomeDefaultviewView.benefactorIncomeStatusDDProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine30' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoDocumentsRecievedCheckbox' />
+                  <property name='label' value='Documents Received' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.documentsReceived}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine33' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoReqDeductsCheckbox' />
+                  <property name='label' value='Request Deductions Evidence' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.requestDeductionsEvidence}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine31' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoSuppressReminderCheckbox' />
+                  <property name='label' value='Suppress Reminder' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.suppressReminder}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine34' />
+                <property name='label' value='Document Request Sent Date' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlInputText14' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.documentRequestSentDate}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine36' />
+                <property name='label' value='Income Type' />
+                <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='benTwoIncomeTypeDD' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.incomeType}' />
+                  <property name='width' value='input10' />
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems5' />
+                    <property name='value' value='#{IncomeDefaultviewView.benefactorIncomeTypeDDProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine37' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoRetiredCheckbox' />
+                  <property name='label' value='Retired' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.retired}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine38' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoUnemployedCheckbox' />
+                  <property name='label' value='Unemployed' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.unemployed}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine39' />
+                <property name='label' value='Paye Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoPayeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.payeIncome}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine40' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoP60Checkbox' />
+                  <property name='label' value='P60 Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.p60}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine41' />
+                <property name='label' value='Self Employment' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoSelfEmpInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.selfEmployment}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine42' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoSelfAssessmentCheckbox' />
+                  <property name='label' value='Self Assessment' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.selfAssessment}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine43' />
+                <property name='label' value='Property Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoPropertyInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.propertyIncome}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine62' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoPropertyIncomeCheckbox' />
+                  <property name='label' value='Property Income Documents Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.propertyIncomeDocumentsRequested}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine44' />
+                <property name='label' value='Pension' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoPensionInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='onblur' value=' ' />
+                  <property name='onchange' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='onselect' value=' ' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.pension}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine45' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoPensionCheckbox' />
+                  <property name='label' value='Pension Documents Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.pensionDocumentsRequired}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine46' />
+                <property name='label' value='Benefit' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoBenefitInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.benefit}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine47' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoBenefitCheckbox' />
+                  <property name='label' value='Benefit Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.benefitRequired}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine48' />
+                <property name='label' value='National Savings' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoNatSavingsInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.nationalSavings}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine49' />
+                <property name='label' value='Bank Interest' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoBankIncomeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.bankInterest}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine50' />
+                <property name='label' value='Dividends' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoDividendsInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.dividends}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine51' />
+                <property name='label' value='Other Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoOtherIncomeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.otherIncome}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine52' />
+                <property name='label' value='Other Deductions' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoOtherDeductionInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.otherDeductions}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine53' />
+                <property name='label' value='Working Tax Credit' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='benTwoWorkingTaxCreditInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='size' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.workingTaxCredit}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine54' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoEmployeeSupportCheckbox' />
+                  <property name='label' value='Employment Support Allowance' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.employmentSupportAllowance}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine55' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoIncapacityBenefitCheckbox' />
+                  <property name='label' value='Incapacity Benefit' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.incapacityBenefit}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine56' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoIncomeSupportCheckbox' />
+                  <property name='label' value='Income Support' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.incomeSupport}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine57' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoInvalidityBenefitCheckbox' />
+                  <property name='label' value='Invalidity Benefit' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.invalidityBenefit}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine58' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='benTwoJobseekersAllowanceCheckbox' />
+                  <property name='label' value='Jobseekers Allowance' />
+                  <property name='value' value='#{IncomeDefaultviewView.benefactorTwoIncome.jobseekersAllowance}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+                <property name='id' value='blockEdgePanel2' />
+                <facet name='leftEdge'>
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <property name='action' value='#{IncomeDefaultviewView.updateBenefactorIncome}' />
+                    <property name='id' value='updateBenefactorTwoIncomeButton' />
+                    <property name='onclick' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;updateBenefactorTwoIncomeButton&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;updateBenefactorTwoIncomeButton&apos;]}&quot;).setDisabled(true);&#13;&#10;}  ' />
+                    <property name='refresh' value='incomeForm:benefactorTwoIncomeSubGroup, incomeForm:householdIncomePropertySubGroup' />
+                    <property name='value' value='Update' />
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='benefactorNumber' />
+                      <property name='value' value='2' />
+                    </control>
+                  </control>
+                </facet>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='propertyGroup4' />
+              <property name='label' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.benefactorTwoIncome.benefactor_name}' />
+              <property name='rendered' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.renderIncomePanels.renderBenTwoNoIncome==&apos;true&apos;}' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow4' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell1' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText3' />
+                    <property name='value' value='&#13;&#10;No income record found for this benefactor in this session. To add income, please click the &apos;Add Income&apos; button&#13;&#10;&#13;&#10;' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow6' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell7' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow5' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell6' />
+                  <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+                    <property name='id' value='blockEdgePanel4' />
+                    <facet name='leftEdge'>
+                      <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                        <property name='action' value='#{IncomeDefaultviewView.requestAddNewBenefactorIncome}' />
+                        <property name='id' value='addBenTwoIncomeButton' />
+                        <property name='onblur' value=' ' />
+                        <property name='onclick' value=' ' />
+                        <property name='ondblclick' value=' ' />
+                        <property name='onfocus' value=' ' />
+                        <property name='onkeydown' value=' ' />
+                        <property name='onkeypress' value=' ' />
+                        <property name='onkeyup' value=' ' />
+                        <property name='onmousedown' value=' ' />
+                        <property name='onmousemove' value=' ' />
+                        <property name='onmouseout' value=' ' />
+                        <property name='onmouseover' value=' ' />
+                        <property name='onmouseup' value=' ' />
+                        <property name='refresh' value='incomeForm:newBenefactorIncomePropertyGroup' />
+                        <property name='toggle' value='incomeForm:addBenefactorIncomeModalDialog' />
+                        <property name='value' value='Add Income' />
+                        <control component-type='javax.faces.Parameter' renderer-type=''>
+                          <property name='name' value='benefactorNumber' />
+                          <property name='value' value='2' />
+                        </control>
+                      </control>
+                    </facet>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='noBenefactorTwoSubGroup' />
+              <property name='label' value='Benefactor Two' />
+              <property name='rendered' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.renderIncomePanels.renderNoBenTwo==&apos;true&apos;}' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='No benefactor record exists for Benefactor Two in this session. To add benefactor income details a benefactor record must be present' />
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow1' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell2' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='householdIncomePropertySubGroup' />
+              <property name='label' value='Total Income' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine' />
+                <property name='label' value='&#163;' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText4' />
+                  <property name='value' value='#{IncomeDefaultviewView.getIncomeInfo.result.income.householdIncome}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='benefactorIncomeBlockPanel' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='addBenefactorIncomeBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='addBenefactorIncomeModalDialog' />
+          <facet name='title'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText6' />
+              <property name='value' value='New Benefactor Income Details' />
+            </control>
+          </facet>
+          <facet name='submit'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{IncomeDefaultviewView.addBenefactorIncome}' />
+              <property name='id' value='addBenefactorIncomeButton' />
+              <property name='onblur' value=' ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='refresh' value='incomeForm:benefactorIncomeSubGroup' />
+              <property name='toggle' value='incomeForm:addBenefactorIncomeModalDialog' />
+              <property name='value' value='Add' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='benefactorNumber' />
+                <property name='value' value='NEW' />
+              </control>
+            </control>
+          </facet>
+          <facet name='cancel'>
+            <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+              <property name='for' value='incomeForm:addBenefactorIncomeModalDialog' />
+              <property name='id' value='cancelUpdateBenTwoIncomeButton' />
+              <property name='value' value='Cancel' />
+              <property name='way' value='hide' />
+              <control component-type='com.webmethods.caf.faces.component.script.CustomClientScript' renderer-type='com.webmethods.caf.faces.render.html.script.CustomClientScriptRenderer'>
+                <property name='code' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncPayeInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncSelfEmpInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncPropertyInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncPensionInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncBenefitInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncNatSavingsInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncBankInterestInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncDividendsInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncOtherIncomeInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncOtherDeductsInput&apos;]}&quot;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newIncWorkingtaxCreditInput&apos;]}&quot;).setValue(&quot;0.00&quot;);' />
+                <property name='event' value='onclick' />
+                <property name='for' value='incomeForm:cancelUpdateBenTwoIncomeButton' />
+                <property name='id' value='customClientScript' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <property name='id' value='addBenefactorContentBlockPanel' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='newBenefactorIncomePropertyGroup' />
+              <facet name='label'>
+                <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                  <design-time-attribute name='rolledUp' value='true' />
+                  <property name='id' value='blockPanel2' />
+                  <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+                    <property name='id' value='newIncomeBenefactorIdHidden' />
+                    <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncomeRequest.newBenefactorIncome_Id}' />
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                    <property name='id' value='successfulValidationScript' />
+                    <property name='rendered' value='#{IncomeDefaultviewView.newBenefactorIncomeRequest.toggleModal==&apos;true&apos;}' />
+                    <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;addBenefactorIncomeModalDialog&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;addBenefactorIncomeModalDialog&apos;]}&quot;).hide();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;benefactorIncomeSubGroup&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;benefactorIncomeSubGroup&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;' />
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                    <property name='id' value='unsuccessfulScript' />
+                    <property name='rendered' value='#{IncomeDefaultviewView.newBenefactorIncomeRequest.toggleModal==&apos;false&apos;}' />
+                    <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;' />
+                  </control>
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine64' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newincDocRecCheckbox' />
+                  <property name='label' value='Documents Received' />
+                  <property name='onclick' value=' ' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.documentsReceived}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine65' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newincSuppressReminderCheckbox' />
+                  <property name='label' value='Suppress Reminder' />
+                  <property name='onclick' value=' ' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.suppressReminder}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine66' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncBenHEICheckbox' />
+                  <property name='label' value='Benefactor HEI Bursary Consent' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.benHEIBursaryConsent}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine67' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncReqDeductionsCheckbox' />
+                  <property name='label' value='Request Deductions Evidence' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.requestDeductionsEvidence}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine68' />
+                <property name='label' value='Income Status' />
+                <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='newIncIncStatusMenu' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.incomeStatus}' />
+                  <property name='width' value='input10' />
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems' />
+                    <property name='value' value='#{IncomeDefaultviewView.benefactorIncomeStatusDDProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine69' />
+                <property name='label' value='Income Type' />
+                <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='newIncInctypeMenu' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.incomeType}' />
+                  <property name='width' value='input10' />
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems1' />
+                    <property name='value' value='#{IncomeDefaultviewView.benefactorIncomeTypeDDProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine70' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncRetiredCheckbox' />
+                  <property name='label' value='Retired' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.retired}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine71' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncUnemployedCheckbox' />
+                  <property name='label' value='Unemployed' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.unemployed}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine72' />
+                <property name='label' value='Paye Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncPayeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.payeIncome}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine73' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncP60Checkbox' />
+                  <property name='label' value='P60 Requested' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.p60}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine74' />
+                <property name='label' value='Self Employment' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncSelfEmpInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.selfEmployment}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine75' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncSelfAssessCheckbox' />
+                  <property name='label' value='Self Assessment' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.selfAssessment}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine76' />
+                <property name='label' value='Property Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncPropertyInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.propertyIncome}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine63' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncPropertyIncomeCheckbox' />
+                  <property name='label' value='Property Income Documents Required' />
+                  <property name='onblur' value=' ' />
+                  <property name='onchange' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.propertyIncomeDocumentsRequested}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine77' />
+                <property name='label' value='Pension' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncPensionInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.pension}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine78' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncPensionCheckbox' />
+                  <property name='label' value='Pension Documents Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.pensionDocumentsRequired}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine79' />
+                <property name='label' value='Benefit' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncBenefitInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.benefit}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine80' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncBenefitCheckbox' />
+                  <property name='label' value='Benefit Required' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.benefitRequired}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine81' />
+                <property name='label' value='National Savings' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncNatSavingsInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.nationalSavings}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine82' />
+                <property name='label' value='Bank Interest' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncBankInterestInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.bankInterest}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine83' />
+                <property name='label' value='Dividends' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncDividendsInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.dividends}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine84' />
+                <property name='label' value='Other Income' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncOtherIncomeInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.otherIncome}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine85' />
+                <property name='label' value='Other Deductions' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncOtherDeductsInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.otherDeductions}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine86' />
+                <property name='label' value='Working Tax Credit' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='You must enter currency in the correct format. eg. X.XX' />
+                    <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                    <property name='showCAFErrorMsg' value='false' />
+                  </validator>
+                  <property name='id' value='newIncWorkingtaxCreditInput' />
+                  <property name='maxlength' value='9' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.workingTaxCredit}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine87' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncEmployeeSupportCheckbox' />
+                  <property name='label' value='Employment Support Allowance' />
+                  <property name='onblur' value=' ' />
+                  <property name='onchange' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.employmentSupportAllowance}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine88' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncIncapacityCheckbox' />
+                  <property name='label' value='Incapacity Benefit' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.incapacityBenefit}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine89' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncIncomeSupportCheckbox' />
+                  <property name='label' value='Income Support' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.incomeSupport}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine90' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncInvalidityBenefitCheckbox' />
+                  <property name='label' value='Invalidity Benefit' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.invalidityBenefit}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine91' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='newIncJobseekersAllowanceCheckbox' />
+                  <property name='label' value='Jobseekers Allowance' />
+                  <property name='value' value='#{IncomeDefaultviewView.newBenefactorIncome.jobseekersAllowance}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='validationBlockPanel' />
+              <property name='rendered' value='#{IncomeDefaultviewView.validateBenefactorIncome.result.isValidIncome==&apos;false&apos;}' />
+              <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='footerClass' value='portlet-section-footer' />
+                <property name='headerClass' value='portlet-section-subheader' />
+                <property name='id' value='validateAddAsyncTable' />
+                <property name='onclick' value=' ' />
+                <property name='ondblclick' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                <property name='rows' value='10' />
+                <property name='selectedRowClass' value='portlet-section-selected' />
+                <property name='value' value='#{IncomeDefaultviewView.validationErrorsProvider}' />
+                <property name='var' value='validationError' />
+                <property name='width' value='100%' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText1' />
+                    <property name='value' value='#{IncomeDefaultviewView.validationErrorsProvider.rowCount} Validation Errors' />
+                  </control>
+                </facet>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn' />
+                  <property name='label' value='Validation Error' />
+                  <property name='sort' value='#{validationError}' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText' />
+                    <property name='value' value='#{validationError}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='validationErrorsModalDialog' />
+        <facet name='title'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText7' />
+            <property name='value' value='Validation Errors' />
+          </control>
+        </facet>
+        <facet name='cancel'>
+          <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+            <property name='for' value='incomeForm:validationErrorsModalDialog' />
+            <property name='id' value='closeValidationErrorsModalButton' />
+            <property name='value' value='Ok' />
+          </control>
+        </facet>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='validateUpdateBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='validateUpdateAsyncTable' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{IncomeDefaultviewView.validationErrorsProvider}' />
+            <property name='var' value='validationError' />
+            <property name='width' value='100%' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='#{IncomeDefaultviewView.validationErrorsProvider.rowCount} Validation Errors' />
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='htmlTableColumn' />
+              <property name='label' value='Validation Error' />
+              <property name='sort' value='#{validationError}' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='#{validationError}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

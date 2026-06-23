@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12270972692810" configfile="/STEPS_UI_CourseDetails/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="CourseDetails/*" x="122" y="178" id="pf12486999544120" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf12486999544121" path="CourseDetails/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="CourseDetails/default.view" x="338" y="178" id="pf12486999544122" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf12486999544121" path="/CourseDetails/default.view"/>
+  <links id="pf12486999544121" target="pf12486999544122" source="pf12486999544120" outcome="default"/>
+</pageflow:Pageflow>

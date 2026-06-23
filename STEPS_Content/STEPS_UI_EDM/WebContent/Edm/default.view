@@ -1,0 +1,2002 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='Edmdefaultviewview' />
+  <property name='preferencesBean' value='Edm' />
+  <design-time-attribute name='portlet' value='EDM' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='edmForm' />
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='commonFunctionalityScript' />
+      <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+      <property name='action' value='#{Edmdefaultviewview.createClientSideError}' signature='java.lang.String action()' />
+      <property name='id' value='clientSideMessageHiddenCmd' />
+      <property name='refresh' value='edmForm:clientSideErrorBlockPanel' />
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='clientSideErrorBlockPanel' />
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+        <property name='id' value='hiddenClientSideErrorTitle' />
+        <property name='value' value='#{Edmdefaultviewview.clientSideError.title}' />
+      </control>
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+        <property name='id' value='hiddenClientSideErrorStyle' />
+        <property name='value' value='#{Edmdefaultviewview.clientSideError.style}' />
+      </control>
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+        <property name='id' value='hiddenClientSideErrorMessage' />
+        <property name='value' value='#{Edmdefaultviewview.clientSideError.message}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='createErrorTagScript' />
+        <property name='rendered' value='#{Edmdefaultviewview.isClientSideMessageRequested==&apos;true&apos;}' />
+        <property name='value' value='#{Edmdefaultviewview.createErrorTag.result.sharedMessage}' />
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='getFileFromEistreamErrorScript' />
+          <property name='rendered' value='#{Edmdefaultviewview.getFileFromEistream.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{Edmdefaultviewview.getFileFromEistream.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='updateEDMImageErrorScript' />
+          <property name='rendered' value='#{Edmdefaultviewview.updateEDMImage.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{Edmdefaultviewview.updateEDMImage.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='insertPickListErrorScript' />
+          <property name='rendered' value='#{Edmdefaultviewview.insertPickList.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{Edmdefaultviewview.insertPickList.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='setViewedErrorScript' />
+          <property name='rendered' value='#{Edmdefaultviewview.setViewed.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{Edmdefaultviewview.setViewed.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='getEDMConfigDataErrorScript' />
+          <property name='rendered' value='#{Edmdefaultviewview.getEDMConfigData.result.edmConfigData.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{Edmdefaultviewview.getEDMConfigData.result.edmConfigData.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='getEDMImagesErrorScript' />
+          <property name='rendered' value='#{Edmdefaultviewview.getEDMImages.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{Edmdefaultviewview.getEDMImages.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='getStudCrseYearPkeysErrorScript' />
+          <property name='rendered' value='#{Edmdefaultviewview.getStudCrseYearPkeys.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{Edmdefaultviewview.getStudCrseYearPkeys.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='getDocTypeErrorScript' />
+          <property name='rendered' value='#{Edmdefaultviewview.getDocType.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{Edmdefaultviewview.getDocType.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='getAvailableSessionsErrorScript' />
+          <property name='rendered' value='#{Edmdefaultviewview.getAvailableSessions.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{Edmdefaultviewview.getAvailableSessions.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='customclientscript' />
+      <property name='value' value='#{Edmdefaultviewview.customClientScriptText}&#13;&#10;&#13;&#10;' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='script' />
+      <property name='value' value='try{&#9;&#9;&#13;&#10;&#9;//&#9;var objWord;&#13;&#10;       // objWord = new ActiveXObject(&apos;Word.Application&apos;);&#13;&#10;      //  objWord.visible = true;&#13;&#10;     //   objWord.Documents.Open(&apos;Q:/edm_documents/tm1tl1/17022014133321.doc&apos;);&#13;&#10;       }&#13;&#10; catch (e) {&#13;&#10; &#9;CAF.Dialog.alert(&apos;Error occurred while attempting to loading the file to application.&apos;+e.toString());&#13;&#10; &#9; &#9;CAF.Dialog.alert(&apos;Error occurred while attempting to loading the file to application.&apos;+e.message);&#13;&#10; }      ' />
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='showEditDialogBlockPanel' />
+      <property name='rendered' value='#{Edmdefaultviewview.showEditDialog==true}' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='showEditModalDialogScript' />
+        <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;editRecord&apos;]}&apos;).toggle();' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='edmPropertyGroup' />
+      <property name='label' value='EDM' />
+      <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='footerClass' value='portlet-section-footer' />
+        <property name='headerClass' value='portlet-section-subheader' />
+        <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+        <property name='rows' value='15' />
+        <property name='selectedRowClass' value='portlet-section-selected' />
+        <property name='value' value='#{Edmdefaultviewview.eeDMImageListProvider}' />
+        <property name='var' value='eeDMImageList' />
+        <property name='width' value='100%' />
+        <facet name='header'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='value' value='Edm Images' />
+          </control>
+        </facet>
+        <facet name='footer'>
+          <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='style' value='text-align:center;' />
+              <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+              </control>
+            </control>
+          </control>
+        </facet>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='scanDateBasicColumn' />
+          <property name='label' value='Scan_date' />
+          <property name='sort' value='#{eeDMImageList.sortableScanDate}' />
+          <facet name='header'>
+            <control component-type='com.webmethods.caf.faces.table.ColumnSortLink' renderer-type='com.webmethods.caf.faces.table.ColumnSortLink'>
+              <property name='id' value='scanDateColumnSortLink' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='scanDateHtmlOutputText' />
+                <property name='value' value='Scan Date' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText14' />
+            <property name='style' value='#{eeDMImageList.css_style}' />
+            <property name='value' value='#{eeDMImageList.scan_date}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='sessionCodeBasicColumn' />
+          <property name='label' value='Session_code' />
+          <property name='sort' value='#{eeDMImageList.session_code}' />
+          <facet name='header'>
+            <control component-type='com.webmethods.caf.faces.table.ColumnSortLink' renderer-type='com.webmethods.caf.faces.table.ColumnSortLink'>
+              <property name='id' value='sessionCodeColumnSortLink' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='sessionCodeHtmlOutputText' />
+                <property name='value' value='Session Code' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText16' />
+            <property name='value' value='#{eeDMImageList.session_code}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='documentTypeBasicColumn' />
+          <property name='label' value='Document_name' />
+          <property name='sort' value='#{eeDMImageList.document_name}' />
+          <facet name='header'>
+            <control component-type='com.webmethods.caf.faces.table.ColumnSortLink' renderer-type='com.webmethods.caf.faces.table.ColumnSortLink'>
+              <property name='id' value='documentTypeColumnSortLink' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='documentTypeHtmlOutputText' />
+                <property name='value' value='Document Type' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+            <property name='action' value='#{Edmdefaultviewview.viewFile}' signature='java.lang.String action()' />
+            <property name='id' value='viewDocumentLink1' />
+            <property name='onclick' value=' ' />
+            <property name='value' value='#{eeDMImageList.document_name}' />
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='uniqueId1' />
+              <property name='value' value='#{eeDMImageList.unique_id}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='attachmentTypeBasicColumn' />
+          <property name='label' value='Attachment_type_code' />
+          <property name='sort' value='#{eeDMImageList.attachment_type_code}' />
+          <facet name='header'>
+            <control component-type='com.webmethods.caf.faces.table.ColumnSortLink' renderer-type='com.webmethods.caf.faces.table.ColumnSortLink'>
+              <property name='id' value='attachmentTypeColumnSortLink' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='attachmentTypeHtmlOutputText' />
+                <property name='value' value='Attachment Type' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText19' />
+            <property name='value' value='#{eeDMImageList.attachment_type_code}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='viewedBasicColumn' />
+          <property name='label' value='Viewed_doc' />
+          <property name='sort' value='#{eeDMImageList.viewed_doc}' />
+          <facet name='header'>
+            <control component-type='com.webmethods.caf.faces.table.ColumnSortLink' renderer-type='com.webmethods.caf.faces.table.ColumnSortLink'>
+              <property name='id' value='viewedColumnSortLink' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='viewedHtmlOutputText' />
+                <property name='value' value='Viewed' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText21' />
+            <property name='value' value='#{eeDMImageList.viewed_doc}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='annotatedBasicColumn' />
+          <property name='label' value='Annot' />
+          <property name='sort' value='#{eeDMImageList.annot}' />
+          <facet name='header'>
+            <control component-type='com.webmethods.caf.faces.table.ColumnSortLink' renderer-type='com.webmethods.caf.faces.table.ColumnSortLink'>
+              <property name='id' value='annotatedColumnSortLink' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='annotatedHtmlOutputText' />
+                <property name='value' value='Annotated' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText23' />
+            <property name='value' value='#{eeDMImageList.annot}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='requestOriginalBasicColumn' />
+          <property name='label' value='Req_original' />
+          <property name='sort' value='#{eeDMImageList.req_original}' />
+          <facet name='header'>
+            <control component-type='com.webmethods.caf.faces.table.ColumnSortLink' renderer-type='com.webmethods.caf.faces.table.ColumnSortLink'>
+              <property name='id' value='requestOriginalColumnSortLink' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='requestOriginalHtmlOutputText' />
+                <property name='value' value='Request Original' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+            <property name='action' value='#{Edmdefaultviewview.requestOriginal}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+            <property name='id' value='reqOriginalLink1' />
+            <property name='refresh' value='edmForm, edmDialogsForm:reqOriginalBlockPanel, edmDialogsForm:reqRescanBlockPanel' />
+            <property name='toggle' value='edmDialogsForm:confirmRequestOriginal' />
+            <property name='value' value='#{eeDMImageList.req_original}' />
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='uniqueId1' />
+              <property name='value' value='#{eeDMImageList.unique_id}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='requestRescanBasicColumn' />
+          <property name='label' value='Rescan_req' />
+          <property name='sort' value='#{eeDMImageList.rescan_req}' />
+          <facet name='header'>
+            <control component-type='com.webmethods.caf.faces.table.ColumnSortLink' renderer-type='com.webmethods.caf.faces.table.ColumnSortLink'>
+              <property name='id' value='requestRescanColumnSortLink' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='requestRescanHtmlOutputText' />
+                <property name='value' value='Request Rescan' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+            <property name='action' value='#{Edmdefaultviewview.requestRescan}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+            <property name='id' value='rescanReqLink1' />
+            <property name='onclick' value=' ' />
+            <property name='refresh' value='edmForm, edmDialogsForm:reqOriginalBlockPanel, edmDialogsForm:reqRescanBlockPanel' />
+            <property name='toggle' value='edmDialogsForm:confirmReScan' />
+            <property name='value' value='#{eeDMImageList.rescan_req}' />
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='uniqueId1' />
+              <property name='value' value='#{eeDMImageList.unique_id}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='htmlTableColumn' />
+          <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+            <property name='action' value='#{Edmdefaultviewview.editEDMImage}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+            <property name='id' value='editDetailsLink1' />
+            <property name='refresh' value='edmForm' />
+            <property name='value' value='Edit Details' />
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='uniqueId1' />
+              <property name='value' value='#{eeDMImageList.unique_id}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='htmlTableColumn1' />
+          <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+            <property name='action' value='#{Edmdefaultviewview.updateAssociateParameters}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+            <property name='id' value='associateLink1' />
+            <property name='refresh' value='edmForm' />
+            <property name='toggle' value='associateEdmForm:associateModalDialog' />
+            <property name='value' value='Associate' />
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='uniqueId1' />
+              <property name='value' value='#{eeDMImageList.unique_id}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText12' />
+            <property name='value' value='#{eeDMImageList.unique_id}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='label' value='Source_db' />
+          <property name='sort' value='#{eeDMImageList.source_db}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText28' />
+              <property name='value' value='Database' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='sourceDbOutputText1' />
+            <property name='style' value='color: White' />
+            <property name='value' value='#{eeDMImageList.source_db}' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='stepsOutputText' />
+            <property name='rendered' value='#{eeDMImageList.source_db==&apos;S&apos;}' />
+            <property name='style' value='color: #FF0000' />
+            <property name='value' value='StEPS' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='grassOutputText' />
+            <property name='rendered' value='#{eeDMImageList.source_db==&apos;G&apos;}' />
+            <property name='style' value='color: #00FF00' />
+            <property name='value' value='GRASS' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText11' />
+            <property name='value' value='#{eeDMImageList.batch_id}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText10' />
+            <property name='value' value='#{eeDMImageList.batch_type_code}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText9' />
+            <property name='value' value='#{eeDMImageList.document_type_count}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText8' />
+            <property name='value' value='#{eeDMImageList.envelope_id}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText7' />
+            <property name='value' value='#{eeDMImageList.object_id}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText6' />
+            <property name='value' value='#{eeDMImageList.raw_data_id}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText5' />
+            <property name='value' value='#{eeDMImageList.rescan}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText4' />
+            <property name='value' value='#{eeDMImageList.rescan_req_id}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText3' />
+            <property name='value' value='#{eeDMImageList.upload_date}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText2' />
+            <property name='value' value='#{eeDMImageList.visitedRow}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText1' />
+            <property name='value' value='#{eeDMImageList.css_style}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText' />
+            <property name='value' value='#{eeDMImageList.document_type_code}' />
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='blockPanel' />
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{Edmdefaultviewview.requestAttachFile}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+          <property name='id' value='button' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='toggle' value='edmDialogsForm:attachNewFileModalDialog' />
+          <property name='value' value='Attach File' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='editRecord' />
+      <property name='progressFlashOnComplete' value='false' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText11' />
+          <property name='value' value='Edit Attached Image Detail' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.output.HtmlButton' renderer-type='com.webmethods.caf.faces.Button'>
+          <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+          <property name='id' value='editedmrecordbutton' />
+          <property name='label' value='UPDATE' />
+          <property name='onclick' value='var session = CAF.model(&apos;#{activePageBean.clientIds[&quot;editSessionYear&quot;]}&apos;);&#13;&#10;var sessionval = session.getValue();&#13;&#10;var sessionisnumber = &quot;true&quot;;&#13;&#10;var validationok = &quot;true&quot;;&#13;&#10;&#13;&#10;var i = 0;&#13;&#10;while(i&lt;sessionval.length)&#13;&#10;{&#13;&#10;&#9;var character = sessionval.substr(i,1);&#13;&#10;&#9;if(character != &quot;0&quot; &amp;&amp; character != &quot;1&quot; &amp;&amp; character != &quot;2&quot; &amp;&amp; character != &quot;3&quot; &amp;&amp; character != &quot;4&quot; &amp;&amp; character != &quot;5&quot; &amp;&amp; character != &quot;6&quot; &amp;&amp; character != &quot;7&quot; &amp;&amp; character != &quot;8&quot; &amp;&amp; character != &quot;9&quot;)&#13;&#10;&#9;{&#13;&#10;&#9;sessionisnumber = &quot;false&quot;;&#13;&#10;&#9;}&#13;&#10;&#9;i++;&#13;&#10;}&#13;&#10;&#13;&#10;if(sessionisnumber == &quot;false&quot;)&#13;&#10;{&#13;&#10;validationok = &quot;false&quot;;&#13;&#10;}&#13;&#10;if(sessionval.length == 0)&#13;&#10;{&#13;&#10;validationok = &quot;false&quot;;&#13;&#10;}&#13;&#10;&#13;&#10;if(validationok == &quot;true&quot;)&#13;&#10;{&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;edithc&quot;]}&apos;).go();&#13;&#10;}' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='edmForm:editRecord' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='value' value='CANCEL' />
+          <property name='way' value='hide' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+        <property name='id' value='documentTypeBlockEdgePanel' />
+        <facet name='leftEdge'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText14' />
+            <property name='value' value='Document Type Code' />
+          </control>
+        </facet>
+        <facet name='rightEdge'>
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='editDocumentTypeCode' />
+            <property name='value' value='#{Edmdefaultviewview.updateEDMImage.parameters.updateEDM.new_document_type_code_in}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='edmSelectItems' />
+              <property name='value' value='#{Edmdefaultviewview.documentTypeProvider}' />
+            </control>
+          </control>
+        </facet>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+        <property name='id' value='sessionBlockEdgePanel' />
+        <facet name='leftEdge'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText15' />
+            <property name='value' value='Session' />
+          </control>
+        </facet>
+        <facet name='rightEdge'>
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='editSessionYear' />
+            <property name='value' value='#{Edmdefaultviewview.updateEDMImage.parameters.updateEDM.session_year_in}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectItems1' />
+              <property name='value' value='#{Edmdefaultviewview.availableSessionsProvider}' />
+            </control>
+          </control>
+        </facet>
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{Edmdefaultviewview.updateSelectedEDMImage}' signature='java.lang.String action()' />
+        <property name='id' value='edithc' />
+      </control>
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='edmDialogsForm' />
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='attachNewFileModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText544' />
+          <property name='value' value='Select the file to attach to EDM' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='javax.faces.HtmlCommandButton' renderer-type='com.webmethods.caf.faces.Button'>
+          <property name='action' value='#{Edmdefaultviewview.attachFile}' signature='java.lang.String action()' />
+          <property name='disabled' value='true' />
+          <property name='id' value='commitAttachFile' />
+          <property name='onclick' value='var selecteddoctype = CAF.model(&apos;#{activePageBean.clientIds[&apos;documenttypecodeselect&apos;]}&apos;);&#13;&#10;var auxiliarDocType = CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenDocType&apos;]}&apos;);&#13;&#10;auxiliarDocType.setValue(selecteddoctype.getValue());&#13;&#10;// Defect 68 RecordLocking EJW &#13;&#10;var syncElement = document.createElement(&apos;edm-tag&apos;);&#13;&#10;syncElement.setAttribute(&apos;id&apos;, &apos;fromEDM&apos;);&#13;&#10;document.body.appendChild(syncElement);&#13;&#10;// StEPSDefect 329 - disable the button so it cannot be clicked multiple times resulting in same multiple copies of same doc being attached&#13;&#10;var updateButton = CAF.model(&quot;#{caf:cid(&apos;commitAttachFile&apos;)}&quot;);&#13;&#10;updateButton.setDisabled(true);  ' />
+          <property name='value' value='UPDATE' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='javax.faces.HtmlCommandButton' renderer-type='com.webmethods.caf.faces.Button'>
+          <property name='id' value='buttonCancelAttach' />
+          <property name='onclick' value='var availableSessionsSelectOneMenu = CAF.model(&apos;#{activePageBean.clientIds[&apos;availableSessionsSelectOneMenu&apos;]}&apos;);&#13;&#10;var documenttypecodeselect = CAF.model(&apos;#{activePageBean.clientIds[&apos;documenttypecodeselect&apos;]}&apos;);&#13;&#10;documenttypecodeselect.setValue(null);&#13;&#10;availableSessionsSelectOneMenu.setValue(null);&#13;&#10;&#13;&#10;// StEPSDefect 363&#13;&#10;var syncElement = document.createElement(&apos;edm-tag&apos;);&#13;&#10;syncElement.setAttribute(&apos;id&apos;, &apos;fromEDM&apos;);&#13;&#10;document.body.appendChild(syncElement);' />
+          <property name='value' value='CANCEL' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='attachFileBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <design-time-attribute name='controlGetterMethod' value='getHiddenDocType' />
+          <property name='id' value='hiddenDocType' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <property name='id' value='blockEdgePanel3' />
+          <facet name='leftEdge'>
+            <control component-type='com.webmethods.caf.faces.input.File' renderer-type='com.webmethods.caf.faces.input.File'>
+              <design-time-attribute name='controlGetterMethod' value='getFileChoose' />
+              <property name='id' value='fileChoose' />
+              <property name='value' value='#{Edmdefaultviewview.attachFileItem}' />
+              <property name='width' value='input20' />
+            </control>
+          </facet>
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+              <design-time-attribute name='controlGetterMethod' value='getDocumenttypecodeselect' />
+              <property name='disabled' value='true' />
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='id' value='documenttypecodeselect' />
+              <property name='immediate' value='true' />
+              <property name='onchange' value='var availableSessionsSelectOneMenu = CAF.model(&apos;#{activePageBean.clientIds[&apos;availableSessionsSelectOneMenu&apos;]}&apos;);&#13;&#10;availableSessionsSelectOneMenu.setDisabled(false);&#13;&#10;' />
+              <property name='useClientSideValidation' value='false' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='dummyValue' />
+                <property name='itemLabel' value='Document Type Selection' />
+                <property name='itemValue' value='dummyvalue' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='IncomingEmail' />
+                <property name='itemLabel' value='Incoming E-mail' />
+                <property name='itemValue' value='INC_EMAIL' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='OutgoingEmail' />
+                <property name='itemLabel' value='Outgoing E-mail' />
+                <property name='itemValue' value='OUT_EMAIL' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='IncomingWord' />
+                <property name='itemLabel' value='Incoming Document' />
+                <property name='itemValue' value='INC_WORD' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='outgoingWord' />
+                <property name='itemLabel' value='Outgoing Document' />
+                <property name='itemValue' value='OUT_WORD' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='incomingExcel' />
+                <property name='itemDescription' value='incomingExcel' />
+                <property name='itemLabel' value='Incoming Excel' />
+                <property name='itemValue' value='INC_EXCEL' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='OutgoingExcel' />
+                <property name='itemLabel' value='Outgoing Excel' />
+                <property name='itemValue' value='OUT_EXCEL' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='IncomingPDF' />
+                <property name='itemLabel' value='Incoming PDF' />
+                <property name='itemValue' value='INC_PDF' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='OutgoingPDF' />
+                <property name='itemLabel' value='Outgoing PDF' />
+                <property name='itemValue' value='OUT_PDF' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='IncomingTiff' />
+                <property name='itemLabel' value='Incoming Scanned Image' />
+                <property name='itemValue' value='INC_TIFF' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='OutgoingTiff' />
+                <property name='itemLabel' value='Outgoing Scanned Image' />
+                <property name='itemValue' value='OUT_TIFF' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='IncomingJpeg' />
+                <property name='itemLabel' value='Incoming Jpeg' />
+                <property name='itemValue' value='INC_JPG' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='OutgoingJpeg' />
+                <property name='itemLabel' value='Outgoing Jpeg' />
+                <property name='itemValue' value='OUT_JPG' />
+              </control>
+            </control>
+          </facet>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <property name='id' value='blockEdgePanel' />
+          <facet name='leftEdge'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='Session' />
+            </control>
+          </facet>
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+              <design-time-attribute name='controlGetterMethod' value='getAvailableSessionsSelectOneMenu' />
+              <property name='disabled' value='true' />
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='id' value='availableSessionsSelectOneMenu' />
+              <property name='onchange' value='var commitAttachFile = CAF.model(&apos;#{activePageBean.clientIds[&apos;commitAttachFile&apos;]}&apos;);&#13;&#10;var availableSessionsSelectOneMenu = CAF.model(&apos;#{activePageBean.clientIds[&apos;availableSessionsSelectOneMenu&apos;]}&apos;);&#13;&#10;var selecteditem = availableSessionsSelectOneMenu.selected();&#13;&#10;if(selecteditem == &quot;&quot;) {&#13;&#10;&#9;commitAttachFile.setDisabled(true);&#13;&#10;} else {&#13;&#10;&#9;commitAttachFile.setDisabled(false);&#13;&#10;}&#13;&#10;' />
+              <property name='value' value='#{Edmdefaultviewview.addDocEistream.parameters.addDocEistream.session}' />
+              <property name='width' value='input20' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='nullSelectItem' />
+              </control>
+              <control component-type='javax.faces.SelectItems' renderer-type=''>
+                <property name='id' value='availableSessionsOptionGroup' />
+                <property name='value' value='#{Edmdefaultviewview.availableSessionsProvider}' />
+              </control>
+            </control>
+          </facet>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='blockPanel' />
+        <control component-type='com.webmethods.caf.faces.component.script.CustomClientScript' renderer-type='com.webmethods.caf.faces.render.html.script.CustomClientScriptRenderer'>
+          <property name='code' value='var fileChoose = CAF.model(&apos;#{activePageBean.clientIds[&apos;fileChoose&apos;]}&apos;);&#13;&#10;var commitAttachFile = CAF.model(&apos;#{activePageBean.clientIds[&apos;commitAttachFile&apos;]}&apos;);&#13;&#10;var fileExt= new Array();&#13;&#10;var fileString = new String(fileChoose);&#13;&#10;fileExt=fileString.split(&quot;.&quot;); &#13;&#10;var fileExtCount = fileExt.length;&#13;&#10;var checkRange = fileExt[fileExtCount - 1].toLowerCase();&#13;&#10;filePath = new Array();&#13;&#10;filePath = fileString.split(&quot;\\&quot;);&#13;&#10;filePathCount = filePath.length;&#13;&#10;fileName = filePath[(filePathCount -1)];&#13;&#10;fileNameSplit = new Array();&#13;&#10;fileNameSplit = fileName.split(&quot;.&quot;);&#13;&#10;var fileTypes = new Array(&quot;doc&quot;, &quot;docx&quot;, &quot;xls&quot;, &quot;xlsx&quot;, &quot;msg&quot;, &quot;pdf&quot;,&quot;tiff&quot;, &quot;tif&quot;,&quot;jpg&quot;,&quot;jpeg&quot;);&#13;&#10;var found = false;&#13;&#10;&#13;&#10;var doctypeselect = CAF.model(&apos;#{activePageBean.clientIds[&apos;documenttypecodeselect&apos;]}&apos;);&#13;&#10;&#13;&#10;if(fileNameSplit[0].length &gt; 40)&#13;&#10;{&#13;&#10;&#9;CAF.Dialog.alert(&quot;The filename is too long. It contains &quot;+fileNameSplit[0].length+&quot; characters. Maximum allowed is 40&quot;);&#13;&#10;}&#13;&#10;else&#13;&#10;{&#9;&#13;&#10;&#9;for (var i =0; i &lt; fileTypes.length; i++) {&#13;&#10;&#9;&#13;&#10;&#9;&#9;if ( checkRange == fileTypes[i] ){&#13;&#10;&#9;&#9;&#9;found = true;&#13;&#10;&#9;&#9;&#9;break;&#13;&#10;&#9;&#9;}&#9;&#13;&#10;&#9;}  &#13;&#10;&#9;&#13;&#10;&#9;if (found) {&#9;&#13;&#10;&#9;&#9;if(checkRange==&quot;jpg&quot; || checkRange==&quot;jpeg&quot;) {&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;dummyvalue&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.setDisabled(false);&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;&#9;if(checkRange==&quot;doc&quot; || checkRange==&quot;docx&quot; ) {&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;dummyvalue&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.setDisabled(false);&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;&#13;&#10;&#9;&#9;if(checkRange==&quot;xls&quot; || checkRange==&quot;xlsx&quot; ) {&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;dummyvalue&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.setDisabled(false);&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;&#13;&#10;&#9;&#9;if(checkRange==&quot;msg&quot;)&#13;&#10;&#9;&#9;{&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;dummyvalue&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.setDisabled(false);&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;&#9;if(checkRange==&quot;pdf&quot;)&#13;&#10;&#9;&#9;{&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;dummyvalue&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_TIFF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.setDisabled(false);&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;&#13;&#10;&#9;&#9;if(checkRange==&quot;tiff&quot; || checkRange==&quot;tif&quot;)&#13;&#10;&#9;&#9;{&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;dummyvalue&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EMAIL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_WORD&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_EXCEL&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_PDF&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;INC_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.remove(&quot;OUT_JPG&quot;);&#13;&#10;&#9;&#9;&#9;doctypeselect.setDisabled(false);&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;} else {&#13;&#10;&#9;&#9;CAF.Dialog.alert(&quot;Only files of type .doc (Word), .docx (Word), .jpg(Pictures), .xls (Excel), .xlsx (Excel), .msg (Email Messages), .pdf (Adobe) and .tiff (Scanned Images) are accepted.&quot;);&#13;&#10;&#9;&#9;commitAttachFile.setDisabled(true);&#13;&#10;&#9;}&#13;&#10;}' />
+          <property name='event' value='onchange' />
+          <property name='for' value='edmDialogsForm:fileChoose' />
+          <property name='id' value='customClientScript' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='confirmRequestOriginal' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText130' />
+          <property name='value' value='Please confirm file request original.' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{Edmdefaultviewview.sendRequest}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+          <property name='id' value='confirmrequestoriginalmodalrequestbutton' />
+          <property name='refresh' value='edmForm:edmImagesAsyncTable' />
+          <property name='toggle' value='edmForm:confirmRequestOriginal' />
+          <property name='value' value='REQUEST ORIGINAL' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='edmForm:confirmRequestOriginal' />
+          <property name='id' value='confirmrequestoriginalmodalcancelbutton' />
+          <property name='value' value='CANCEL' />
+          <property name='way' value='hide' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='reqOriginalBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='resetOriginalModalScript' />
+          <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;requestOriginalReason&apos;]}&apos;).setValue(&quot;&quot;);' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <property name='id' value='blockEdgePanel2' />
+          <facet name='leftEdge'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText20' />
+              <property name='value' value='Request Original Reason (Optional)' />
+            </control>
+          </facet>
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.standard.HtmlInputTextarea' renderer-type='com.webmethods.caf.faces.Textarea'>
+              <validator validator-id='javax.faces.Length'>
+                <property name='maximum' value='900' />
+              </validator>
+              <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+              <property name='id' value='requestOriginalReason' />
+              <property name='rows' value='2' />
+              <property name='value' value='#{Edmdefaultviewview.requestOriginalReason}' />
+              <property name='width' value='input50' />
+            </control>
+          </facet>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='confirmReScan' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText462' />
+          <property name='value' value='Please confirm file rescan.' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{Edmdefaultviewview.sendRequest}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+          <property name='id' value='confirmrescanmodalrescanbutton' />
+          <property name='refresh' value='edmForm:edmImagesAsyncTable' />
+          <property name='toggle' value='edmForm:confirmReScan' />
+          <property name='value' value='RESCAN' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='edmForm:confirmReScan' />
+          <property name='id' value='confirmrescanmodalcancelbutton' />
+          <property name='value' value='CANCEL' />
+          <property name='way' value='hide' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='reqRescanBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='resetRescanModalScript' />
+          <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;requestRescanReason&apos;]}&apos;).setValue(&quot;&quot;);' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <property name='id' value='blockEdgePanel1' />
+          <facet name='leftEdge'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText16' />
+              <property name='value' value='Rescan Reason (Optional)' />
+            </control>
+          </facet>
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.standard.HtmlInputTextarea' renderer-type='com.webmethods.caf.faces.Textarea'>
+              <validator validator-id='javax.faces.Length'>
+                <property name='maximum' value='900' />
+              </validator>
+              <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+              <property name='id' value='requestRescanReason' />
+              <property name='rows' value='2' />
+              <property name='value' value='#{Edmdefaultviewview.requestRescanReason}' />
+              <property name='width' value='input50' />
+            </control>
+          </facet>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='addDocEistreamErrorScript' />
+      <property name='rendered' value='#{Edmdefaultviewview.addDocEistream.result.error_boolean==&apos;true&apos;}' />
+      <property name='value' value='#{Edmdefaultviewview.addDocEistream.result.error_text}' />
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='associateEdmForm' />
+    <property name='onclick' value=' ' />
+    <property name='ondblclick' value=' ' />
+    <property name='onkeydown' value=' ' />
+    <property name='onkeypress' value=' ' />
+    <property name='onkeyup' value=' ' />
+    <property name='onmousedown' value=' ' />
+    <property name='onmousemove' value=' ' />
+    <property name='onmouseout' value=' ' />
+    <property name='onmouseover' value=' ' />
+    <property name='onmouseup' value=' ' />
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='associateImageErrorScript' />
+      <property name='value' value='#{Edmdefaultviewview.associateImage.result.error_text}' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='createErrorTagScriptAssociate' />
+      <property name='value' value='#{Edmdefaultviewview.createErrorTag.result.sharedMessage}' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='associateModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText5' />
+          <property name='value' value='Associate' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{Edmdefaultviewview.associateDocument}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+          <property name='id' value='associateButton' />
+          <property name='refresh' value='associateEdmForm' />
+          <property name='toggle' value='associateEdmForm:associateModalDialog' />
+          <property name='value' value='ASSOCIATE' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='associateCancelButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value='var associateStudentHtmlInput = CAF.model(&apos;#{activePageBean.clientIds[&apos;associateStudentHtmlInput&apos;]}&apos;);&#13;&#10;associateStudentHtmlInput.setValue(&quot;&quot;);' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='associateEdmForm' />
+          <property name='toggle' value='associateEdmForm:associateModalDialog' />
+          <property name='value' value='CANCEL' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+        <property name='id' value='blockEdgePanel' />
+        <facet name='leftEdge'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText7' />
+            <property name='value' value='Student Reference' />
+          </control>
+        </facet>
+        <facet name='rightEdge'>
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <design-time-attribute name='controlGetterMethod' value='getAssociateStudentHtmlInput' />
+            <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+            <property name='id' value='associateStudentHtmlInput' />
+            <property name='value' value='#{Edmdefaultviewview.associateImage.parameters.associateImage.stud_ref_no_in}' />
+            <property name='width' value='input20' />
+          </control>
+        </facet>
+      </control>
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+    <property name='id' value='errorMessages' />
+  </control>
+  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+    <property name='id' value='spacerBlockPanel' />
+    <property name='style' value='height=100px;' />
+    <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+      <property name='id' value='formattedText' />
+      <property name='value' value='&#13;&#10;' />
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='studentEnquiryHTMLForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='showEditStudEnquiryBlockPanel' />
+      <property name='rendered' value='#{Edmdefaultviewview.showEditStudEnquiryDialog==true}' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='showEditStudEnquiryDialogScript' />
+        <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;editStudentEnquiryDialog&apos;]}&apos;).toggle();' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <property name='id' value='studentEnquiryPropertyGroup' />
+      <property name='label' value='Student Enquiry' />
+      <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+        <property name='footerClass' value='portlet-section-footer' />
+        <property name='headerClass' value='portlet-section-subheader' />
+        <property name='id' value='studentEnquiryTable' />
+        <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+        <property name='rows' value='5' />
+        <property name='selectedRowClass' value='portlet-section-selected' />
+        <property name='value' value='#{Edmdefaultviewview.getStudEnquiriesForSRN.result}' />
+        <property name='var' value='result' />
+        <property name='width' value='100%' />
+        <facet name='header'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText' />
+            <property name='raw' value='true' />
+            <property name='value' value='Student Enquiry Messages' />
+          </control>
+        </facet>
+        <facet name='footer'>
+          <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+            <property name='id' value='prevNext' />
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='blockPanel' />
+              <property name='style' value='text-align:center;' />
+              <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                <property name='id' value='dataTotal' />
+              </control>
+            </control>
+          </control>
+        </facet>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='enquiryIdColumn' />
+          <property name='label' value='Enquiry Id' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{result.enquiryId}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='raw' value='true' />
+              <property name='value' value='Enquiry Id' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText2' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.enquiryId}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='studRefColumn' />
+          <property name='label' value='Stud Ref No' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{result.studRefNo}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText3' />
+              <property name='raw' value='true' />
+              <property name='value' value='Stud Ref No' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText4' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.studRefNo}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='enquiryTypeColumn' />
+          <property name='label' value='Enquiry Type' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{result.enquiryType}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='raw' value='true' />
+              <property name='value' value='Enquiry Type' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText6' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.enquiryType}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='enquiryDateColumn' />
+          <property name='label' value='Enquiry Date' />
+          <property name='sort' value='#{result.enquiryDateSortable}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText9' />
+              <property name='raw' value='true' />
+              <property name='value' value='Date/Time Received' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText10' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.enquiryDateDisplay}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='sessionCodeColumn' />
+          <property name='label' value='Session Code' />
+          <property name='sort' value='#{result.sessionCode}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText11' />
+              <property name='raw' value='true' />
+              <property name='value' value='Session Code' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText12' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.sessionCode}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='enquiryTypeDescription' />
+          <property name='label' value='Enquiry Type Description' />
+          <property name='sort' value='#{result.enquiryTypeDescription}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText23' />
+              <property name='raw' value='true' />
+              <property name='value' value='Enquiry Type' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText24' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.enquiryTypeDescription}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='enquiryTextColumn' />
+          <property name='label' value='Enquiry Text' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{result.enquiryText}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='raw' value='true' />
+              <property name='value' value='Enquiry Text' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText8' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.enquiryText}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='enquiryTextSummary' />
+          <property name='label' value='Enquiry Text Summary' />
+          <property name='sort' value='#{result.enquiryTextSummary}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText21' />
+              <property name='raw' value='true' />
+              <property name='value' value='Message Summary' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText22' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.enquiryTextSummary}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='viewMessageLinkColumn' />
+          <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+            <property name='action' value='#{Edmdefaultviewview.viewEnquiryLink}' signature='java.lang.String action()' />
+            <property name='id' value='viewEnquiryLink' />
+            <property name='value' value='View Enquiry' />
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='enquiryId' />
+              <property name='value' value='#{result.enquiryId}' />
+            </control>
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='enquiryText' />
+              <property name='value' value='#{result.enquiryText}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='align' value='center' />
+          <property name='id' value='isViewedColumn' />
+          <property name='label' value='Is Viewed' />
+          <property name='sort' value='#{result.isViewed}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText13' />
+              <property name='raw' value='true' />
+              <property name='value' value='Viewed' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText14' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.isViewed}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='editDetailsColumn' />
+          <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+            <property name='action' value='#{Edmdefaultviewview.editEnquiryLink}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{Edmdefaultviewview.edm.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;]}' />
+            <property name='id' value='editDetailsLink' />
+            <property name='refresh' value='studentEnquiryHTMLForm' />
+            <property name='value' value='Edit Details' />
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='enquiryType' />
+              <property name='value' value='#{result.enquiryType}' />
+            </control>
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='enquiryId' />
+              <property name='value' value='#{result.enquiryId}' />
+            </control>
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='sessionYear' />
+              <property name='value' value='#{result.sessionCode}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='lastUpdatedByColumn' />
+          <property name='label' value='Last Updated By' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{result.lastUpdatedBy}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText15' />
+              <property name='raw' value='true' />
+              <property name='value' value='Last Updated By' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText16' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.lastUpdatedBy}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='lastUpdatedOnColumn' />
+          <property name='label' value='Last Updated On' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{result.lastUpdatedOn}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText17' />
+              <property name='raw' value='true' />
+              <property name='value' value='Last Updated On' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText18' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.lastUpdatedOn}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='createdDateColumn' />
+          <property name='label' value='Created Date' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{result.createdDate}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText19' />
+              <property name='raw' value='true' />
+              <property name='value' value='Created Date' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText20' />
+            <property name='raw' value='true' />
+            <property name='value' value='#{result.createdDate}' />
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='selectedMessageBlockPanel' />
+        <property name='rendered' value='#{Edmdefaultviewview.isStudentEnquiries &amp;&amp; Edmdefaultviewview.isViewClicked}' />
+        <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+          <property name='id' value='spacerText01' />
+          <property name='value' value='&#13;&#10;' />
+        </control>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='popUpText' />
+          <property name='raw' value='true' />
+          <property name='value' value='Click to open enquiry message in a ' />
+        </control>
+        <control component-type='javax.faces.HtmlOutputLink' renderer-type='com.webmethods.caf.faces.Link'>
+          <property name='id' value='popUpLink' />
+          <property name='label' value='Pop Up' />
+          <property name='onclick' value='var valueOfSelectedText = CAF.model(&quot;#{caf: cid(&apos;selectedEnquiryText&apos;)}&quot;)&#13;&#10;valueStr = valueOfSelectedText.toString();&#13;&#10;&#13;&#10;if (myWindow != null) {&#13;&#10;&#9;alert(&apos;do I ever display?&apos;);&#13;&#10;&#9;myWindow.document.innerHTML = &apos;&apos;;&#13;&#10;&#9;myWindow.close();&#13;&#10;&#9;myWindow = null;&#13;&#10;}&#13;&#10;&#13;&#10;if (valueStr.length&gt;0) {&#13;&#10;&#9;var myWindow = null;&#13;&#10;&#9;myWindow = window.open(&quot;&quot;, &quot;myWindow&quot;, &quot;width=800, height=400 scrollbars=yes&quot;);  // opens a new window&#13;&#10;&#9;&#13;&#10;    var myspan=myWindow.document.getElementById(&apos;popup&apos;);&#13;&#10;    if (myspan==null) {&#13;&#10;    &#9;myWindow.document.write(&quot;&lt;html&gt;&lt;body&gt;&lt;span id=&apos;popup&apos;&gt;&lt;/span&gt;&lt;/body&gt;&lt;/html&gt;&quot;);   // text in the new window&#13;&#10;    &#9;myWindow.document.getElementById(&quot;popup&quot;).innerHTML=valueStr;&#13;&#10;    }&#13;&#10;    else {&#13;&#10;&#9;    myWindow.document.getElementById(&quot;popup&quot;).innerHTML=valueStr;&#13;&#10;    }&#13;&#10;&#9;    &#13;&#10;&#9;myWindow.focus();&#13;&#10;}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+          <property name='id' value='spacerText02' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+          <property name='id' value='spacerText03' />
+          <property name='value' value='&#13;&#10;' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+          <property name='id' value='selectedEnquiryText' />
+          <property name='value' value='#{Edmdefaultviewview.selectedEnquiryText}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+          <property name='id' value='spacerText04' />
+          <property name='value' value='&#13;&#10;' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <property name='id' value='editStudentEnquiryDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText1' />
+          <property name='value' value='Edit Student Enquiry' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{Edmdefaultviewview.applyStudEnquiryUpdatesButton}' signature='java.lang.String action()' />
+          <property name='id' value='applyStudEnquiryUpdatesButton' />
+          <property name='value' value='Apply' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='studentEnquiryHTMLForm:editStudentEnquiryDialog' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='value' value='Cancel' />
+          <property name='way' value='hide' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+        <property name='id' value='enquiryOptionsBlockEdgePanel' />
+        <facet name='leftEdge'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText2' />
+            <property name='raw' value='true' />
+            <property name='value' value='Enquiry Options: ' />
+          </control>
+        </facet>
+        <facet name='rightEdge'>
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='enquiryOptionsDropDown' />
+            <property name='value' value='#{Edmdefaultviewview.selectedEnquiryType}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectItems' />
+              <property name='value' value='#{Edmdefaultviewview.enquiryOptionsDDProvider}' />
+            </control>
+          </control>
+        </facet>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+        <property name='id' value='blockEdgePanel' />
+        <facet name='leftEdge'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText3' />
+            <property name='raw' value='true' />
+            <property name='value' value='Session Year: ' />
+          </control>
+        </facet>
+        <facet name='rightEdge'>
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='disabled' />
+            <property name='id' value='sessionYearsDropDown' />
+            <property name='value' value='#{Edmdefaultviewview.selectedSessionCode}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='year1' />
+              <property name='itemValue' value='-3' />
+              <property name='value' value='year1' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='year2' />
+              <property name='itemValue' value='-2' />
+              <property name='value' value='year2' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='year3' />
+              <property name='itemValue' value='-1' />
+              <property name='value' value='year3' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='year4' />
+              <property name='itemValue' value='0' />
+              <property name='value' value='year4' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='year5' />
+              <property name='itemValue' value='1' />
+              <property name='value' value='year5' />
+            </control>
+          </control>
+        </facet>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='blockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='sessionYearDDScript' />
+          <property name='value' value='var currentSession = CAF.model(&apos;#{activePageBean.clientIds[&apos;currentSessionVal&apos;]}&apos;).getValue(); // get the current session value&#13;&#10;&#13;&#10;// determine the start and end year range using the current session&#13;&#10;var startYear = +currentSession - +3;&#13;&#10;var endYear = +currentSession + +1;&#13;&#10;var yearRange = [];&#13;&#10;&#13;&#10;// create array of the years to be presented in the dropdown&#13;&#10;for (var i=startYear; i&lt;endYear+1; i++) {&#13;&#10;&#9;yearRange.push(i);&#13;&#10;}&#13;&#10;&#13;&#10;// get a handle on the drop down menu&#13;&#10;var sessionDDVals = $(&apos;#{activePageBean.clientIds[&quot;sessionYearsDropDown&quot;]}&apos;);&#9;&#13;&#10;&#13;&#10;// loop around the options in the dropdown and set the value using the yearRange array &#13;&#10;for (i=0; i&lt;sessionDDVals.length; i++) {&#13;&#10;     sessionDDVals[i].text=yearRange[i];&#13;&#10;}&#13;&#10;&#13;&#10;// session code of the particular enquiry that has been clicked on&#13;&#10;var selectedSessionCode = CAF.model(&apos;#{activePageBean.clientIds[&apos;selectedSessionVal&apos;]}&apos;);&#13;&#10;&#13;&#10;// find a match in the drop down so that the selected session code is highlighted&#13;&#10;for (i=0; i&lt;sessionDDVals.length; i++) {&#13;&#10;&#9;if (sessionDDVals[i].text==selectedSessionCode) {&#13;&#10;&#9;&#9;sessionDDVals[i].selected=true;&#13;&#10;&#9;&#9;break;&#13;&#10;&#9;}&#13;&#10;}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='hiddenElementsBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.InlineHideablePanel'>
+        <property name='id' value='inlineHideablePanel' />
+        <property name='visible' value='false' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='currentSessionVal' />
+          <property name='value' value='#{Edmdefaultviewview.getStudEnquirySupportInfo.result.currentSession}' />
+        </control>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='selectedSessionVal' />
+          <property name='value' value='#{Edmdefaultviewview.selectedSessionCode}' />
+        </control>
+      </control>
+    </control>
+  </control>
+  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+    <property name='id' value='spacerBlockPanel1' />
+    <property name='style' value='height=100px;' />
+    <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+      <property name='id' value='formattedText1' />
+      <property name='value' value='&#13;&#10;' />
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='studentMessageForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='displayStudentMessagePanel' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='propertyGroup2' />
+        <property name='label' value='Student Messages' />
+        <facet name='label'>
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{Edmdefaultviewview.requestAddMessage}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{!Edmdefaultviewview.edm.editMode==&apos;true&apos;}' />
+            <property name='id' value='AddMessage' />
+            <property name='refresh' value='studentMessageForm:modalDialogAddMsg' />
+            <property name='toggle' value='studentMessageForm:modalDialogAddMsg' />
+            <property name='value' value='Add Message' />
+          </control>
+        </facet>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='messagesBlockPanel' />
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <property name='id' value='noMessageBlockPanel' />
+            <property name='rendered' value='#{Edmdefaultviewview.showMessageTable!=&apos;true&apos;}' />
+            <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+              <property name='id' value='noMessagesHeader' />
+              <property name='value' value='There are no messages to display.' />
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <property name='id' value='messageTableBlockPanel' />
+            <property name='rendered' value='#{Edmdefaultviewview.showMessageTable==&apos;true&apos;}' />
+            <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='footerClass' value='portlet-section-footer' />
+              <property name='headerClass' value='portlet-section-subheader' />
+              <property name='id' value='asyncTable1' />
+              <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+              <property name='rows' value='5' />
+              <property name='selectedRowClass' value='portlet-section-selected' />
+              <property name='value' value='#{Edmdefaultviewview.studentMessagesProvider}' />
+              <property name='var' value='studentMessage' />
+              <property name='width' value='100%' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText' />
+                  <property name='raw' value='true' />
+                </control>
+              </facet>
+              <facet name='footer'>
+                <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                  <property name='id' value='prevNext' />
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='id' value='blockPanel' />
+                    <property name='style' value='text-align:center;' />
+                    <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                      <property name='id' value='dataTotal' />
+                    </control>
+                  </control>
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn' />
+                <property name='label' value='Stud_ref_no' />
+                <property name='width' value='0px' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText1' />
+                    <property name='raw' value='true' />
+                    <property name='rendered' value='false' />
+                    <property name='value' value='Stud_ref_no' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText2' />
+                  <property name='raw' value='true' />
+                  <property name='rendered' value='false' />
+                  <property name='value' value='#{studentMessage.stud_ref_no}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn1' />
+                <property name='label' value='Stud_msg_id' />
+                <property name='width' value='0px' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText3' />
+                    <property name='raw' value='true' />
+                    <property name='rendered' value='false' />
+                    <property name='value' value='Stud_msg_id' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText4' />
+                  <property name='raw' value='true' />
+                  <property name='rendered' value='false' />
+                  <property name='value' value='#{studentMessage.stud_msg_id}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn2' />
+                <property name='label' value='Created_by' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText5' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='Created By' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText6' />
+                  <property name='raw' value='true' />
+                  <property name='value' value='#{studentMessage.created_by}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn3' />
+                <property name='label' value='Message_text' />
+                <property name='width' value='350' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText7' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='Message Subject' />
+                  </control>
+                </facet>
+                <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+                  <property name='action' value='#{Edmdefaultviewview.requestSelectedMessage}' signature='java.lang.String action()' />
+                  <property name='id' value='link' />
+                  <property name='refresh' value='studentMessageForm:viewMsgDialog' />
+                  <property name='toggle' value='studentMessageForm:viewMsgDialog' />
+                  <property name='value' value='#{studentMessage.description}' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='MsgId' />
+                    <property name='value' value='#{studentMessage.stud_msg_id}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Message_text' />
+                    <property name='value' value='#{studentMessage.message_text}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Display_from' />
+                    <property name='value' value='#{studentMessage.display_from}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Display_to' />
+                    <property name='value' value='#{studentMessage.display_to}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Message_subject' />
+                    <property name='value' value='#{studentMessage.description}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Created_by' />
+                    <property name='value' value='#{studentMessage.created_by}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+                  <property name='id' value='formattedText' />
+                  <property name='monospace' value='false' />
+                  <property name='rendered' value='false' />
+                  <property name='truncate' value='0' />
+                  <property name='value' value='#{studentMessage.message_text}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn4' />
+                <property name='label' value='Display_from' />
+                <property name='width' value='110px' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText9' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='Display From' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText10' />
+                  <property name='raw' value='true' />
+                  <property name='value' value='#{studentMessage.display_from}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn5' />
+                <property name='label' value='Display_to' />
+                <property name='width' value='110px' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText11' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='Display To' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText12' />
+                  <property name='raw' value='true' />
+                  <property name='value' value='#{studentMessage.display_to}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn6' />
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{Edmdefaultviewview.requestSelectedMessage}' signature='java.lang.String action()' />
+                  <property name='disabled' value='#{!Edmdefaultviewview.edm.editMode==&apos;true&apos;}' />
+                  <property name='id' value='editMessageButton' />
+                  <property name='refresh' value='studentMessageForm:editMsgDialog' />
+                  <property name='toggle' value='studentMessageForm:editMsgDialog' />
+                  <property name='value' value='Edit' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='MsgId' />
+                    <property name='value' value='#{studentMessage.stud_msg_id}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Message_text' />
+                    <property name='value' value='#{studentMessage.message_text}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Display_from' />
+                    <property name='value' value='#{studentMessage.display_from}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Display_to' />
+                    <property name='value' value='#{studentMessage.display_to}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Message_subject' />
+                    <property name='value' value='#{studentMessage.description}' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='Created_by' />
+                    <property name='value' value='#{studentMessage.created_by}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='viewMsgDialog' />
+      <property name='progressFlashOnComplete' value='false' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText61' />
+          <property name='raw' value='true' />
+          <property name='value' value='View Student Message' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='button21' />
+          <property name='rendered' value='false' />
+          <property name='value' value='Save' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='studentMessageForm:viewMsgDialog' />
+          <property name='id' value='viewMsgClose' />
+          <property name='value' value='Close' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='viewMsgblockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <property name='id' value='propertyGroup41' />
+          <facet name='label'>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='blockPanel11' />
+              <property name='rendered' value='false' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine21' />
+            <property name='label' value='Created By' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='viewMsg_created_by' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.created_by}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine211' />
+            <property name='label' value='Message Subject' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='viewMsg_subject' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.message_subject}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine31' />
+            <property name='label' value='Message Text' />
+            <control component-type='com.webmethods.caf.faces.standard.HtmlInputTextarea' renderer-type='com.webmethods.caf.faces.Textarea'>
+              <property name='cols' value='40' />
+              <property name='disabled' value='true' />
+              <property name='id' value='viewMsg_text' />
+              <property name='immediate' value='true' />
+              <property name='readonly' value='true' />
+              <property name='rows' value='20' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.message_text}' />
+              <property name='width' value='input40' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine41' />
+            <property name='label' value='Display From' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='viewMsg_displayfrom' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.display_from}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine61' />
+            <property name='label' value='Display To' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='viewMsg_displayto' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.display_to}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='editMsgDialog' />
+      <property name='progressFlashOnComplete' value='false' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText6' />
+          <property name='raw' value='true' />
+          <property name='value' value='Edit Student Message' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{Edmdefaultviewview.performEditMessage}' signature='java.lang.String action()' />
+          <property name='id' value='button2' />
+          <property name='refresh' value='studentMessageForm:editMsgblockPanel' />
+          <property name='toggle' value='_none' />
+          <property name='value' value='Save' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='button3' />
+          <property name='refresh' value='_none' />
+          <property name='toggle' value='studentMessageForm:editMsgDialog' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='editMsgblockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <property name='id' value='propertyGroup4' />
+          <facet name='label'>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='blockPanel1' />
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='script2' />
+                <property name='rendered' value='#{Edmdefaultviewview.transaction.isValidMsg==true}' />
+                <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;sharedMessagingBlockPanel&apos;]}&quot;) != null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;sharedMessagingBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;messagesBlockPanel&apos;]}&quot;) != null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;messagesBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;editMsgDialog&apos;]}&quot;) != null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;editMsgDialog&apos;]}&quot;).hide();&#13;&#10;}&#13;&#10;' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='script3' />
+                <property name='rendered' value='#{Edmdefaultviewview.transaction.isValidMsg==false}' />
+                <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;).refresh();&#13;&#10;} &#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&quot;).show();&#13;&#10;} &#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;sharedMessagingBlockPanel&apos;]}&quot;).refresh();&#13;&#10;} ' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine2' />
+            <property name='label' value='Created By' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='editMsg_created_by' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.created_by}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine7' />
+            <property name='label' value='Message Subject' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='editMsg_subject' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.message_subject}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine3' />
+            <property name='label' value='Message Text' />
+            <control component-type='com.webmethods.caf.faces.standard.HtmlInputTextarea' renderer-type='com.webmethods.caf.faces.Textarea'>
+              <property name='cols' value='40' />
+              <property name='disabled' value='true' />
+              <property name='id' value='editMsg_text' />
+              <property name='readonly' value='true' />
+              <property name='rows' value='20' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.message_text}' />
+              <property name='width' value='input40' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine4' />
+            <property name='label' value='Display From' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='editMsg_displayfrom' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.display_from}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine6' />
+            <property name='label' value='Display To' />
+            <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+              <property name='id' value='editMsgdiaplayto' />
+              <property name='pattern' value='dd/MM/yyyy' />
+              <property name='showTime' value='false' />
+              <property name='showTimezone' value='false' />
+              <property name='value' value='#{Edmdefaultviewview.editSelectedMessage.display_to}' />
+              <property name='valuePattern' value='dd/MM/yyyy' />
+              <property name='width' value='input10' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='defaultFocus' value='msgTextInput' />
+      <property name='id' value='modalDialogAddMsg' />
+      <property name='progressFlashOnComplete' value='false' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText5' />
+          <property name='raw' value='true' />
+          <property name='value' value='Add  Student Message' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{Edmdefaultviewview.performAddMessage}' signature='java.lang.String action()' />
+          <property name='id' value='button' />
+          <property name='refresh' value='studentMessageForm:StudMsgBlockPanel' />
+          <property name='toggle' value='_none' />
+          <property name='value' value='Add' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='button1' />
+          <property name='refresh' value='_none' />
+          <property name='toggle' value='studentMessageForm:modalDialogAddMsg' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='StudMsgBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <property name='id' value='propertyGroup3' />
+          <facet name='label'>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='blockPanel' />
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='script' />
+                <property name='rendered' value='#{Edmdefaultviewview.transaction.isValidMsg==true}' />
+                <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;sharedMessagingBlockPanel&apos;]}&quot;) != null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;sharedMessagingBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;messagesBlockPanel&apos;]}&quot;) != null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;messagesBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;modalDialogAddMsg&apos;]}&quot;) != null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;modalDialogAddMsg&apos;]}&quot;).hide();&#13;&#10;}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='script1' />
+                <property name='rendered' value='#{Edmdefaultviewview.transaction.isValidMsg==false}' />
+                <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;).refresh();&#13;&#10;} &#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&quot;).show();&#13;&#10;} &#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;sharedMessagingBlockPanel&apos;]}&quot;).refresh();&#13;&#10;} ' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='msgCreatedBy' />
+            <property name='label' value='Created By' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='msgCreatedbyOut' />
+              <property name='value' value='#{Edmdefaultviewview.selectedMsg.created_by}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine11' />
+            <property name='label' value='Message Subject' />
+            <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='id' value='addMsg_Subject' />
+              <property name='immediate' value='' />
+              <property name='value' value='#{Edmdefaultviewview.selectedMsg.message_subject}' />
+              <property name='width' value='input20' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='nullSubjectSelection' />
+                <property name='itemLabel' value='Please select' />
+              </control>
+              <control component-type='javax.faces.SelectItems' renderer-type=''>
+                <property name='id' value='subjectOptionList' />
+                <property name='value' value='#{Edmdefaultviewview.messageSubjectDDProvider}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='msgMessageText' />
+            <property name='label' value='Message Text' />
+            <control component-type='com.webmethods.caf.faces.standard.HtmlInputTextarea' renderer-type='com.webmethods.caf.faces.Textarea'>
+              <validator validator-id='javax.faces.Length'>
+                <property name='maximum' value='1000' />
+              </validator>
+              <property name='cols' value='40' />
+              <property name='id' value='msgTextInput' />
+              <property name='rows' value='20' />
+              <property name='value' value='#{Edmdefaultviewview.selectedMsg.message_text}' />
+              <property name='width' value='input40' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='msgDisplayFrom' />
+            <property name='label' value='Display From' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='msgDisplayfrominput' />
+              <property name='value' value='#{Edmdefaultviewview.selectedMsg.display_from}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine5' />
+            <property name='label' value='Display To' />
+            <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+              <property name='id' value='AddDateToInput' />
+              <property name='pattern' value='dd/MM/yyyy' />
+              <property name='showTime' value='false' />
+              <property name='showTimezone' value='false' />
+              <property name='value' value='#{Edmdefaultviewview.selectedMsg.display_to}' />
+              <property name='valuePattern' value='dd/MM/yyyy' />
+              <property name='width' value='input10' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='validationModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText3' />
+          <property name='value' value='Validation Messages' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{Edmdefaultviewview.clearValidationMessages}' signature='java.lang.String action()' />
+          <property name='id' value='confirmValidationMessagesButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='studentMessageForm:validationBlockPanel' />
+          <property name='toggle' value='studentMessageForm:validationModalDialog' />
+          <property name='value' value='OK' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='validationBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='asyncTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{Edmdefaultviewview.transaction.validationMessages}' />
+          <property name='var' value='validationMessage' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='Validation Messages' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <property name='id' value='prevNext' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='blockPanel' />
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  <property name='id' value='dataTotal' />
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn' />
+            <property name='label' value='Validation Messages[i]' />
+            <property name='sort' value='#{validationMessage}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='Validation Messages[i]' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{validationMessage}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

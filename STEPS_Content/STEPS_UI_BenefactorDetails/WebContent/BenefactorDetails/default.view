@@ -1,0 +1,2412 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='BenefactorDetailsDefaultviewView' />
+  <property name='preferencesBean' value='BenefactorDetails' />
+  <design-time-attribute name='portlet' value='BenefactorDetails' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='benefactorDetailsForm' />
+    <property name='onclick' value=' ' />
+    <property name='ondblclick' value=' ' />
+    <property name='onkeydown' value=' ' />
+    <property name='onkeypress' value=' ' />
+    <property name='onkeyup' value=' ' />
+    <property name='onmousedown' value=' ' />
+    <property name='onmousemove' value=' ' />
+    <property name='onmouseout' value=' ' />
+    <property name='onmouseover' value=' ' />
+    <property name='onmouseup' value=' ' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='commonFunctionalityScript' />
+        <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#9;&#9;&#9;&#9;&#9;&#9;&#13;&#10;&#13;&#10;}&#13;&#10;&#13;&#10;validateAndShow=function(postcode,panel){&#13;&#10;&#13;&#10; if(postcode!=null){&#13;&#10;&#9;var pValue = postcode.getValue();&#13;&#10;&#9;if(pValue == &apos;&apos; || pValue==null){&#13;&#10;&#9;&#9;window.sharedMessaging(&quot;Benefactor Details&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#13;&#10;&#9;&#9;return false;&#13;&#10;&#9;}&#13;&#10;&#9;else{&#13;&#10;&#9;&#9;if(pValue.trim().length &lt;= 0){&#13;&#10;&#9;&#9;&#9;window.sharedMessaging(&quot;Benefactor Details&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#13;&#10;&#9;&#9;&#9;return false;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;else{&#13;&#10;&#9;&#9;&#9;&#9;&#9;panel.setVisible(true);&#13;&#10;&#9;&#9;}&#9;&#9;&#9;&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;else{&#13;&#10;&#9;window.sharedMessaging(&quot;Benefactor Details&quot;,&quot;warning&quot;,&quot;Postcode filed not found&quot;);&#13;&#10;&#9;return false;&#13;&#10;}&#9;&#13;&#10;}&#13;&#10;&#13;&#10;' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{BenefactorDetailsDefaultviewView.createClientSideMessage}' signature='java.lang.String action()' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='benefactorDetailsForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getBenefactorInfoErrorScript' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.getBenefactorDetailsInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.getBenefactorDetailsInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='searchBenErrorScript' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.searchBen.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.searchBen.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setBenDetailsErrorScript' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.setBenDetails.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.setBenDetails.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setBenefactorErrorScript' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.setBenefactor.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.setBenefactor.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='removeBenefactorErrorScript' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.removeBenefactor.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.removeBenefactor.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='removeBenefactorDependantsErrorScript' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.removeBenefactorDependants.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.removeBenefactorDependants.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='checkDuplicateBenefactorErrorScript' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.checkDuplicateBenefactor.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.checkDuplicateBenefactor.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='insertBenefactorDependantsErrorScript' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.insertBenefactorDependants.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactorDependants.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='checkProvisionalIncomeErrorScript' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.checkProvisionalIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.checkProvisionalIncome.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorDetails.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+      <property name='id' value='benefactorBlockPanel' />
+      <property name='label' value='Benefactor Details&#13;&#10;' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow6' />
+        <property name='rendered' value='#{BenefactorDetailsDefaultviewView.getIncome.result.studentIncome.parent_contrib_exempt == &apos;true&apos;}' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell7' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine13' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText9' />
+            <property name='raw' value='true' />
+            <property name='value' value='Student is benefactor exempt.' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine20' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow' />
+        <property name='rendered' value='#{BenefactorDetailsDefaultviewView.getIncome.result.studentIncome.parent_contrib_exempt == &apos;false&apos;}' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell' />
+          <property name='width' value='50%' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='propertySubGroup' />
+            <property name='label' value='Benefactor One' />
+            <property name='rendered' value='#{BenefactorDetailsDefaultviewView.benefactorOne.renderBenefactor != &apos;true&apos;}' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine30' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='There is currently no benefactor 1' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine27' />
+              <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                <property name='action' value='#{BenefactorDetailsDefaultviewView.startSearchRequest}' signature='java.lang.String action()' />
+                <property name='id' value='addBenOne' />
+                <property name='refresh' value='benefactorDetailsForm:searchBenefactor' />
+                <property name='toggle' value='benefactorDetailsForm:searchBenefactor' />
+                <property name='value' value='Add Benefactor 1' />
+                <control component-type='javax.faces.Parameter' renderer-type=''>
+                  <property name='name' value='benefactorNumber' />
+                  <property name='value' value='1' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='propertySubGroup1' />
+            <property name='label' value='Benefactor One' />
+            <property name='rendered' value='#{BenefactorDetailsDefaultviewView.benefactorOne.renderBenefactor == &apos;true&apos;}' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine48' />
+              <property name='rendered' value='#{BenefactorDetailsDefaultviewView.synchroniseBenefactors.benefactorOne!=&apos;true&apos;}' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='benOneSynchronisedMessage' />
+                <property name='style' value='font-size: 10px; color: #FF0000; font-weight: bold; font-style: italic' />
+                <property name='value' value='Changes not saved' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='benefactorOneValidationErrorsScript' />
+                <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validateErrorsModalDialog&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validateErrorsModalDialog&apos;]}&quot;).show();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validateUpdateBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validateUpdateBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine4' />
+              <property name='label' value='National Insurance Number' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='ninoBenOne' />
+                <property name='maxlength' value='9' />
+                <property name='onclick' value=' ' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.nino}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine3' />
+              <property name='label' value='Title' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='Title contains invalid characters' />
+                  <property name='pattern' value='^([a-zA-Z.]{1,10})$' />
+                </validator>
+                <property name='id' value='titleBenOne' />
+                <property name='maxlength' value='8' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.title}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine5' />
+              <property name='label' value='Initial' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                  <property name='pattern' value='^.{0,25}[^0-9]$' />
+                </validator>
+                <property name='id' value='initialBenOne' />
+                <property name='maxlength' value='3' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.initials}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine6' />
+              <property name='label' value='Forenames' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                  <property name='pattern' value='^.{0,25}[^0-9]$' />
+                </validator>
+                <property name='id' value='forenameBenOne' />
+                <property name='maxlength' value='25' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.forename}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine7' />
+              <property name='label' value='Surname' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                  <property name='pattern' value='^.{0,25}[^0-9]$' />
+                </validator>
+                <property name='id' value='surnameBenOne' />
+                <property name='maxlength' value='25' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.surname}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine15' />
+              <property name='label' value='Relationship' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow3' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell3' />
+                  <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='relationshipBenOne' />
+                    <property name='onclick' value=' ' />
+                    <property name='onfocus' value='&#13;&#10;' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.relationship}' />
+                    <property name='width' value='input20' />
+                    <control component-type='javax.faces.SelectItem' renderer-type=''>
+                      <property name='id' value='selectItem1' />
+                      <property name='itemLabel' value='Please select...' />
+                    </control>
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='BenefactorOneRelationshipOptionGroup' />
+                      <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorRelationshipProvider}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow2' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell4' />
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='id' value='updateRequestBenOneRelationshipRenderMsgBlockPanel' />
+                    <property name='rendered' value='#{BenefactorDetailsDefaultviewView.updateRequest.benefactorOneRelationshipRenderMessage}' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText4' />
+                      <property name='style' value='font-size: 10px; color: #FF0000; font-weight: bold' />
+                      <property name='value' value='#{BenefactorDetailsDefaultviewView.updateRequest.benefactorOneRelationshipMessage}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='benOneConsentToShareBlockPanel' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='benOneConsentToSharePropertyLine' />
+                <property name='label' value='Benefactor SAAS Consent' />
+                <control component-type='com.webmethods.caf.faces.select.SelectOneRadio' renderer-type='com.webmethods.caf.faces.Radio'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='benOneConsentToShareRBG' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.consentToShare}' />
+                  <property name='width' value='input6' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='benOneConsentToShareYes' />
+                    <property name='itemLabel' value='Yes' />
+                    <property name='itemValue' value='Y' />
+                  </control>
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='benOneConsentToShareNo' />
+                    <property name='itemLabel' value='No' />
+                    <property name='itemValue' value='N' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine52' />
+              <property name='label' value='Email Address' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.Email'>
+                  <property name='customErrorMsg' value='Please supply a valid email address. Example: name@domain.com' />
+                </validator>
+                <property name='id' value='htmlInputText' />
+                <property name='maxlength' value='80' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.emailAddr}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+              <property name='id' value='benOneAddressHorizontalRule' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='copyAddressBenOnePropertyLine' />
+              <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+                <property name='for' value='benefactorDetailsForm:benOneCopyAddressHideablePanel' />
+                <property name='id' value='showBenOneCopyToggleButton' />
+                <property name='value' value='Copy' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+              <property name='id' value='benOneCopyAddressHideablePanel' />
+              <property name='visible' value='false' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='benOneCopyButtonRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='align' value='center' />
+                  <property name='id' value='benOneCopyButtonCell' />
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <property name='action' value='#{BenefactorDetailsDefaultviewView.copyAddress}' signature='java.lang.String action()' />
+                    <property name='id' value='benOneCopyStudAddrButton' />
+                    <property name='refresh' value='benefactorDetailsForm:benOneCopyAddressBlockPanel' />
+                    <property name='value' value='Students Home Address' />
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='benefactorNumber' />
+                      <property name='value' value='1' />
+                    </control>
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='address' />
+                      <property name='value' value='STUDENT' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='benOneCopyAddressBlockPanel' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='benOnePostCodePropertyLine' />
+                <property name='label' value='Postcode' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='postCodeBenOne' />
+                  <property name='maxlength' value='8' />
+                  <property name='onblur' value=' ' />
+                  <property name='onchange' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='onselect' value=' ' />
+                  <property name='useClientSideValidation' value='false' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.postCode}' />
+                  <property name='width' value='input10' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.fetchPostCodeAddresses}' signature='java.lang.String action()' />
+                  <property name='id' value='benOneAddrButton' />
+                  <property name='onblur' value=' ' />
+                  <property name='onclick' value='var postcode = CAF.model(&quot;#{activePageBean.clientIds[&apos;postCodeBenOne&apos;]}&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;benOnePostCodeHidden&apos;]}&quot;).setValue(postcode);&#13;&#10;var panel =  CAF.model(&quot;#{activePageBean.clientIds[&apos;benOneAddrHideablePanel&apos;]}&quot;);&#13;&#10;window.validateAndShow(postcode,panel);&#13;&#10;' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='refresh' value='benefactorDetailsForm:benOneAvailablePremisesPropertyLine' />
+                  <property name='value' value='Get Address' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='benefactorNumber' />
+                    <property name='value' value='1' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+                <property name='id' value='benOneAddrHideablePanel' />
+                <property name='visible' value='false' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='benOneAvailablePremisesPropertyLine' />
+                  <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+                    <property name='action' value='#{BenefactorDetailsDefaultviewView.fetchCompleteAddress}' signature='java.lang.String action()' />
+                    <property name='id' value='fetchAddressBenOneHidden' />
+                    <property name='refresh' value='benefactorDetailsForm:benOneAddressBlockPanel' />
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='benefactorNumber' />
+                      <property name='value' value='1' />
+                    </control>
+                  </control>
+                  <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                    <property name='id' value='benOnePostCodeHidden' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.addressRequest.benOnePostCode}' />
+                  </control>
+                  <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                    <property name='id' value='benOnePremisesHidden' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.addressRequest.benOnePremises}' />
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='benOnePremisesSelectMenu' />
+                    <property name='onblur' value=' ' />
+                    <property name='onchange' value='var benOnePremisesSelectMenu = CAF.model(&apos;#{activePageBean.clientIds[&apos;benOnePremisesSelectMenu&apos;]}&apos;);&#13;&#10;var benOneSelectedIndex = benOnePremisesSelectMenu.getValue();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;benOnePremisesHidden&apos;]}&apos;).setValue(benOneSelectedIndex);&#13;&#10;benOnePremisesSelectMenu.selectNone();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;fetchAddressBenOneHidden&apos;]}&apos;).go();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;benefactorDetailsForm:benOneAddrHideablePanel&apos;]}&apos;).setVisible(false);' />
+                    <property name='onclick' value=' ' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='width' value='input20' />
+                    <control component-type='javax.faces.SelectItem' renderer-type=''>
+                      <property name='id' value='benOneAddrNullSelectItem' />
+                      <property name='itemLabel' value='Please select...' />
+                    </control>
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='selectItems2' />
+                      <property name='value' value='#{BenefactorDetailsDefaultviewView.residentialPremisesProvider}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='benOneAddressBlockPanel' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine8' />
+                  <property name='label' value='House Name / Number' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='houseNoNameBenOne' />
+                    <property name='maxlength' value='32' />
+                    <property name='onfocus' value='&#13;&#10;' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.houseNoName}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine9' />
+                  <property name='label' value='Address Line 1' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='addrL1BenOne' />
+                    <property name='maxlength' value='65' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.addrL1}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine10' />
+                  <property name='label' value='Address Line 2' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='addrL2BenOne' />
+                    <property name='maxlength' value='65' />
+                    <property name='onfocus' value='&#13;&#10;' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.addrL2}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine11' />
+                  <property name='label' value='Address Line 3' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='addrL3BenOne' />
+                    <property name='maxlength' value='32' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.addrL3}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine12' />
+                  <property name='label' value='Address Line 4' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='addrL4BenOne' />
+                    <property name='maxlength' value='32' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.addrL4}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine14' />
+                  <property name='label' value='Telephone Number' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='teleNoBenOne' />
+                    <property name='maxlength' value='14' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.teleNo}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                  <property name='id' value='mailSortBenOne' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.mailSort}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+              <property name='id' value='blockEdgePanel' />
+              <facet name='leftEdge'>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.updateBenefactor}' signature='java.lang.String action()' />
+                  <property name='id' value='updateBenOne' />
+                  <property name='refresh' value='benefactorDetailsForm:benOneDetails; benefactorDetailsForm:benTwoNoDetails' />
+                  <property name='value' value='Update' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='benefactorNumber' />
+                    <property name='value' value='1' />
+                  </control>
+                </control>
+              </facet>
+              <facet name='rightEdge'>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.startRequestDeleteBenefactor}' signature='java.lang.String action()' />
+                  <property name='id' value='removeBenOne' />
+                  <property name='refresh' value='benefactorDetailsForm:deleteConfirmBenefactor' />
+                  <property name='toggle' value='benefactorDetailsForm:deleteConfirmBenefactor' />
+                  <property name='value' value='Remove' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='benefactorNumber' />
+                    <property name='value' value='1' />
+                  </control>
+                </control>
+              </facet>
+            </control>
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <design-time-attribute name='controlGetterMethod' value='getFirstBenIdHidden' />
+              <property name='id' value='benIdBenOne' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorOne.benId}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell1' />
+          <property name='width' value='50%' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='propertySubGroup2' />
+            <property name='label' value='Benefactor Two' />
+            <property name='rendered' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.renderBenefactor!=&apos;true&apos;}' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine29' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='There is currently no benefactor 2' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine28' />
+              <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                <property name='action' value='#{BenefactorDetailsDefaultviewView.startSearchRequest}' signature='java.lang.String action()' />
+                <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorOne.renderBenefactor!=&apos;true&apos; || BenefactorDetailsDefaultviewView.benefactorOne.relationship == &quot;28&quot;}' />
+                <property name='id' value='addBenTwo' />
+                <property name='onblur' value=' ' />
+                <property name='onclick' value=' ' />
+                <property name='ondblclick' value=' ' />
+                <property name='onfocus' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='refresh' value='benefactorDetailsForm:searchBenefactor' />
+                <property name='toggle' value='benefactorDetailsForm:searchBenefactor' />
+                <property name='value' value='Add benefactor 2' />
+                <control component-type='javax.faces.Parameter' renderer-type=''>
+                  <property name='name' value='benefactorNumber' />
+                  <property name='value' value='2' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='propertySubGroup3' />
+            <property name='label' value='Benefactor Two' />
+            <property name='rendered' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.renderBenefactor==&apos;true&apos;}' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine50' />
+              <property name='rendered' value='#{BenefactorDetailsDefaultviewView.synchroniseBenefactors.benefactorTwo!=&apos;true&apos;}' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='benTwoSynchronisedMessage' />
+                <property name='style' value='font-size: 10px; color: #FF0000; font-weight: bold; font-style: italic' />
+                <property name='value' value='Changes not saved' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='benefactorTwoValidationErrorsScript' />
+                <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validateErrorsModalDialog&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validateErrorsModalDialog&apos;]}&quot;).show();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validateUpdateBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validateUpdateBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine1' />
+              <property name='label' value='National Insurance Number' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='ninoBenTwo' />
+                <property name='maxlength' value='9' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.nino}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine2' />
+              <property name='label' value='Title' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='Title contains invalid characters' />
+                  <property name='pattern' value='^([a-zA-Z.]{1,10})$' />
+                </validator>
+                <property name='id' value='titleBenTwo' />
+                <property name='maxlength' value='8' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.title}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine16' />
+              <property name='label' value='Initial' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                  <property name='pattern' value='^.{0,25}[^0-9]$' />
+                </validator>
+                <property name='id' value='initialBenTwo' />
+                <property name='maxlength' value='3' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.initials}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine17' />
+              <property name='label' value='Forenames' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                  <property name='pattern' value='^.{0,25}[^0-9]$' />
+                </validator>
+                <property name='id' value='forenameBenTwo' />
+                <property name='maxlength' value='25' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.forename}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine18' />
+              <property name='label' value='Surname' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                  <property name='pattern' value='^.{0,25}[^0-9]$' />
+                </validator>
+                <property name='id' value='surnameBenTwo' />
+                <property name='maxlength' value='25' />
+                <property name='onfocus' value='&#13;&#10;' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.surname}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine19' />
+              <property name='label' value='Relationship' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow5' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell6' />
+                  <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='relationshipBenTwo' />
+                    <property name='onfocus' value='&#13;&#10;' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.relationship}' />
+                    <property name='width' value='input20' />
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='BenefactorTwoRelationshipOptionGroup' />
+                      <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorRelationshipProvider}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow4' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell5' />
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='id' value='updateRequestBenTwoRelationshipRenderBlockPanel' />
+                    <property name='rendered' value='#{BenefactorDetailsDefaultviewView.updateRequest.benefactorTwoRelationshipRenderMessage}' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText6' />
+                      <property name='style' value='font-size: 10px; color: #FF0000; font-weight: bold' />
+                      <property name='value' value='#{BenefactorDetailsDefaultviewView.updateRequest.benefactorTwoRelationshipMessage}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='benTwoConsentToShareBlockPanel' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='benTwoConsentToSharePropertyLine' />
+                <property name='label' value='Benefactor SAAS Consent' />
+                <control component-type='com.webmethods.caf.faces.select.SelectOneRadio' renderer-type='com.webmethods.caf.faces.Radio'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='benTwoConsentToShareRBG' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.consentToShare}' />
+                  <property name='width' value='input6' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='benTwoConsentToShareYes' />
+                    <property name='itemLabel' value='Yes' />
+                    <property name='itemValue' value='Y' />
+                  </control>
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='benTwoConsentToShareNo' />
+                    <property name='itemLabel' value='No' />
+                    <property name='itemValue' value='N' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine53' />
+              <property name='label' value='Email Address' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.Email'>
+                  <property name='customErrorMsg' value='Please supply a valid email address. Example: name@domain.com' />
+                </validator>
+                <property name='id' value='htmlInputText1' />
+                <property name='maxlength' value='80' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.emailAddr}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+              <property name='id' value='benTwoAddressHorizontalRule' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='copyAddressBenTwoPropertyLine' />
+              <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+                <property name='for' value='benefactorDetailsForm:benTwoCopyAddressHideablePanel' />
+                <property name='id' value='showBenTwoCopyToggleButton' />
+                <property name='value' value='Copy' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+              <property name='id' value='benTwoCopyAddressHideablePanel' />
+              <property name='visible' value='false' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='benTwoCopyButtonRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='align' value='center' />
+                  <property name='id' value='benTwoCopyButtonCell' />
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <property name='action' value='#{BenefactorDetailsDefaultviewView.copyAddress}' signature='java.lang.String action()' />
+                    <property name='id' value='benTwoCopyStudAddrButton' />
+                    <property name='refresh' value='benefactorDetailsForm:benTwoCopyAddressBlockPanel' />
+                    <property name='value' value='Students Home Address' />
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='benefactorNumber' />
+                      <property name='value' value='2' />
+                    </control>
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='address' />
+                      <property name='value' value='STUDENT' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <property name='action' value='#{BenefactorDetailsDefaultviewView.copyAddress}' signature='java.lang.String action()' />
+                    <property name='id' value='benTwoCopyBenOneAddrButton' />
+                    <property name='value' value='Benefactor One address' />
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='benefactorNumber' />
+                      <property name='value' value='2' />
+                    </control>
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='address' />
+                      <property name='value' value='BENONE' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='benTwoCopyAddressBlockPanel' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='benTwoPostCodePropertyLine' />
+                <property name='label' value='Postcode' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='postCodeBenTwo' />
+                  <property name='maxlength' value='8' />
+                  <property name='onclick' value=' ' />
+                  <property name='useClientSideValidation' value='false' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.postCode}' />
+                  <property name='width' value='input10' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.fetchPostCodeAddresses}' signature='java.lang.String action()' />
+                  <property name='id' value='benTwoAddrButton' />
+                  <property name='onblur' value=' ' />
+                  <property name='onclick' value='var postcode = CAF.model(&quot;#{activePageBean.clientIds[&apos;postCodeBenTwo&apos;]}&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;benTwoPostCodeHidden&apos;]}&quot;).setValue(postcode);&#13;&#10;var panel =  CAF.model(&quot;#{activePageBean.clientIds[&apos;benTwoAddrHideablePanel&apos;]}&quot;);&#13;&#10;window.validateAndShow(postcode,panel);&#13;&#10;' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='refresh' value='benefactorDetailsForm:benTwoAvailablePremisesPropertyLine' />
+                  <property name='value' value='Get Address' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='benefactorNumber' />
+                    <property name='value' value='2' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+                <property name='id' value='benTwoAddrHideablePanel' />
+                <property name='visible' value='false' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='benTwoAvailablePremisesPropertyLine' />
+                  <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+                    <property name='action' value='#{BenefactorDetailsDefaultviewView.fetchCompleteAddress}' signature='java.lang.String action()' />
+                    <property name='id' value='fetchAddressBenTwoHidden' />
+                    <property name='refresh' value='benefactorDetailsForm:benTwoAddressBlockPanel' />
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='benefactorNumber' />
+                      <property name='value' value='2' />
+                    </control>
+                  </control>
+                  <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                    <property name='id' value='benTwoPostCodeHidden' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.addressRequest.benTwoPostCode}' />
+                  </control>
+                  <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                    <property name='id' value='benTwoPremisesHidden' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.addressRequest.benTwoPremises}' />
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='benTwoPremisesSelectMenu' />
+                    <property name='onblur' value=' ' />
+                    <property name='onchange' value='var benTwoPremisesSelectMenu = CAF.model(&apos;#{activePageBean.clientIds[&apos;benTwoPremisesSelectMenu&apos;]}&apos;);&#13;&#10;var benTwoSelectedIndex = benTwoPremisesSelectMenu.getValue();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;benTwoPremisesHidden&apos;]}&apos;).setValue(benTwoSelectedIndex);&#13;&#10;benTwoPremisesSelectMenu.selectNone();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;fetchAddressBenTwoHidden&apos;]}&apos;).go();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;benefactorDetailsForm:benTwoAddrHideablePanel&apos;]}&apos;).setVisible(false);' />
+                    <property name='onclick' value=' ' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='width' value='input20' />
+                    <control component-type='javax.faces.SelectItem' renderer-type=''>
+                      <property name='id' value='benTwoAddrNullSelectItem' />
+                      <property name='itemLabel' value='Please select...' />
+                    </control>
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='selectItems1' />
+                      <property name='value' value='#{BenefactorDetailsDefaultviewView.residentialPremisesProvider}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='benTwoAddressBlockPanel' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine21' />
+                  <property name='label' value='House Name / Number' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='houseNoNameBenTwo' />
+                    <property name='maxlength' value='32' />
+                    <property name='onfocus' value='&#13;&#10;' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.houseNoName}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine22' />
+                  <property name='label' value='Address Line 1' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='addrL1BenTwo' />
+                    <property name='maxlength' value='65' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.addrL1}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine23' />
+                  <property name='label' value='Address Line 2' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='addrL2BenTwo' />
+                    <property name='maxlength' value='65' />
+                    <property name='onfocus' value='&#13;&#10;' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.addrL2}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine24' />
+                  <property name='label' value='Address Line 3' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='addrL3BenTwo' />
+                    <property name='maxlength' value='32' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.addrL3}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine25' />
+                  <property name='label' value='Address Line 4' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='addrL4BenTwo' />
+                    <property name='maxlength' value='32' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.addrL4}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine26' />
+                  <property name='label' value='Telephone Number' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='teleNoBenTwo' />
+                    <property name='maxlength' value='14' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.teleNo}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                  <property name='id' value='mailSortBenTwo' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.mailSort}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+              <property name='id' value='blockEdgePanel1' />
+              <facet name='leftEdge'>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.updateBenefactor}' signature='java.lang.String action()' />
+                  <property name='id' value='updateBenTwo' />
+                  <property name='onblur' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='refresh' value='benefactorDetailsForm:benTwoDetails' />
+                  <property name='value' value='Update' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='benefactorNumber' />
+                    <property name='value' value='2' />
+                  </control>
+                </control>
+              </facet>
+              <facet name='rightEdge'>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.startRequestDeleteBenefactor}' signature='java.lang.String action()' />
+                  <property name='id' value='removeBenTwo' />
+                  <property name='refresh' value='benefactorDetailsForm:deleteConfirmBenefactor' />
+                  <property name='toggle' value='benefactorDetailsForm:deleteConfirmBenefactor' />
+                  <property name='value' value='Remove' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='benefactorNumber' />
+                    <property name='value' value='2' />
+                  </control>
+                </control>
+              </facet>
+            </control>
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <design-time-attribute name='controlGetterMethod' value='getFirstBenIdHidden' />
+              <property name='id' value='benIdBenTwo' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorTwo.benId}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='staticRow1' />
+        <property name='rendered' value='#{BenefactorDetailsDefaultviewView.getIncome.result.studentIncome.parent_contrib_exempt == &apos;false&apos;}' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell2' />
+          <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+            <property name='id' value='blockEdgePanel2' />
+            <facet name='leftEdge'>
+              <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+                <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorDetails.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;]) || BenefactorDetailsDefaultviewView.getBenefactorDetailsInfo.result.studentBenefactorDetails.ben1_id==&apos;&apos; || BenefactorDetailsDefaultviewView.selectedSessionCode &gt; 2012}' />
+                <property name='for' value='benefactorDetailsForm:addBenefactorDependantModalDialog' />
+                <property name='id' value='oneWayToggleButton1' />
+                <property name='value' value='Add Benefactor Dependant' />
+              </control>
+            </facet>
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='benefactorDependantBlockPanel' />
+            <property name='rendered' value='#{BenefactorDetailsDefaultviewView.renderBenefactorDependants==&apos;true&apos;}' />
+            <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='footerClass' value='portlet-section-footer' />
+              <property name='headerClass' value='portlet-section-subheader' />
+              <property name='id' value='benefactorDependantsTable' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+              <property name='rows' value='10' />
+              <property name='selectedRowClass' value='portlet-section-selected' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorDependantsProvider}' />
+              <property name='var' value='benefactorDependant' />
+              <property name='width' value='100%' />
+              <facet name='footer'>
+                <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                  <property name='id' value='prevNext' />
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='id' value='blockPanel' />
+                    <property name='style' value='text-align:center;' />
+                    <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                      <property name='id' value='dataTotal' />
+                    </control>
+                  </control>
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='hiddenColumn' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText' />
+                  <property name='value' value='#{benefactorDependant.bed_id}' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.SelectRowOnClick' renderer-type='com.webmethods.caf.faces.table.SelectRowOnClick'>
+                  <property name='id' value='selectRowOnClick' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn' />
+                <property name='label' value='Relationship' />
+                <property name='sort' value='#{benefactorDependant.relationship}' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText2' />
+                    <property name='value' value='Relationship' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText1' />
+                  <property name='value' value='#{benefactorDependant.relationship}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn1' />
+                <property name='label' value='Dob' />
+                <property name='sort' value='#{benefactorDependant.dob}' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText4' />
+                    <property name='value' value='Dob' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText3' />
+                  <property name='value' value='#{benefactorDependant.dob}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn2' />
+                <property name='label' value='Age' />
+                <property name='sort' value='#{benefactorDependant.age}' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText6' />
+                    <property name='value' value='Age' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText5' />
+                  <property name='value' value='#{benefactorDependant.age}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='column' />
+                <property name='width' value='100px' />
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.updateBenDependentId}' signature='java.lang.String action()' />
+                  <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorDetails.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+                  <property name='id' value='button1' />
+                  <property name='onblur' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='refresh' value='benefactorDetailsForm:deleteBenefactorDependantModalDialog' />
+                  <property name='toggle' value='benefactorDetailsForm:deleteBenefactorDependantModalDialog' />
+                  <property name='value' value='Remove Benefactor Dependant' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='bed_id' />
+                    <property name='value' value='#{benefactorDependant.bed_id}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='addBenefactorDependantModalDialog' />
+      <property name='progressFlashOnComplete' value='false' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText3' />
+          <property name='value' value='ADD BENEFACTOR DEPENDANT' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorDetailsDefaultviewView.newBenefactorDependant}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorDetails.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+          <property name='id' value='addBenDepButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='benefactorDetailsForm:addBenefactorDependantPropertyGroup' />
+          <property name='toggle' value='benefactorDetailsForm:addBenefactorDependantModalDialog' />
+          <property name='value' value='Update' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='addBenDepCancelButton' />
+          <property name='onclick' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;newBenefactorDependantDob&apos;]}&apos;).setValue(&quot;&quot;);' />
+          <property name='value' value='CANCEL' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorDetails.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+        <property name='id' value='addBenefactorDependantPropertyGroup' />
+        <facet name='label'>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <property name='id' value='addBenDepResultBlockPanel' />
+            <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+              <property name='id' value='addBenefactorDependantSuccessScript' />
+              <property name='rendered' value='#{AddDependantRequest.isValidDependant==&apos;true&apos;}' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.createErrorTag.result.sharedMessage}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;benefactorBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;benefactorBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+              <property name='id' value='addBenDependantErrorScript' />
+              <property name='rendered' value='#{AddDependantRequest.isValidDependant==&apos;false&apos;}' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.createErrorTag.result.sharedMessage}' />
+            </control>
+          </control>
+        </facet>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine31' />
+          <property name='label' value='Date Of Birth' />
+          <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+            <property name='id' value='newBenefactorDependantDob' />
+            <property name='showTime' value='false' />
+            <property name='showTimezone' value='false' />
+            <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactorDependants.parameters.insertBenefactorDependants.dob_in}' />
+            <property name='valuePattern' value='dd/MM/yyyy' />
+            <property name='width' value='input6' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine32' />
+          <property name='label' value='Relationship Type' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='benOneRel' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value=' ' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactorDependants.parameters.insertBenefactorDependants.rel_type_in}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='nullSelectItem' />
+              <property name='itemLabel' value='Please select...' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='DependantsRelationshipOptionGroup' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.dependantsRelationshipChildProvider}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='alertDuplicateBenefactor' />
+      <property name='style' value='width: 400px; height: 50px' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='qq' />
+          <property name='value' value='Possible Duplicates with same forname and surname exists!' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorDetailsDefaultviewView.acceptDuplicateWarning}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorDetails.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+          <property name='id' value='commitBenefactorConfirmButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='toggle' value='benefactorDetailsForm:alertDuplicateBenefactor' />
+          <property name='value' value='UPDATE' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorDetailsDefaultviewView.cancelDuplicateWarning}' signature='java.lang.String action()' />
+          <property name='id' value='cancelBenefactorConfirmButton' />
+          <property name='refresh' value='_none' />
+          <property name='toggle' value='benefactorDetailsForm:alertDuplicateBenefactor' />
+          <property name='value' value='CANCEL' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='possibleDuplicatesBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='asyncTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.possibleDuplicatesProvider}' />
+          <property name='var' value='possible_duplicate' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.possibleDuplicatesProvider.rowCount} Possible Duplicates' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <property name='id' value='prevNext' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='blockPanel' />
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  <property name='id' value='dataTotal' />
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column' />
+            <property name='label' value='Possible_duplicate' />
+            <property name='sort' value='#{possible_duplicate}' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='#{possible_duplicate}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='deleteConfirmBenefactor' />
+      <property name='style' value='width: 400px; height: 50px' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText14' />
+          <property name='value' value='Are you sure you wish to delete Benefactor #{BenefactorDetailsDefaultviewView.deleteRequest.benefactorNumber}?' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorDetailsDefaultviewView.deleteBenefactor}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorDetails.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+          <property name='id' value='deleteBenefactorConfirmButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='toggle' value='benefactorDetailsForm:deleteConfirmBenefactor' />
+          <property name='value' value='YES' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='deleteBenefactorCancelButton' />
+          <property name='toggle' value='benefactorDetailsForm:deleteConfirmBenefactor' />
+          <property name='value' value='NO' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+        <property name='id' value='htmlInputHidden1' />
+        <property name='value' value='#{BenefactorDetailsDefaultviewView.deleteRequest.benefactorNumber}' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='searchBenefactor' />
+      <property name='width' value='1200px' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText5' />
+          <property name='value' value='BENEFACTOR SEARCH' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorDetailsDefaultviewView.startNewBenefactorRequest}' signature='java.lang.String action()' />
+          <property name='id' value='addNewBenefactorButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='benefactorDetailsForm:newBenefactorBlockPanel' />
+          <property name='toggle' value='benefactorDetailsForm:searchBenefactor, benefactorDetailsForm:newBenefactorModalDialog' />
+          <property name='value' value='Add New' />
+          <control component-type='javax.faces.Parameter' renderer-type=''>
+            <property name='name' value='benefactorNumber' />
+            <property name='value' value='#{BenefactorDetailsDefaultviewView.searchRequest.benefactorNumber}' />
+          </control>
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='cancelSearchBenefactorButton' />
+          <property name='onclick' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;searchBenefactorNino&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;searchBenfactorPostcode&apos;]}&apos;).setValue(&quot;&quot;); ' />
+          <property name='rendered' value='' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <facet name='other'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorDetailsDefaultviewView.updateSearchBenefactor}' signature='java.lang.String action()' />
+          <property name='disabled' value='true' />
+          <property name='id' value='searchBenefactorButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='benefactorDetailsForm:benefactorSearchResults' />
+          <property name='value' value='Search' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+        <property name='id' value='htmlInputHidden' />
+        <property name='value' value='#{BenefactorDetailsDefaultviewView.searchRequest.benefactorNumber}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorDetails.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+        <property name='id' value='propertyGroup3' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+          <property name='id' value='propertySubGroup4' />
+          <property name='label' value='Search Criteria' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine35' />
+            <property name='label' value='National Insurance Number' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                <property name='customErrorMsg' value='Entered National Insurance number is not valid' />
+                <property name='pattern' value='^.{0,8}[a-zA-Z0-9]$' />
+              </validator>
+              <property name='id' value='searchBenefactorNino' />
+              <property name='maxlength' value='9' />
+              <property name='onchange' value='&#9;if( CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;)!=null) {&#13;&#10;&#13;&#10;&#9;&#9;var ninoLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorNino&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var surnameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorSurname&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var forenameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorForename&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var postcodeLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenfactorPostcode&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#13;&#10;&#9;&#9;var searchLen = ninoLen + surnameLen + forenameLen + postcodeLen;&#13;&#10;&#9;&#13;&#10;&#9;&#9;if (searchLen &gt; 0 ) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(true);&#9;&#9;&#9;&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;}   ' />
+              <property name='onclick' value=' ' />
+              <property name='onfocus' value='&#13;&#10;&#13;&#10; &#13;&#10;' />
+              <property name='onmouseout' value=' &#9;if( CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;)!=null) {&#13;&#10;&#13;&#10;&#9;&#9;var ninoLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorNino&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var surnameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorSurname&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var forenameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorForename&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var postcodeLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenfactorPostcode&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#13;&#10;&#9;&#9;var searchLen = ninoLen + surnameLen + forenameLen + postcodeLen;&#13;&#10;&#9;&#13;&#10;&#9;&#9;if (searchLen &gt; 0 ) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(true);&#9;&#9;&#9;&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;}   ' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.searchBen.parameters.searchBen.nino}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine33' />
+            <property name='label' value='Forename' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                <property name='pattern' value='^.{0,25}[^0-9]$' />
+              </validator>
+              <property name='id' value='searchBenefactorForename' />
+              <property name='onchange' value='&#9;if( CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;)!=null) {&#13;&#10;&#13;&#10;&#9;&#9;var ninoLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorNino&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var surnameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorSurname&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var forenameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorForename&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var postcodeLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenfactorPostcode&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#13;&#10;&#9;&#9;var searchLen = ninoLen + surnameLen + forenameLen + postcodeLen;&#13;&#10;&#9;&#13;&#10;&#9;&#9;if (searchLen &gt; 0 ) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(true);&#9;&#9;&#9;&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;}   ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value='&#9;if( CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;)!=null) {&#13;&#10;&#13;&#10;&#9;&#9;var ninoLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorNino&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var surnameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorSurname&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var forenameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorForename&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var postcodeLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenfactorPostcode&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#13;&#10;&#9;&#9;var searchLen = ninoLen + surnameLen + forenameLen + postcodeLen;&#13;&#10;&#9;&#13;&#10;&#9;&#9;if (searchLen &gt; 0 ) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(true);&#9;&#9;&#9;&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;}   ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='onselect' value=' ' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.searchBen.parameters.searchBen.forenames}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine34' />
+            <property name='label' value='Surname' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                <property name='pattern' value='^.{0,25}[^0-9]$' />
+              </validator>
+              <property name='id' value='searchBenefactorSurname' />
+              <property name='onblur' value='&#13;&#10;' />
+              <property name='onchange' value=' &#9;if( CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;)!=null) {&#13;&#10;&#13;&#10;&#9;&#9;var ninoLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorNino&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var surnameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorSurname&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var forenameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorForename&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var postcodeLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenfactorPostcode&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#13;&#10;&#9;&#9;var searchLen = ninoLen + surnameLen + forenameLen + postcodeLen;&#13;&#10;&#9;&#13;&#10;&#9;&#9;if (searchLen &gt; 0 ) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(true);&#9;&#9;&#9;&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;}  ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value='&#13;&#10;' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value='&#13;&#10;&#13;&#10;' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value='&#9;if( CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;)!=null) {&#13;&#10;&#13;&#10;&#9;&#9;var ninoLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorNino&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var surnameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorSurname&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var forenameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorForename&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var postcodeLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenfactorPostcode&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#13;&#10;&#9;&#9;var searchLen = ninoLen + surnameLen + forenameLen + postcodeLen;&#13;&#10;&#9;&#13;&#10;&#9;&#9;if (searchLen &gt; 0 ) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(true);&#9;&#9;&#9;&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;}   ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='onselect' value=' ' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.searchBen.parameters.searchBen.surname}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine36' />
+            <property name='label' value='Postcode' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                <property name='customErrorMsg' value='Entered postcode is not valid' />
+                <property name='pattern' value='^.{0,7}[a-zA-Z0-9 ]$' />
+              </validator>
+              <property name='id' value='searchBenfactorPostcode' />
+              <property name='maxlength' value='8' />
+              <property name='onchange' value=' &#9;if( CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;)!=null) {&#13;&#10;&#13;&#10;&#9;&#9;var ninoLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorNino&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var surnameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorSurname&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var forenameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorForename&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var postcodeLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenfactorPostcode&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#13;&#10;&#9;&#9;var searchLen = ninoLen + surnameLen + forenameLen + postcodeLen;&#13;&#10;&#9;&#13;&#10;&#9;&#9;if (searchLen &gt; 0 ) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(true);&#9;&#9;&#9;&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;}  ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value='&#13;&#10;' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value='&#9;if( CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;)!=null) {&#13;&#10;&#13;&#10;&#9;&#9;var ninoLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorNino&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var surnameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorSurname&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var forenameLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorForename&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#9;var postcodeLen = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenfactorPostcode&apos;]}&quot;).getValue().trim().length;&#13;&#10;&#9;&#13;&#10;&#9;&#9;var searchLen = ninoLen + surnameLen + forenameLen + postcodeLen;&#13;&#10;&#9;&#13;&#10;&#9;&#9;if (searchLen &gt; 0 ) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;searchBenefactorButton&apos;]}&quot;).setDisabled(true);&#9;&#9;&#9;&#13;&#10;&#9;&#9;}&#13;&#10;&#13;&#10;&#9;}   &#13;&#10;' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='onselect' value=' ' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.searchBen.parameters.searchBen.postcode}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <property name='id' value='searchedBenefactorRelationshipBlockPanel' />
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+              <property name='id' value='searchedBenefactorRelationshipHiddenInput' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.searchRequest.benefactorRelationship}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='blockPanel3' />
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='benefactorSearchResults' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{BenefactorDetailsDefaultviewView.possibleMatchesProvider}' />
+            <property name='var' value='possibleMatche' />
+            <property name='width' value='100%' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText11' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.possibleMatchesProvider.rowCount} Possible Matches' />
+              </control>
+            </facet>
+            <facet name='footer'>
+              <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                <property name='id' value='prevNext' />
+                <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                  <property name='id' value='blockPanel' />
+                  <property name='style' value='text-align:center;' />
+                  <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                    <property name='id' value='dataTotal' />
+                  </control>
+                </control>
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='hiddenColumn' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='#{possibleMatche.ben_id}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column2' />
+              <property name='width' value='75px' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText3' />
+                  <property name='value' value='National Insurance' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='#{possibleMatche.benefactor.nino}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column1' />
+              <property name='width' value='120px' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText10' />
+                  <property name='value' value='Name' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText12' />
+                <property name='value' value='#{possibleMatche.benefactor.title} #{possibleMatche.benefactor.forenames} #{possibleMatche.benefactor.initials} #{possibleMatche.benefactor.surname}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column' />
+              <property name='label' value='Benefactor' />
+              <property name='sort' value='#{possibleMatche.benefactor}' />
+              <control component-type='com.webmethods.caf.faces.output.HtmlButton' renderer-type='com.webmethods.caf.faces.Button'>
+                <property name='id' value='showAddressButton' />
+                <property name='label' value='Show Address' />
+                <property name='onclick' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;inlineHideablePanel&apos;]}&quot;).toggle(); ' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.InlineHideablePanel'>
+                <property name='id' value='inlineHideablePanel' />
+                <property name='style' value='width: 195px' />
+                <property name='visible' value='false' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+                  <property name='id' value='propertyGroup' />
+                  <property name='label' value='Address' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine' />
+                    <property name='style' value='width: 290px' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText2' />
+                      <property name='value' value='#{possibleMatche.benefactor.house_no_name}&#13;&#10;#{possibleMatche.benefactor.addr_l1}&#13;&#10;' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine1' />
+                    <property name='style' value='width: 290px' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText4' />
+                      <property name='value' value='#{possibleMatche.benefactor.addr_l2}' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine2' />
+                    <property name='style' value='width: 290px' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText5' />
+                      <property name='value' value='#{possibleMatche.benefactor.addr_l3}' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine3' />
+                    <property name='style' value='width: 290px' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText6' />
+                      <property name='value' value='#{possibleMatche.benefactor.addr_l4}' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine4' />
+                    <property name='style' value='width: 290px' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText7' />
+                      <property name='value' value='#{possibleMatche.benefactor.post_code}' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyLine5' />
+                    <property name='style' value='width: 290px' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText9' />
+                      <property name='value' value='#{possibleMatche.benefactor.tele_no}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column5' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText15' />
+                  <property name='raw' value='true' />
+                  <property name='value' value='EMAIL ADDRESS' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText16' />
+                <property name='raw' value='true' />
+                <property name='value' value='#{possibleMatche.benefactor.email_addr}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='align' value='left' />
+              <property name='id' value='column3' />
+              <property name='width' value='300px' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText8' />
+                  <property name='value' value='Relationship' />
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell' />
+                  <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='searchedBenefactorRelationshipMenu' />
+                    <property name='onblur' value=' ' />
+                    <property name='onchange' value='var searchedBenefactorRelationshipMenuobject = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchedBenefactorRelationshipMenu&apos;]}&quot;);&#13;&#10;var selecteditem = searchedBenefactorRelationshipMenuobject.selected();&#13;&#10;var searchedBenefactorRelationshipHiddenInput = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchedBenefactorRelationshipHiddenInput&apos;]}&quot;)&#13;&#10;var searchedBenefactorRelationshipBlockPanel = CAF.model(&quot;#{activePageBean.clientIds[&apos;searchedBenefactorRelationshipBlockPanel&apos;]}&quot;)&#13;&#10;var addSearchedBenefactorButton = CAF.model(&quot;#{activePageBean.clientIds[&apos;addSearchedBenefactorButton&apos;]}&quot;);&#13;&#10;&#13;&#10;if(selecteditem==&quot;&quot;)&#13;&#10;{&#13;&#10;&#9;addSearchedBenefactorButton.setDisabled(true);&#13;&#10;} else {&#13;&#10;&#9;addSearchedBenefactorButton.setDisabled(false);&#13;&#10;}&#13;&#10;searchedBenefactorRelationshipHiddenInput.setValue(selecteditem);' />
+                    <property name='onclick' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;searchedBenefactorRelationshipMenu&apos;]}&quot;).setFocus();&#9;' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='width' value='input20' />
+                    <control component-type='javax.faces.SelectItem' renderer-type=''>
+                      <property name='id' value='nullAddExistingBenSelectItem' />
+                      <property name='itemLabel' value='Please select...' />
+                    </control>
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='addExistingBenSelectGroup' />
+                      <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorRelationshipProvider}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.Tooltip' renderer-type='com.webmethods.caf.faces.panel.Tooltip'>
+                <property name='for' value='searchedBenefactorRelationshipMenu' />
+                <property name='id' value='tooltip' />
+                <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                  <property name='id' value='blockPanel1' />
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='id' value='toolTipBlockPanel' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText13' />
+                      <property name='value' value='Please select a relationship to enable &apos;Add as Benefactor&apos; button' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='align' value='left' />
+              <property name='id' value='column4' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow1' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell1' />
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <design-time-attribute name='rolledUp' value='false' />
+                    <property name='action' value='#{BenefactorDetailsDefaultviewView.addSearchedBenefactor}' signature='java.lang.String action()' />
+                    <property name='id' value='addSearchedBenefactorButton' />
+                    <property name='onblur' value=' ' />
+                    <property name='onclick' value=' ' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='refresh' value='benefactorDetailsForm:clientSideErrorBlockPanel, benefactorDetailsForm:benefactorBlockPanel' />
+                    <property name='toggle' value='benefactorDetailsForm:searchBenefactor' />
+                    <property name='value' value='Add as Benefactor #{BenefactorDetailsDefaultviewView.searchRequest.benefactorNumber}' />
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='benefactorNumber' />
+                      <property name='value' value='#{BenefactorDetailsDefaultviewView.searchRequest.benefactorNumber}' />
+                    </control>
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='searchedBenefactorRelationship' />
+                      <property name='value' value='#{BenefactorDetailsDefaultviewView.searchRequest.benefactorRelationship}' />
+                    </control>
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='searchedBenefactorBenId' />
+                      <property name='value' value='#{possibleMatche.ben_id}' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                    <property name='id' value='script' />
+                    <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;addSearchedBenefactorButton&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;addSearchedBenefactorButton&apos;]}&quot;).setDisabled(true);&#13;&#10;}' />
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.Tooltip' renderer-type='com.webmethods.caf.faces.panel.Tooltip'>
+                    <property name='for' value='addSearchedBenefactorButton' />
+                    <property name='id' value='tooltip1' />
+                    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                      <property name='id' value='blockPanel2' />
+                      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                        <property name='id' value='blockPanel3' />
+                        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                          <property name='id' value='htmlOutputText14' />
+                          <property name='value' value='Click button to add benefactor' />
+                        </control>
+                      </control>
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='validateErrorsModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText7' />
+          <property name='value' value='Validation Errors' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='validateErrorsModalOKButton' />
+          <property name='toggle' value='benefactorDetailsForm:validateErrorsModalDialog' />
+          <property name='value' value='Ok' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='validateUpdateBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{BenefactorDetailsDefaultviewView.validationErrorsProvider}' />
+          <property name='var' value='validationError' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.validationErrorsProvider.rowCount} Validation Errors' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Validation Error' />
+            <property name='sort' value='#{validationError}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Validation Error' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{validationError}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='newBenefactorModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText' />
+          <property name='value' value='Add new benefactor ' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorDetailsDefaultviewView.newBenefactor}' signature='java.lang.String action()' />
+          <property name='id' value='addNewBenefactorDetailsButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='benefactorDetailsForm:newBenefactorBlockPanel' />
+          <property name='value' value='Update' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='oneWayToggleButton' />
+          <property name='onclick' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;ninoBenNew&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;postCodeBenNew&apos;]}&apos;).setValue(&quot;&quot;);' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='newBenefactorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='resetNewCopyAddressHideablePanelScript' />
+          <property name='value' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;benNewCopyAddressHideablePanel&apos;]}&quot;).setVisible(false);' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <property name='id' value='newBenefactorPropertyGroup' />
+          <property name='label' value='New Benefactor' />
+          <facet name='label'>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='blockPanel' />
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='addSuccessToggleScript' />
+                <property name='rendered' value='#{BenefactorDetailsDefaultviewView.newRequest.toggleModal==&apos;true&apos;}' />
+                <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;newBenefactorModalDialog&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;newBenefactorModalDialog&apos;]}&quot;).hide();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;benefactorBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;benefactorBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='showDuplicateWarningScript' />
+                <property name='rendered' value='#{BenefactorDetailsDefaultviewView.newRequest.showDuplicateWarning==&apos;true&apos;}' />
+                <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;alertDuplicateBenefactor&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;alertDuplicateBenefactor&apos;]}&quot;).show();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;possibleDuplicatesBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;possibleDuplicatesBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='insertBenefactorErrorScriptBlock' />
+                <property name='rendered' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.result.error_boolean==&apos;true&apos;}' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.result.error_text}' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine37' />
+            <property name='label' value='Nino' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                <property name='customErrorMsg' value='National Insurance number is not valid' />
+                <property name='pattern' value='^.{0,8}[a-zA-Z0-9]$' />
+              </validator>
+              <property name='id' value='ninoBenNew' />
+              <property name='maxlength' value='9' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.nino}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine' />
+            <property name='label' value='Title' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                <property name='customErrorMsg' value='Title contains invalid characters' />
+                <property name='pattern' value='^([a-zA-Z.]{1,10})$' />
+              </validator>
+              <property name='id' value='titleBenNew' />
+              <property name='maxlength' value='8' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.title}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine38' />
+            <property name='label' value='Initials' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                <property name='pattern' value='^.{0,25}[^0-9]$' />
+              </validator>
+              <property name='id' value='initialsBenNew' />
+              <property name='maxlength' value='3' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.initials}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine39' />
+            <property name='label' value='Forenames' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                <property name='pattern' value='^.{0,25}[^0-9]$' />
+              </validator>
+              <property name='id' value='forenamesBenNew' />
+              <property name='maxlength' value='25' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.forenames}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine40' />
+            <property name='label' value='Surname' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                <property name='customErrorMsg' value='You cannot enter numeric characters in this field' />
+                <property name='pattern' value='^.{0,25}[^0-9]$' />
+              </validator>
+              <property name='id' value='surnameBenNew' />
+              <property name='maxlength' value='25' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.surname}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine41' />
+            <property name='label' value='Relationship' />
+            <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='id' value='relationshipBenNew' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.relationship_in}' />
+              <property name='width' value='input20' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='nullNewBenRelSelectItem' />
+                <property name='itemLabel' value='Please select...' />
+              </control>
+              <control component-type='javax.faces.SelectItems' renderer-type=''>
+                <property name='id' value='selectItems' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorRelationshipProvider}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='style' value='font-size: 10px; color: #FF0000; font-weight: bold' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.validateBenefactorRelationships.result.validationMessage}' />
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <property name='id' value='benNewConsentToShareBlockPanel' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='benNewConsentToSharePropertyLine' />
+              <property name='label' value='Benefactor SAAS Consent' />
+              <control component-type='com.webmethods.caf.faces.select.SelectOneRadio' renderer-type='com.webmethods.caf.faces.Radio'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='benNewConsentToShareRBG' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.consent_to_share_student}' />
+                <property name='width' value='input6' />
+                <control component-type='javax.faces.SelectItem' renderer-type=''>
+                  <property name='id' value='benNewConsentToShareYes' />
+                  <property name='itemLabel' value='Yes' />
+                  <property name='itemValue' value='Y' />
+                </control>
+                <control component-type='javax.faces.SelectItem' renderer-type=''>
+                  <property name='id' value='benNewConsentToShareNo' />
+                  <property name='itemLabel' value='No' />
+                  <property name='itemValue' value='N' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine54' />
+            <property name='label' value='Email Address' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <validator validator-id='com.webmethods.caf.faces.validator.Email'>
+                <property name='customErrorMsg' value='Please supply a valid email address. Example: name@domain.com' />
+              </validator>
+              <property name='id' value='htmlInputText2' />
+              <property name='maxlength' value='80' />
+              <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.email_addr}' />
+              <property name='width' value='input20' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+            <property name='id' value='benNewAddressHorizontalRule' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine51' />
+            <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+              <property name='for' value='benefactorDetailsForm:benNewCopyAddressHideablePanel' />
+              <property name='id' value='showBenNewCopyToggleButton' />
+              <property name='value' value='Copy' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+            <property name='id' value='benNewCopyAddressHideablePanel' />
+            <property name='visible' value='false' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <property name='id' value='benNewCopyButtonRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='align' value='center' />
+                <property name='id' value='benNewCopyButtonCell' />
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.copyAddress}' signature='java.lang.String action()' />
+                  <property name='id' value='benNewCopyStudAddrButton' />
+                  <property name='refresh' value='benefactorDetailsForm:benNewCopyAddressBlockPanel' />
+                  <property name='value' value='Students Home Address' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='benefactorNumber' />
+                    <property name='value' value='NEW' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='address' />
+                    <property name='value' value='STUDENT' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.copyAddress}' signature='java.lang.String action()' />
+                  <property name='id' value='benNewCopyBenOneAddrButton' />
+                  <property name='refresh' value='benefactorDetailsForm:benNewCopyAddressBlockPanel' />
+                  <property name='rendered' value='#{BenefactorDetailsDefaultviewView.benefactorOne.renderBenefactor==&apos;true&apos;}' />
+                  <property name='value' value='Benefactor One address' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='benefactorNumber' />
+                    <property name='value' value='NEW' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='address' />
+                    <property name='value' value='BENONE' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <property name='id' value='benNewCopyAddressBlockPanel' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine47' />
+              <property name='label' value='Post Code' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='Post code is not valid' />
+                  <property name='pattern' value='^.{0,7}[a-zA-Z0-9 ]$' />
+                </validator>
+                <property name='id' value='postCodeBenNew' />
+                <property name='maxlength' value='8' />
+                <property name='onblur' value=' ' />
+                <property name='onchange' value=' ' />
+                <property name='onclick' value=' ' />
+                <property name='ondblclick' value=' ' />
+                <property name='onfocus' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='onselect' value=' ' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.post_code}' />
+                <property name='width' value='input20' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                <property name='action' value='#{BenefactorDetailsDefaultviewView.fetchPostCodeAddresses}' signature='java.lang.String action()' />
+                <property name='id' value='button' />
+                <property name='onblur' value=' ' />
+                <property name='onclick' value='var postcode = CAF.model(&quot;#{activePageBean.clientIds[&quot;postCodeBenNew&quot;]}&quot;);&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;newBenPostCodeHidden&apos;]}&quot;).setValue(postcode);&#13;&#10;var panel =  CAF.model(&quot;#{activePageBean.clientIds[&quot;benNewAddrHideablePanel&quot;]}&quot;);&#13;&#10;window.validateAndShow(postcode,panel);&#13;&#10;' />
+                <property name='ondblclick' value=' ' />
+                <property name='onfocus' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='refresh' value='benefactorDetailsForm:newBenAvailablePremisesPropertyLine' />
+                <property name='value' value='Get Address' />
+                <control component-type='javax.faces.Parameter' renderer-type=''>
+                  <property name='name' value='benefactorNumber' />
+                  <property name='value' value='NEW' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+              <property name='id' value='benNewAddrHideablePanel' />
+              <property name='visible' value='false' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='newBenAvailablePremisesPropertyLine' />
+                <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+                  <property name='action' value='#{BenefactorDetailsDefaultviewView.fetchCompleteAddress}' signature='java.lang.String action()' />
+                  <property name='id' value='fetchAddressBenNewHidden' />
+                  <property name='refresh' value='benefactorDetailsForm:benNewAddressBlockPanel' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='benefactorNumber' />
+                    <property name='value' value='NEW' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                  <property name='id' value='newBenPostCodeHidden' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.addressRequest.newBenPostCode}' />
+                </control>
+                <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                  <property name='id' value='benNewPremisesHidden' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.addressRequest.newBenPremises}' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='benNewPremisesSelectMenu' />
+                  <property name='onblur' value=' ' />
+                  <property name='onchange' value='var benNewPremisesSelectMenu = CAF.model(&apos;#{activePageBean.clientIds[&apos;benNewPremisesSelectMenu&apos;]}&apos;);&#13;&#10;var benNewSelectedIndex = benNewPremisesSelectMenu.getValue();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;benNewPremisesHidden&apos;]}&apos;).setValue(benNewSelectedIndex);&#13;&#10;benNewPremisesSelectMenu.selectNone();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;fetchAddressBenNewHidden&apos;]}&apos;).go();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;benefactorDetailsForm:benNewAddrHideablePanel&apos;]}&apos;).setVisible(false);' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='width' value='input20' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='selectItem2' />
+                    <property name='itemLabel' value='Please select...' />
+                  </control>
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems3' />
+                    <property name='value' value='#{BenefactorDetailsDefaultviewView.residentialPremisesProvider}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='benNewAddressBlockPanel' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine42' />
+                <property name='label' value='House No/Name' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='houseNoNameBenNew' />
+                  <property name='maxlength' value='32' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.house_no_name}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine43' />
+                <property name='label' value='Address Line 1' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='addrL1BenNew' />
+                  <property name='maxlength' value='65' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.addr_l1}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine44' />
+                <property name='label' value='Address Line 2' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='addrL2BenNew' />
+                  <property name='maxlength' value='65' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.addr_l2}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine45' />
+                <property name='label' value='Address Line 3' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='addrL3BenNew' />
+                  <property name='maxlength' value='32' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.addr_l3}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine46' />
+                <property name='label' value='Address Line 4' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='addrL4BenNew' />
+                  <property name='maxlength' value='32' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.addr_l4}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine49' />
+                <property name='label' value='Telephone Number' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='teleNoBenNew' />
+                  <property name='maxlength' value='14' />
+                  <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.tele_no}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='htmlInputText11' />
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.insertBenefactor.parameters.insertBenefactor.newBenefactor.mailsort}' />
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='newBenefactorValidationBlockPanel' />
+          <property name='rendered' value='#{BenefactorDetailsDefaultviewView.validateBenefactor.result.isValidBenefactor==&apos;false&apos;}' />
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='newBenefactorValidationErrors' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{BenefactorDetailsDefaultviewView.validationErrorsProvider}' />
+            <property name='var' value='validationError' />
+            <property name='width' value='100%' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{BenefactorDetailsDefaultviewView.validationErrorsProvider.rowCount} Validation Errors' />
+              </control>
+            </facet>
+            <facet name='footer'>
+              <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                  <property name='style' value='text-align:center;' />
+                  <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  </control>
+                </control>
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Validation Error' />
+              <property name='sort' value='#{validationError}' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{validationError}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='deleteBenefactorDependantModalDialog' />
+      <property name='style' value='width: 400px; height: 50px' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText8' />
+          <property name='value' value='Are you sure you wish to delete this Benefactor Dependant?' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorDetailsDefaultviewView.deleteBenefactorDependant}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{BenefactorDetailsDefaultviewView.benefactorDetails.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+          <property name='id' value='deleteBenefactorDependantButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='benefactorDetailsForm:benefactorDependantBlockPanel' />
+          <property name='toggle' value='benefactorDetailsForm:deleteBenefactorDependantModalDialog' />
+          <property name='value' value='YES' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='button2' />
+          <property name='toggle' value='benefactorDetailsForm:deleteBenefactorDependantModalDialog' />
+          <property name='value' value='NO' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+        <property name='id' value='htmlInputHidden2' />
+        <property name='value' value='#{BenefactorDetailsDefaultviewView.benefactorDependantsProvider.bed_id}' />
+      </control>
+    </control>
+  </control>
+</view>

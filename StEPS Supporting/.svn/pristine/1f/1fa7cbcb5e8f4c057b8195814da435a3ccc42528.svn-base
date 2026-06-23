@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="WSD_getDSACorrespondence" targetNamespace="http://s5863v/STEPS_UI_Student.DSA.Flow:WSD_getDSACorrespondence" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://s5863v/STEPS_UI_Student.DSA.Flow:WSD_getDSACorrespondence" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://s5863v/STEPS_UI_Student.DSA.Flow:WSD_getDSACorrespondence" xmlns:tns="http://s5863v/STEPS_UI_Student.DSA.Flow:WSD_getDSACorrespondence" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="FS_getDSACorrespondanceInput" type="tns:FS_getDSACorrespondanceInput"/>
+          <xsd:element name="FS_getDSACorrespondanceOutput" type="tns:FS_getDSACorrespondanceOutput"/>
+          <xsd:complexType name="FS_getDSACorrespondanceInput">
+            <xsd:sequence>
+              <xsd:element name="studRefNo" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="FS_getDSACorrespondanceOutput">
+            <xsd:sequence>
+              <xsd:element name="showDSACorrespondenceWarning" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="WSD_getDSACorrespondence_PortType_FS_getDSACorrespondanceInput">
+    <wsdl:part name="parameters" element="tns:FS_getDSACorrespondanceInput">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="WSD_getDSACorrespondence_PortType_FS_getDSACorrespondanceOutput">
+    <wsdl:part name="parameters" element="tns:FS_getDSACorrespondanceOutput">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="WSD_getDSACorrespondence_PortType">
+    <wsdl:operation name="FS_getDSACorrespondence">
+      <wsdl:input message="tns:WSD_getDSACorrespondence_PortType_FS_getDSACorrespondanceInput">
+    </wsdl:input>
+      <wsdl:output message="tns:WSD_getDSACorrespondence_PortType_FS_getDSACorrespondanceOutput">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_Flow_WSD_getDSACorrespondence_Binder" type="tns:WSD_getDSACorrespondence_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="FS_getDSACorrespondence">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_Flow_WSD_getDSACorrespondence_Binder_FS_getDSACorrespondence" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.DSA.WSD.WSD_getDSACorrespondence">
+    <wsdl:port name="STEPS_UI_Student_DSA_Flow_WSD_getDSACorrespondence_Port" binding="tns:STEPS_UI_Student_DSA_Flow_WSD_getDSACorrespondence_Binder">
+      <soap:address location="http://s5863v:5555/ws/STEPS_UI_Student.DSA.WSD:WSD_getDSACorrespondence/STEPS_UI_Student_DSA_Flow_WSD_getDSACorrespondence_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

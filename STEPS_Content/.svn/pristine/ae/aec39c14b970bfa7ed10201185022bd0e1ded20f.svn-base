@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/addDependants_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="addDependants_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/addDependants_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/addDependants_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/addDependants_WSD">
+          <xsd:complexType name="addDependants">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="forename_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="relationship_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dob_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="start_date_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="end_date_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="income_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="user_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="addDependantsResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="row_count" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="addDependants" type="tns:addDependants"/>
+			<xsd:element name="addDependantsResponse" type="tns:addDependantsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="addDependants_WSD_PortType_addDependantsResponse">
+    <wsdl:part name="parameters" element="tns:addDependantsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addDependants_WSD_PortType_addDependants">
+    <wsdl:part name="parameters" element="tns:addDependants">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="addDependants_WSD_PortType">
+    <wsdl:operation name="addDependants">
+      <wsdl:input message="tns:addDependants_WSD_PortType_addDependants">
+    </wsdl:input>
+      <wsdl:output message="tns:addDependants_WSD_PortType_addDependantsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_SuppGrants_WSD_addDependants_WSD_Binder" type="tns:addDependants_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="addDependants">
+      <soap:operation soapAction="STEPS_UI_Student_SuppGrants_WSD_addDependants_WSD_Binder_addDependants" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="addDependants_WSD">
+    <wsdl:port name="STEPS_UI_Student_SuppGrants_WSD_addDependants_WSD_Port" binding="tns:STEPS_UI_Student_SuppGrants_WSD_addDependants_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:addDependants_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getPersonalDetails_WSD" targetNamespace="http://saas204/STEPS_UI_Student.StudentDetails.Flow" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://saas204/STEPS_UI_Student.StudentDetails.Flow" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas204/STEPS_UI_Student.StudentDetails.Flow" xmlns:tns="http://saas204/STEPS_UI_Student.StudentDetails.Flow" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="getPersonalDetails" type="tns:getPersonalDetails"/>
+          <xsd:element name="getPersonalDetailsResponse" type="tns:getPersonalDetailsResponse"/>
+          <xsd:complexType name="getPersonalDetails">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getPersonalDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="Personal" nillable="true" type="tns:PersonalDetails"/>
+              <xsd:element name="studRefNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="sessionCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="PersonalDetails">
+            <xsd:sequence>
+              <xsd:element name="Nino" nillable="true" type="xsd:string"/>
+              <xsd:element name="ResidenceStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="Title" nillable="true" type="xsd:string"/>
+              <xsd:element name="Initial" nillable="true" type="xsd:string"/>
+              <xsd:element name="Forenames" nillable="true" type="xsd:string"/>
+              <xsd:element name="Surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="BirthForenames" nillable="true" type="xsd:string"/>
+              <xsd:element name="BirthSurname" nillable="true" type="xsd:string"/>
+              <xsd:element name="Dob" nillable="true" type="xsd:string"/>
+              <xsd:element name="Sex" nillable="true" type="xsd:string"/>
+              <xsd:element name="MaritalStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="MarriageDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="CountryOfBirth" nillable="true" type="xsd:string"/>
+              <xsd:element name="CountryOfResidence" nillable="true" type="xsd:string"/>
+              <xsd:element name="Nationality" nillable="true" type="xsd:string"/>
+              <xsd:element name="BirthDistrict" nillable="true" type="xsd:string"/>
+              <xsd:element name="EUFlag" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="BirthCertificateChecked" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="PlusOneUsed" nillable="true" type="xsd:string"/>
+              <xsd:element name="CareExpRepeat" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="DualNationality" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getPersonalDetails_WSD_PortType_getPersonalDetailsResponse">
+    <wsdl:part name="parameters" element="tns:getPersonalDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getPersonalDetails_WSD_PortType_getPersonalDetails">
+    <wsdl:part name="parameters" element="tns:getPersonalDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getPersonalDetails_WSD_PortType">
+    <wsdl:operation name="getPersonalDetails">
+      <wsdl:input message="tns:getPersonalDetails_WSD_PortType_getPersonalDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:getPersonalDetails_WSD_PortType_getPersonalDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentDetails_Flow_getPersonalDetails_WSD_Binder" type="tns:getPersonalDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getPersonalDetails">
+      <soap:operation soapAction="STEPS_UI_Student_StudentDetails_Flow_getPersonalDetails_WSD_Binder_getPersonalDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.StudentDetails.WSD.getPersonalDetails_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudentDetails_Flow_getPersonalDetails_WSD_Port" binding="tns:STEPS_UI_Student_StudentDetails_Flow_getPersonalDetails_WSD_Binder">
+      <soap:address location="http://saas204:5555/ws/STEPS_UI_Student.StudentDetails.WSD:getPersonalDetails_WSD/STEPS_UI_Student_StudentDetails_Flow_getPersonalDetails_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

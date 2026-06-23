@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/EDM/WSD/setViewed_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="setViewed_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/EDM/WSD/setViewed_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/EDM/WSD/setViewed_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/EDM/WSD/setViewed_WSD">
+          <xsd:complexType name="setViewed">
+            <xsd:sequence>
+              <xsd:element name="object_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dbase_flag" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_type_code_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setViewedResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="row_count" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setViewed" type="tns:setViewed"/>
+			<xsd:element name="setViewedResponse" type="tns:setViewedResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setViewed_WSD_PortType_setViewedResponse">
+    <wsdl:part name="parameters" element="tns:setViewedResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setViewed_WSD_PortType_setViewed">
+    <wsdl:part name="parameters" element="tns:setViewed">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setViewed_WSD_PortType">
+    <wsdl:operation name="setViewed">
+      <wsdl:input message="tns:setViewed_WSD_PortType_setViewed">
+    </wsdl:input>
+      <wsdl:output message="tns:setViewed_WSD_PortType_setViewedResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_EDM_WSD_setViewed_WSD_Binder" type="tns:setViewed_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setViewed">
+      <soap:operation soapAction="STEPS_UI_Student_EDM_WSD_setViewed_WSD_Binder_setViewed" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setViewed_WSD">
+    <wsdl:port name="STEPS_UI_Student_EDM_WSD_setViewed_WSD_Port" binding="tns:STEPS_UI_Student_EDM_WSD_setViewed_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.EDM.WSD:setViewed_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

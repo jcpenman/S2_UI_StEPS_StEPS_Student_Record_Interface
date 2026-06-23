@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/getStudentCrseYears_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getStudentCrseYears_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/getStudentCrseYears_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/getStudentCrseYears_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/getStudentCrseYears_WSD">
+          
+          <xsd:complexType name="getStudentCrseYears">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="db_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudentCrseYearsResponse">
+            <xsd:sequence>
+              <xsd:element name="studcrseyears" nillable="true" type="tns:ArrayOfStudCrseYears"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudCrseYears">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="db" nillable="true" type="xsd:string"/>
+              <xsd:element name="inst_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="crse_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="crse_year" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfStudCrseYears">
+<xsd:sequence>
+			<xsd:element name="ArrayOfStudCrseYearsItem" type="tns:StudCrseYears" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getStudentCrseYears" type="tns:getStudentCrseYears"/>
+			<xsd:element name="getStudentCrseYearsResponse" type="tns:getStudentCrseYearsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudentCrseYears_WSD_PortType_getStudentCrseYearsResponse">
+    <wsdl:part name="parameters" element="tns:getStudentCrseYearsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudentCrseYears_WSD_PortType_getStudentCrseYears">
+    <wsdl:part name="parameters" element="tns:getStudentCrseYears">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudentCrseYears_WSD_PortType">
+    <wsdl:operation name="getStudentCrseYears">
+      <wsdl:input message="tns:getStudentCrseYears_WSD_PortType_getStudentCrseYears">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudentCrseYears_WSD_PortType_getStudentCrseYearsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Navigation_WSD_getStudentCrseYears_WSD_Binder" type="tns:getStudentCrseYears_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudentCrseYears">
+      <soap:operation soapAction="STEPS_UI_Student_Navigation_WSD_getStudentCrseYears_WSD_Binder_getStudentCrseYears" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudentCrseYears_WSD">
+    <wsdl:port name="STEPS_UI_Student_Navigation_WSD_getStudentCrseYears_WSD_Port" binding="tns:STEPS_UI_Student_Navigation_WSD_getStudentCrseYears_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:getStudentCrseYears_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

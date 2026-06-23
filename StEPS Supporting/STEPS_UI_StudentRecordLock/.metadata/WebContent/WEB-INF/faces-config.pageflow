@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12441021983470" configfile="/STEPS_UI_StudentRecordLock/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="RecordLock/*" x="122" y="178" id="pf14975947502720" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf14975947502721" path="RecordLock/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="RecordLock/default.view" x="338" y="178" id="pf14975947502722" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf14975947502721" path="/RecordLock/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="DropAllLocksLogout/*" x="122" y="562" id="pf14975947502723" referenceLink="//@navigationRule.1/@fromViewId|" outlinks="pf14975947502734" path="DropAllLocksLogout/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="DropAllLocksLogout/default.view" x="338" y="562" id="pf14975947502735" referenceLink="//@navigationRule.1/@navigationCase.0/@toViewId|" inlinks="pf14975947502734" path="/DropAllLocksLogout/default.view"/>
+  <links id="pf14975947502721" target="pf14975947502722" source="pf14975947502720" outcome="default"/>
+  <links id="pf14975947502734" target="pf14975947502735" source="pf14975947502723" outcome="default"/>
+</pageflow:Pageflow>

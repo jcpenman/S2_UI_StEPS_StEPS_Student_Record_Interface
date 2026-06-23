@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12862715997030" configfile="/STEPS_UI_ManualPayments/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="ManualPayments/*" x="122" y="178" id="pf12862716076211" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf12862716076222" path="ManualPayments/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="ManualPayments/default.view" x="338" y="178" id="pf12862716076223" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf12862716076222" path="/ManualPayments/default.view"/>
+  <links id="pf12862716076222" target="pf12862716076223" source="pf12862716076211" outcome="default"/>
+</pageflow:Pageflow>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:selectAllFromFutureReviewReason_WSD?WSDL" isService="StEPS_FutureReview.WSD:selectAllFromFutureReviewReason_WSD" name="selectAllFromFutureReviewReason_WSD" package="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.selectallfromfuturereviewreason_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_futurereview/wsd/selectallfromfuturereviewreason_wsd/selectAllFromFutureReviewReason_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:selectAllFromFutureReviewReason_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.selectallfromfuturereviewreason_wsd.IselectAllFromFutureReviewReason_WSD_PortType">
+<wsclient annotated="true" managedBean="SelectAllFromFutureReviewReason" operation="FS_selectAllFromFutureReviewReason"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereviewreason_wsd\IselectAllFromFutureReviewReason_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereviewreason_wsd\selectAllFromFutureReviewReason_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereviewreason_wsd\FS_selectAllFromFutureReviewReasonResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereviewreason_wsd\fr_reason_cursor.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereviewreason_wsd\FS_selectAllFromFutureReviewReason.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereviewreason_wsd\selectAllFromFutureReviewReason_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.CaseNotes.WSD:searchCaseNotes_WSD?WSDL" isService="STEPS_UI_Student.CaseNotes.WSD:searchCaseNotes_WSD" name="searchCaseNotes_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.searchcasenotes_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/casenotes/wsd/searchcasenotes_wsd/searchCaseNotes_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.CaseNotes.WSD:searchCaseNotes_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.searchcasenotes_wsd.IsearchCaseNotes_WSD_PortType">
+<wsclient annotated="true" managedBean="SearchCaseNotes" operation="searchCaseNotes"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\casenotes\wsd\searchcasenotes_wsd\IsearchCaseNotes_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\casenotes\wsd\searchcasenotes_wsd\searchCaseNotes_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\casenotes\wsd\searchcasenotes_wsd\searchCaseNotes.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\casenotes\wsd\searchcasenotes_wsd\searchCaseNotesResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\casenotes\wsd\searchcasenotes_wsd\CaseNote.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\casenotes\wsd\searchcasenotes_wsd\searchCaseNotes_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:deleteOneFromFutureReview_WSD?WSDL" isService="StEPS_FutureReview.WSD:deleteOneFromFutureReview_WSD" name="deleteOneFromFutureReview_WSD" package="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.deleteonefromfuturereview_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_futurereview/wsd/deleteonefromfuturereview_wsd/deleteOneFromFutureReview_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:deleteOneFromFutureReview_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.deleteonefromfuturereview_wsd.IdeleteOneFromFutureReview_WSD_PortType">
+<wsclient annotated="true" managedBean="DeleteOneFromFutureReview" operation="FS_deleteOneFromFutureReview"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\deleteonefromfuturereview_wsd\IdeleteOneFromFutureReview_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\deleteonefromfuturereview_wsd\deleteOneFromFutureReview_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\deleteonefromfuturereview_wsd\FS_deleteOneFromFutureReviewResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\deleteonefromfuturereview_wsd\FS_deleteOneFromFutureReview.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\deleteonefromfuturereview_wsd\deleteOneFromFutureReview_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.CaseNotes.WSD:validateCaseNote_WSD" name="validateCaseNote_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.validatecasenote_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/casenotes/wsd/validatecasenote_wsd/validateCaseNote_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:validateCaseNote_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.validatecasenote_wsd.IvalidateCaseNote_WSD_PortType">
+<wsclient annotated="true" managedBean="ValidateCaseNote" operation="validateCaseNote"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.CaseNotes.WSD:addCaseNotes_WSD" name="addCaseNotes_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.addcasenotes_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/casenotes/wsd/addcasenotes_wsd/addCaseNotes_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:addCaseNotes_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.addcasenotes_wsd.IaddCaseNotes_WSD_PortType">
+<wsclient annotated="true" managedBean="AddCaseNotes" operation="addCaseNotes"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient annotated="true" managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:selectAllFromFutureReview_WSD?WSDL" isService="StEPS_FutureReview.WSD:selectAllFromFutureReview_WSD" name="selectAllFromFutureReview_WSD" package="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.selectallfromfuturereview_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_futurereview/wsd/selectallfromfuturereview_wsd/selectAllFromFutureReview_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:selectAllFromFutureReview_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.selectallfromfuturereview_wsd.IselectAllFromFutureReview_WSD_PortType">
+<wsclient annotated="true" managedBean="SelectAllFromFutureReview" operation="FS_selectAllFromFutureReview"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereview_wsd\IselectAllFromFutureReview_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereview_wsd\selectAllFromFutureReview_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereview_wsd\FS_selectAllFromFutureReviewResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereview_wsd\fr_cursor.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereview_wsd\FS_selectAllFromFutureReview.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\selectallfromfuturereview_wsd\selectAllFromFutureReview_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.CaseNotes.WSD:getProblemCase_WSD" name="getProblemCase_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.getproblemcase_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/casenotes/wsd/getproblemcase_wsd/getProblemCase_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:getProblemCase_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.getproblemcase_wsd.IgetProblemCase_WSD_PortType">
+<wsclient annotated="true" managedBean="GetProblemCase" operation="getProblemCase"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:insertOneIntoFutureReview_WSD?WSDL" isService="StEPS_FutureReview.WSD:insertOneIntoFutureReview_WSD" name="insertOneIntoFutureReview_WSD" package="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.insertoneintofuturereview_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_futurereview/wsd/insertoneintofuturereview_wsd/insertOneIntoFutureReview_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:insertOneIntoFutureReview_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.insertoneintofuturereview_wsd.IinsertOneIntoFutureReview_WSD_PortType">
+<wsclient annotated="true" managedBean="InsertOneIntoFutureReview" operation="FS_insertOneIntoFutureReview"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\insertoneintofuturereview_wsd\IinsertOneIntoFutureReview_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\insertoneintofuturereview_wsd\insertOneIntoFutureReview_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\insertoneintofuturereview_wsd\FS_insertOneIntoFutureReviewResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\insertoneintofuturereview_wsd\FS_insertOneIntoFutureReview.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\insertoneintofuturereview_wsd\insertOneIntoFutureReview_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:updateOneInFutureReview_WSD?WSDL" isService="StEPS_FutureReview.WSD:updateOneInFutureReview_WSD" name="updateOneInFutureReview_WSD" package="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.updateoneinfuturereview_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_futurereview/wsd/updateoneinfuturereview_wsd/updateOneInFutureReview_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/StEPS_FutureReview.WSD:updateOneInFutureReview_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_futurereview.wsd.updateoneinfuturereview_wsd.IupdateOneInFutureReview_WSD_PortType">
+<wsclient annotated="true" managedBean="UpdateOneInFutureReview" operation="FS_updateOneInFutureReview"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\updateoneinfuturereview_wsd\IupdateOneInFutureReview_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\updateoneinfuturereview_wsd\updateOneInFutureReview_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\updateoneinfuturereview_wsd\FS_updateOneInFutureReviewResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\updateoneinfuturereview_wsd\FS_updateOneInFutureReview.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_futurereview\wsd\updateoneinfuturereview_wsd\updateOneInFutureReview_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.CaseNotes.WSD:deleteCaseNotes_WSD" name="deleteCaseNotes_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.deletecasenotes_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/casenotes/wsd/deletecasenotes_wsd/deleteCaseNotes_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:deleteCaseNotes_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.deletecasenotes_wsd.IdeleteCaseNotes_WSD_PortType">
+<wsclient annotated="true" managedBean="DeleteCaseNotes" operation="deleteCaseNotes"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Shared.WSD:getAvailableSessions_WSD" name="getAvailableSessions_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getavailablesessions_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/wsd/getavailablesessions_wsd/getAvailableSessions_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Shared.WSD:getAvailableSessions_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getavailablesessions_wsd.IgetAvailableSessions_WSD_PortType">
+<wsclient annotated="true" managedBean="GetAvailableSessions" operation="getAvailableSessions"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.CaseNotes.WSD:setCaseNote_WSD" name="setCaseNote_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.setcasenote_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/casenotes/wsd/setcasenote_wsd/setCaseNote_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:setCaseNote_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.setcasenote_wsd.IsetCaseNote_WSD_PortType">
+<wsclient annotated="true" managedBean="SetCaseNote" operation="setCaseNote"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.CaseNotes.WSD:getCaseNotes_WSD" name="getCaseNotes_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.getcasenotes_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/casenotes/wsd/getcasenotes_wsd/getCaseNotes_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:getCaseNotes_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.getcasenotes_wsd.IgetCaseNotes_WSD_PortType">
+<wsclient annotated="true" managedBean="GetCaseNotes" operation="getCaseNotes"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.CaseNotes.WSD:setProblemCase_WSD" name="setProblemCase_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.setproblemcase_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/casenotes/wsd/setproblemcase_wsd/setProblemCase_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:setProblemCase_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.setproblemcase_wsd.IsetProblemCase_WSD_PortType">
+<wsclient annotated="true" managedBean="SetProblemCase" operation="setProblemCase"/>
+</wsproxy>
+</webservice>
+</wsclients>

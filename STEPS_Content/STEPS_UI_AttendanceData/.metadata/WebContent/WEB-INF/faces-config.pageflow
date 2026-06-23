@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf13088360164150" configfile="/STEPS_UI_AttendanceData/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="AttendanceData/*" x="122" y="178" id="pf13111586292900" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf13111586292911" path="AttendanceData/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="AttendanceData/default.view" x="338" y="178" id="pf13111586292912" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf13111586292911" path="/AttendanceData/default.view"/>
+  <links id="pf13111586292911" target="pf13111586292912" source="pf13111586292900" outcome="default"/>
+</pageflow:Pageflow>

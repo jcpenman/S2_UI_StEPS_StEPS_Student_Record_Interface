@@ -1,0 +1,386 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='SessionNavigationDefaultviewView' />
+  <property name='preferencesBean' value='SessionNavigation' />
+  <design-time-attribute name='portlet' value='SessionNavigation' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='sessionNavigationForm' />
+    <property name='onclick' value=' ' />
+    <property name='ondblclick' value=' ' />
+    <property name='onkeydown' value=' ' />
+    <property name='onkeypress' value=' ' />
+    <property name='onkeyup' value=' ' />
+    <property name='onmousedown' value=' ' />
+    <property name='onmousemove' value=' ' />
+    <property name='onmouseout' value=' ' />
+    <property name='onmouseover' value=' ' />
+    <property name='onmouseup' value=' ' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='scriptBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='refreshSessionScript' />
+        <property name='value' value='function refreshSession() {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;changeSessionHiddenCmd&apos;]}&quot;).raise();&#13;&#10;}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='refreshPortletNavigationScript' />
+        <property name='rendered' value='#{SessionNavigationDefaultviewView.navigationData.isPortletNavigationRefreshRequired==&apos;true&apos;}' />
+        <property name='value' value='refreshPortletNavigation(); ' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='navigationPropertyGroup' />
+      <property name='label' value='Student Navigation for ref: #{SessionNavigationDefaultviewView.sessionNavigation.stud_ref_no}' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='sessionNavigationSubGroup' />
+        <property name='label' value='Navigation' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='sessionPropertyLine' />
+          <property name='label' value='Academic Session' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='sessionAndSuspendStaticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='sessionStaticCell' />
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='studSessionSelectOneMenu' />
+                <property name='onchange' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;changeSessionHiddenCmd&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;changeSessionHiddenCmd&apos;]}&quot;).raise();&#13;&#10;}&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;studCrseYearSelectOneMenu&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;studCrseYearSelectOneMenu&apos;]}&quot;).refresh();&#13;&#10;}&#13;&#10;' />
+                <property name='useClientSideValidation' value='false' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.navigationData.sessionDDValue}' />
+                <property name='width' value='input8' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='SSselectItems' />
+                  <property name='value' value='#{SessionNavigationDefaultviewView.studSessProvider}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+                <property name='action' value='#{SessionNavigationDefaultviewView.changeSession}' signature='java.lang.String action()' />
+                <property name='id' value='changeSessionHiddenCmd' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='suspendStaticCell' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='suspendBlockPanel' />
+                <property name='style' value='width: 160px' />
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{SessionNavigationDefaultviewView.toggleSuspend}' signature='java.lang.String action()' />
+                  <property name='disabled' value='#{SessionNavigationDefaultviewView.sessionNavigation.editMode!=&apos;true&apos;}' />
+                  <property name='id' value='suspendButton' />
+                  <property name='onblur' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='rendered' value='#{SessionNavigationDefaultviewView.suspendButton.isRendered==&apos;true&apos;}' />
+                  <property name='style' value='#{SessionNavigationDefaultviewView.suspendButton.colour}' />
+                  <property name='value' value='#{SessionNavigationDefaultviewView.suspendButton.label}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+          <property name='id' value='horizontalRule' />
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='crseYearBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='crseYearPropertyLine' />
+            <property name='label' value='Course Year' />
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='crseYearDDBlockPanel' />
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='studCrseYearSelectOneMenu' />
+                <property name='onchange' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;changeCrseYearHiddenCmd&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;changeCrseYearHiddenCmd&apos;]}&quot;).raise();&#13;&#10;}' />
+                <property name='useClientSideValidation' value='false' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.navigationData.stud_crse_year_id}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItem' renderer-type=''>
+                  <property name='id' value='nullSelectItem' />
+                </control>
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='SCYselectItems' />
+                  <property name='value' value='#{SessionNavigationDefaultviewView.studCrseYearsProvider}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+                <property name='action' value='#{SessionNavigationDefaultviewView.changeCrseYear}' signature='java.lang.String action()' />
+                <property name='id' value='changeCrseYearHiddenCmd' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+            <property name='id' value='horizontalRule4' />
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <property name='id' value='blockPanelPreviousStudy' />
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{SessionNavigationDefaultviewView.createPreviousStudyReportButton_action}' signature='java.lang.String action()' />
+              <property name='disabled' value='#{SessionNavigationDefaultviewView.sessionNavigation.editMode!=&apos;true&apos;}' />
+              <property name='id' value='createPreviousStudyReportButton' />
+              <property name='value' value='Previous Study Report' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+              <property name='id' value='showPreviousStudyScript' />
+              <property name='rendered' value='#{SessionNavigationDefaultviewView.generatePrevStudyReport == &apos;true&apos;}' />
+              <property name='value' value='//file name&#13;&#10;&#13;&#10;var fileName = CAF.model(&apos;#{activePageBean.clientIds[&quot;fullFileNameHidden&quot;]}&apos;).getValue();&#13;&#10;//var psFlag = CAF.model(&apos;#{activePageBean.clientIds[&quot;generatePrevStudyReportInputHidden&quot;]}&apos;)&#13;&#10;&#13;&#10;try{&#13;&#10;&#9;&#9;&#9;// File name is returned still formatted with URL encoding.  Convert file name from URL encoding&#13;&#10;&#9;&#9;&#9;var newFileName = unescape(fileName);&#9;&#9;&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#13;&#10;&#9;&#9;&#9;// Open new window with PDF file&#13;&#10;&#9;&#9;&#9;window.open(newFileName, &quot;Previous Study Report&quot;);&#13;&#10;&#9;&#9;&#9; CAF.model(&apos;#{activePageBean.clientIds[&quot;generatePrevStudyReportInputHidden&quot;]}&apos;).setValue(false);&#13;&#10;} catch(e) {&#13;&#10;&#9;&#9;&#9;alert(&quot;Unable to open Previous Study Report&quot;);&#13;&#10;}&#13;&#10;' />
+            </control>
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+              <property name='id' value='fullFileNameHidden' />
+              <property name='value' value='#{SessionNavigationDefaultviewView.prevStudFullFilePath}' />
+            </control>
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+              <property name='id' value='generatePrevStudyReportInputHidden' />
+              <property name='value' value='#{SessionNavigationDefaultviewView.generatePrevStudyReport}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='debugBlockPanel' />
+        <property name='rendered' value='#{SessionNavigationDefaultviewView.sessionNavigation.showDebug==&apos;true&apos;}' />
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='sessionNavigationForm:debugHideablePanel' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='value' value='Debug Info' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+          <property name='id' value='debugHideablePanel' />
+          <property name='visible' value='false' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='debugPropertySubGroup' />
+            <property name='label' value='Debug Information' />
+            <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+              <property name='id' value='horizontalRule2' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine1' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='Preferences' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine' />
+              <property name='label' value='Stud_crse_year_id' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlInputText' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.sessionNavigation.stud_crse_year_id}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine4' />
+              <property name='label' value='Stud_session_id' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.sessionNavigation.stud_session_id}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine5' />
+              <property name='label' value='Stud_ref_no' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.sessionNavigation.stud_ref_no}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine6' />
+              <property name='label' value='Edit Mode' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText3' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.sessionNavigation.editMode}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine7' />
+              <property name='label' value='Show Debug' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText4' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.sessionNavigation.showDebug}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine8' />
+              <property name='label' value='Chosen DB' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText5' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.sessionNavigation.chosenDB}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+              <property name='id' value='horizontalRule1' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine2' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlInputText1' />
+                <property name='value' value='Suspend Button' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine9' />
+              <property name='label' value='Label' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText6' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.suspendButton.label}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine10' />
+              <property name='label' value='Colour' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText7' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.suspendButton.colour}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine11' />
+              <property name='label' value='Is Rendered' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='id' value='htmlOutputText8' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.suspendButton.isRendered}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+              <property name='id' value='horizontalRule3' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine3' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlInputText2' />
+                <property name='value' value='Navigation Data' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine12' />
+              <property name='label' value='Session DDValue' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText9' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.navigationData.sessionDDValue}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine14' />
+              <property name='label' value='Chosen Database' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText11' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.navigationData.chosenDatabase}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine13' />
+              <property name='label' value='Stud_session_id' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText10' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.navigationData.stud_session_id}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine15' />
+              <property name='label' value='Stud_crse_year_id' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText12' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.navigationData.stud_crse_year_id}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine16' />
+              <property name='label' value='isPortletNavigationRefreshRequired' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText13' />
+                <property name='value' value='#{SessionNavigationDefaultviewView.navigationData.isPortletNavigationRefreshRequired}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sensitiveModalDialog' />
+      <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold; background-color: #FFFFFF' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText14' />
+          <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold; background-color: #FFFFFF' />
+          <property name='value' value='Sensitive Case' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{SessionNavigationDefaultviewView.resetSensitiveWarningFlag}' signature='java.lang.String action()' />
+          <property name='id' value='okSensitiveWarningButton' />
+          <property name='refresh' value='_none' />
+          <property name='style' value='font-size: 12px;  font-weight: bold; background-color: red;' />
+          <property name='toggle' value='sessionNavigationForm:sensitiveModalDialog' />
+          <property name='value' value='Ok' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+        <property name='id' value='htmlOutputText15' />
+        <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold; background-color: #FFFFFF' />
+        <property name='value' value='WARNING : This is marked as a Sensitive Case. Please take care when processing. See case notes for details.' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='showSensisitveWarningScript' />
+      <property name='rendered' value='#{SessionNavigationDefaultviewView.showSensitiveWarning == &apos;true&apos;}' />
+      <property name='value' value=' CAF.model(&quot;#{activePageBean.clientIds[&apos;sensitiveModalDialog&apos;]}&quot;).show();' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='dsaCorrespondenceModalDialog' />
+      <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold; background-color: #FFFFFF' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText141' />
+          <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold; background-color: #FFFFFF' />
+          <property name='value' value='DSA Correspondence Task Outstanding' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{SessionNavigationDefaultviewView.resetDSAWarningFlag}' signature='java.lang.String action()' />
+          <property name='id' value='okDSAWarningButton' />
+          <property name='refresh' value='_none' />
+          <property name='style' value='font-size: 12px;  font-weight: bold; background-color: red;' />
+          <property name='toggle' value='sessionNavigationForm:dsaCorrespondenceModalDialog' />
+          <property name='value' value='Ok' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+        <property name='id' value='htmlOutputText151' />
+        <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold; background-color: #FFFFFF' />
+        <property name='value' value='WARNING : This case has a DSA correspondence task outstanding. Please check all new documents refer to the correct student before processing.' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='showDsaCorrespondenceScript' />
+      <property name='rendered' value='#{SessionNavigationDefaultviewView.showDsaWarning == &apos;true&apos;}' />
+      <property name='value' value=' CAF.model(&quot;#{activePageBean.clientIds[&apos;dsaCorrespondenceModalDialog&apos;]}&quot;).show();' />
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+</view>

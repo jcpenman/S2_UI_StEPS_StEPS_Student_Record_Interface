@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<ui:composition>
+	<caf_f:view pageManagedBean="StudentIncomeDefaultviewView"
+		preferencesBean="StudentIncome">
+		<caf_f:design-time-attribute name="portlet" value="StudentIncome"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="convertedFile" value="true"></caf_f:design-time-attribute>
+		<caf_h:formattedMessages></caf_h:formattedMessages>
+		<caf_h:form defaultFocus="_first" id="studentIncomeForm">
+			<caf_h:panelBlock id="sharedMessagingBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+
+
+				<caf_h:asyncCommandHidden
+					refresh="studentIncomeForm:clientSideErrorBlockPanel"
+					action="#{StudentIncomeDefaultviewView.createClientSideError}"
+					id="clientSideMessageHiddenCmd"></caf_h:asyncCommandHidden>
+				<caf_h:scriptBlock id="AddressAndSharedMessagingScript"
+					value="sharedMessaging=function(a,b,c) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorTitle&quot;]}').setValue(a);&#10;	CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorStyle&quot;]}').setValue(b);&#10;	CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorMessage&quot;]}').setValue(c);&#10;	CAF.model('#{activePageBean.clientIds[&quot;clientSideMessageHiddenCmd&quot;]}').raise();&#10;}&#10;&#10;validateAndShow=function(postcode,panel){&#10;	if(postcode!=null){&#10;		var pValue = postcode.getValue();&#10;		if(pValue == '' || pValue==null) {&#10;			window.sharedMessaging(&quot;Student Detail&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#10;			return false;&#10;		} else {&#10;			if(pValue.trim().length &lt;= 0){&#10;				window.sharedMessaging(&quot;Student Detail&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#10;				return false;&#10;			} else {&#10;				panel.setVisible(true);&#10;			}			&#10;		}&#10;	} else {&#10;		window.sharedMessaging(&quot;Student Detail&quot;,&quot;warning&quot;,&quot;Postcode filed not found&quot;);&#10;		return false;&#10;	}	&#10;}"></caf_h:scriptBlock>
+				<caf_h:panelBlock id="clientSideErrorBlockPanel">
+					<h:inputHidden id="hiddenClientSideErrorTitle"
+						value="#{StudentIncomeDefaultviewView.clientSideError.title}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorStyle"
+						value="#{StudentIncomeDefaultviewView.clientSideError.style}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorMessage"
+						value="#{StudentIncomeDefaultviewView.clientSideError.message}"></h:inputHidden>
+					<caf_h:scriptBlock id="createErrorTagScript"
+						value="#{StudentIncomeDefaultviewView.createErrorTag.result.sharedMessage}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+				<caf_h:panelBlock id="errorBlockPanel">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<caf_h:scriptBlock
+						rendered='#{StudentIncomeDefaultviewView.getStudentIncomeMenuInfo.result.error_boolean == "true"}'
+						id="getStudentIncomeMenuInfoErrorScript"
+						value="#{StudentIncomeDefaultviewView.getStudentIncomeMenuInfo.result.error_text} "></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{StudentIncomeDefaultviewView.getStudentIncomeInfo.result.error_boolean == "true"}'
+						id="getStudentIncomeInfoErrorScript"
+						value="#{StudentIncomeDefaultviewView.getStudentIncomeInfo.result.error_text} "></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{StudentIncomeDefaultviewView.validateIncomeFlags.result.error_boolean == "true"}'
+						id="validateIncomeFlagsErrorScript"
+						value="#{StudentIncomeDefaultviewView.validateIncomeFlags.result.error_text} "></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{StudentIncomeDefaultviewView.setIncomeFlags.result.error_boolean == "true"}'
+						id="setIncomeFlagsErrorScript"
+						value="#{StudentIncomeDefaultviewView.setIncomeFlags.result.error_text} "></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{StudentIncomeDefaultviewView.validateStudentIncome.result.error_boolean == "true"}'
+						id="validateStudentIncomeErrorScript"
+						value="#{StudentIncomeDefaultviewView.validateStudentIncome.result.error_text} "></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{StudentIncomeDefaultviewView.setStudentIncome.result.error_boolean == "true"}'
+						id="setStudentIncomeErrorScript"
+						value="#{StudentIncomeDefaultviewView.setStudentIncome.result.error_text} "></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{StudentIncomeDefaultviewView.insertStudentIncome.result.error_boolean == "true"}'
+						id="insertStudentIncomeErrorScript"
+						value="#{StudentIncomeDefaultviewView.insertStudentIncome.result.error_text} "></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{StudentIncomeDefaultviewView.deleteStudentIncome.result.error_boolean == "true"}'
+						id="deleteStudentIncomeErrorScript"
+						value="#{StudentIncomeDefaultviewView.deleteStudentIncome.result.error_text} "></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+			</caf_h:panelBlock>
+			<caf_h:panelPropertyGroup id="studentIncomePropertyGroup"
+				label="Student Income and Exempt Status">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="label"></f:facet>
+				<caf_h:panelPropertySubGroup
+					disabled='#{StudentIncomeDefaultviewView.studentIncome.editMode != "true" or not securityRoles["STEPSCWRole"]}'
+					id="studentIncomeFlagsPropertySubGroup"
+					label="Student Income Flags">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="label"></f:facet>
+					<caf_h:panelPropertyLine
+						rendered="#{StudentIncomeDefaultviewView.validation.isValid=='false'}"
+						id="unsavedIncomeFlagsPropertyLine">
+						<caf_h:outputText
+							style="color: #FF0000; font-weight: bolder; font-style: italic"
+							id="htmlOutputText5" value="Changes are not saved"></caf_h:outputText>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine>
+						<caf_h:selectBooleanCheckbox id="studHEIBursaryConsentCheckbox"
+							value="#{StudentIncomeDefaultviewView.studentIncomeFlags.studentHEIBursaryConsent}"
+							onclick="var studHEIBursaryConsentCheckbox = CAF.model(&quot;#{activePageBean.clientIds[&quot;studHEIBursaryConsentCheckbox&quot;]}&quot;);&#10;var studHEIBursaryConsentCheckboxValue = studHEIBursaryConsentCheckbox.getValue();&#10;&#10;var confirmStudentHEIBursaryUncheckModalDialog = CAF.model(&quot;#{activePageBean.clientIds[&quot;confirmStudentHEIBursaryUncheckModalDialog&quot;]}&quot;);&#10;&#10;if(studHEIBursaryConsentCheckboxValue!='true') {&#10;	confirmStudentHEIBursaryUncheckModalDialog.show();&#10;}"
+							label="Student HEI Bursary Consent" width="input20"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine>
+						<caf_h:selectBooleanCheckbox
+							disabled='#{StudentIncomeDefaultviewView.getStudentIncomeInfo.result.studentIncomeFlags.benefactorExemptAvailable != "true"}'
+							id="benefactorExemptCheckbox"
+							value="#{StudentIncomeDefaultviewView.studentIncomeFlags.benefactorExempt}"
+							label="Benefactor Exempt" width="input20"
+							onclick='var benefactorExemptCheckbox = CAF.model("#{activePageBean.clientIds["benefactorExemptCheckbox"]}");&#10;var benefactorExemptCheckboxValue = benefactorExemptCheckbox.getValue();&#10;&#10;var estrangedCheckbox = CAF.model("#{activePageBean.clientIds["estrangedCheckbox"]}");&#10;var estrangedCheckboxValue = estrangedCheckbox.getValue();&#10;&#10;var confirmEstrangedUncheckModalDialog = CAF.model("#{activePageBean.clientIds["confirmEstrangedUncheckModalDialog"]}");&#10;&#10;'></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine>
+						<caf_h:selectBooleanCheckbox id="estrangedCheckbox"
+							value="#{StudentIncomeDefaultviewView.studentIncomeFlags.estranged}"
+							label="Estranged" width="input20"
+							onclick="//get estranged checkbox&#10;var estrangedCheckbox = CAF.model(&quot;#{activePageBean.clientIds[&quot;estrangedCheckbox&quot;]}&quot;);&#10;var estrangedCheckboxValue = estrangedCheckbox.getValue();&#10;//get Estrangement Evidence&#10;var EstrangementEvidenceCheckbox = CAF.model(&quot;#{activePageBean.clientIds[&quot;htmlSelectBooleanEstrangementEvidence&quot;]}&quot;);&#10;var EstrangementEvidenceCheckboxValue = EstrangementEvidenceCheckbox.getValue();&#10;//initialise dialogbox&#10;var confirmEstrangeUncheck = CAF.model(&quot;#{activePageBean.clientIds[&quot;confirmEstrangedUncheck2ModalDialog&quot;]}&quot;);&#10;&#10;if (estrangedCheckboxValue !='true' &amp;&amp; EstrangementEvidenceCheckboxValue =='true'){&#10;	confirmEstrangeUncheck.show();&#10;}&#10;&#10;&#10;&#10;&#10;"></caf_h:selectBooleanCheckbox>
+						<h:inputHidden id="ben1IdHiddenInput"
+							value="#{StudentIncomeDefaultviewView.getBenIdsFromStudSession.result.BEN1_ID}"></h:inputHidden>
+
+
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine>
+						<caf_h:selectBooleanCheckbox
+							disabled='#{StudentIncomeDefaultviewView.studentIncomeFlags.careLeaver == "true"}'
+							id="ysbOverrideCheckbox"
+							value="#{StudentIncomeDefaultviewView.studentIncomeFlags.ysbOverride}"
+							onclick="if (CAF.model(&quot;#{caf:cid(&quot;ysbOverrideCheckbox&quot;)}&quot;).getValue() == 'true'){&#10;	CAF.model(&quot;#{caf:cid(&quot;isbOverrideCheckbox&quot;)}&quot;).setValue('');&#10;	CAF.model(&quot;#{caf:cid(&quot;dualNationalityCheckbox&quot;)}&quot;).setValue('');&#10;	//CAF.Growler.growl(&quot;#{caf:cid(&quot;growler&quot;)}&quot;, &quot;Only ONE of YSB or ISB can be selected&quot;);&#10;	}"
+							label="YSB Override" width="input20"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine>
+						<caf_h:selectBooleanCheckbox
+							disabled='#{StudentIncomeDefaultviewView.studentIncomeFlags.careLeaver == "true"}'
+							id="isbOverrideCheckbox"
+							value="#{StudentIncomeDefaultviewView.studentIncomeFlags.isbOverride}"
+							onclick="if (CAF.model(&quot;#{caf:cid(&quot;isbOverrideCheckbox&quot;)}&quot;).getValue() == 'true'){&#10;	CAF.model(&quot;#{caf:cid(&quot;ysbOverrideCheckbox&quot;)}&quot;).setValue('');&#10;	CAF.model(&quot;#{caf:cid(&quot;dualNationalityCheckbox&quot;)}&quot;).setValue('');&#10;	//CAF.Growler.growl(&quot;#{caf:cid(&quot;growler&quot;)}&quot;, &quot;Only ONE of YSB or ISB can be selected&quot;);&#10;	}"
+							label="ISB Override" width="input20"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="dualNationalityPropertyLine">
+						<caf_h:selectBooleanCheckbox
+							disabled='#{StudentIncomeDefaultviewView.studentIncomeFlags.ysbOverride == "true" or StudentIncomeDefaultviewView.studentIncomeFlags.isbOverride == "true"}'
+							id="dualNationalityCheckbox"
+							value="#{StudentIncomeDefaultviewView.studentIncomeFlags.careLeaver}"
+							onclick="if (CAF.model(&quot;#{caf:cid(&quot;dualNationalityCheckbox&quot;)}&quot;).getValue() == 'true'){&#10;	CAF.model(&quot;#{caf:cid(&quot;ysbOverrideCheckbox&quot;)}&quot;).setValue('');&#10;	CAF.model(&quot;#{caf:cid(&quot;isbOverrideCheckbox&quot;)}&quot;).setValue('');&#10;	//CAF.Growler.growl(&quot;#{caf:cid(&quot;growler&quot;)}&quot;, &quot;Only ONE of YSB or ISB can be selected&quot;);&#10;	}"
+							label="Care Experienced - Eligible for Bursary"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine12"><caf_h:selectBooleanCheckbox id="htmlSelectBooleanEstrangementEvidence" label="Estrangement Evidence Received" onclick="//check for ben1 using hidden input&#10;var ben1IdHiddenInput = CAF.model(&quot;#{activePageBean.clientIds[&quot;ben1IdHiddenInput&quot;]}&quot;);&#10;var ben1IdHiddenInputValue = ben1IdHiddenInput.getValue();&#10;//get estrangedCheckbox value&#10;var estrangedCheckbox = CAF.model(&quot;#{activePageBean.clientIds[&quot;estrangedCheckbox&quot;]}&quot;);&#10;var estrangedCheckboxValue = estrangedCheckbox.getValue();&#10;//get estrangement evidence value&#10;var estrangedEvidenceCheckbox = CAF.model(&quot;#{activePageBean.clientIds[&quot;htmlSelectBooleanEstrangementEvidence&quot;]}&quot;);&#10;var htmlSelectBooleanEstrangementEvidence = estrangedEvidenceCheckbox.getValue();&#10;//get benefactor exempt value&#10;var benefactorExemptCheckbox = CAF.model(&quot;#{activePageBean.clientIds[&quot;benefactorExemptCheckbox&quot;]}&quot;);&#10;var benefactorExemptCheckboxValue = benefactorExemptCheckbox.getValue();&#10;&#10;//Initialise the modal box for estrangement Evidence &#10;var confirmEstrangedEvidenceModalDialog = CAF.model(&quot;#{activePageBean.clientIds[&quot;confirmEstrangedEvidenceModalDialog&quot;]}&quot;);&#10;var confirmEvidence2ModalDialog = CAF.model(&quot;#{activePageBean.clientIds[&quot;confirmEvidence2ModalDialog&quot;]}&quot;);&#10;&#10;if (ben1IdHiddenInputValue != null &amp;&amp; ben1IdHiddenInputValue !=''){&#10;	confirmEstrangedEvidenceModalDialog.show();&#10;} else if (estrangedCheckboxValue = true &amp;&amp; htmlSelectBooleanEstrangementEvidence == 'true' &amp;&amp; benefactorExemptCheckboxValue !='true' ) {&#10;	confirmEvidence2ModalDialog.show();&#10;}&#10;" disabled='#{StudentIncomeDefaultviewView.getStudentIncomeInfo.result.studentIncomeFlags.estranged !="true"}' value="#{StudentIncomeDefaultviewView.studentIncomeFlags.estrangedEvidence}"></caf_h:selectBooleanCheckbox></caf_h:panelPropertyLine>
+					<caf_h:panelBlockEdge id="studentIncomeFlagsBlockEdgePanel">
+						<f:facet name="leftEdge">
+							<caf_h:scriptBlock
+								rendered='#{StudentIncomeDefaultviewView.validation.isValid == "false"}'
+								id="incomeFlagsValidationScript"
+								value="if(CAF.model('#{activePageBean.clientIds[&quot;validationMessagesModalDialog&quot;]}')!=null) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;validationMessagesBlockPanel&quot;]}').refresh();&#10;	CAF.model('#{activePageBean.clientIds[&quot;validationMessagesModalDialog&quot;]}').show();&#10;}"></caf_h:scriptBlock>
+						</f:facet>
+						<f:facet name="rightEdge">
+							<caf_h:asyncCommandButton
+								action="#{StudentIncomeDefaultviewView.updateStudentIncomeFlags}"
+								id="updateIncomeFlagsButton" value="Update" onclick="null"></caf_h:asyncCommandButton>
+						</f:facet>
+					</caf_h:panelBlockEdge>
+				</caf_h:panelPropertySubGroup>
+				<caf_h:panelPropertySubGroup
+					disabled='#{StudentIncomeDefaultviewView.studentIncome.editMode != "true" or not securityRoles["STEPSCWRole"]}'
+					id="incomeDetailsPropertySubGroup" label="Income Details">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="label"></f:facet>
+					<caf_h:dataAsyncTable
+						rowClasses="portlet-section-body,portlet-section-alternate"
+						id="studentIncomeTypesAsyncTable"
+						value="#{StudentIncomeDefaultviewView.incomeTypesProvider}"
+						var="incomeType" rows="10" headerClass="portlet-section-subheader"
+						footerClass="portlet-section-footer"
+						selectedRowClass="portlet-section-selected" width="100%">
+						<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+						<f:facet name="caption"></f:facet>
+						<f:facet name="header">
+							<caf_h:outputText id="incomeTypesRowCount"
+								value="#{StudentIncomeDefaultviewView.incomeTypesProvider.rowCount} Income Types"></caf_h:outputText>
+						</f:facet>
+						<f:facet name="footer">
+							<caf_h:dataPrevNext>
+								<caf_h:panelBlock style="text-align:center;">
+									<caf_h:dataTotal></caf_h:dataTotal>
+								</caf_h:panelBlock>
+							</caf_h:dataPrevNext>
+						</f:facet>
+						<f:facet name="empty"></f:facet>
+						<caf_h:columnHidden id="studIncomeIdColumn">
+							<f:facet name="header"></f:facet>
+							<caf_h:outputText id="studIncomeIdText"
+								value="#{incomeType.studIncomeId}"></caf_h:outputText>
+						</caf_h:columnHidden>
+						<caf_h:columnHidden id="studSessionIdColumn">
+							<f:facet name="header"></f:facet>
+							<caf_h:outputText id="studSessionIdText"
+								value="#{incomeType.studSessionId}"></caf_h:outputText>
+						</caf_h:columnHidden>
+						<caf_h:columnHidden id="lastUpdatedByColumn">
+							<f:facet name="header"></f:facet>
+							<caf_h:outputText id="lastUpdatedByText"
+								value="#{incomeType.lastUpdatedBy}"></caf_h:outputText>
+						</caf_h:columnHidden>
+						<caf_h:columnHidden id="lastUpdatedOnColumn">
+							<f:facet name="header"></f:facet>
+							<caf_h:outputText id="lastUpdatedOnText"
+								value="#{incomeType.lastUpdatedOn}"></caf_h:outputText>
+						</caf_h:columnHidden>
+						<caf_h:column label="Income Type" sort="#{incomeType}"
+							id="incomeTypeColumn">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText4" value="Income Type"></caf_h:outputText>
+							</f:facet>
+							<f:facet name="footer"></f:facet>
+							<caf_h:outputText id="incomeTypeDescriptionText"
+								value="#{incomeType.incomeTypeDescription}"></caf_h:outputText>
+						</caf_h:column>
+						<caf_h:column label="Amount" sort="#{incomeType.amount}"
+							id="amountColumn">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText6" value="Amount"></caf_h:outputText>
+							</f:facet>
+							<f:facet name="footer"></f:facet>
+							<caf_h:outputText id="amountText" value="£#{incomeType.amount}"></caf_h:outputText>
+						</caf_h:column>
+						<caf_h:column id="updateColumn">
+							<f:facet name="header"></f:facet>
+							<f:facet name="footer"></f:facet>
+							<caf_h:asyncCommandButton
+								action="#{StudentIncomeDefaultviewView.requestUpdateStudentIncomeType}"
+								id="updateButton" value="Update"
+								refresh="studentIncomeForm:studentIncomeTypeTransactionBlockPanel"
+								toggle="studentIncomeForm:incomeTypeTransactionModalDialog">
+								<f:param name="studIncomeId" value="#{incomeType.studIncomeId}"></f:param>
+								<f:param name="transactionType" value="UPDATE"></f:param>
+							</caf_h:asyncCommandButton>
+						</caf_h:column>
+						<caf_h:column id="deleteColumn">
+							<f:facet name="header"></f:facet>
+							<f:facet name="footer"></f:facet>
+							<caf_h:asyncCommandButton
+								action="#{StudentIncomeDefaultviewView.requestDeleteStudentIncomeType}"
+								disabled='#{incomeType.incomeType == "0"}' id="deleteButton"
+								value="Delete"
+								refresh="studentIncomeForm:studentIncomeTypeTransactionBlockPanel"
+								toggle="studentIncomeForm:incomeTypeTransactionModalDialog">
+								<f:param name="studIncomeId" value="#{incomeType.studIncomeId}"></f:param>
+								<f:param name="transactionType" value="DELETE"></f:param>
+							</caf_h:asyncCommandButton>
+						</caf_h:column>
+					</caf_h:dataAsyncTable>
+					<caf_h:panelBlockEdge id="incomeDetailsBlockEdgePanel">
+						<f:facet name="leftEdge">
+							<caf_h:outputText style="font-weight: bold"
+								id="totalIncomeAmountText"
+								value="Total Income Amount - £#{StudentIncomeDefaultviewView.studentIncomeDetails.totalIncomeAmount}"></caf_h:outputText>
+						</f:facet>
+						<f:facet name="rightEdge">
+							<caf_h:asyncCommandButton onmousemove=" " onfocus=" "
+								onmouseup=" " onmouseover=" "
+								action="#{StudentIncomeDefaultviewView.requestInsertStudentIncomeType}"
+								id="insertIncomeButton" onkeydown=" " value="Add Income"
+								onblur=" " onclick=" " onkeyup=" "
+								refresh="studentIncomeForm:studentIncomeTypeTransactionBlockPanel"
+								toggle="studentIncomeForm:incomeTypeTransactionModalDialog"
+								onkeypress=" " ondblclick=" " onmouseout=" " onmousedown=" ">
+								<f:param name="studIncomeId" value="NEW"></f:param>
+								<f:param name="transactionType" value="INSERT"></f:param>
+							</caf_h:asyncCommandButton>
+						</f:facet>
+					</caf_h:panelBlockEdge>
+				</caf_h:panelPropertySubGroup>
+				<caf_h:panelPropertySubGroup id="careExperiencedpropertySubGroup"
+					label="Care Experienced Evidence"
+					disabled='#{StudentIncomeDefaultviewView.studentIncome.editMode != "true" or not securityRoles["STEPSCWRole"]}'>
+					<f:facet name="label"></f:facet>
+					<caf_h:panelPropertyLine id="propertyLine10"
+						rendered="#{StudentIncomeDefaultviewView.validation.isCESBValid=='false'}">
+						<caf_h:outputText value="Changes are not saved"
+							id="htmlOutputText2"
+							style="color: #FF0000; font-weight: bolder; font-style: italic"></caf_h:outputText>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine">
+						<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox"
+							label="Foster Care"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.foster_care}"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine1">
+						<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox1"
+							label="Residential Care"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.res_care}"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine2">
+						<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox2"
+							label="Kinship Care (arranged by local authority)"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.kinship_care_la}"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine3">
+						<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox3"
+							label="Kinship Care (no local authority involvement)"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.kinship_care_no_la}"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine4">
+						<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox4"
+							label="Looked after at home"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.home_care}"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine5">
+						<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox5"
+							label="Other"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.other_care}"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine6" label="Further Details">
+						<caf_h:inputTextarea id="htmlInputTextarea" cols="70" rows="5"
+							width="input50"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.other_details}"
+							required="false" useClientSideValidation="true">
+							<f:validateLength maximum="250" minimum="0"></f:validateLength>
+						</caf_h:inputTextarea>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine7" label="Care Start Age">
+						<caf_h:inputText id="htmlInputText" width="input2"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.care_start_age}"
+							required="false" useClientSideValidation="true" maxlength="2">
+
+
+							<caf_f:validateRegExpr
+								pattern="(^(?:[2-9]|1[0-7]?)$)|(^\b[0]\b$)"
+								customErrorMsg="Please enter a whole number between 0 and 17."
+								showCAFErrorMsg="false"></caf_f:validateRegExpr>
+						</caf_h:inputText>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine8" label="Care End Age">
+						<caf_h:inputText id="htmlInputText1" width="input2"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.care_end_age}"
+							required="false" useClientSideValidation="true" maxlength="2">
+
+							<caf_f:validateRegExpr pattern="^[0-9]{1,2}$"
+								customErrorMsg="Please enter a whole number."
+								showCAFErrorMsg="false"></caf_f:validateRegExpr>
+						</caf_h:inputText>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="propertyLine9">
+						<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox6"
+							label="Care Experienced Evidence Accepted"
+							value="#{StudentIncomeDefaultviewView.cesbInfo.evid_received_care}"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelBlockEdge id="blockEdgePanel">
+						<f:facet name="leftEdge">
+							<caf_h:scriptBlock id="CESBFlagserrorScript"
+								value="if(CAF.model('#{activePageBean.clientIds[&quot;validationMessagesModalDialog&quot;]}')!=null) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;validationMessagesBlockPanel&quot;]}').refresh();&#10;	CAF.model('#{activePageBean.clientIds[&quot;validationMessagesModalDialog&quot;]}').show();&#10;}"
+								rendered="#{StudentIncomeDefaultviewView.validation.isCESBValid=='false'}"></caf_h:scriptBlock>
+						</f:facet>
+						<f:facet name="rightEdge">
+							<caf_h:asyncCommandButton
+								action="#{StudentIncomeDefaultviewView.updateCESBFlags_action}"
+								id="button" value="Update"></caf_h:asyncCommandButton>
+						</f:facet>
+					</caf_h:panelBlockEdge>
+					<caf_h:panelBlockEdge id="blockEdgePanel1" rendered="false">
+						<f:facet name="leftEdge">
+							<caf_h:asyncCommandButton
+								value="Delete Care Experienced Evidence" id="button1"
+								action="#{StudentIncomeDefaultviewView.deleteCESBFlags_action}"></caf_h:asyncCommandButton>
+						</f:facet>
+						<f:facet name="rightEdge"></f:facet>
+					</caf_h:panelBlockEdge>
+				</caf_h:panelPropertySubGroup>
+			</caf_h:panelPropertyGroup>
+			<caf_h:modalDialog id="incomeTypeTransactionModalDialog">
+
+				<f:facet name="title">
+					<caf_h:outputText id="incomeTypeTransactionModalTitleText"
+						value="Income Type"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:asyncCommandButton
+						action="#{StudentIncomeDefaultviewView.performStudentIncomeTypeTransaction}"
+						disabled='#{StudentIncomeDefaultviewView.studentIncome.editMode != "true" or not securityRoles["STEPSCWRole"]}'
+						id="incomeTypeTransactionConfirmButton" value="Confirm"
+						refresh="studentIncomeForm:studentIncomeTypePropertyGroup"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton
+						action="#{StudentIncomeDefaultviewView.incomeTypeTransactionCancelButton_action}"
+						id="incomeTypeTransactionCancelButton" value="Cancel"
+						onclick=" CAF.model('#{activePageBean.clientIds[&quot;studIncomeAmountTextInput&quot;]}').setValue(&quot;0.00&quot;);"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="studentIncomeTypeTransactionBlockPanel">
+					<caf_h:panelPropertyGroup id="studentIncomeTypePropertyGroup"
+						label="#{StudentIncomeDefaultviewView.studentIncomeDetails.transaction.transactionType} Student Income Type">
+						<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+						<f:facet name="label">
+							<caf_h:panelBlock
+								rendered='#{StudentIncomeDefaultviewView.studentIncomeDetails.transaction.transactionComplete == "true"}'
+								id="transactionBlockPanel">
+								<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+								<caf_h:scriptBlock
+									rendered='#{StudentIncomeDefaultviewView.validation.isValid == "true"}'
+									id="studentIncomeTypeTransactionSuccessScript"
+									value="if(CAF.model('#{activePageBean.clientIds[&quot;incomeTypeTransactionModalDialog&quot;]}')!=null) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;incomeTypeTransactionModalDialog&quot;]}').hide();&#10;}&#10;if(CAF.model('#{activePageBean.clientIds[&quot;studentIncomePropertyGroup&quot;]}')!=null) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;studentIncomePropertyGroup&quot;]}').refresh();&#10;}&#10;window.sharedMessaging(&quot;Student Income&quot;,&quot;success&quot;,&quot;Income flags and/or amounts updated, you should now recalculate the award&quot;);"></caf_h:scriptBlock>
+								<caf_h:scriptBlock
+									rendered='#{StudentIncomeDefaultviewView.validation.isValid == "false"}'
+									id="studentIncomeTypeTransactionFailScript"
+									value="if(CAF.model('#{activePageBean.clientIds[&quot;validationMessagesModalDialog&quot;]}')!=null) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;validationMessagesModalDialog&quot;]}').show();&#10;}&#10;if(CAF.model('#{activePageBean.clientIds[&quot;validationMessagesBlockPanel&quot;]}')!=null) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;validationMessagesBlockPanel&quot;]}').refresh();&#10;}"></caf_h:scriptBlock>
+							</caf_h:panelBlock>
+						</f:facet>
+						<caf_h:panelPropertyLine label="Income Type">
+							<caf_h:selectOneMenu onmousemove=" " onfocus=" " onmouseup=" "
+								enabledClass="enabled" onmouseover=" "
+								disabled='#{StudentIncomeDefaultviewView.studentIncomeDetails.transaction.transactionType == "DELETE"}'
+								id="studentIncomeTypeDropDown" onkeydown=" "
+								value="#{StudentIncomeDefaultviewView.studentIncomeDetails.selectedIncomeType.incomeType}"
+								onblur=" " onclick=" " onkeyup=" "
+								onchange="// Get original value&#10;var studIncomeTypeOriginal = CAF.model(&quot;#{activePageBean.clientIds[&quot;studIncomeTypeOriginal&quot;]}&quot;);&#10;var studIncomeTypeOriginalValue = studIncomeTypeOriginal.getValue();&#10;&#10;// Get updated value&#10;var studentIncomeTypeDropDown = CAF.model(&quot;#{activePageBean.clientIds[&quot;studentIncomeTypeDropDown&quot;]}&quot;);&#10;var studentIncomeTypeDropDownSelected = studentIncomeTypeDropDown.selected();&#10;&#10;function keepChange() {&#10;	studIncomeTypeOriginalValueHiddenInput.setValue(studentIncomeTypeDropDownSelected);&#10;}&#10;&#10;function revertChange() {&#10;	studentIncomeTypeDropDown.setSelected(studIncomeTypeOriginalValue);&#10;}&#10;&#10;// Validate change&#10;if(studentIncomeTypeDropDownSelected == '0') // User cannot select 'NONE'&#10;{&#10;	revertChange();&#10;} else {&#10;	keepChange();&#10;}"
+								onkeypress=" " ondblclick=" " disabledClass="disabled"
+								onmouseout=" " width="input20" onmousedown=" ">
+								<caf_f:selectItems
+									value="#{StudentIncomeDefaultviewView.studIncomeDDProvider}"></caf_f:selectItems>
+							</caf_h:selectOneMenu>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine label="Amount">
+							<caf_h:inputText
+								readonly='#{StudentIncomeDefaultviewView.studentIncomeDetails.transaction.transactionType == "DELETE"}'
+								id="studIncomeAmountTextInput"
+								value="#{StudentIncomeDefaultviewView.studentIncomeDetails.selectedIncomeType.amount}"
+								width="input6">
+								<caf_f:validateRegExpr pattern="^\d+\.?\d{2}$"
+									customErrorMsg="Amount must be in currency format (X.XX)"></caf_f:validateRegExpr>
+							</caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:outputText
+							rendered='#{StudentIncomeDefaultviewView.studentIncomeDetails.transaction.transactionType == "DELETE"}'
+							id="confirmDeleteText"
+							value="Please confirm that this is the Income Type you wish to remove."></caf_h:outputText>
+					</caf_h:panelPropertyGroup>
+					<caf_h:panelHideable visible="false"
+						id="originalIncomeTypeHideablePanel">
+						<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+						<caf_h:outputText
+							rendered='#{StudentIncomeDefaultviewView.studentIncomeDetails.transaction.transactionType != "DELETE"}'
+							id="studIncomeTypeOriginal"
+							value="#{StudentIncomeDefaultviewView.studentIncomeDetails.selectedIncomeType.incomeType}"></caf_h:outputText>
+					</caf_h:panelHideable>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="confirmStudentHEIBursaryUncheckModalDialog">
+
+				<f:facet name="title">
+					<caf_h:outputText id="htmlOutputText1"
+						value="Change Student HEI Bursary Confirmation"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:outputButton id="htmlButton1"
+						onclick='var studHEIBursaryConsentCheckbox = CAF.model("#{activePageBean.clientIds["studHEIBursaryConsentCheckbox"]}");&#10;var confirmStudentHEIBursaryUncheckModalDialog = CAF.model("#{activePageBean.clientIds["confirmStudentHEIBursaryUncheckModalDialog"]}");&#10;confirmStudentHEIBursaryUncheckModalDialog.hide();'
+						label="Yes"></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:outputButton id="htmlButton2"
+						onclick='var studHEIBursaryConsentCheckbox = CAF.model("#{activePageBean.clientIds["studHEIBursaryConsentCheckbox"]}");&#10;var confirmStudentHEIBursaryUncheckModalDialog = CAF.model("#{activePageBean.clientIds["confirmStudentHEIBursaryUncheckModalDialog"]}");&#10;studHEIBursaryConsentCheckbox.setValue(true);&#10;confirmStudentHEIBursaryUncheckModalDialog.hide();'
+						label="No"></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:outputText id="htmlOutputText"
+					value="Unselecting Student HEI Bursary Consent will mean we cannot share details with the SLC, do you wish to update this?"></caf_h:outputText>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="confirmBenefactorExemptCheckModalDialog">
+				<f:facet name="title">
+					<caf_h:outputText value="Confirm Benefactor Exempt Tick"
+						id="htmlOutputTextConfirmBenefactorExemptHeader"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:outputButton id="htmlButtonBenefactorExemptYes"
+						onclick="var benCheckBox = CAF.model(&quot;#{caf:cid('benefactorExemptCheckbox')}&quot;);&#10;benCheckBox.setDisabled(true);&#10;&#10;var confirmBenefactorExemptCheckModalDialog = CAF.model(&quot;#{activePageBean.clientIds[&quot;confirmBenefactorExemptCheckModalDialog&quot;]}&quot;);&#10;confirmBenefactorExemptCheckModalDialog.hide();&#10;&#10;&#10;&#10;"
+						label="Yes"></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:outputButton id="htmlButtonBenefactorExemptNo"
+						onclick='var estrangedCheckbox = CAF.model("#{activePageBean.clientIds["estrangedCheckbox"]}");&#10;estrangedCheckbox.setValue(false);&#10;&#10;var confirmBenefactorExemptCheckModalDialog = CAF.model("#{activePageBean.clientIds["confirmBenefactorExemptCheckModalDialog"]}");&#10;confirmBenefactorExemptCheckModalDialog.hide();'
+						label="No"></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:outputText id="htmlOutputTextBenefactorExemptQuestion"
+					value="Because ‘Estranged’ has been ticked, ‘Benefactor Exempt’ cannot be ticked until Estrangement Evidence has also been ticked. Do you wish to continue?"></caf_h:outputText>
+
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="confirmBen1ExistsModalDialog">
+				<f:facet name="title">
+					<caf_h:outputText value="Confirm Benfactor 1 exists" raw="true"
+						id="htmlOutputTextBen1Exists"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:outputButton label="Ok" id="htmlButtonBenefactor1ExistsOk"
+						onclick='var confirmBen1ExistsModalDialog = CAF.model("#{activePageBean.clientIds["confirmBen1ExistsModalDialog"]}");&#10;confirmBen1ExistsModalDialog.hide();'></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="cancel">
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:outputText
+					value="Benefactors exist. Please note, Estrangement Evidence cannot be checked while Benefactors exist in this Session."
+					raw="true" id="htmlOutputTextBenefactor1Exists"></caf_h:outputText>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="confirmEstrangedUncheck2ModalDialog">
+				<f:facet name="title">
+					<caf_h:outputText value="Confirm Estranged Uncheck" raw="true"
+						id="confirmEstrangeUncheckOutputText"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					
+				<caf_h:outputButton label="Yes" id="confirmEstrangedUncheckButtonYes" onclick='var estrangedCheckbox = CAF.model("#{activePageBean.clientIds["estrangedCheckbox"]}");&#10;estrangedCheckbox.setValue(false);&#10;&#10;var estrangementEvidence = CAF.model("#{activePageBean.clientIds["htmlSelectBooleanEstrangementEvidence"]}");&#10;estrangementEvidence.setValue(false);&#10;&#10;var confirmEstrangedUncheck2ModalDialog = CAF.model("#{activePageBean.clientIds["confirmEstrangedUncheck2ModalDialog"]}");&#10;confirmEstrangedUncheck2ModalDialog.hide();'></caf_h:outputButton></f:facet>
+				<f:facet name="cancel">
+					
+				<caf_h:outputButton label="No" id="confirmEstrangedUncheckButton" onclick='var estrangedCheckbox = CAF.model("#{activePageBean.clientIds["estrangedCheckbox"]}");&#10;estrangedCheckbox.setValue(true);&#10;&#10;var estrangementEvidence = CAF.model("#{activePageBean.clientIds["htmlSelectBooleanEstrangementEvidence"]}");&#10;estrangementEvidence.setValue(true);&#10;&#10;var confirmEstrangedUncheck2ModalDialog = CAF.model("#{activePageBean.clientIds["confirmEstrangedUncheck2ModalDialog"]}");&#10;confirmEstrangedUncheck2ModalDialog.hide();'></caf_h:outputButton></f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:outputText value="Because Estranged has been unticked, Estrangement Evidence will also be unticked, do you wish to continue?" raw="true"
+					id="confirmEstrangedUncheckOutputText"></caf_h:outputText>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="confirmEstrangedUncheckModalDialog">
+				<f:facet name="title">
+					<caf_h:outputText value="Confirm Estranged Un-tick"
+						id="htmlOutputTextConfirmEstrangedHeader"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:outputButton id="htmlButtonEstrangedYes"
+						onclick='var estrangedCheckbox = CAF.model("#{activePageBean.clientIds["estrangedCheckbox"]}");&#10;estrangedCheckbox.setValue(false);&#10;&#10;var confirmEstrangedUncheckModalDialog = CAF.model("#{activePageBean.clientIds["confirmEstrangedUncheckModalDialog"]}");&#10;confirmEstrangedUncheckModalDialog.hide();'
+						label="Yes"></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:outputButton id="htmlButtonEstrangedNo"
+						onclick='var benefactorExemptCheckbox = CAF.model("#{activePageBean.clientIds["benefactorExemptCheckbox"]}");&#10;benefactorExemptCheckbox.setValue(true);&#10;&#10;var confirmEstrangedUncheckModalDialog = CAF.model("#{activePageBean.clientIds["confirmEstrangedUncheckModalDialog"]}");&#10;confirmEstrangedUncheckModalDialog.hide();'
+						label="No"></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:outputText id="htmlOutputTextEstrangedQuestion"
+					value="Because ‘Benefactor Exempt’ has been un-ticked, ‘Estranged’ has also been un-ticked. Do you wish to continue?"></caf_h:outputText>
+
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="confirmEstrangedEvidenceModalDialog">
+				<f:facet name="title">
+					<caf_h:outputText value="Confirm Estrangement Evidence" raw="true"
+						id="htmlOutputTextConfirmEstrangementEvidenceHeader"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:outputButton label="Ok" id="evidenceOkButton"
+						onclick='var evidenceCheckbox = CAF.model("#{activePageBean.clientIds["htmlSelectBooleanEstrangementEvidence"]}");&#10;evidenceCheckbox.setValue(false);&#10;&#10;var confirmEstrangedEvidenceModalDialog = CAF.model("#{activePageBean.clientIds["confirmEstrangedEvidenceModalDialog"]}");&#10;confirmEstrangedEvidenceModalDialog.hide();'></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:outputText
+					value="Before ‘Estrangement Evidence’ can be checked you must remove the benefactor record.&#10;"
+					raw="true" id="htmlOutputTextEstrangedEvidence"></caf_h:outputText>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="confirmEvidence2ModalDialog">
+				<f:facet name="title">
+					<caf_h:outputText value="Confirm Estrangement Evidence" raw="true"
+						id="htmlOutputText3"></caf_h:outputText>
+				</f:facet>
+
+				<f:facet name="submit">
+
+					<caf_h:outputButton label="Yes" id="evidenceYesButton"
+						onclick='var benefactorExemptCheckbox = CAF.model("#{activePageBean.clientIds["benefactorExemptCheckbox"]}");&#10;benefactorExemptCheckbox.setValue(true);&#10;&#10;var confirmEvidence2ModalDialog = CAF.model("#{activePageBean.clientIds["confirmEvidence2ModalDialog"]}");&#10;confirmEvidence2ModalDialog.hide();&#10;'></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:outputButton label="No" id="EvidenceNoButton"
+						onclick='var evidenceCheckbox = CAF.model("#{activePageBean.clientIds["htmlSelectBooleanEstrangementEvidence"]}");&#10;evidenceCheckbox.setValue(false)&#10;&#10;var confirmEvidence2ModalDialog = CAF.model("#{activePageBean.clientIds["confirmEvidence2ModalDialog"]}");&#10;confirmEvidence2ModalDialog.hide();&#10;'></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:outputText
+					value="Estrangement Evidence has been checked, benefactor Exempt will also be checked?"
+					raw="true" id="confirmEvidence2htmlOutputText"></caf_h:outputText>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="validationMessagesModalDialog"
+				style="width: 1120px; height: 79px; ">
+
+
+				<f:facet name="title">
+					<caf_h:outputText id="validationModalTitleText"
+						value="Validation Messages"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit"></f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton
+						action="#{StudentIncomeDefaultviewView.resetValidation}"
+						id="confirmValidationMessagesButton" value="Ok"
+						refresh="studentIncomeForm:validationMessagesBlockPanel"
+						toggle="studentIncomeForm:validationMessagesModalDialog"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="validationMessagesBlockPanel">
+					<caf_h:dataAsyncTable
+						rowClasses="portlet-section-body,portlet-section-alternate"
+						value="#{StudentIncomeDefaultviewView.validationMessagesProvider}"
+						var="validationMessage" rows="10"
+						headerClass="portlet-section-subheader"
+						footerClass="portlet-section-footer"
+						selectedRowClass="portlet-section-selected" width="100%">
+
+						<f:facet name="caption"></f:facet>
+						<f:facet name="header">
+							<caf_h:outputText
+								value="#{StudentIncomeDefaultviewView.validationMessagesProvider.rowCount} Validation Messages"></caf_h:outputText>
+						</f:facet>
+						<f:facet name="footer">
+							<caf_h:dataPrevNext>
+								<caf_h:panelBlock style="text-align:center;">
+									<caf_h:dataTotal></caf_h:dataTotal>
+								</caf_h:panelBlock>
+							</caf_h:dataPrevNext>
+						</f:facet>
+						<f:facet name="empty"></f:facet>
+						<caf_h:columnStandard label="Validation Message"
+							sort="#{validationMessage}">
+							<f:facet name="header">
+								<caf_h:outputText value="Validation Message"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText value="#{validationMessage}"></caf_h:outputText>
+						</caf_h:columnStandard>
+					</caf_h:dataAsyncTable>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+
+
+
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

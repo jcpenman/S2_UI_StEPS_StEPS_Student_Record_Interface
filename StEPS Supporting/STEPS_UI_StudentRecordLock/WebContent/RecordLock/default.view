@@ -1,0 +1,423 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='RecordLockDefaultviewView' />
+  <property name='preferencesBean' value='RecordLock' />
+  <design-time-attribute name='portlet' value='RecordLock' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='recordLockForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='recordLockPanel' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='updateButtonPanel' />
+        <property name='rendered' value='#{RecordLockDefaultviewView.recordLock.showUpdateButton}' />
+        <control component-type='javax.faces.HtmlCommandButton' renderer-type='com.webmethods.caf.faces.Button'>
+          <property name='action' value='#{RecordLockDefaultviewView.setExecuteRequestLockOnLoadToTrue}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester==&apos;false&apos;}' />
+          <property name='id' value='button' />
+          <property name='value' value='Update Record' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='staticRow7' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='staticCell7' />
+          <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+            <property name='action' value='#{RecordLockDefaultviewView.setExecuteDropLockOnUnloadToTrue}' signature='java.lang.String action()' />
+            <property name='id' value='onBeforeUnloadHiddenCmd' />
+            <property name='refresh' value='recordLockForm:recordLockingMessagesRefreshPanel' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+            <property name='id' value='dropLockScript' />
+            <property name='rendered' value='#{RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester==&apos;true&apos;}' />
+            <property name='value' value='Event.observe( window, &apos;unload&apos;, function(e) {&#13;&#10;&#9;// Defect 68 EJW - get fromEDM element &#13;&#10;&#9;var edmtag = document.getElementById(&apos;fromEDM&apos;);&#13;&#10;&#9;if(edmtag != null ){&#13;&#10;&#9;&#9;// remove fromEDM element&#13;&#10;&#9;&#9;while(edmtag[0]) edmtag[0].parentNode.removeChild(edmtag[0]);&#13;&#10;&#9;} else {&#13;&#10;&#9;&#9;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;onBeforeUnloadHiddenCmd&apos;]}&quot;)!=null){&#13;&#10;&#9;&#9;&#9;console.log(&quot;**************UNLOAD CMD GO&quot;);&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;onBeforeUnloadHiddenCmd&apos;]}&quot;).go();&#13;&#10;&#9;&#9;&#9;// stop the duplicate alert defect 68&#13;&#10;&#9;&#9;&#9;window.onunload = null;&#13;&#10;&#9;&#9;&#9;// pause to allow record unlock for IE only defect 68&#13;&#10;&#9;&#9;&#9;alert(&quot;The student record has been unlocked&quot;);&#13;&#10;&#9;&#9;} &#13;&#10;&#9;} &#13;&#10;});&#13;&#10;&#13;&#10;// Check for backspace usually 8 &amp; prevent unlock - Defect 288&#13;&#10;document.observe(&apos;keydown&apos;, function(event){&#13;&#10;&#9;var input = false; &#13;&#10;&#9;var elClass = /input*/;&#13;&#10;&#9;if (document.activeElement instanceof HTMLTextAreaElement ||&#13;&#10;&#9;&#9; (document.activeElement instanceof  HTMLInputElement &amp;&amp; document.activeElement.className.match(elClass)) ) {&#13;&#10;&#9;&#9;&#9;input = true; // Do NOT prevent default&#13;&#10;&#9;}&#13;&#10;&#9;if(event.keyCode === 8 &amp;&amp; !input) {&#13;&#10;&#9;&#9;event.preventDefault();&#13;&#10;    } &#13;&#10;});&#13;&#10;&#13;&#10;' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText11' />
+            <property name='raw' value='true' />
+            <property name='rendered' value='false' />
+            <property name='value' value='Student Lock : #{RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester}' />
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='errorBlockPanel' />
+        <property name='rendered' value='#{RecordLockDefaultviewView.requestLock.result.error_boolean==&apos;true&apos;}' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='propertyGroup2' />
+          <property name='label' value='Request Lock Error' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine18' />
+            <property name='label' value='Error' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText8' />
+              <property name='value' value='#{RecordLockDefaultviewView.requestLock.result.error_text}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='recordLockingMessagesRefreshPanel' />
+        <property name='rendered' value='#{RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester==&apos;true&apos; || RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester==&apos;false&apos;}' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow1' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell1' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <property name='id' value='staticRow13' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='staticCell12' />
+                <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                  <property name='id' value='messagesPanel' />
+                  <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                    <property name='id' value='LockMessagesRow' />
+                    <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                      <property name='id' value='LockMessagesCell' />
+                      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                        <property name='id' value='lockedByOtherBlockPanel' />
+                        <property name='rendered' value='#{RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester==&apos;false&apos; &amp;&amp; RecordLockDefaultviewView.isLocked.result.isLocked!=&apos;false&apos;}' />
+                        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                          <property name='id' value='LockedMessage' />
+                          <property name='style' value='color: #FF0000; font-size: 14px' />
+                          <property name='value' value='This record is locked and in use by #{RecordLockDefaultviewView.requestLock.result.lockInfo.owner}' />
+                        </control>
+                      </control>
+                      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                        <property name='id' value='notLockedByOtherBlockPanel' />
+                        <property name='rendered' value='#{RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester==&apos;false&apos; &amp;&amp; RecordLockDefaultviewView.isLocked.result.isLocked==&apos;false&apos;}' />
+                        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                          <property name='id' value='UnlockedMessage' />
+                          <property name='style' value='color: Orange; font-size: 14px' />
+                          <property name='value' value='This record is no longer locked.' />
+                        </control>
+                      </control>
+                      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                        <property name='id' value='UnlockedMessageBlockPanel' />
+                        <property name='rendered' value='#{RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester==&apos;true&apos;}' />
+                        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                          <property name='id' value='userLockedMessage' />
+                          <property name='style' value='color: #00FF00; font-size: 14px' />
+                          <property name='value' value='This record is locked by you.' />
+                        </control>
+                      </control>
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='staticCell13' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                  <property name='id' value='staticRow11' />
+                  <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                    <property name='id' value='staticCell10' />
+                    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                      <property name='id' value='recordLockingRefreshScriptBlock' />
+                      <property name='value' value='#{RecordLockDefaultviewView.recordLockInfo.recordLockingRefreshScript}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='refreshCell' />
+                <property name='rendered' value='#{RecordLockDefaultviewView.recordLock.executeLock==&apos;true&apos;}' />
+                <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                  <property name='id' value='checkIsLockedScript' />
+                  <property name='rendered' value='#{RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester==&apos;false&apos; &amp;&amp; RecordLockDefaultviewView.isLocked.result.isLocked!=&apos;false&apos;}' />
+                  <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;checkIsLockedHiddenCmd&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;checkIsLockedHiddenCmd&apos;]}&quot;).go();&#13;&#10;}&#13;&#10;' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+                  <property name='action' value='#{RecordLockDefaultviewView.isLocked.refresh}' signature='java.lang.String action()' />
+                  <property name='id' value='checkIsLockedHiddenCmd' />
+                  <property name='refresh' value='recordLockForm:lockedByOtherBlockPanel' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='showDebugPanel' />
+          <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+            <property name='for' value='showDebugTogglePanel' />
+            <property name='id' value='oneWayToggleButton' />
+            <property name='rendered' value='#{RecordLockDefaultviewView.recordLock.showDebug}' />
+            <property name='value' value='Show Debug' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+            <property name='id' value='showDebugTogglePanel' />
+            <property name='lazy' value='true' />
+            <property name='refreshOnShow' value='true' />
+            <property name='visible' value='false' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertyGroup' />
+              <property name='label' value='Output Results' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine' />
+                <property name='label' value='Execute Drop Lock On Unload' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='htmlOutputText' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLockInfo.executeDropLockOnUnload}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine1' />
+                <property name='label' value='Execute Request Lock On Load' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='htmlOutputText1' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLockInfo.executeRequestLockOnLoad}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine2' />
+                <property name='label' value='Refresh Other Portlets' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='htmlOutputText2' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLockInfo.refreshOtherPortlets}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine3' />
+                <property name='label' value='Execute Record Lock Session Data' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText3' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLockInfo.executeRecordLockSessionData}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine4' />
+                <property name='label' value='Refresh Interval Property' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <converter converter-id='javax.faces.Integer'>
+                  </converter>
+                  <property name='id' value='htmlOutputText4' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLockInfo.refreshIntervalProperty}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine5' />
+                <property name='label' value='Record Locking Refresh Script' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText5' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLockInfo.recordLockingRefreshScript}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine6' />
+                <property name='label' value='Reference ID' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText6' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLock.referenceID}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine7' />
+                <property name='label' value='Show Debug' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='htmlOutputText7' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLock.showDebug}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine8' />
+                <property name='label' value='Execute Lock' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='htmlOutputText9' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLock.executeLock}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine9' />
+                <property name='label' value='Edit Mode' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='htmlOutputText10' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLock.editMode}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine10' />
+                <property name='label' value='Show Update Button' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='htmlOutputText12' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLock.showUpdateButton}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine11' />
+                <property name='label' value='Reference IDType' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText13' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLock.referenceIDType}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine12' />
+                <property name='label' value='Refresh Interval' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText17' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLock.refreshInterval}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine13' />
+                <property name='label' value='Task View Portlet Alias' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText18' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLock.taskViewPortletAlias}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine14' />
+                <property name='label' value='Display Portlet Alias' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText19' />
+                  <property name='value' value='#{RecordLockDefaultviewView.recordLock.displayPortletAlias}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+                <property name='id' value='propertyGroup1' />
+                <property name='label' value='RecordLock Output' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine15' />
+                  <property name='label' value='Locked_by_requester' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText20' />
+                    <property name='value' value='#{RecordLockDefaultviewView.requestLock.result.lockInfo.locked_by_requester}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine16' />
+                  <property name='label' value='Owner' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText21' />
+                    <property name='value' value='#{RecordLockDefaultviewView.requestLock.result.lockInfo.owner}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine17' />
+                  <property name='label' value='Error_text' />
+                  <property name='rendered' value='#{RecordLockDefaultviewView.requestLock.result.error_boolean==&apos;true&apos;}' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText22' />
+                    <property name='value' value='#{RecordLockDefaultviewView.requestLock.result.error_text}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Is Locked' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='#{RecordLockDefaultviewView.isLocked.result.isLocked}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='blockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='DeceasedStaticCell' />
+            <property name='style' value='text-align: center' />
+            <property name='width' value='100%' />
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='DeceasedBlockPanel' />
+              <property name='rendered' value='#{RecordLockDefaultviewView.getDeceasedFlag.result.deceased_flag==&apos;true&apos;}' />
+              <property name='style' value='text-align: center' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText14' />
+                <property name='style' value='color: #FF0000; font-size: 16px' />
+                <property name='value' value='STUDENT IS DECEASED.' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+              <property name='action' value='#{RecordLockDefaultviewView.getDeceasedFlag.refresh}' signature='java.lang.String action()' />
+              <property name='id' value='refreshDeceasedFlag' />
+              <property name='refresh' value='recordLockForm:DeceasedBlockPanel' />
+              <property name='rendered' value='false' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+              <property name='id' value='checkIsDeceasedFlagSet' />
+              <property name='rendered' value='false' />
+              <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;refreshDeceasedFlag&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;refreshDeceasedFlag&apos;]}&quot;).raise();&#13;&#10;}&#13;&#10;' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='resetEmployeeActivityTimerScript' />
+        <property name='value' value='function initialiseTimerRL() {&#13;&#10;&#9;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextRL&apos;]}&apos;) != null) {&#13;&#10;&#9;&#9;var timeLeft = CAF.model(&apos;#{activePageBean.clientIds[&apos;timerTextRL&apos;]}&apos;).getValue();&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextRL&apos;]}&apos;).setValue(timeLeft);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timerBlockPanelRL&apos;]}&apos;).refresh();&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;initialiseTimerRL();' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='timerHideablePanelRL' />
+      <property name='visible' value='false' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <property name='id' value='timerSubGroupRL' />
+        <property name='label' value='RecordLock Refresh Timer' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine20' />
+          <property name='label' value='Inactivity Time' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='timerTextRL' />
+            <property name='value' value='#{RecordLockDefaultviewView.recordLock.refreshInterval}' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='unitTextRL' />
+            <property name='value' value=' seconds' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine21' />
+          <property name='label' value='Time Left(sec)' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='timeLeftTextRL' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+      <property name='id' value='hiddenCmdRL' />
+      <property name='refresh' value='recordLockForm:recordLockPanel' />
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='timerBlockPanelRL' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='initialiseRefreshScriptRL' />
+        <property name='rendered' value='#{facesContext.externalContext.userPrincipal.name!=&apos;SysAdmin&apos;}' />
+        <property name='value' value='function resetTimerRL() {&#13;&#10;&#9;console.log(&quot;****************resetTimerRL&quot;);&#13;&#10;&#9;var timeLeft = CAF.model(&apos;#{activePageBean.clientIds[&apos;timerTextRL&apos;]}&apos;).getValue();&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextRL&apos;]}&apos;).setValue(timeLeft);&#13;&#10;}&#13;&#10;&#13;&#10;function decrementRefreshTimerRL() {&#13;&#10;console.log(&quot;****************decrementRefreshTimerRL&quot;);&#13;&#10;&#9;var timeRemaining = CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextRL&apos;]}&apos;).getValue();&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextRL&apos;]}&apos;).setValue(timeRemaining - 1);&#13;&#10;&#9;if(timeRemaining &gt; 1) {&#13;&#10;&#9;&#9;setTimeout(&quot;decrementRefreshTimerRL()&quot;,1000);&#13;&#10;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenCmdRL&apos;]}&apos;).go();&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;//resetTimerRL();&#13;&#10;//decrementRefreshTimerRL();&#13;&#10;' />
+      </control>
+    </control>
+  </control>
+</view>

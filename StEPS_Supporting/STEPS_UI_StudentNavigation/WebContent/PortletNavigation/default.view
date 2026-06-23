@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='PortletNavigationDefaultviewView' />
+  <property name='preferencesBean' value='PortletNavigation' />
+  <design-time-attribute name='portlet' value='PortletNavigation' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='portletNavigationForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='scriptBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='refreshPortletNavigationScript' />
+        <property name='value' value='function refreshPortletNavigation() {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;refreshRelevantPortletsHidden&apos;]}&quot;).raise();&#13;&#10;}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{PortletNavigationDefaultviewView.refreshPortlets}' signature='java.lang.String action()' />
+        <property name='id' value='refreshRelevantPortletsHidden' />
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='navigationBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <property name='id' value='studNamePropertySubGroup' />
+        <property name='label' value='Name' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='studNamePropertyLine' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='studNameOutputText' />
+            <property name='style' value='font-size: 12px' />
+            <property name='value' value='#{PortletNavigationDefaultviewView.studentData.name}' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <property name='id' value='debtOnlyPropertySubGroup' />
+        <property name='label' value='Debt Only' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='debtOnlyPropertyLine' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='debtOnlyhtmlOutputText' />
+            <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold; background-color: #FFFFFF' />
+            <property name='value' value='#{PortletNavigationDefaultviewView.getStudentData.result.debtOnlyMessage}' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <property name='id' value='navigationSubGroup' />
+        <property name='label' value='Section' />
+        <control component-type='com.webmethods.caf.faces.list.Tabs' renderer-type='com.webmethods.caf.faces.list.Tabs'>
+          <property name='id' value='contentTabs' />
+          <property name='layout' value='left' />
+          <property name='rows' value='0' />
+          <property name='selected' value='#{row[0]==PortletNavigationDefaultviewView.portletNavigation.portletProvide}' />
+          <property name='value' value='#{PortletNavigationDefaultviewView.contentTabs.relevantPortlets}' />
+          <property name='var' value='row' />
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <property name='id' value='blockPanel' />
+            <property name='style' value='padding-bottom : 15px ;' />
+            <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+              <property name='action' value='#{PortletNavigationDefaultviewView.changeContentPortlet}' signature='java.lang.String action()' />
+              <property name='id' value='contentPortletLink' />
+              <property name='onclick' value='//alert(&quot;Calling Hidden Command&quot;);&#13;&#10;//raiseDisableCompleteCommand();&#13;&#10;////alert(&quot;Calling Hidden Command After&quot;);&#13;&#10;&#13;&#10;//CAF.model(&quot;#{activePageBean.clientIds[&apos;contentPortletLink&apos;]}&quot;).addActionCompleteListener(function(id){&#13;&#10;//raiseEnableCompleteCommand();&#13;&#10;&#13;&#10;//});&#13;&#10;&#13;&#10;' />
+              <property name='refresh' value='portletNavigationForm:navigationBlockPanel' />
+              <property name='value' value='#{row[1]}' />
+              <control component-type='com.webmethods.caf.faces.component.script.CustomClientScript' renderer-type='com.webmethods.caf.faces.render.html.script.CustomClientScriptRenderer'>
+                <property name='code' value='if ( typeof chosenContentPortlet == &quot;undefined&quot; ) {&#13;&#10;&#9;var chosenContentPortlet;&#13;&#10;}&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;chosenPortletInput&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;chosenPortletInput&apos;]}&quot;).setValue(chosenContentPortlet);&#13;&#10;}' />
+                <property name='event' value='onclick' />
+                <property name='id' value='choosePortletCustomClientScript' />
+                <control component-type='com.webmethods.caf.faces.component.script.ScriptParameter' renderer-type='com.webmethods.caf.faces.render.html.script.ScriptParameterRenderer'>
+                  <property name='name' value='chosenContentPortlet' />
+                  <property name='value' value='#{row[0]}' />
+                  <property name='valueType' value='string' />
+                </control>
+              </control>
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='chosenContentPortlet' />
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='chosenContentPortletBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='chosenContentPortletPropertyLine' />
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+              <property name='id' value='chosenPortletInput' />
+              <property name='value' value='#{PortletNavigationDefaultviewView.contentTabs.chosenContentPortlet}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='debugBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='portletNavigationForm:debugHideablePanel' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='rendered' value='#{PortletNavigationDefaultviewView.portletNavigation.showDebug==&apos;true&apos;}' />
+          <property name='value' value='Debug Info' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+          <property name='id' value='debugHideablePanel' />
+          <property name='visible' value='false' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='debugPropertySubGroup' />
+            <property name='label' value='Debug Information' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine4' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='Preferences' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine' />
+              <property name='label' value='Stud_crse_year_id' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText4' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.portletNavigation.stud_crse_year_id}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine1' />
+              <property name='label' value='DB' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText5' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.portletNavigation.db}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine2' />
+              <property name='label' value='Portlet Provide' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText6' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.portletNavigation.portletProvide}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine3' />
+              <property name='label' value='Inactive Time' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText7' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.portletNavigation.inactiveTime}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+              <property name='id' value='horizontalRule' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='ropertyLine6' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='Student Data' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine6' />
+              <property name='label' value='Name' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText8' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.studentData.name}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine8' />
+              <property name='label' value='Scheme' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText9' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.studentData.scheme}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+              <property name='id' value='horizontalRule1' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine7' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='Content Tabs' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine9' />
+              <property name='label' value='Chosen Content Portlet' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText10' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.contentTabs.chosenContentPortlet}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine10' />
+              <property name='label' value='Chosen Database' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText11' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.contentTabs.chosenDatabase}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine11' />
+              <property name='label' value='Scheme' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText12' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.contentTabs.scheme}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine12' />
+              <property name='label' value='Refresh Display Portlet Script' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText13' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.contentTabs.refreshDisplayPortletScript}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.HorizontalRule' renderer-type='com.webmethods.caf.faces.output.HorizontalRule'>
+              <property name='id' value='horizontalRule2' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine5' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText3' />
+                <property name='value' value='Timer' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine13' />
+              <property name='label' value='Last Request Time' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText14' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.timer.lastRequestTime}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine14' />
+              <property name='label' value='Inactivity Time' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText15' />
+                <property name='value' value='#{PortletNavigationDefaultviewView.timer.inactivityTime}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='refreshDisplayPortletScript' />
+        <property name='value' value='#{PortletNavigationDefaultviewView.contentTabs.refreshDisplayPortletScript}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='resetTimerScript' />
+        <property name='value' value='function resetTimerSN() {&#13;&#10;&#9;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextSN&apos;]}&apos;) != null) {&#13;&#10;&#9;&#9;var timeLeft = CAF.model(&apos;#{activePageBean.clientIds[&apos;timerTextSN&apos;]}&apos;).getValue()  * 60;&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextSN&apos;]}&apos;).setValue(timeLeft);&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;resetTimerSN();' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='timerHideablePanel' />
+      <property name='visible' value='#{PortletNavigationDefaultviewView.portletNavigation.showDebug==&apos;true&apos;}' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='timerSubGroup' />
+        <property name='label' value='Student Navigation Logout Timer' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='lastRequestTimePropertyLine' />
+          <property name='label' value='Last request' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='lastRequestTimeTextSN' />
+            <property name='value' value='#{PortletNavigationDefaultviewView.timer.lastRequestTime}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='inactivityTimePropertyLine' />
+          <property name='label' value='Inactivity Time' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='timerTextSN' />
+            <property name='value' value='#{PortletNavigationDefaultviewView.timer.inactivityTime}' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='unitText' />
+            <property name='value' value=' minutes' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='timeLeftPropertyLine' />
+          <property name='label' value='Time Left(sec)' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='timeLeftTextSN' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='initialiseLogoutScriptSN' />
+      <property name='rendered' value='#{facesContext.externalContext.userPrincipal.name!=&apos;SysAdmin&apos;}' />
+      <property name='value' value='function resetLogoutTimerSN() {&#13;&#10;&#9;var timeLeft = CAF.model(&apos;#{activePageBean.clientIds[&apos;timerTextSN&apos;]}&apos;).getValue()  * 60;&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextSN&apos;]}&apos;).setValue(timeLeft);&#13;&#10;}&#13;&#10;&#13;&#10;function decrementLogoutTimerSN() {&#13;&#10;&#9;&#13;&#10;&#9;var timeRemaining = CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextSN&apos;]}&apos;).getValue().trim();&#13;&#10;&#13;&#10;&#9;if (timeRemaining != &quot;&quot; ) { // Prevents bug of logging out user when SUSPEND has been pressed&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextSN&apos;]}&apos;).setValue(timeRemaining - 1);&#9;&#9;&#13;&#10;&#9;&#9;if(timeRemaining &gt; 1) {&#13;&#10;&#9;&#9;&#9;setTimeout(&quot;decrementLogoutTimerSN()&quot;,1000);&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;logOutHiddenCommandSN&apos;]}&apos;).go();&#13;&#10;&#9;&#9;}&#9;&#9;&#13;&#10;&#9;} else { // Only goes here if the time remaining value is an empty string. (SUSPEND button bug)&#13;&#10;&#9;&#9;setTimeout(&quot;decrementLogoutTimerSN()&quot;,1000);&#13;&#10;&#9;}&#13;&#10;&#9;&#13;&#10;}&#13;&#10;&#13;&#10;resetLogoutTimerSN();&#13;&#10;decrementLogoutTimerSN();' />
+    </control>
+    <control component-type='javax.faces.Command' renderer-type='com.webmethods.caf.faces.Hidden'>
+      <property name='action' value='#{PortletNavigationDefaultviewView.redirectToLogOut}' signature='java.lang.String action()' />
+      <property name='id' value='logOutHiddenCommandSN' />
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+</view>

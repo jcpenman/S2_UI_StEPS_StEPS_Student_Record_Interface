@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12410172368670" configfile="/STEPS_UI_StudentApplicationTask/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="StudentTaskView/*" x="122" y="178" id="pf12447305025310" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf12447305025311" path="StudentTaskView/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentTaskView/default.view" x="338" y="178" id="pf12447305025312" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf12447305025311" path="/StudentTaskView/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentTaskStart/*" x="122" y="562" id="pf12447305025313" referenceLink="//@navigationRule.1/@fromViewId|" outlinks="pf12447305025314" path="StudentTaskStart/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentTaskStart/default.view" x="338" y="562" id="pf12447305025315" referenceLink="//@navigationRule.1/@navigationCase.0/@toViewId|" inlinks="pf12447305025314" path="/StudentTaskStart/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentTaskInboxBar/*" x="122" y="946" id="pf12447305025316" referenceLink="//@navigationRule.2/@fromViewId|" outlinks="pf12447305025317" path="StudentTaskInboxBar/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentTaskInboxBar/default.view" x="338" y="946" id="pf12447305025318" referenceLink="//@navigationRule.2/@navigationCase.0/@toViewId|" inlinks="pf12447305025317" path="/StudentTaskInboxBar/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentTaskInboxResults/*" x="122" y="1522" id="pf12447305025319" referenceLink="//@navigationRule.4/@fromViewId|" outlinks="pf124473050253110 pf124473050253111" path="StudentTaskInboxResults/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentTaskInboxResults/default.view" x="338" y="1330" id="pf124473050253112" referenceLink="//@navigationRule.3/@navigationCase.0/@toViewId|" inlinks="pf124473050253110" path="/StudentTaskInboxResults/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentTaskInboxResults/edit.view" x="338" y="1714" id="pf124473050253113" referenceLink="//@navigationRule.4/@navigationCase.0/@toViewId|" inlinks="pf124473050253111" path="/StudentTaskInboxResults/edit.view"/>
+  <links id="pf12447305025311" target="pf12447305025312" source="pf12447305025310" outcome="default"/>
+  <links id="pf12447305025314" target="pf12447305025315" source="pf12447305025313" outcome="default"/>
+  <links id="pf12447305025317" target="pf12447305025318" source="pf12447305025316" outcome="default"/>
+  <links id="pf124473050253110" target="pf124473050253112" source="pf12447305025319" outcome="default"/>
+  <links id="pf124473050253111" target="pf124473050253113" source="pf12447305025319" outcome="edit"/>
+</pageflow:Pageflow>

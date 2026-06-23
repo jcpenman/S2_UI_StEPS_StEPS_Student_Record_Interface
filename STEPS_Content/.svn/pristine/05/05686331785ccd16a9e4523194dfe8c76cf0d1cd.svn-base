@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/CaseNotes/WSD/setCaseNote_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="setCaseNote_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/CaseNotes/WSD/setCaseNote_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/CaseNotes/WSD/setCaseNote_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/CaseNotes/WSD/setCaseNote_WSD">
+          <xsd:complexType name="setCaseNotes">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="amendedCaseNote" nillable="true" type="tns:CaseNote"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CaseNote">
+            <xsd:sequence>
+              <xsd:element name="id" nillable="true" type="xsd:string"/>
+              <xsd:element name="notes_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="session_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="created_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="last_updated_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="last_updated_on" nillable="true" type="xsd:string"/>
+              <xsd:element name="notes_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="notes_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setCaseNotesResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setCaseNotes" type="tns:setCaseNotes"/>
+			<xsd:element name="setCaseNotesResponse" type="tns:setCaseNotesResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setCaseNote_WSD_PortType_setCaseNotes">
+    <wsdl:part name="parameters" element="tns:setCaseNotes">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setCaseNote_WSD_PortType_setCaseNotesResponse">
+    <wsdl:part name="parameters" element="tns:setCaseNotesResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setCaseNote_WSD_PortType">
+    <wsdl:operation name="setCaseNote">
+      <wsdl:input message="tns:setCaseNote_WSD_PortType_setCaseNotes">
+    </wsdl:input>
+      <wsdl:output message="tns:setCaseNote_WSD_PortType_setCaseNotesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_CaseNotes_WSD_setCaseNote_WSD_Binder" type="tns:setCaseNote_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setCaseNote">
+      <soap:operation soapAction="STEPS_UI_Student_CaseNotes_WSD_setCaseNote_WSD_Binder_setCaseNote" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setCaseNote_WSD">
+    <wsdl:port name="STEPS_UI_Student_CaseNotes_WSD_setCaseNote_WSD_Port" binding="tns:STEPS_UI_Student_CaseNotes_WSD_setCaseNote_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:setCaseNote_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

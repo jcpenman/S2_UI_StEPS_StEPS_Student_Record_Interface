@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='RunSLCJobDefaultviewView' />
+  <property name='preferencesBean' value='RunSLCJob' />
+  <design-time-attribute name='portlet' value='RunSLCJob' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='defaultForm' />
+    <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+      <property name='action' value='#{RunSLCJobDefaultviewView.triggerSLCJob}' />
+      <property name='id' value='button' />
+      <property name='onclick' value='alert(&apos;SLC job started ...&apos;);' />
+      <property name='value' value='Trigger SLC Job' />
+    </control>
+  </control>
+</view>

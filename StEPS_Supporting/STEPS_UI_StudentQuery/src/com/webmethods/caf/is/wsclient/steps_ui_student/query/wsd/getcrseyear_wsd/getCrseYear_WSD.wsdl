@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getCrseYear_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getCrseYear_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getCrseYear_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getCrseYear_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getCrseYear_WSD">
+          
+          <xsd:complexType name="getCrseYear">
+            <xsd:sequence>
+              <xsd:element name="studCrseYear" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getCrseYearResponse">
+            <xsd:sequence>
+              <xsd:element name="QueriedCrseYear" nillable="true" type="tns:CrseYear"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CrseYear">
+            <xsd:sequence>
+              <xsd:element name="studCrseYearId" nillable="true" type="xsd:string"/>
+              <xsd:element name="studentStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="Course" nillable="true" type="tns:Course"/>
+              <xsd:element name="DSA" nillable="true" type="tns:DSA"/>
+              <xsd:element name="Contribution" nillable="true" type="tns:Contribution"/>
+              <xsd:element name="StudyAbroad" nillable="true" type="tns:StudyAbroad"/>
+              <xsd:element name="Loan" nillable="true" type="tns:Loan"/>
+              <xsd:element name="Instalments" nillable="true" type="tns:ArrayOfInstalments"/>
+              <xsd:element name="AwaitingReturn" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="Attendance" nillable="true" type="tns:Attendance"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Course">
+            <xsd:sequence>
+              <xsd:element name="study_commencement_session" nillable="true" type="xsd:string"/>
+              <xsd:element name="student_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="scheme_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="application_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="institution_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="course_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="crse_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="education_level" nillable="true" type="xsd:string"/>
+              <xsd:element name="subject" nillable="true" type="xsd:string"/>
+              <xsd:element name="course_year" nillable="true" type="xsd:string"/>
+              <xsd:element name="graduation_year" nillable="true" type="xsd:string"/>
+              <xsd:element name="study_start_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="isPsasPT" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isSandwichPaid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isSandwichUnpaid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isRepeat" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="course_change_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="withdraw_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="isSelfFunding" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="missing_information" nillable="true" type="xsd:string"/>
+              <xsd:element name="studentInAttendance" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="coa_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="nonAttendanceActioned" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="non_attendance_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="z_refusal_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="z_refusal_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="z_refusal_cancelled_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="bursary_deductions" nillable="true" type="xsd:string"/>
+              <xsd:element name="isPGCE" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="crseSuspend" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="attendRequired" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="hei_payment_route" nillable="true" type="xsd:string"/>
+              <xsd:element name="isSDSDataConsent" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isCurrentlyCalculated" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isPGCertDip" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isErasmus" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isLatestSCY" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isPSASNonFeeLoan" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="feeOverrideAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="CompletedLearnerJourney" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="DSA">
+            <xsd:sequence>
+              <xsd:element name="DisabilityType" nillable="true" type="xsd:string"/>
+              <xsd:element name="DateAppRec" nillable="true" type="xsd:string"/>
+              <xsd:element name="isPriorityApp" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isReferred" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="DateReferralAccessCentre" nillable="true" type="xsd:string"/>
+              <xsd:element name="ReferralReason" nillable="true" type="xsd:string"/>
+              <xsd:element name="AssessmentCentre" nillable="true" type="xsd:string"/>
+              <xsd:element name="isRejected" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="RejectedReason" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Contribution">
+            <xsd:sequence>
+              <xsd:element name="Student" nillable="true" type="xsd:string"/>
+              <xsd:element name="Parental" nillable="true" type="xsd:string"/>
+              <xsd:element name="Spouse" nillable="true" type="xsd:string"/>
+              <xsd:element name="Total" nillable="true" type="xsd:string"/>
+              <xsd:element name="Residual" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudyAbroad">
+            <xsd:sequence>
+              <xsd:element name="isStudyingAbroad" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isErasmus" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isNonErasmus" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="Country" nillable="true" type="xsd:string"/>
+              <xsd:element name="StartDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="EndDate" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Loan">
+            <xsd:sequence>
+              <xsd:element name="LoanAwarded" nillable="true" type="tns:ArrayOfLoanAwarded"/>
+              <xsd:element name="ContactOne" nillable="true" type="tns:ContactOne"/>
+              <xsd:element name="ContactTwo" nillable="true" type="tns:ContactTwo"/>
+              <xsd:element name="LoanDetails" nillable="true" type="tns:LoanDetails"/>
+              <xsd:element name="FeeLoanDetails" nillable="true" type="tns:FeeLoanDetails"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="LoanAwarded">
+            <xsd:sequence>
+              <xsd:element name="AwardType" nillable="true" type="xsd:string"/>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="ContribAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="UnclaimedAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="NetAmount" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfLoanAwarded">
+<xsd:sequence>
+			<xsd:element name="ArrayOfLoanAwardedItem" type="tns:LoanAwarded" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="ContactOne">
+            <xsd:sequence>
+              <xsd:element name="ContactName" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL1" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL2" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL3" nillable="true" type="xsd:string"/>
+              <xsd:element name="PostCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="TeleNo" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ContactTwo">
+            <xsd:sequence>
+              <xsd:element name="ContactName" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL1" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL2" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL3" nillable="true" type="xsd:string"/>
+              <xsd:element name="PostCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="TeleNo" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="LoanDetails">
+            <xsd:sequence>
+              <xsd:element name="MaximumLoan" nillable="true" type="xsd:string"/>
+              <xsd:element name="LoanGiven" nillable="true" type="xsd:string"/>
+              <xsd:element name="LoanAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="LoanSignDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="NoNINOReason" nillable="true" type="xsd:string"/>
+              <xsd:element name="isBankrupt" nillable="true" type="xsd:string"/>
+              <xsd:element name="NINO" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="FeeLoanDetails">
+            <xsd:sequence>
+              <xsd:element name="MaximumFeeLoan" nillable="true" type="xsd:string"/>
+              <xsd:element name="FeeLoanAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="FeeLoanCharged" nillable="true" type="xsd:string"/>
+              <xsd:element name="FeeLoanGiven" nillable="true" type="xsd:string"/>
+              <xsd:element name="FeeLoanSignDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="CommenceSession" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Instalments">
+            <xsd:sequence>
+              <xsd:element name="AwardTypeDescription" nillable="true" type="xsd:string"/>
+              <xsd:element name="AdhocType" nillable="true" type="xsd:string"/>
+              <xsd:element name="DueDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="ContributionAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="RecoveredAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="NetAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentMethod" nillable="true" type="xsd:string"/>
+              <xsd:element name="Paid" nillable="true" type="xsd:string"/>
+              <xsd:element name="Returned" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfInstalments">
+<xsd:sequence>
+			<xsd:element name="ArrayOfInstalmentsItem" type="tns:Instalments" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="Attendance">
+            <xsd:sequence>
+              <xsd:element name="ENROL_RECEIVED_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="ENROL_APPLIED_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="ATTEND_RECEIVED_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="ATTEND_APPLIED_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="RESTRICT_PAYMENTS_ENROL" nillable="true" type="xsd:string"/>
+              <xsd:element name="RELEASE_PAYMENTS_ENROL" nillable="true" type="xsd:string"/>
+              <xsd:element name="RESTRICT_PAYMENTS_ATTEND" nillable="true" type="xsd:string"/>
+              <xsd:element name="RELEASE_PAYMENTS_ATTEND" nillable="true" type="xsd:string"/>
+              <xsd:element name="RESTRICT_FEE_ATTEND" nillable="true" type="xsd:string"/>
+              <xsd:element name="RELEASE_FEE_ATTEND" nillable="true" type="xsd:string"/>
+              <xsd:element name="ENROL_CONFIRMED" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ENROL_REQUIRED" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ONGOING_ATTENDANCE_CONFIRMED" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ONGOING_REQUIRED" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="RESTRICT_SUPPORT_ENROL" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="RESTRICT_SUPPORT_ATTEND" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="RESTRICT_FEE_SUPPORT_ATTEND" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="Received" nillable="true" type="tns:ArrayOfReceived"/>
+              <xsd:element name="Message" nillable="true" type="tns:ArrayOfMessage"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Received">
+            <xsd:sequence>
+              <xsd:element name="FILE_CREATION_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="INSTITUTION" nillable="true" type="xsd:string"/>
+              <xsd:element name="SESSION_CODE" nillable="true" type="xsd:string"/>
+              <xsd:element name="STATUS" nillable="true" type="xsd:string"/>
+              <xsd:element name="EFFECTIVE_DATE_WITHDRAWN" nillable="true" type="xsd:string"/>
+              <xsd:element name="REPEAT_YEAR_REASON" nillable="true" type="xsd:string"/>
+              <xsd:element name="LOA_REASON" nillable="true" type="xsd:string"/>
+              <xsd:element name="COURSE_CODE" nillable="true" type="xsd:string"/>
+              <xsd:element name="COURSE_TITLE" nillable="true" type="xsd:string"/>
+              <xsd:element name="CONFIRMED_CRSE_YEAR" nillable="true" type="xsd:string"/>
+              <xsd:element name="DATE_COURSE_CHANGED" nillable="true" type="xsd:string"/>
+              <xsd:element name="DATE_REC_CREATED" nillable="true" type="xsd:string"/>
+              <xsd:element name="DUPLICATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="PROCESSED" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfReceived">
+<xsd:sequence>
+			<xsd:element name="ArrayOfReceivedItem" type="tns:Received" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="Message">
+            <xsd:sequence>
+              <xsd:element name="SESSION" nillable="true" type="xsd:string"/>
+              <xsd:element name="TYPE" nillable="true" type="xsd:string"/>
+              <xsd:element name="MESSAGE" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfMessage">
+<xsd:sequence>
+			<xsd:element name="ArrayOfMessageItem" type="tns:Message" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getCrseYear" type="tns:getCrseYear"/>
+			<xsd:element name="getCrseYearResponse" type="tns:getCrseYearResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getCrseYear_WSD_PortType_getCrseYearResponse">
+    <wsdl:part name="parameters" element="tns:getCrseYearResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getCrseYear_WSD_PortType_getCrseYear">
+    <wsdl:part name="parameters" element="tns:getCrseYear">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getCrseYear_WSD_PortType">
+    <wsdl:operation name="getCrseYear">
+      <wsdl:input message="tns:getCrseYear_WSD_PortType_getCrseYear">
+    </wsdl:input>
+      <wsdl:output message="tns:getCrseYear_WSD_PortType_getCrseYearResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Query_WSD_getCrseYear_WSD_Binder" type="tns:getCrseYear_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getCrseYear">
+      <soap:operation soapAction="STEPS_UI_Student_Query_WSD_getCrseYear_WSD_Binder_getCrseYear" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getCrseYear_WSD">
+    <wsdl:port name="STEPS_UI_Student_Query_WSD_getCrseYear_WSD_Port" binding="tns:STEPS_UI_Student_Query_WSD_getCrseYear_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Query.WSD:getCrseYear_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

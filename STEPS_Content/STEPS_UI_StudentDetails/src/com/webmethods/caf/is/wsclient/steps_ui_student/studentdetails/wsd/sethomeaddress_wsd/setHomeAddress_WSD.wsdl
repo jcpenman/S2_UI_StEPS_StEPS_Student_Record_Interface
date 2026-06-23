@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/setHomeAddress_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="setHomeAddress_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/setHomeAddress_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/setHomeAddress_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/setHomeAddress_WSD">
+          <xsd:complexType name="setHomeAddress">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="original_start_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="Home" nillable="true" type="tns:HomeAddress"/>
+              <xsd:element name="employee" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="HomeAddress">
+            <xsd:sequence>
+              <xsd:element name="OutsideUK" nillable="true" type="xsd:string"/>
+              <xsd:element name="HomeAddrDetails" nillable="true" type="tns:Address"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Address">
+            <xsd:sequence>
+              <xsd:element name="StartDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="EndDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="HouseNameNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL1" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL2" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL3" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL4" nillable="true" type="xsd:string"/>
+              <xsd:element name="Postcode" nillable="true" type="xsd:string"/>
+              <xsd:element name="TelephoneNumber" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setHomeAddressResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setHomeAddress" type="tns:setHomeAddress"/>
+			<xsd:element name="setHomeAddressResponse" type="tns:setHomeAddressResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setHomeAddress_WSD_PortType_setHomeAddress">
+    <wsdl:part name="parameters" element="tns:setHomeAddress">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setHomeAddress_WSD_PortType_setHomeAddressResponse">
+    <wsdl:part name="parameters" element="tns:setHomeAddressResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setHomeAddress_WSD_PortType">
+    <wsdl:operation name="setHomeAddress">
+      <wsdl:input message="tns:setHomeAddress_WSD_PortType_setHomeAddress">
+    </wsdl:input>
+      <wsdl:output message="tns:setHomeAddress_WSD_PortType_setHomeAddressResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentDetails_WSD_setHomeAddress_WSD_Binder" type="tns:setHomeAddress_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setHomeAddress">
+      <soap:operation soapAction="STEPS_UI_Student_StudentDetails_WSD_setHomeAddress_WSD_Binder_setHomeAddress" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setHomeAddress_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudentDetails_WSD_setHomeAddress_WSD_Port" binding="tns:STEPS_UI_Student_StudentDetails_WSD_setHomeAddress_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentDetails.WSD:setHomeAddress_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

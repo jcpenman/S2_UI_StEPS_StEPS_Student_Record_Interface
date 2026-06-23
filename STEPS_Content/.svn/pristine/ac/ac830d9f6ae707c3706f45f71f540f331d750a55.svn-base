@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getIncome_WSD" targetNamespace="http://saas93/STEPS_UI_Student.Income.Flow" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:tns="http://saas93/STEPS_UI_Student.Income.Flow" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas93/STEPS_UI_Student.Income.Flow" xmlns:tns="http://saas93/STEPS_UI_Student.Income.Flow" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="getIncome" type="tns:getIncome"/>
+          <xsd:element name="getIncomeResponse" type="tns:getIncomeResponse"/>
+          <xsd:complexType name="getIncome">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getIncomeResponse">
+            <xsd:sequence>
+              <xsd:element name="StudentIncome" nillable="true" type="tns:StudentIncome"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudentIncome">
+            <xsd:sequence>
+              <xsd:element name="stud_hei_bursary_consent" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="parent_contrib_exempt" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="pay_ysb" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="pay_isb" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="care_leaver" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="jobseekers_allowance" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="invalidity_benefit" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="income_support" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="incapacity_benefit" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="emp_supp_allowance" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="net_income" nillable="true" type="xsd:string"/>
+              <xsd:element name="pension_income" nillable="true" type="xsd:string"/>
+              <xsd:element name="trust_income" nillable="true" type="xsd:string"/>
+              <xsd:element name="working_tax_credit" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getIncome_WSD_PortType_getIncomeResponse">
+    <wsdl:part name="parameters" element="tns:getIncomeResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getIncome_WSD_PortType_getIncome">
+    <wsdl:part name="parameters" element="tns:getIncome">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getIncome_WSD_PortType">
+    <wsdl:operation name="getIncome">
+      <wsdl:input message="tns:getIncome_WSD_PortType_getIncome">
+    </wsdl:input>
+      <wsdl:output message="tns:getIncome_WSD_PortType_getIncomeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Income_Flow_getIncome_WSD_Binder" type="tns:getIncome_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getIncome">
+      <soap:operation soapAction="STEPS_UI_Student_Income_Flow_getIncome_WSD_Binder_getIncome" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.Income.WSD.getIncome_WSD">
+    <wsdl:port name="STEPS_UI_Student_Income_Flow_getIncome_WSD_Port" binding="tns:STEPS_UI_Student_Income_Flow_getIncome_WSD_Binder">
+      <soap:address location="http://saas93:5555/ws/STEPS_UI_Student.Income.WSD.getIncome_WSD/STEPS_UI_Student_Income_Flow_getIncome_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.SuppGrants.WSD:getLpcg_WSD" name="getLpcg_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.suppgrants.wsd.getlpcg_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/suppgrants/wsd/getlpcg_wsd/getLpcg_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.SuppGrants.WSD:getLpcg_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.suppgrants.wsd.getlpcg_wsd.IgetLpcg_WSD_PortType">
+<wsclient managedBean="GetLpcg" operation="getLpcg"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.SuppGrants.WSD:getDep_WSD" name="getDep_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.suppgrants.wsd.getdep_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/suppgrants/wsd/getdep_wsd/getDep_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.SuppGrants.WSD:getDep_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.suppgrants.wsd.getdep_wsd.IgetDep_WSD_PortType">
+<wsclient managedBean="GetDep" operation="getDep"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.SuppGrants.WSD:getLpg_WSD" name="getLpg_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.suppgrants.wsd.getlpg_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/suppgrants/wsd/getlpg_wsd/getLpg_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.SuppGrants.WSD:getLpg_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.suppgrants.wsd.getlpg_wsd.IgetLpg_WSD_PortType">
+<wsclient managedBean="GetLpg" operation="getLpg"/>
+</wsproxy>
+</webservice>
+</wsclients>

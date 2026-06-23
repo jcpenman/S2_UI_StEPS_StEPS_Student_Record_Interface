@@ -1,0 +1,932 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:mws_f="http://webmethods.com/jsf/mws/core">
+<ui:composition>
+	<caf_f:view pageManagedBean="CourseDetailsDefaultviewView"
+		preferencesBean="CourseDetails">
+		<caf_f:design-time-attribute name="portlet" value="CourseDetails"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="convertedFile" value="true"></caf_f:design-time-attribute>
+		<caf_h:formattedMessages></caf_h:formattedMessages>
+		<caf_h:form onmousemove=" " onmouseup=" " defaultFocus="_first"
+			onmouseover=" " id="courseDetailsForm" onkeydown=" " onclick=" "
+			onkeyup=" " onkeypress=" " ondblclick=" " onmouseout=" "
+			onmousedown=" ">
+			<caf_h:panelBlock id="sharedMessagingBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<caf_h:scriptBlock id="sharedMessagingScript"
+					value="sharedMessaging=function(a,b,c){&#10;		CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorTitle&quot;]}').setValue(a);&#10;		CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorStyle&quot;]}').setValue(b);&#10;		CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorMessage&quot;]}').setValue(c);&#10;		CAF.model('#{activePageBean.clientIds[&quot;clientSideMessageHiddenCmd&quot;]}').raise();&#10;}&#10;"></caf_h:scriptBlock>
+				<caf_h:asyncCommandHidden
+					refresh="courseDetailsForm:clientSideErrorBlockPanel"
+					action="#{CourseDetailsDefaultviewView.createClientSideError}"
+					id="clientSideMessageHiddenCmd"></caf_h:asyncCommandHidden>
+				<caf_h:panelBlock id="clientSideErrorBlockPanel">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<h:inputHidden id="hiddenClientSideErrorTitle"
+						value="#{CourseDetailsDefaultviewView.clientSideError.title}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorStyle"
+						value="#{CourseDetailsDefaultviewView.clientSideError.style}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorMessage"
+						value="#{CourseDetailsDefaultviewView.clientSideError.message}"></h:inputHidden>
+					<caf_h:scriptBlock id="createErrorTagScript"
+						value="#{CourseDetailsDefaultviewView.createErrorTag.result.sharedMessage}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+				<caf_h:panelBlock id="errorBlockPanel">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<caf_h:scriptBlock
+						rendered='#{CourseDetailsDefaultviewView.getCompleteCourseDetails.result.error_boolean == "true"}'
+						id="getCompleteCourseDetailsErrorScript"
+						value="#{CourseDetailsDefaultviewView.getCompleteCourseDetails.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CourseDetailsDefaultviewView.setCourseDetails.result.error_boolean == "true"}'
+						id="setCourseDetailsErrorScript"
+						value="#{CourseDetailsDefaultviewView.setCourseDetails.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock id="insertCourseDetailsErrorScript"
+						value="#{CourseDetailsDefaultviewView.insertCourseDetails.result.error_text}&#10;&#10;"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CourseDetailsDefaultviewView.getStudCrseYearPkeys.result.error_boolean == "true"}'
+						id="getStudCrseYearPkeysErrorScript"
+						value="#{CourseDetailsDefaultviewView.getStudCrseYearPkeys.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CourseDetailsDefaultviewView.getAvailableSessions.result.error_boolean == "true"}'
+						id="getAvailableSessionsErrorScript"
+						value="#{CourseDetailsDefaultviewView.getAvailableSessions.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CourseDetailsDefaultviewView.getCourseChangeInstDD.result.error_boolean == "true"}'
+						id="getCourseChangeInstDDErrorScript"
+						value="#{CourseDetailsDefaultviewView.getCourseChangeInstDD.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CourseDetailsDefaultviewView.getCourseChangeCrseDD.result.error_boolean == "true"}'
+						id="getCourseChangeCrseDDErrorScript"
+						value="#{CourseDetailsDefaultviewView.getCourseChangeCrseDD.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CourseDetailsDefaultviewView.validateCourseDetails.result.error_boolean == "true"}'
+						id="validateCourseDetailsErrorScript"
+						value="#{CourseDetailsDefaultviewView.validateCourseDetails.result.error_text}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+			</caf_h:panelBlock>
+			<caf_h:panelBlock id="scriptBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<caf_h:scriptBlock
+					rendered='#{CourseDetailsDefaultviewView.validation.isValid != "true"}'
+					id="validationScriptBlock"
+					value="if(CAF.model('#{activePageBean.clientIds[&quot;validationMessagesModalDialog&quot;]}')!=null) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;validationMessagesModalDialog&quot;]}').show();&#10;}&#10;if(CAF.model('#{activePageBean.clientIds[&quot;validationMessagesBlockPanel&quot;]}')!=null) {&#10;	CAF.model('#{activePageBean.clientIds[&quot;validationMessagesBlockPanel&quot;]}').refresh();&#10;} "></caf_h:scriptBlock>
+				<caf_h:scriptBlock id="refreshPageCourseChangeScript"
+					value="#{CourseDetailsDefaultviewView.courseChangeDetails.refreshPageCourseChange}"></caf_h:scriptBlock>
+			</caf_h:panelBlock>
+			<caf_h:panelPropertyGroup
+				disabled='#{CourseDetailsDefaultviewView.courseDetails.editMode != "true" or securityRoles["STEPSRegRole"] or (not securityRoles["STEPSCWRole"])}'
+				id="courseDetailsPropertyGroup">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="label">
+					<caf_h:outputText
+						rendered="#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated}"
+						style="color: #FFFFFF" id="calculatedStudentText"
+						value="This students course year is currently calculated. Some sections may be disabled"></caf_h:outputText>
+				</f:facet>
+				<caf_h:outputHeader
+					rendered="#{CourseDetailsDefaultviewView.course.isLatestSCY}"
+					level="4" style="color: #FF8080; text-align: center"
+					id="latestSCYHeader"
+					value="This is the Students latest course record">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				</caf_h:outputHeader>
+				<caf_h:panelPropertySubGroup id="SDSPropertySubGroup"
+					label="Data Sharing Consent">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="label"></f:facet>
+					<caf_h:panelPropertyLine id="sdsShareConsentPropertyLine">
+						<caf_h:selectBooleanCheckbox onmousemove=" " onfocus=" "
+							onmouseup=" " onmouseover=" " id="sdsShareConsentCheckBox"
+							onkeydown=" "
+							value="#{CourseDetailsDefaultviewView.skillsDevelopmentScotland.isSDSShareConsent}"
+							onblur=" " onclick=" " onkeyup=" " onchange=" "
+							label="SDS Share Consent" onkeypress=" " ondblclick=" "
+							onmouseout=" " onmousedown=" "></caf_h:selectBooleanCheckbox>
+						<caf_h:selectBooleanCheckbox id="htmlSelectBooleanCheckbox"
+							value="#{CourseDetailsDefaultviewView.skillsDevelopmentScotland.isHEIShareConsent}"
+							label="HEI Share Consent"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+				</caf_h:panelPropertySubGroup>
+				<caf_h:panelPropertySubGroup id="studentTypeSubGroup"
+					label="Student Type">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="label"></f:facet>
+					<caf_h:panelPropertyLine id="studyCommencementPropertyLine"
+						label="Study Commencement Session">
+						<caf_h:selectOneMenu enabledClass="enabled"
+							disabled="#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated}"
+							id="studyCommencementSession"
+							value="#{CourseDetailsDefaultviewView.studentType.commenceSession}"
+							onchange="var updateCourseDetailsHiddenCmd = CAF.model('#{activePageBean.clientIds[&quot;updateCourseDetailsHiddenCmd&quot;]}');&#10;&#10;function changeCommenceSession() {&#10;	window.sharedMessaging(&quot;Course Details&quot;,&quot;warning&quot;,&quot;For this change to take effect, you must calculate the award.&quot;);&#10;	updateCourseDetailsHiddenCmd.raise();&#10;}&#10;&#10;changeCommenceSession();"
+							disabledClass="disabled" width="input8">
+							<caf_f:selectItems id="availableSesssionOptionGroup"
+								value="#{CourseDetailsDefaultviewView.availableSessionsProvider}"></caf_f:selectItems>
+						</caf_h:selectOneMenu>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine id="studentTypePropertyLine"
+						label="Student Type">
+						<caf_h:selectOneMenu enabledClass="enabled" disabled="true"
+							id="schemeSelectOneMenu"
+							value="#{CourseDetailsDefaultviewView.studentType.studentType}"
+							onclick=" " disabledClass="disabled" width="input20">
+							<caf_f:selectItem id="nullDearingSelectItem" itemLabel="Invalid"></caf_f:selectItem>
+							<caf_f:selectItems id="dearingOptions"
+								value="#{CourseDetailsDefaultviewView.dearingDDProvider}"></caf_f:selectItems>
+						</caf_h:selectOneMenu>
+					</caf_h:panelPropertyLine>
+					<caf_h:panelPropertyLine
+						rendered='#{CourseDetailsDefaultviewView.courseDetailsFlags.renderLearnerJourney == "true"}'
+						id="learnerJounreyPropertyLine">
+						<caf_h:selectBooleanCheckbox id="learnerJourneyCheckbox"
+							value="#{CourseDetailsDefaultviewView.studentType.completedLearnerJourney}"
+							label="Completed Learner Journey"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+				</caf_h:panelPropertySubGroup>
+				<caf_h:panelPropertySubGroup id="suspendCrseYearSubGroup"
+					label="Suspend">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="label"></f:facet>
+					<caf_h:panelPropertyLine id="crseYearSuspendPropertyLine">
+						<caf_h:selectBooleanCheckbox onmousemove="null" onfocus="null"
+							onmouseup="null" onmouseover="null" id="suspendCheckbox" onkeydown="null"
+							value="#{CourseDetailsDefaultviewView.suspend.suspendCourseYear}"
+							onblur="null"
+							onclick="var suspendStudentModalDialog = CAF.model('#{activePageBean.clientIds[&quot;suspendStudentModalDialog&quot;]}');&#10;&#10;function showSuspendDialog() {&#10;	suspendStudentModalDialog.show();&#10;}&#10;&#10;showSuspendDialog();"
+							onkeyup="null" onchange="null" label="Course Year Suspend"
+							onkeypress="null" ondblclick="null" onmouseout="null" onmousedown="null"></caf_h:selectBooleanCheckbox>
+					</caf_h:panelPropertyLine>
+				</caf_h:panelPropertySubGroup>
+				<caf_h:panelPropertySubGroup id="appStatusPropertySubGroup"
+					label="Application Status">
+					<f:facet name="label"></f:facet>
+					<caf_h:panelPropertyLine id="applicationStatusPropertyLine"
+						label="Application Status">
+
+
+
+
+
+
+						<caf_h:panelBlock id="blockPanel1">
+							<caf_h:panelStaticRow id="staticRow1">
+								<caf_h:panelStaticCell id="staticCell" style="width: 285px; ">
+									<caf_h:selectOneMenu enabledClass="enabled"
+										disabled='#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated or CourseDetailsDefaultviewView.course.applicationStatus == "W"}'
+										id="caseStatusSelectOneMenu"
+										value="#{CourseDetailsDefaultviewView.course.applicationStatus}"
+										onchange="var originalCaseStausInputHidden = CAF.model(&quot;#{activePageBean.clientIds[&quot;originalCaseStausInputHidden&quot;]}&quot;);&#10;var originalCaseStausInputHiddenValue = originalCaseStausInputHidden.getValue();&#10;var caseStatusSelectOneMenu = CAF.model(&quot;#{activePageBean.clientIds[&quot;caseStatusSelectOneMenu&quot;]}&quot;);&#10;var updateCourseDetailsHiddenCmd = CAF.model(&quot;#{activePageBean.clientIds[&quot;updateCourseDetailsHiddenCmd&quot;]}&quot;);&#10;&#10;function keepChange() {&#10;	originalCaseStausInputHidden.setValue(caseStatusSelectOneMenu.selected());&#10;	CAF.model(&quot;#{caf:cid(&quot;suppStatusSelectOneMenu&quot;)}&quot;).setValue(''); // IE11 Defect 9 - prevents validation error&#10;	updateCourseDetailsHiddenCmd.raise();&#10;}&#10;&#10;function revertChange() {&#10;	caseStatusSelectOneMenu.setSelected(originalCaseStausInputHiddenValue);&#10;}&#10;&#10;function checkApplicationStatus() {&#10;	if(caseStatusSelectOneMenu.selected() ==&quot;W&quot; || caseStatusSelectOneMenu.selected() ==&quot;C&quot;) {&#10;		revertChange();&#10;	} else {&#10;		if(originalCaseStausInputHiddenValue==&quot;N&quot;) {&#10;			if(caseStatusSelectOneMenu.selected()!=&quot;R&quot; &amp;&amp; caseStatusSelectOneMenu.selected()!=&quot;T&quot; &amp;&amp; caseStatusSelectOneMenu.selected()!=&quot;A&quot;) {&#10;				revertChange();&#10;			} else {&#10;				 keepChange();&#10;			}&#10;		}&#10;		if(originalCaseStausInputHiddenValue==&quot;T&quot;) {&#10;			if(caseStatusSelectOneMenu.selected()!=&quot;R&quot; &amp;&amp; caseStatusSelectOneMenu.selected()!=&quot;A&quot;) {&#10;				revertChange();&#10;			} else {&#10;				 keepChange();&#10;			}&#10;		}&#10;		if(originalCaseStausInputHiddenValue==&quot;R&quot;) {&#10;			if(caseStatusSelectOneMenu.selected()!=&quot;T&quot; &amp;&amp; caseStatusSelectOneMenu.selected()!=&quot;A&quot;) {&#10;				revertChange();&#10;			} else {&#10;				keepChange();&#10;			}&#10;		}&#10;		if(originalCaseStausInputHiddenValue==&quot;A&quot;) {&#10;			if(caseStatusSelectOneMenu.selected()!=&quot;R&quot; &amp;&amp; caseStatusSelectOneMenu.selected()!=&quot;T&quot;) {&#10;				revertChange();&#10;			} else {&#10;				 keepChange();&#10;			}&#10;		}	&#10;	}&#10;}&#10;&#10;checkApplicationStatus();"
+										disabledClass="disabled" width="input20">
+										<caf_f:selectItems id="caseStatusDDOptions"
+											value="#{CourseDetailsDefaultviewView.casestatusDDProvider}"></caf_f:selectItems>
+									</caf_h:selectOneMenu>
+									<h:inputHidden id="originalCaseStausInputHidden"
+										value="#{CourseDetailsDefaultviewView.course.applicationStatus}"></h:inputHidden>
+								</caf_h:panelStaticCell>
+								<caf_h:panelStaticCell id="staticCell1" style="width: 209px; "
+									align="right">
+									<caf_h:selectBooleanCheckbox label="Covid Extension"
+										id="coidExtensionCheckbox"
+										value="#{CourseDetailsDefaultviewView.course.isCovidExtension}"
+										disabled='#{CourseDetailsDefaultviewView.getCompleteCourseDetails.result.courseDetails.sessionCode &lt; 2021}' useClientSideValidation="false">
+
+										<caf_f:convertBoolean></caf_f:convertBoolean>
+									</caf_h:selectBooleanCheckbox>
+								</caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+							<caf_h:panelStaticRow id="previousStudystaticRow" rendered="#{CourseDetailsDefaultviewView.course.schemeType!='B'}">
+								<caf_h:panelStaticCell id="ineligibleStaticCell"
+									style="width: 285px; " rendered="false">
+									<caf_h:selectBooleanCheckbox label="Not eligible for funding (Previous Study)"
+										id="htmlSelectBooleanCheckbox3" value="#{CourseDetailsDefaultviewView.course.preStudyIneligible}" disabled="#{(CourseDetailsDefaultviewView.course.applicationStatus == 'C' &amp;&amp; CourseDetailsDefaultviewView.course.preStudyIneligible == true) &amp;&amp; (!securityRoles[&quot;STEPSTLRole&quot;])}"></caf_h:selectBooleanCheckbox>
+								</caf_h:panelStaticCell>
+								<caf_h:panelStaticCell id="reviewedPrevStudyStaticCell" style="width: 209px;	" align="right">
+									<caf_h:selectBooleanCheckbox label="Previous Study has been reviewed"
+										id="htmlSelectBooleanCheckbox4" disabled="#{CourseDetailsDefaultviewView.getCompleteCourseDetails.result.courseDetails.course.isReviewedNull == 'Y' || (CourseDetailsDefaultviewView.getCompleteCourseDetails.result.courseDetails.course.applicationStatus == 'C' &amp;&amp; CourseDetailsDefaultviewView.getCompleteCourseDetails.result.courseDetails.course.prevStudyReviewed == true)}" value="#{CourseDetailsDefaultviewView.course.preStudyReviewed}" useClientSideValidation="false"></caf_h:selectBooleanCheckbox>
+								</caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+						</caf_h:panelBlock>
+					</caf_h:panelPropertyLine>
+
+				</caf_h:panelPropertySubGroup>
+				<caf_h:panelStaticRow id="courseDetailsStaticRow">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<caf_h:panelStaticCell width="49%" id="courseStaticCell">
+						<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+						<caf_h:panelPropertySubGroup id="coursePropertySubGroup"
+							label="Course">
+							<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+							<f:facet name="label"></f:facet>
+							<caf_h:panelPropertyLine id="noTracePropertyLine">
+								<caf_h:selectBooleanCheckbox onmousemove=" " onfocus=" "
+									onmouseup=" " onmouseover=" "
+									disabled='#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated or CourseDetailsDefaultviewView.course.applicationStatus == "W"}'
+									id="noTraceCheckbox" onkeydown=" "
+									value="#{CourseDetailsDefaultviewView.course.noTrace}"
+									onblur=" " onclick=" " onkeyup=" " onchange=" "
+									label="No Trace" onkeypress=" " ondblclick=" " onmouseout=" "
+									onmousedown=" "></caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelBlock id="institutionBlockPanel">
+								<caf_h:panelPropertyLine id="institutionPropertyLine"
+									label="College / University">
+									<caf_h:inputText onmousemove="null" onfocus="null"
+										onmouseup="null" onmouseover="null" onselect="null"
+										disabled='#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated or CourseDetailsDefaultviewView.course.applicationStatus == "W"}'
+										id="instCodeInputText" onkeydown="null"
+										value="#{CourseDetailsDefaultviewView.course.institutionCode}"
+										onblur="null" maxlength="5" onclick="null" onkeyup="null"
+										onchange="var institutionBlockPanel = CAF.model(&quot;#{activePageBean.clientIds[&quot;institutionBlockPanel&quot;]}&quot;);&#10;var instSelectOneMenu = CAF.model(&quot;#{activePageBean.clientIds[&quot;instSelectOneMenu&quot;]}&quot;);&#10;var instCodeInputText = CAF.model(&quot;#{activePageBean.clientIds[&quot;instCodeInputText&quot;]}&quot;);&#10;var courseBlockPanel = CAF.model(&quot;#{activePageBean.clientIds[&quot;courseBlockPanel&quot;]}&quot;)&#10;var crseSelectOneMenu = CAF.model(&quot;#{activePageBean.clientIds[&quot;crseSelectOneMenu&quot;]}&quot;);&#10;var crseCodeInputText = CAF.model(&quot;#{activePageBean.clientIds[&quot;crseCodeInputText&quot;]}&quot;);&#10;var crseYearInputText = CAF.model(&quot;#{activePageBean.clientIds[&quot;crseYearInputText&quot;]}&quot;);&#10;var updateCourseDetailsHiddenCmd = CAF.model(&quot;#{activePageBean.clientIds[&quot;updateCourseDetailsHiddenCmd&quot;]}&quot;);&#10;&#10;function updateInstitutionTextBox() {&#10;	instSelectOneMenu.setValue(instCodeInputText.getValue().toUpperCase());&#10;	crseSelectOneMenu.setValue('');&#10;	crseCodeInputText.setValue('');&#10;	crseYearInputText.setValue('1'); // Defect 32 initialise to 1 to stop error message&#10;	updateCourseDetailsHiddenCmd.raise(); &#10;	institutionBlockPanel.refresh();&#10;	courseBlockPanel.refresh();&#10;}&#10;&#10;updateInstitutionTextBox();"
+										onkeypress="null" ondblclick="null" onmouseout="null"
+										width="input4" onmousedown="null"></caf_h:inputText>
+									<caf_h:outputText id="instSpacerText" value="-"></caf_h:outputText>
+									<caf_h:selectOneMenu enabledClass="enabled"
+										disabled='#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated or CourseDetailsDefaultviewView.course.applicationStatus == "W"}'
+										id="instSelectOneMenu"
+										value="#{CourseDetailsDefaultviewView.course.institutionCode}"
+										onchange="var institutionBlockPanel = CAF.model(&quot;#{activePageBean.clientIds[&quot;institutionBlockPanel&quot;]}&quot;);&#10;var instSelectOneMenu = CAF.model(&quot;#{activePageBean.clientIds[&quot;instSelectOneMenu&quot;]}&quot;);&#10;var instCodeInputText = CAF.model(&quot;#{activePageBean.clientIds[&quot;instCodeInputText&quot;]}&quot;);&#10;var courseBlockPanel = CAF.model(&quot;#{activePageBean.clientIds[&quot;courseBlockPanel&quot;]}&quot;)&#10;var crseSelectOneMenu = CAF.model(&quot;#{activePageBean.clientIds[&quot;crseSelectOneMenu&quot;]}&quot;);&#10;var crseCodeInputText = CAF.model(&quot;#{activePageBean.clientIds[&quot;crseCodeInputText&quot;]}&quot;);&#10;var crseYearInputText = CAF.model(&quot;#{activePageBean.clientIds[&quot;crseYearInputText&quot;]}&quot;);&#10;var updateCourseDetailsHiddenCmd = CAF.model(&quot;#{activePageBean.clientIds[&quot;updateCourseDetailsHiddenCmd&quot;]}&quot;);&#10;&#10;updateInstitutionDropDown=function() {&#10;	instCodeInputText.setValue(instSelectOneMenu.selected());&#10;	crseSelectOneMenu.setValue('');&#10;	crseCodeInputText.setValue('');&#10;	crseYearInputText.setValue('1'); // Defect 32 initialise to 1 to stop error message&#10;	updateCourseDetailsHiddenCmd.raise(); &#10;	institutionBlockPanel.refresh();&#10;	courseBlockPanel.refresh();&#10;} &#10;&#10;updateInstitutionDropDown();"
+										disabledClass="disabled" width="input30">
+										<caf_f:selectItem id="instNullSelectItem"></caf_f:selectItem>
+										<caf_f:selectItems id="institutionDDOptions"
+											value="#{CourseDetailsDefaultviewView.institutionDDProvider}"></caf_f:selectItems>
+									</caf_h:selectOneMenu>
+								</caf_h:panelPropertyLine>
+							</caf_h:panelBlock>
+							<caf_h:panelBlock id="courseBlockPanel">
+								<caf_h:panelPropertyLine id="coursePropertyLine" label="Course">
+									<caf_h:inputText onmousemove=" " onfocus=" " onmouseup=" "
+										onmouseover=" " onselect=" "
+										disabled='#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated or CourseDetailsDefaultviewView.course.applicationStatus == "W"}'
+										id="crseCodeInputText" onkeydown=" "
+										value="#{CourseDetailsDefaultviewView.course.courseCode}"
+										onblur=" " maxlength="5" onclick=" " onkeyup=" "
+										onchange='var crseSelectOneMenu = CAF.model("#{activePageBean.clientIds["crseSelectOneMenu"]}");&#10;var crseCodeInputText = CAF.model("#{activePageBean.clientIds["crseCodeInputText"]}");&#10;&#10;function updateCourseTextBox() {&#10;	crseSelectOneMenu.setSelected(crseCodeInputText.getValue().toUpperCase());&#10;	crseCodeInputText.setValue(crseCodeInputText.getValue().toUpperCase());&#10;}&#10;&#10;updateCourseTextBox();'
+										onkeypress=" " ondblclick=" " onmouseout=" " width="input4"
+										onmousedown=" "></caf_h:inputText>
+									<caf_h:outputText id="crseSpacerText" value="-"></caf_h:outputText>
+									<caf_h:selectOneMenu onmousemove="null" onfocus="null"
+										onmouseup="null" enabledClass="enabled" onmouseover="null"
+										disabled='#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated or CourseDetailsDefaultviewView.course.applicationStatus == "W"}'
+										id="crseSelectOneMenu" onkeydown="null"
+										value="#{CourseDetailsDefaultviewView.course.courseCode}"
+										onblur="null" onclick="null" onkeyup="null"
+										onchange='var crseSelectOneMenu = CAF.model("#{activePageBean.clientIds["crseSelectOneMenu"]}");&#10;var crseCodeInputText = CAF.model("#{activePageBean.clientIds["crseCodeInputText"]}");&#10;var updateCourseDetailsHiddenCmd = CAF.model("#{activePageBean.clientIds["updateCourseDetailsHiddenCmd"]}");&#10;&#10;function updateCourseDropDown() {&#10;	crseCodeInputText.setValue(crseSelectOneMenu.selected());&#10;	updateCourseDetailsHiddenCmd.raise();&#10;}&#10;&#10;updateCourseDropDown();'
+										onkeypress="null" ondblclick="null" disabledClass="disabled"
+										onmouseout="null" width="input30" onmousedown="null">
+										<caf_f:selectItem id="crseNullSelectItem"></caf_f:selectItem>
+										<caf_f:selectItems id="courseDDOptions"
+											value="#{CourseDetailsDefaultviewView.courseDDProvider}"></caf_f:selectItems>
+									</caf_h:selectOneMenu>
+								</caf_h:panelPropertyLine>
+								<caf_h:panelPropertyLine id="courseYearPropertyLine"
+									label="Course Year">
+									<caf_h:inputText onmousemove="null" onfocus="null"
+										onmouseup="null" onmouseover="null" onselect="null"
+										disabled='#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated or CourseDetailsDefaultviewView.course.applicationStatus == "W"}'
+										id="crseYearInputText" onkeydown="null"
+										value="#{CourseDetailsDefaultviewView.course.courseYear}"
+										onblur="null" maxlength="1" onclick="null" onkeyup="null"
+										onchange="/*var courseYear =  CAF.model('#{activePageBean.clientIds[&quot;crseYearInputText&quot;]}').getValue();&#10;var startDate = #{CourseDetailsDefaultviewView.studentType.commenceSession} -1; // to make inclusive&#10;var endYear = #{CourseDetailsDefaultviewView.course.graduationYear};&#10;var courseDuration = endYear - startDate;&#10;&#10;if (courseYear &gt; courseDuration){&#10;	window.sharedMessaging(&quot;Course Details&quot;,&quot;Error&quot;,&quot;Course Year cannot be after course end.&quot;);&#10;}&#10;*/"
+										onkeypress="null" ondblclick="null" immediate="true"
+										onmouseout="null" width="input4" onmousedown="null">
+										<caf_f:validateRegExpr pattern="^[1-7]$"
+											customErrorMsg="Must be a number from 1 to 7"></caf_f:validateRegExpr>
+									</caf_h:inputText>
+								</caf_h:panelPropertyLine>
+								<caf_h:panelPropertyLine id="graduationYearPropertyLine"
+									label="Graduation Year">
+									<caf_h:outputText id="graduationYearText"
+										value="#{CourseDetailsDefaultviewView.course.graduationYear}"></caf_h:outputText>
+								</caf_h:panelPropertyLine>
+							</caf_h:panelBlock>
+							<caf_h:panelPropertyLine label="DSA Only"
+								id="dsaOnlyPropertyLine">
+								<caf_h:selectBooleanCheckbox id="dsaOnlyCheckbox"
+									value="#{CourseDetailsDefaultviewView.course.isDSAOnly}">
+									<caf_f:convertBoolean></caf_f:convertBoolean>
+								</caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="educationLevelPropertyLine"
+								label="Education Level">
+								<caf_h:selectOneRadio onmousemove="null" onfocus="null"
+									onmouseup="null" enabledClass="enabled" onmouseover="null"
+									disabled="#{not CourseDetailsDefaultviewView.course.isPGCertDIP}"
+									id="selectEducationLevelRadioButton" onkeydown="null"
+									value="#{CourseDetailsDefaultviewView.course.educationLevel}"
+									onblur="null"
+									onclick="CAF.model('#{activePageBean.clientIds['refreshSubjectHidden']}').go();"
+									onkeyup="null" onkeypress="null" ondblclick="null"
+									disabledClass="disabled" onmouseout="null" onmousedown="null">
+									<caf_f:selectItem itemValue="P" id="primarySelectItem"
+										itemLabel="Primary"></caf_f:selectItem>
+									<caf_f:selectItem itemValue="S" id="secondarySelectItem"
+										itemLabel="Secondary"></caf_f:selectItem>
+									<caf_f:selectItem id="nullSelectItem" itemLabel="None"></caf_f:selectItem>
+								</caf_h:selectOneRadio>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="subjectPropertyLine" label="Subject">
+								<caf_h:inputText
+									disabled="#{CourseDetailsDefaultviewView.course.educationLevel!='S'}"
+									id="subjectText"
+									value="#{CourseDetailsDefaultviewView.course.subject}"
+									maxlength="20" onclick="null" size="20" width="input20"></caf_h:inputText>
+								<caf_h:asyncCommandHidden id="refreshSubjectHidden"
+									refresh="courseDetailsForm:subjectPropertyLine"></caf_h:asyncCommandHidden>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="studyStartDatePropertyLine"
+								label="Study Start Date">
+								<caf_h:inputDate id="studyStartDateInput"
+									value="#{CourseDetailsDefaultviewView.course.studyStartDate}"
+									showTimezone="false" showTime="false" valuePattern="dd/MM/yyyy"
+									width="input6"></caf_h:inputDate>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine
+								rendered="#{not empty CourseDetailsDefaultviewView.course.courseChangeDate}"
+								id="changeCoursePopulatedPropertyLine"
+								label="Course Change Date">
+								<caf_h:inputDate readonly="true" id="courseChangeDate"
+									value="#{CourseDetailsDefaultviewView.course.courseChangeDate}"
+									showTimezone="false" showTime="false" valuePattern="dd/MM/yyyy"
+									rendered="#{not empty CourseDetailsDefaultviewView.course.courseChangeDate}"
+									width="input6"></caf_h:inputDate>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine
+								rendered="#{CourseDetailsDefaultviewView.courseDetailsFlags.isCalculated and (empty CourseDetailsDefaultviewView.course.courseChangeDate)}"
+								id="changeCourseNotPopulatedPropertyLine">
+								<caf_h:oneWayToggleButton
+									for="courseDetailsForm:courseChangeModalDialog"
+									disabled='#{CourseDetailsDefaultviewView.getCompleteCourseDetails.result.courseDetails.course.applicationStatus != "C" || CourseDetailsDefaultviewView.course.leaveOfAbsenceReturnDate != null}'
+									id="requestChangeCourseButton" value="Change Course" way="show"></caf_h:oneWayToggleButton>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="pgcePropertyLine" label="PGCE">
+								<caf_h:selectBooleanCheckbox id="pgceCheckbox"
+									value="#{CourseDetailsDefaultviewView.course.isPGCE}">
+									<caf_f:convertBoolean></caf_f:convertBoolean>
+								</caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="partTimePGPropertyLine"
+								label="Part Time PG">
+								<caf_h:selectBooleanCheckbox onmousemove="null" onfocus="null"
+									onmouseup="null" onmouseover="null"
+									disabled='#{CourseDetailsDefaultviewView.getCompleteCourseDetails.result.courseDetails.course.schemeType != "P"}'
+									id="partTimePGCheckbox" onkeydown="null"
+									value="#{CourseDetailsDefaultviewView.course.isPartTimePG}"
+									onblur="null"
+									onclick="var partTimePGCheckbox = CAF.model('#{activePageBean.clientIds[&quot;partTimePGCheckbox&quot;]}');&#10;&#10;checkPartTimePG=function() {&#10;	if(partTimePGCheckbox.getValue() == 'true') {&#10;		window.sharedMessaging(&quot;Course Details&quot;, &quot;prompt&quot;, &quot;You have set this students course as a part time Postgraduate course. You must calculate the case for this to take effect&quot;);&#10;	} else {&#10;		window.sharedMessaging(&quot;Course Details&quot;, &quot;prompt&quot;, &quot;You have set this students course as a full time Postgraduate course. You must calculate the case for this to take effect&quot;);&#10;	}&#10;}&#10;&#10;checkPartTimePG();"
+									onkeyup="null" onchange="null" onkeypress="null"
+									ondblclick="null" onmouseout="null" onmousedown="null">
+									<caf_f:convertBoolean></caf_f:convertBoolean>
+								</caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="paidSandwichPropertyLine"
+								label="Sandwich Paid">
+								<caf_h:selectBooleanCheckbox
+									disabled="#{CourseDetailsDefaultviewView.course.isSandwichUnpaid}"
+									id="paidSandwichCheckBox"
+									value="#{CourseDetailsDefaultviewView.course.isSandwichPaid}"
+									onclick="var paidSandwichCheckBox = CAF.model('#{activePageBean.clientIds[&quot;paidSandwichCheckBox&quot;]}');&#10;var unpaidSandwichCheckBox = CAF.model('#{activePageBean.clientIds[&quot;unpaidSandwichCheckBox&quot;]}');&#10;&#10;function checkPaidSandwich() {&#10;	if(paidSandwichCheckBox.getValue() == 'true') {&#10;		unpaidSandwichCheckBox.setValue('');&#10;	}&#10;}&#10;&#10;checkPaidSandwich();">
+									<caf_f:convertBoolean></caf_f:convertBoolean>
+								</caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="unpaidSandwichPropertyLine"
+								label="Sandwich Unpaid">
+								<caf_h:selectBooleanCheckbox
+									disabled="#{CourseDetailsDefaultviewView.course.isSandwichPaid}"
+									id="unpaidSandwichCheckBox"
+									value="#{CourseDetailsDefaultviewView.course.isSandwichUnpaid}"
+									onclick="var paidSandwichCheckBox = CAF.model('#{activePageBean.clientIds[&quot;paidSandwichCheckBox&quot;]}');&#10;var unpaidSandwichCheckBox = CAF.model('#{activePageBean.clientIds[&quot;unpaidSandwichCheckBox&quot;]}');&#10;&#10;function checkUnpaidSandwich() {&#10;	if(unpaidSandwichCheckBox.getValue() == 'true') {&#10;		paidSandwichCheckBox.setValue('');&#10;	}&#10;}&#10;&#10;checkUnpaidSandwich();">
+									<caf_f:convertBoolean></caf_f:convertBoolean>
+								</caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="repeatYearPropertyLine"
+								label="Repeat Year">
+								<caf_h:selectBooleanCheckbox id="repeatYearCheckbox"
+									value="#{CourseDetailsDefaultviewView.course.isRepeatYear}">
+									<caf_f:convertBoolean></caf_f:convertBoolean>
+								</caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="propertyLine">
+								<caf_h:panelBlock id="blockPanel">
+									<caf_h:panelStaticRow id="staticRow">
+										<caf_h:panelStaticCell id="staticCell2" width="25%">
+											<caf_h:selectBooleanCheckbox label="RWA"
+												id="htmlSelectBooleanCheckbox1"
+												value="#{CourseDetailsDefaultviewView.rwaMloa.rwa}"></caf_h:selectBooleanCheckbox>
+										</caf_h:panelStaticCell>
+
+										<caf_h:panelStaticCell id="staticCell3" width="40%">
+											<caf_h:selectBooleanCheckbox label="MLOA"
+												id="htmlSelectBooleanCheckbox2"
+												value="#{CourseDetailsDefaultviewView.rwaMloa.mloa}"></caf_h:selectBooleanCheckbox>
+										</caf_h:panelStaticCell>
+									</caf_h:panelStaticRow>
+								</caf_h:panelBlock>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine label="NMSB Leave of Absence"
+								id="nmsbLOAPropertyLine"
+								rendered="#{CourseDetailsDefaultviewView.courseDetailsFlags.renderNMSBLeaveOfAbsenceFields}">
+								<caf_h:selectBooleanCheckbox id="nmsbLOACheckbox"
+									value="#{CourseDetailsDefaultviewView.course.isLeaveOfAbsenceNMSB}"
+									onclick="CAF.model(&quot;#{activePageBean.clientIds['nmsbLOAReturnDatePropertyLine']}&quot;).refresh();&#10;/*&#10;var loaCheckbox = CAF.model('#{activePageBean.clientIds['nmsbLOACheckbox']}');&#10;var loaCheckboxVal = loaCheckbox.getValue();&#10;&#10;if (loaCheckboxVal == 'true') {&#10;	//alert('LOA checkbox has been selected');&#10;	var courseChangeButton = CAF.model(&quot;#{caf:cid('requestChangeCourseButton')}&quot;);&#10;	courseChangeButton.setDisabled(true);  &#10;}&#10;*/&#10;&#10;&#10;&#10;&#10;"
+									disabled="#{CourseDetailsDefaultviewView.course.isLatestSCY!=true}"></caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine label="LOA Return Date"
+								id="nmsbLOAReturnDatePropertyLine"
+								rendered="#{CourseDetailsDefaultviewView.courseDetailsFlags.renderNMSBLeaveOfAbsenceFields}">
+								<caf_h:inputDate width="input20" id="nmsbLOAReturnDateInput"
+									showTime="false" showTimezone="false" valuePattern="dd/MM/yyyy"
+									value="#{CourseDetailsDefaultviewView.course.leaveOfAbsenceReturnDate}"
+									disabled="#{CourseDetailsDefaultviewView.courseDetailsFlags.isWithdrawalDateEntered || CourseDetailsDefaultviewView.course.isLeaveOfAbsenceNMSB != true || CourseDetailsDefaultviewView.course.isLatestSCY != true}"
+									dir="LTR"></caf_h:inputDate>
+
+
+
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="withdrawDatePropertyLine"
+								label="Withdraw Date"
+								rendered="#{CourseDetailsDefaultviewView.sessionCodeStr &lt;2022 &amp;&amp;  CourseDetailsDefaultviewView.course.schemeType=='B' || CourseDetailsDefaultviewView.course.schemeType!='B'}">
+								<caf_h:inputDate
+									disabled='#{CourseDetailsDefaultviewView.course.courseChangeDate != ""}'
+									id="withdrawDateInput"
+									value="#{CourseDetailsDefaultviewView.course.withdrawDate}"
+									showTimezone="false" showTime="false" valuePattern="dd/MM/yyyy"
+									width="input6"></caf_h:inputDate>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine label="Award End Date" id="awardEndDate"
+								rendered="#{CourseDetailsDefaultviewView.sessionCodeStr &gt;=2022 &amp;&amp;  CourseDetailsDefaultviewView.course.schemeType=='B'}">
+
+								<caf_h:panelStaticRow id="staticRow2">
+
+									<caf_h:panelStaticCell id="staticCell4">
+										<caf_h:inputDate width="input6" id="awardEndDateDInput"
+											showTime="false" showTimezone="false"
+											value="#{CourseDetailsDefaultviewView.course.withdrawDate}"
+											valuePattern="dd/MM/yyyy"></caf_h:inputDate>
+									</caf_h:panelStaticCell>
+									<caf_h:panelStaticCell id="staticCell5">
+										<caf_h:outputText value="Award End Reason" raw="true"
+											id="htmlOutputText"></caf_h:outputText>
+										<caf_h:selectOneMenu width="input10" disabledClass="disabled"
+											enabledClass="enabled" id="awardEndSelectOneMenu"
+											value="#{CourseDetailsDefaultviewView.course.awardEndReason}">
+											<caf_f:selectItem id="selectItem"></caf_f:selectItem>
+											<caf_f:selectItems id="selectItems"
+												value="#{CourseDetailsDefaultviewView.awardEndDDProvider}"></caf_f:selectItems>
+
+										</caf_h:selectOneMenu>
+
+									</caf_h:panelStaticCell>
+								</caf_h:panelStaticRow>
+							</caf_h:panelPropertyLine>
+
+							<caf_h:panelPropertyLine id="selfFundingPropertyLine"
+								label="Self Funding">
+								<caf_h:selectBooleanCheckbox id="selfFundingCheckbox"
+									value="#{CourseDetailsDefaultviewView.course.isSelfFunding}">
+									<caf_f:convertBoolean></caf_f:convertBoolean>
+								</caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="missingInfoPropertyLine"
+								label="Missing Information">
+								<caf_h:inputText id="missingInfoText"
+									value="#{CourseDetailsDefaultviewView.course.missingInformation}"
+									maxlength="100" size="100" width="input20"></caf_h:inputText>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="paymentRoutePropertyLine"
+								label="Payment Route">
+								<caf_h:selectOneMenu enabledClass="enabled"
+									id="paymentRouteMenu"
+									value="#{CourseDetailsDefaultviewView.course.paymentRoute}"
+									disabledClass="disabled" width="input20">
+									<caf_f:selectItem id="defaultNullSelectItem"></caf_f:selectItem>
+									<caf_f:selectItems id="paymentRouteOptionGroup"
+										value="#{CourseDetailsDefaultviewView.paymentRouteDDProvider}"></caf_f:selectItems>
+								</caf_h:selectOneMenu>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="feeOverrideAmountPropertyLine"
+								label="Fee Override Amount">
+								<caf_h:inputText onmousemove=" " onfocus=" " onmouseup=" "
+									onmouseover=" " onselect=" " id="feeOverrideAmountText"
+									onkeydown=" "
+									value="#{CourseDetailsDefaultviewView.course.feeOverrideAmount}"
+									onblur=" " maxlength="4" onclick=" " onkeyup=" " onchange=" "
+									onkeypress=" " ondblclick=" " size="4" onmouseout=" "
+									width="input8" onmousedown=" ">
+									<caf_f:validateRegExpr pattern="^[1-9]?[0-9]{0,3}?$"
+										customErrorMsg="Please enter a numeric value not greater than 9999."></caf_f:validateRegExpr>
+								</caf_h:inputText>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="psasNonFeePropertyLine">
+								<caf_h:selectBooleanCheckbox id="psasNonFeeCheckbox"
+									value="#{CourseDetailsDefaultviewView.course.isPSASNonFeeLoan}"
+									label="PSAS Fee Grant"></caf_h:selectBooleanCheckbox>
+
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="NMSBIOSpropertyLine"
+								rendered="#{CourseDetailsDefaultviewView.course.schemeType=='B'}">
+								<caf_h:selectBooleanCheckbox label="Interruption of Study"
+									id="NMSBIOSSelectBooleanCheckbox"
+									value="#{CourseDetailsDefaultviewView.isInterruptionToStudy}"
+									onclick="var IOSFlagCheckbox = CAF.model('#{activePageBean.clientIds[&quot;NMSBIOSSelectBooleanCheckbox&quot;]}');&#10;&#10;var isItChecked = IOSFlagCheckbox.getValue();&#10;&#10;if (isItChecked == 'true') {&#10;	CAF.model('#{activePageBean.clientIds['callAttendanceDataWarningButton']}').go();&#10;}"></caf_h:selectBooleanCheckbox>
+								<caf_h:asyncCommandHidden id="callAttendanceDataWarningButton"
+									style="width: 59px; height: 45px; "
+									action="#{CourseDetailsDefaultviewView.displayAttendanceDataWarning}"
+									refresh="courseDetailsForm:sharedMessagingBlockPanel"></caf_h:asyncCommandHidden>
+
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="NMSBShortfallPropertyLine"
+								rendered="#{CourseDetailsDefaultviewView.course.schemeType=='B'}">
+								<caf_h:selectBooleanCheckbox id="ShortFallBooleanCheckbox"
+									label="Shortfall Indicator"
+									value="#{CourseDetailsDefaultviewView.shortfallIndicator}"></caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine label="Shortfall Date"
+								id="shortfallDatePropertyLine"
+								rendered="#{CourseDetailsDefaultviewView.course.schemeType=='B'}">
+								<caf_h:inputDate width="input6" id="dateInput" showTime="false"
+									valuePattern="yyyy-MM-dd" showTimezone="false"
+									value="#{CourseDetailsDefaultviewView.shortfallDate}"></caf_h:inputDate>
+							</caf_h:panelPropertyLine>
+						</caf_h:panelPropertySubGroup>
+					</caf_h:panelStaticCell>
+					<caf_h:panelStaticCell width="49%" id="miscDetailsStaticCell">
+						<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+						<caf_h:panelBlock id="termDatesBlockPanel">
+							<caf_h:panelPropertySubGroup id="termDatesPropertySubGroup"
+								label="Term Dates">
+								<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+								<f:facet name="label"></f:facet>
+								<caf_h:panelPropertyLine id="defaultTermsPropertyLine"
+									label="Default Terms">
+									<caf_h:selectBooleanCheckbox readonly="true" disabled="true"
+										id="defaultTermsCheckbox"
+										value="#{CourseDetailsDefaultviewView.termDates.defaultTerms}">
+										<caf_f:convertBoolean></caf_f:convertBoolean>
+									</caf_h:selectBooleanCheckbox>
+								</caf_h:panelPropertyLine>
+								<caf_h:dataAsyncTable
+									rowClasses="portlet-section-body,portlet-section-alternate"
+									id="termDatesTable"
+									value="#{CourseDetailsDefaultviewView.termDatesProvider}"
+									var="term" rows="12" headerClass="portlet-section-subheader"
+									footerClass="portlet-section-footer"
+									selectedRowClass="portlet-section-selected" width="100%">
+									<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+									<f:facet name="caption"></f:facet>
+									<f:facet name="header">
+										<caf_h:outputText id="termDatesTableLabel" value="Term Dates"></caf_h:outputText>
+									</f:facet>
+									<f:facet name="footer"></f:facet>
+									<f:facet name="empty"></f:facet>
+									<caf_h:column label="Term No" sort="#{term.termNo}"
+										id="termNoColumn">
+										<f:facet name="header">
+											<caf_h:outputText id="termNoColumnLabel" value="Term No"></caf_h:outputText>
+										</f:facet>
+										<f:facet name="footer"></f:facet>
+										<caf_h:outputText id="termNoText" value="#{term.termNo}"></caf_h:outputText>
+									</caf_h:column>
+									<caf_h:column label="Start Date" sort="#{term.startDate}"
+										id="startDateColumn">
+										<f:facet name="header">
+											<caf_h:outputText id="startDateColumnLabel"
+												value="Start Date"></caf_h:outputText>
+										</f:facet>
+										<f:facet name="footer"></f:facet>
+										<caf_h:outputText id="startDateText" value="#{term.startDate}"></caf_h:outputText>
+									</caf_h:column>
+									<caf_h:column label="End Date" sort="#{term.endDate}"
+										id="endDateColumn">
+										<f:facet name="header">
+											<caf_h:outputText id="endDateColumnLabel" value="End Date"></caf_h:outputText>
+										</f:facet>
+										<f:facet name="footer">
+											<caf_h:outputText id="totalDaysLabel" value="Total Days"></caf_h:outputText>
+										</f:facet>
+										<caf_h:outputText id="endDateText" value="#{term.endDate}"></caf_h:outputText>
+									</caf_h:column>
+									<caf_h:column label="Days" sort="#{term.days}" id="daysColumn">
+										<f:facet name="header">
+											<caf_h:outputText id="daysColumnLabel" value="Days"></caf_h:outputText>
+										</f:facet>
+										<f:facet name="footer">
+											<caf_h:outputText id="totalTermDaysText"
+												value="#{CourseDetailsDefaultviewView.termDates.totalDays}"></caf_h:outputText>
+										</f:facet>
+										<caf_h:outputText id="daysText" value="#{term.days}"></caf_h:outputText>
+									</caf_h:column>
+								</caf_h:dataAsyncTable>
+							</caf_h:panelPropertySubGroup>
+						</caf_h:panelBlock>
+						<caf_h:panelPropertySubGroup id="zRefusalPropertySubGroup"
+							label="Refusal">
+							<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+							<f:facet name="label"></f:facet>
+							<caf_h:panelPropertyLine id="refusalStatusPropertyLine"
+								label="Refusal Status">
+								<caf_h:selectOneMenu onmousemove="null" onfocus="null" onmouseup="null"
+									enabledClass="enabled" onmouseover="null"
+									id="zRefusalSelectOneMenu" onkeydown="null"
+									value="#{CourseDetailsDefaultviewView.refusal.refusalStatus}"
+									onblur="null" onclick="null" onkeyup="null"
+									onchange="var zRefusalSelectOneMenu = CAF.model(&quot;#{activePageBean.clientIds[&quot;zRefusalSelectOneMenu&quot;]}&quot;)&#10;var zRefusalDateInput = CAF.model(&quot;#{activePageBean.clientIds[&quot;zRefusalDate&quot;]}&quot;)&#10;var zRefusalInputHidden = CAF.model(&quot;#{activePageBean.clientIds[&quot;zRefusalInputHidden&quot;]}&quot;);&#10;var zRefusalInputHiddenOriginalValue = zRefusalInputHidden.getValue();&#10;&#10;function checkRefusal() {&#10;	if((zRefusalInputHiddenOriginalValue == 'N' &amp;&amp; zRefusalSelectOneMenu.selected()!='R') ||&#10;			(zRefusalInputHiddenOriginalValue == 'R' &amp;&amp; zRefusalSelectOneMenu.selected()!='I') ||&#10;            (zRefusalInputHiddenOriginalValue == 'I' &amp;&amp; zRefusalSelectOneMenu.selected()!='R') ) {&#10;					zRefusalSelectOneMenu.setSelected(zRefusalInputHiddenOriginalValue);&#10;	} else {&#10;		zRefusalInputHidden.setValue(zRefusalSelectOneMenu.selected());&#10;		if (zRefusalSelectOneMenu.selected()==&quot;I&quot; ) {&#10;			CAF.model(&quot;#{activePageBean.clientIds[&quot;clearZRefusalHiddenCommand&quot;]}&quot;).raise();&#10;		}&#10;		if (zRefusalSelectOneMenu.selected()==&quot;R&quot;) {&#10;			CAF.model(&quot;#{activePageBean.clientIds[&quot;zRefusalHiddenCommand&quot;]}&quot;).raise();&#10;		}&#10;	}&#10;}&#10;&#10;checkRefusal();"
+									onkeypress="null" ondblclick="null" disabledClass="disabled"
+									onmouseout="null" width="input20" onmousedown="null">
+									<caf_f:selectItems id="zRefusalDDOptions"
+										value="#{CourseDetailsDefaultviewView.zrefusalDDProvider}"></caf_f:selectItems>
+								</caf_h:selectOneMenu>
+								<h:inputHidden id="zRefusalInputHidden"
+									value="#{CourseDetailsDefaultviewView.refusal.refusalStatus}"></h:inputHidden>
+								<caf_h:asyncCommandHidden
+									action="#{CourseDetailsDefaultviewView.updateRefusal}"
+									id="zRefusalHiddenCommand"></caf_h:asyncCommandHidden>
+								<caf_h:asyncCommandHidden
+									action="#{CourseDetailsDefaultviewView.clearRefusal}"
+									id="clearZRefusalHiddenCommand"></caf_h:asyncCommandHidden>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="refusalDatePropertyLine"
+								label="Refusal Date">
+								<caf_h:inputDate readonly="true" id="zRefusalDate"
+									value="#{CourseDetailsDefaultviewView.refusal.refusalDate}"
+									showTimezone="false" showTime="false" valuePattern="dd/MM/yyyy"
+									width="input6"></caf_h:inputDate>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="refusalCancelledDatePropertyLine"
+								label="Refusal Cancelled Date">
+								<caf_h:inputDate readonly="true" id="zRefusalCancellationDate"
+									value="#{CourseDetailsDefaultviewView.refusal.refusalCancelledDate}"
+									showTimezone="false" showTime="false" valuePattern="dd/MM/yyyy"
+									width="input6"></caf_h:inputDate>
+							</caf_h:panelPropertyLine>
+						</caf_h:panelPropertySubGroup>
+						<caf_h:panelPropertySubGroup id="attendanceSLCPropertySubGroup"
+							label="SLC Data">
+							<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+							<f:facet name="label"></f:facet>
+							<caf_h:panelPropertyLine
+								id="attendanceConfirmationRequestedPropertyLine"
+								label="Attendance Confirmation Requested">
+								<caf_h:selectBooleanCheckbox onmousemove=" " onfocus=" "
+									onmouseup=" " dir="rtl" onmouseover=" " readonly="true"
+									disabled="true" id="attendanceConfirmationRequestedCheckbox"
+									onkeydown=" "
+									value="#{CourseDetailsDefaultviewView.slcData.attendanceConfirmationRequested}"
+									onblur=" " onclick=" " onkeyup=" " onchange=" " onkeypress=" "
+									ondblclick=" " onmouseout=" " onmousedown=" "></caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine
+								id="attendanceConfirmationReceivedPropertyLine"
+								label="Attendance Confirmation Received">
+								<caf_h:selectBooleanCheckbox readonly="true" disabled="true"
+									id="attendanceConfirmationReceivedCheckbox"
+									value="#{CourseDetailsDefaultviewView.slcData.attendanceConfirmationReceived}"></caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="attendanceDatePropertyLine"
+								label="Attendance Date">
+								<caf_h:inputDate readonly="true" id="attendanceDate"
+									value="#{CourseDetailsDefaultviewView.slcData.attendanceDate}"
+									showTimezone="false" showTime="false" valuePattern="dd/MM/yyyy"
+									width="input6"></caf_h:inputDate>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="nonAttendanceActionedPropertyLine"
+								label="Non Attendance Actioned">
+								<caf_h:selectBooleanCheckbox onmousemove=" " onfocus=" "
+									onmouseup=" " onmouseover=" "
+									id="nonAttendanceActionedCheckbox" onkeydown=" "
+									value="#{CourseDetailsDefaultviewView.slcData.nonAttendanceActioned}"
+									onblur=" "
+									onclick="var nonAttActChkBox = CAF.model('#{activePageBean.clientIds[&quot;nonAttendanceActionedCheckbox&quot;]}');   &#10;var nonAttDate = CAF.model('#{activePageBean.clientIds[&quot;nonAttendanceDate&quot;]}');   &#10;var nonAttDtPropLine = CAF.model('#{activePageBean.clientIds[&quot;nonAttendanceDatePropertyLine&quot;]}');&#10;&#10;if (nonAttActChkBox.getValue() == 'true') {&#10;	nonAttDate.setDisabled(false);	&#10;&#10;} else {&#10;	nonAttDate.setDisabled(true);&#10;	nonAttDate.value = '';&#10;}&#10;&#10;nonAttDtPropLine.refresh();&#10;"
+									onkeyup=" " onchange=" " onkeypress=" " ondblclick=" "
+									onmouseout=" " onmousedown=" ">
+									<caf_f:convertBoolean></caf_f:convertBoolean>
+								</caf_h:selectBooleanCheckbox>
+							</caf_h:panelPropertyLine>
+							<caf_h:panelPropertyLine id="nonAttendanceDatePropertyLine"
+								label="Non Attendance Date">
+								<caf_h:inputDate
+									disabled='#{CourseDetailsDefaultviewView.slcData.nonAttendanceActioned == "false"}'
+									id="nonAttendanceDate"
+									value="#{CourseDetailsDefaultviewView.slcData.nonAttendanceDate}"
+									showTimezone="false" showTime="false" valuePattern="dd/MM/yyyy"
+									width="input6"></caf_h:inputDate>
+							</caf_h:panelPropertyLine>
+						</caf_h:panelPropertySubGroup>
+						<caf_h:panelPropertySubGroup
+							id="bursaryDeductionsPropertySubGroup" label="Bursary Deductions">
+							<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+							<f:facet name="label"></f:facet>
+							<caf_h:panelPropertyLine id="bursaryDeductionsPropertyLine"
+								label="£">
+								<caf_h:inputText onmousemove=" " onfocus=" " onmouseup=" "
+									onmouseover=" " onselect=" " id="bursaryDeductionsText"
+									onkeydown=" "
+									value="#{CourseDetailsDefaultviewView.bursaryDeductions.bursaryDeduction}"
+									onblur=" " maxlength="8" onclick=" " onkeyup=" " onchange=" "
+									onkeypress=" " ondblclick=" " onmouseout=" " width="input6"
+									onmousedown=" ">
+									<caf_f:validateRegExpr
+										pattern="^(([-]?([1-9]{1}[0-9]{0,}(\.[0-9]{0,2})?|0(\.[0-9]{0,2})?|\.[0-9]{1,2}))?)$"
+										customErrorMsg="Bursary Deduction must be numeric only"></caf_f:validateRegExpr>
+								</caf_h:inputText>
+							</caf_h:panelPropertyLine>
+						</caf_h:panelPropertySubGroup>
+					</caf_h:panelStaticCell>
+				</caf_h:panelStaticRow>
+				<caf_h:panelBlockEdge id="updateCourseDetailsBlockEdgePanel">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="leftEdge">
+						<caf_h:asyncCommandHidden
+							action="#{CourseDetailsDefaultviewView.updateCourseDetails}"
+							id="updateCourseDetailsHiddenCmd"></caf_h:asyncCommandHidden>
+					</f:facet>
+					<f:facet name="rightEdge">
+						<caf_h:asyncCommandButton onmousemove="null" onfocus="null"
+							onmouseup="null" onmouseover="null"
+							action="#{CourseDetailsDefaultviewView.updateCourseDetails}"
+							id="updateButton" onkeydown="null" value="UPDATE" onblur="null"
+							onclick="null" onkeyup="null" onkeypress="null" ondblclick="null"
+							onmouseout="null" onmousedown="null"></caf_h:asyncCommandButton>
+					</f:facet>
+				</caf_h:panelBlockEdge>
+			</caf_h:panelPropertyGroup>
+			<caf_h:modalDialog id="courseChangeModalDialog">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="title">
+					<caf_h:outputText id="ChangeCourseModalTitleLabel"
+						value="Change Course"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:asyncCommandButton onmousemove="null" onfocus="null" onmouseup="null"
+						onmouseover="null"
+						action="#{CourseDetailsDefaultviewView.courseChange}"
+						id="changeCourseConfirmButton" onkeydown="null" value="Apply"
+						onblur="null" onclick="null" onkeyup="null"
+						toggle="courseDetailsForm:courseChangeModalDialog" onkeypress="null"
+						ondblclick="null" onmouseout="null" onmousedown="null"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:oneWayToggleButton
+						for="courseDetailsForm:courseChangeModalDialog"
+						id="cancelCourseChangeButton" value="Cancel" way="hide"></caf_h:oneWayToggleButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="courseChangeModalBlockPanel">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<caf_h:panelPropertyGroup id="courseChangePropertyGroup"
+						label="Course Change Details">
+						<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+						<f:facet name="label"></f:facet>
+						<caf_h:panelPropertyLine id="courseChangeChangeDatePropertyLine"
+							label="Course Change Date">
+							<caf_h:inputDate id="crseChangeDateInput"
+								value="#{CourseDetailsDefaultviewView.courseChangeDetails.courseChangeDate}"
+								showTimezone="false" showTime="false" valuePattern="dd/MM/yyyy"
+								width="input6"></caf_h:inputDate>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="courseChangeInstPropertyLine"
+							label="Institution Name">
+							<caf_h:selectOneMenu onmousemove=" " onfocus=" " onmouseup=" "
+								enabledClass="enabled" onmouseover=" " id="courseChangeInstDD"
+								onkeydown=" "
+								value="#{CourseDetailsDefaultviewView.courseChangeDetails.institutionCode}"
+								onblur=" " onclick=" " onkeyup=" "
+								onchange="var courseChangeInstDD = CAF.model('#{activePageBean.clientIds[&quot;courseChangeInstDD&quot;]}'); &#10;var courseChangeCrseDD = CAF.model('#{activePageBean.clientIds[&quot;courseChangeCrseDD&quot;]}');&#10;var changeCourseConfirmButton = CAF.model('#{activePageBean.clientIds[&quot;changeCourseConfirmButton&quot;]}');&#10;var crseChangeGetCrseHiddenCmd = CAF.model('#{activePageBean.clientIds[&quot;crseChangeGetCrseHiddenCmd&quot;]}');&#10;&#10;changeCourseInstitutionDDUpdate=function() {&#10;	if(courseChangeInstDD.getValue()!= null &amp;&amp; courseChangeInstDD.getValue()!='') {&#10;		courseChangeCrseDD.setDisabled(false);&#10;		crseChangeGetCrseHiddenCmd.raise();&#10;	} else {&#10;		courseChangeCrseDD.setDisabled(true);&#10;		changeCourseConfirmButton.setDisabled(true);&#10;	}&#10;}&#10;&#10;changeCourseInstitutionDDUpdate();"
+								onkeypress=" " ondblclick=" " disabledClass="disabled"
+								onmouseout=" " width="input20" onmousedown=" ">
+								<caf_f:selectItem id="changeCrseInstDDNullSelectItem"></caf_f:selectItem>
+								<caf_f:selectItems id="crseChangeInstGroupOptions"
+									value="#{CourseDetailsDefaultviewView.courseChangeInstDDProvider}"></caf_f:selectItems>
+							</caf_h:selectOneMenu>
+							<caf_h:asyncCommandHidden
+								refresh="courseDetailsForm:courseChangeCrsePropertyLine"
+								action="#{CourseDetailsDefaultviewView.getCourseChangeCrseDD.refresh}"
+								id="crseChangeGetCrseHiddenCmd"></caf_h:asyncCommandHidden>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="courseChangeCrsePropertyLine"
+							label="Course Name">
+							<caf_h:selectOneMenu enabledClass="enabled"
+								id="courseChangeCrseDD"
+								value="#{CourseDetailsDefaultviewView.courseChangeDetails.courseCode}"
+								onclick=" "
+								onchange="var courseChangeInstDD = CAF.model('#{activePageBean.clientIds[&quot;courseChangeInstDD&quot;]}'); &#10;var courseChangeCrseDD = CAF.model('#{activePageBean.clientIds[&quot;courseChangeCrseDD&quot;]}');&#10;var changeCourseConfirmButton = CAF.model('#{activePageBean.clientIds[&quot;changeCourseConfirmButton&quot;]}');&#10;var crseChangeGetCrseHiddenCmd = CAF.model('#{activePageBean.clientIds[&quot;crseChangeGetCrseHiddenCmd&quot;]}');&#10;&#10;function changeCourseCourseDDUpdate() {&#10;	changeCourseConfirmButton.setDisabled(false);&#10;}&#10;&#10;changeCourseCourseDDUpdate();"
+								disabledClass="disabled" width="input20">
+								<caf_f:selectItem id="changeCrseCrseDDNullSelectItem"></caf_f:selectItem>
+								<caf_f:selectItems id="crseChangeCrseGroupOptions"
+									value="#{CourseDetailsDefaultviewView.courseChangeCrseDDProvider}"></caf_f:selectItems>
+							</caf_h:selectOneMenu>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="courseChangeCrseYearPropertyLine"
+							label="Course Year">
+							<caf_h:inputText id="courseChangeCrseYearText"
+								value="#{CourseDetailsDefaultviewView.courseChangeDetails.courseYear}"
+								width="input4"></caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine
+							id="courseChangeStudyStartDatePropertyLine"
+							label="Study Start Date">
+							<caf_h:inputDate id="courseChangeStudyStartDate"
+								value="#{CourseDetailsDefaultviewView.courseChangeDetails.studyStartDate}"
+								showTimezone="false" showTime="false" valuePattern="dd/MM/yyyy"
+								width="input6"></caf_h:inputDate>
+						</caf_h:panelPropertyLine>
+					</caf_h:panelPropertyGroup>
+					<caf_h:scriptBlock id="crseChangeModalControlScript"
+						value="var courseChangeInstDD = CAF.model('#{activePageBean.clientIds[&quot;courseChangeInstDD&quot;]}'); &#10;var courseChangeCrseDD = CAF.model('#{activePageBean.clientIds[&quot;courseChangeCrseDD&quot;]}');&#10;var changeCourseConfirmButton = CAF.model('#{activePageBean.clientIds[&quot;changeCourseConfirmButton&quot;]}');&#10;var crseChangeGetCrseHiddenCmd = CAF.model('#{activePageBean.clientIds[&quot;crseChangeGetCrseHiddenCmd&quot;]}');&#10;&#10;function initialDisplay() {&#10;	if(courseChangeCrseDD != null || courseChangeCrseDD!= &quot;&quot;) {&#10;		courseChangeCrseDD.setDisabled(true);&#10;	}&#10;	&#10;	if(changeCourseConfirmButton != null || changeCourseConfirmButton!= &quot;&quot;) {&#10;		changeCourseConfirmButton.setDisabled(true);&#10;	}&#10;}&#10;&#10;initialDisplay();"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="suspendStudentModalDialog">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="title">
+					<caf_h:outputText id="suspendStudentModalTitleLabel"
+						value="Confirm Course Year Suspend Status"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:outputButton onmousemove=" " onfocus=" " onmouseup=" "
+						onmouseover=" " id="confirmSuspendChangeButton" onkeydown=" "
+						onblur=" "
+						onclick="var suspendCheckbox = CAF.model('#{activePageBean.clientIds[&quot;suspendCheckbox&quot;]}');&#10;var suspendStudentModalDialog = CAF.model('#{activePageBean.clientIds[&quot;suspendStudentModalDialog&quot;]}');&#10;var updateCourseDetailsHiddenCmd = CAF.model('#{activePageBean.clientIds[&quot;updateCourseDetailsHiddenCmd&quot;]}');&#10;&#10;function suspendCourseYear() {&#10;	if(suspendCheckbox != null) {&#10;		suspendCheckbox.setValue(true);&#10;	}&#10;}&#10;&#10;function unsuspendCourseYear() {&#10;	if(suspendCheckbox != null) {&#10;		suspendCheckbox.setValue(false);&#10;	}&#10;}&#10;&#10;function confirmSuspendChange() {&#10;	if(suspendCheckbox.getValue()=='true') {&#10;		suspendCourseYear();&#10;	} else {&#10;		unsuspendCourseYear();&#10;	}&#10;	suspendStudentModalDialog.hide();&#10;	updateCourseDetailsHiddenCmd.raise();&#10;}&#10;&#10;confirmSuspendChange(); "
+						onkeyup=" " label="Yes" onkeypress=" " ondblclick=" "
+						onmouseout=" " onmousedown=" "></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:outputButton onmousemove=" " onfocus=" " onmouseup=" "
+						onmouseover=" " id="cancelSuspendChangeButton" onkeydown=" "
+						onblur=" "
+						onclick="var suspendCheckbox = CAF.model('#{activePageBean.clientIds[&quot;suspendCheckbox&quot;]}');&#10;var suspendStudentModalDialog = CAF.model('#{activePageBean.clientIds[&quot;suspendStudentModalDialog&quot;]}');&#10;&#10;function suspendCourseYear() {&#10;	if(suspendCheckbox != null) {&#10;		suspendCheckbox.setValue(true);&#10;	}&#10;}&#10;&#10;function unsuspendCourseYear() {&#10;	if(suspendCheckbox != null) {&#10;		suspendCheckbox.setValue(false);&#10;	}&#10;}&#10;&#10;&#10;function cancelSuspendChange() {&#10;	if(suspendCheckbox.getValue()=='true') {&#10;		unsuspendCourseYear();&#10;	} else {&#10;		suspendCourseYear();&#10;	}&#10;	suspendStudentModalDialog.hide();&#10;}&#10;&#10;cancelSuspendChange();"
+						onkeyup=" " label="No" onkeypress=" " ondblclick=" "
+						onmouseout=" " onmousedown=" "></caf_h:outputButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="suspendModalMessageBlockPanel">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<caf_h:outputText
+						rendered='#{CourseDetailsDefaultviewView.suspend.suspendCourseYear != "true"}'
+						style="font-family: sans-serif; font-size: 16; font-weight:bold; "
+						id="suspendCrseYearText"
+						value="Do you wish to suspend this students course? "></caf_h:outputText>
+					<caf_h:outputText
+						rendered='#{CourseDetailsDefaultviewView.suspend.suspendCourseYear == "true"}'
+						style="font-family: sans-serif; font-size: 16; font-weight:bold; "
+						id="reinstateCrseYearText"
+						value="Do you wish to reinstate this students course? "></caf_h:outputText>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="validationMessagesModalDialog">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="title">
+					<caf_h:outputText id="validationModalTitleText"
+						value="Validation Messages"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit"></f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton
+						action="#{CourseDetailsDefaultviewView.resetValidation}"
+						id="confirmValidationMessagesButton" value="Ok" onclick=" "
+						refresh="courseDetailsForm:validationMessagesBlockPanel"
+						toggle="courseDetailsForm:validationMessagesModalDialog"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="validationMessagesBlockPanel">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<caf_h:dataAsyncTable
+						rowClasses="portlet-section-body,portlet-section-alternate"
+						id="validationMessagesAsyncTable"
+						value="#{CourseDetailsDefaultviewView.validationMessagesProvider}"
+						var="validationMessage" rows="10"
+						headerClass="portlet-section-subheader"
+						footerClass="portlet-section-footer"
+						selectedRowClass="portlet-section-selected" width="100%">
+						<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+						<f:facet name="caption"></f:facet>
+						<f:facet name="header">
+							<caf_h:outputText id="validationMessagesCountText"
+								value="#{CourseDetailsDefaultviewView.validationMessagesProvider.rowCount} Validation Messages"></caf_h:outputText>
+						</f:facet>
+						<f:facet name="footer">
+							<caf_h:dataPrevNext id="prevNext">
+								<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+									<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+								</caf_h:panelBlock>
+							</caf_h:dataPrevNext>
+						</f:facet>
+						<f:facet name="empty"></f:facet>
+						<caf_h:columnStandard label="Validation Message"
+							sort="#{validationMessage}" id="validationMessagesColumn">
+							<f:facet name="header">
+								<caf_h:outputText id="validationMessagesTitleText"
+									value="Validation Message"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText id="validationMessageText"
+								value="#{validationMessage}"></caf_h:outputText>
+						</caf_h:columnStandard>
+					</caf_h:dataAsyncTable>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

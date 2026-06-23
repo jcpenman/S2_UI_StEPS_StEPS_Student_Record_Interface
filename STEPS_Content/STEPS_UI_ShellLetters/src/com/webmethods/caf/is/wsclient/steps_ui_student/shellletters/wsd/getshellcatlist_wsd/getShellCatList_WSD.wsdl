@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ShellLetters/WSD/getShellCatList_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getShellCatList_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ShellLetters/WSD/getShellCatList_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ShellLetters/WSD/getShellCatList_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ShellLetters/WSD/getShellCatList_WSD">
+          
+          <xsd:complexType name="getCatShellLIst">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getCatShellLIstResponse">
+            <xsd:sequence>
+              <xsd:element name="shellLetters" nillable="true" type="tns:ArrayOfshellLetters"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="shellLetters">
+            <xsd:sequence>
+              <xsd:element name="parentRowId" nillable="true" type="xsd:string"/>
+              <xsd:element name="rowId" nillable="true" type="xsd:string"/>
+              <xsd:element name="doc_desc" nillable="true" type="xsd:string"/>
+              <xsd:element name="doc_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="cat_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="cat_description" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfshellLetters">
+<xsd:sequence>
+			<xsd:element name="ArrayOfshellLettersItem" type="tns:shellLetters" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getCatShellLIst" type="tns:getCatShellLIst"/>
+			<xsd:element name="getCatShellLIstResponse" type="tns:getCatShellLIstResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getShellCatList_WSD_PortType_getCatShellLIst">
+    <wsdl:part name="parameters" element="tns:getCatShellLIst">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getShellCatList_WSD_PortType_getCatShellLIstResponse">
+    <wsdl:part name="parameters" element="tns:getCatShellLIstResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getShellCatList_WSD_PortType">
+    <wsdl:operation name="getCatShellLIst">
+      <wsdl:input message="tns:getShellCatList_WSD_PortType_getCatShellLIst">
+    </wsdl:input>
+      <wsdl:output message="tns:getShellCatList_WSD_PortType_getCatShellLIstResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_ShellLetters_WSD_getShellCatList_WSD_Binder" type="tns:getShellCatList_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getCatShellLIst">
+      <soap:operation soapAction="STEPS_UI_Student_ShellLetters_WSD_getShellCatList_WSD_Binder_getCatShellLIst" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getShellCatList_WSD">
+    <wsdl:port name="STEPS_UI_Student_ShellLetters_WSD_getShellCatList_WSD_Port" binding="tns:STEPS_UI_Student_ShellLetters_WSD_getShellCatList_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.ShellLetters.WSD:getShellCatList_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

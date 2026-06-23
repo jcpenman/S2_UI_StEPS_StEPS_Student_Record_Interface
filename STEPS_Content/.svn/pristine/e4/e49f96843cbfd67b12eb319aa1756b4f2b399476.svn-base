@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12791223639744" configfile="/STEPS_UI_BenefactorDetails/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="BenefactorDetails/*" x="122" y="178" id="pf12791224686205" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf12791224686206" path="BenefactorDetails/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="BenefactorDetails/default.view" x="338" y="178" id="pf12791224686207" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf12791224686206" path="/BenefactorDetails/default.view"/>
+  <links id="pf12791224686206" target="pf12791224686207" source="pf12791224686205" outcome="default"/>
+</pageflow:Pageflow>

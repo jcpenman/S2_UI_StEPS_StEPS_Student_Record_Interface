@@ -1,0 +1,929 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='StudentTaskInboxBarDefaultviewView' />
+  <property name='preferencesBean' value='StudentTaskInboxBar' />
+  <design-time-attribute name='portlet' value='StudentTaskInboxBar' />
+  <design-time-attribute name='taskTypeID' value='2F833062-F1E1-75CF-F8A4-D8E322E50B9F' />
+  <design-time-attribute name='taskPortletType' value='taskInboxBar' />
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultCommand' value='doSearchHiddenCommand' />
+    <property name='id' value='searchBarForm' />
+    <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='globalOnly' value='true' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+      <property name='id' value='staticRow' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+        <property name='id' value='staticCell' />
+        <property name='style' value='margin-bottom:10px;' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='htmlOutputText13' />
+          <property name='rendered' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.headerTitle==&apos;&apos;||StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.headerTitle==null}' />
+          <property name='style' value='font-size:25px;&#13;&#10;' />
+          <property name='value' value='My' />
+        </control>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='htmlOutputText' />
+          <property name='style' value='font-size:25px;&#13;&#10;margin-bottom:10px;' />
+          <property name='value' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.headerTitle}' />
+        </control>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='htmlOutputText12' />
+          <property name='style' value='font-size:25px;&#13;&#10;margin-left:10px;' />
+          <property name='value' value='Inbox' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+      <property name='id' value='staticRow1' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+        <property name='id' value='staticCell1' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.search.SearchBar' renderer-type='com.webmethods.caf.faces.search.SearchBar'>
+      <property name='advancedSearchAvailable' value='false' />
+      <property name='buildQueryStringAction' value='#{activePageBean.doSearch}' />
+      <property name='id' value='searchBarControl' />
+      <property name='keywordsFieldAvailable' value='false' />
+      <property name='savedSearchProvider' value='#{activePageBean.savedSearchProvider}' />
+      <property name='searchOptionsManager' value='#{activePageBean.searchOptionsManager}' />
+      <property name='searchQueryFactory' value='#{activePageBean.searchQueryFactory}' />
+      <property name='useOrConditionAvailable' value='false' />
+      <facet name='refinePanel'>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='staticRow' />
+          <property name='width' value='100%' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell1' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='taskDataPropertyGroup' />
+              <facet name='label'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText' />
+                  <property name='value' value='STUDENT DETAILS' />
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='STUDENT REFERENCE NUMBER' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='studentReferenceNumberTextField' />
+                  <property name='tabindex' value='1' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.studRefNum}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='FORENAME(S)' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='tabindex' value='2' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.forenames}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='SURNAME' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='tabindex' value='3' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.surname}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='DATE OF BIRTH' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='tabindex' value='4' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.dob}' />
+                  <property name='width' value='input10' />
+                </control>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText6' />
+                  <property name='style' value='margin-left:10px;' />
+                  <property name='value' value='In the format DD/MM/YYYY' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine1' />
+                <property name='label' value='NI NUMBER' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlInputText2' />
+                  <property name='tabindex' value='5' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.nino}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='SLC REFERENCE' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='tabindex' value='6' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.slc_ref_no}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='POST CODE' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='tabindex' value='7' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.postCode}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <property name='id' value='staticRow4' />
+              <property name='rendered' value='false' />
+              <property name='width' value='300px' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='staticCell9' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText7' />
+                  <property name='value' value='Last Search State' />
+                </control>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText8' />
+                  <property name='style' value='margin-left:10px;' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.lastSearchState}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertyGroup1' />
+              <facet name='label'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText11' />
+                  <property name='value' value='SEARCH OPTIONS' />
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine22' />
+                <property name='label' value='HIDE ACCEPTED BY OTHERS' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='htmlSelectBooleanCheckbox2' />
+                  <property name='tabindex' value='-1' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.hideAcceptedByOthers}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine' />
+                <property name='label' value='HIDE OPTIONAL RESULTS COLUMNS' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='id' value='htmlSelectBooleanCheckbox1' />
+                  <property name='tabindex' value='-1' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.hideNonSearchableColumns}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell10' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertyGroup' />
+              <facet name='label'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText10' />
+                  <property name='value' value='COURSE DETAILS' />
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine15' />
+                <property name='label' value='INSTITUTION CODE' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlInputText14' />
+                  <property name='tabindex' value='8' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.instCode}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine16' />
+                <property name='label' value='INSTITUTION NAME' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlInputText15' />
+                  <property name='tabindex' value='9' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.instName}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine17' />
+                <property name='label' value='COURSE CODE' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlInputText16' />
+                  <property name='tabindex' value='10' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.crseCode}' />
+                  <property name='width' value='input10' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine18' />
+                <property name='label' value='COURSE NAME' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlInputText17' />
+                  <property name='tabindex' value='11' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.crseName}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertyGroup2' />
+              <facet name='label'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText9' />
+                  <property name='value' value='WORK ITEM DETAILS' />
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine6' />
+                <property name='label' value='STATUS' />
+                <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='htmlSelectOneMenu2' />
+                  <property name='tabindex' value='12' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.status}' />
+                  <property name='width' value='input20' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='selectItem' />
+                    <property name='itemLabel' value='Any' />
+                  </control>
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems2' />
+                    <property name='value' value='#{StudentTaskInboxBarDefaultviewView.appStatProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.DisableablePanel' renderer-type='com.webmethods.caf.faces.panel.DisableablePanel'>
+                <property name='disabled' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.taskType!=null&amp;&amp;StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.taskType!=&apos;NOTSPECIFIED&apos;}' />
+                <property name='id' value='disableablePanel1' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine7' />
+                  <property name='label' value='TASK TYPE' />
+                  <property name='rendered' value='' />
+                  <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='htmlSelectOneMenu3' />
+                    <property name='tabindex' value='13' />
+                    <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.taskType}' />
+                    <property name='width' value='input20' />
+                    <control component-type='javax.faces.SelectItem' renderer-type=''>
+                      <property name='id' value='selectItem2' />
+                      <property name='itemLabel' value='Any' />
+                    </control>
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='selectItems3' />
+                      <property name='value' value='#{StudentTaskInboxBarDefaultviewView.appTypesProvider}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine5' />
+                <property name='label' value='WORK QUEUE' />
+                <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='htmlInputText3' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.workQueue}' />
+                  <property name='width' value='input20' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='allWorkQSelectItem' />
+                    <property name='itemLabel' value='All Available' />
+                  </control>
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='userWorkQs' />
+                    <property name='value' value='#{StudentTaskInboxBarDefaultviewView.availableWorkQsProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine8' />
+                <property name='label' value='CATEGORY' />
+                <property name='rendered' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.taskType!=&apos;STUDENTADHOCQA&apos;&amp;&amp;StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.taskType!=&apos;STUDENTADHOCQAREWORK&apos;}' />
+                <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='htmlSelectOneMenu6' />
+                  <property name='rendered' value='' />
+                  <property name='tabindex' value='14' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.category}' />
+                  <property name='width' value='input20' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='selectItem3' />
+                    <property name='itemLabel' value='Any' />
+                  </control>
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems6' />
+                    <property name='value' value='#{StudentTaskInboxBarDefaultviewView.categoriesByTaskTypeProviderInboxView}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <property name='id' value='staticRow5' />
+              <property name='rendered' value='false' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='staticCell11' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText13' />
+                  <property name='value' value='Last Search State' />
+                </control>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText14' />
+                  <property name='style' value='margin-left:10px;' />
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.lastSearchState}' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell' />
+            <property name='rendered' value='false' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='groupTaskInfo' />
+              <facet name='label'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText2' />
+                  <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;inbox.refine.group.info.label&quot;]}' />
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow1' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell3' />
+                  <property name='width' value='40%' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText1' />
+                    <property name='styleClass' value='portlet-form-field-label' />
+                    <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;inbox.refine.task.id.label&quot;]}:' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='align' value='left' />
+                  <property name='id' value='staticCell4' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlInputText' />
+                    <property name='value' value='#{activePageBean.activeSearchQuery.refineFields.taskID}' />
+                    <property name='width' value='input10' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow2' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell5' />
+                  <property name='width' value='40%' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText4' />
+                    <property name='styleClass' value='portlet-form-field-label' />
+                    <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;inbox.refine.task.priority.label&quot;]}:' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='align' value='left' />
+                  <property name='id' value='staticCell6' />
+                  <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='htmlSelectOneMenu' />
+                    <property name='value' value='#{activePageBean.activeSearchQuery.refineFields.priority}' />
+                    <property name='width' value='input10' />
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='selectItems' />
+                      <property name='value' value='#{activePageBean.taskPriorityMapProvider}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='staticRow3' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='staticCell7' />
+                  <property name='width' value='40%' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText5' />
+                    <property name='styleClass' value='portlet-form-field-label' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='align' value='left' />
+                  <property name='id' value='staticCell8' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                    <design-time-attribute name='rolledUp' value='false' />
+                    <property name='id' value='htmlSelectBooleanCheckbox' />
+                    <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;inbox.refine.task.accepted.label&quot;]}  ' />
+                    <property name='value' value='#{activePageBean.acceptedByCurrentUser}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='label' value='Search Fields' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Task Type' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.taskType}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Task Type.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;taskType.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Task Type.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;taskType.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Stud Ref Num' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.studRefNum}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Stud Ref Num.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;studRefNum.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Stud Ref Num.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;studRefNum.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Stud Ref Num' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.studRefNum}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Stud Ref Num.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;studRefNum.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Stud Ref Num.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;studRefNum.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Forenames' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.forenames}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Forenames.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;forenames.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Forenames.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;forenames.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Surname' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.surname}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Surname.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;surname.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Surname.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;surname.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Dob' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.dob}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Dob.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;dob.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Dob.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;dob.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Slc_ref_no' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.slc_ref_no}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Slc_ref_no.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;slc_ref_no.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Slc_ref_no.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;slc_ref_no.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Post Code' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.postCode}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Post Code.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;postCode.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Post Code.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;postCode.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Nino' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.nino}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Nino.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;nino.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Nino.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;nino.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlInputText1' />
+                <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.taskTypeDisplayLabel}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Task Type Display Label.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;taskTypeDisplayLabel.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Task Type Display Label.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;taskTypeDisplayLabel.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Status' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.status}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Status.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;status.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Task Type Display Label' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Status.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;status.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Inst Code' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.instCode}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Inst Code.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;instCode.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Inst Code.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;instCode.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Inst Name' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.instName}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Inst Name.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;instName.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Inst Name.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;instName.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Crse Code' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.crseCode}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Crse Code.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;crseCode.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Crse Code.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;crseCode.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Crse Name' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.crseName}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Crse Name.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;crseName.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Crse Name.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;crseName.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine2' />
+                <property name='label' value='Work Queue' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.workQueue}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine3' />
+                <property name='label' value='Work Queue.operator' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;workQueue.operator&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine4' />
+                <property name='label' value='Work Queue.field' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;workQueue.field&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='label' value='Empty' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <converter converter-id='javax.faces.Boolean'>
+                  </converter>
+                  <property name='value' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields[&quot;empty&quot;]}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                <property name='action' value='#{StudentTaskInboxBarDefaultviewView.activeSearchQuery.refineFields.clear}' />
+                <property name='value' value='Clear' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell2' />
+            <property name='rendered' value='false' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='groupDateRanges' />
+              <facet name='label'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText3' />
+                  <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;inbox.group.date.ranges&quot;]}' />
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.input.DateRangeInput' renderer-type='com.webmethods.caf.faces.input.DateRangeInput'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='id' value='createdDateRangeControl' />
+                <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;inbox.refine.created.label&quot;]}' />
+                <property name='layout' value='collapsed' />
+                <property name='value' value='#{activePageBean.createdRange}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.input.DateRangeInput' renderer-type='com.webmethods.caf.faces.input.DateRangeInput'>
+                <property name='futureRanges' value='true' />
+                <property name='id' value='expiredDateRangeControl' />
+                <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;inbox.refine.expired.label&quot;]}' />
+                <property name='layout' value='collapsed' />
+                <property name='value' value='#{activePageBean.expiredRange}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.input.DateRangeInput' renderer-type='com.webmethods.caf.faces.input.DateRangeInput'>
+                <property name='id' value='modifiedDateRangeControl' />
+                <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;inbox.refine.modified.label&quot;]}' />
+                <property name='layout' value='collapsed' />
+                <property name='value' value='#{activePageBean.modifiedRange}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </facet>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+      <property name='id' value='staticRow8' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+        <property name='id' value='staticCell8' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow9' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell11' />
+            <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+              <property name='action' value='#{StudentTaskInboxBarDefaultviewView.doSearch}' />
+              <property name='id' value='doSearchHiddenCommand' />
+              <property name='refresh' value='_none' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+              <property name='id' value='doSearchAndRefreshResultsScriptBlock' />
+              <property name='rendered' value='#{StudentTaskInboxBarDefaultviewView.markForSearch}' />
+              <property name='value' value='#{StudentTaskInboxBarDefaultviewView.searchAndRefreshResultsScript}' />
+            </control>
+            <control component-type='javax.faces.Command' renderer-type='javax.faces.Hidden'>
+              <property name='action' value='#{StudentTaskInboxBarDefaultviewView.doSearch}' />
+              <property name='id' value='doSearchSynchronousHiddenCommand' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='blockPanel' />
+      <property name='rendered' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.showDebug}' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow2' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell5' />
+          <property name='style' value='font-size:25px;' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText1' />
+            <property name='value' value='Debug Information' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+        <property name='for' value='showDebugHideablePanel' />
+        <property name='id' value='oneWayToggleButton' />
+        <property name='value' value='Show Debug' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='showDebugHideablePanel' />
+        <property name='visible' value='false' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow7' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell7' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='value' value='Mark For Search' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText8' />
+              <property name='style' value='margin-left:5px;' />
+              <property name='value' value='#{StudentTaskInboxBarDefaultviewView.markForSearch}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow6' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell6' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='value' value='Search And Refresh Results Script' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText6' />
+              <property name='style' value='margin-left:5px;' />
+              <property name='value' value='#{StudentTaskInboxBarDefaultviewView.searchAndRefreshResultsScript}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow3' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell4' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText3' />
+              <property name='rendered' value='false' />
+              <property name='value' value='Header Title' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText11' />
+              <property name='rendered' value='false' />
+              <property name='style' value='margin-left:5px;' />
+              <property name='value' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.headerTitle}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow4' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell3' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='Hide Accepted By Others' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='htmlOutputText10' />
+              <property name='style' value='margin-left:5px;' />
+              <property name='value' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.hideAcceptedByOthers}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow5' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell2' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText4' />
+              <property name='rendered' value='false' />
+              <property name='value' value='Task Type' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText9' />
+              <property name='rendered' value='false' />
+              <property name='style' value='margin-left:5px;' />
+              <property name='value' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.taskType}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow10' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell9' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText14' />
+              <property name='value' value='Hide Non-Searchable Columns' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText15' />
+              <property name='style' value='margin-left:5px;' />
+              <property name='value' value='#{StudentTaskInboxBarDefaultviewView.studentTaskInboxBar.hideNonSearchableColumns}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

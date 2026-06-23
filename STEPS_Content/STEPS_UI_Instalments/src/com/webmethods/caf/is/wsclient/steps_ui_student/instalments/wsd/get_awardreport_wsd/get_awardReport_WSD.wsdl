@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/get_awardReport_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="get_awardReport_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/get_awardReport_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/get_awardReport_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/get_awardReport_WSD">
+          
+          <xsd:complexType name="get_awardReport">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="get_awardReportResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_TEXT" nillable="true" type="xsd:string"/>
+              <xsd:element name="header" nillable="true" type="tns:award_report_header"/>
+              <xsd:element name="Awards" nillable="true" type="tns:award_report_assessed_awards"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="award_report_header">
+            <xsd:sequence>
+              <xsd:element name="date_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="session_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="student_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="name_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="inst_code_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="inst_name_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="course_code_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="course_name_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="course_year_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="scheme_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="student_type_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_given_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_given_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="max_loan_requested_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_request_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="max_fee_loan_requested_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_request_amount_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="student_contribution_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="parental_contribution_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="spouse_contribution_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="total_used_contribution_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="residual_contribution_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_entitlement_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_type_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="total_student_debt_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="active_student_debt_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="deferred_student_debt_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="total_nmsb_debt_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="active_nmsb_debt_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="deferred_nmsb_debt_out" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="award_report_assessed_awards">
+            <xsd:sequence>
+              <xsd:element name="assessed_awards" nillable="true" type="tns:ArrayOfassessed_awards"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="assessed_awards">
+            <xsd:sequence>
+              <xsd:element name="award_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="stud_award_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="award_type_descript" nillable="true" type="xsd:string"/>
+              <xsd:element name="net_amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="assessed_instalments" nillable="true" type="tns:ArrayOfassessed_instalments"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="assessed_instalments">
+            <xsd:sequence>
+              <xsd:element name="payment_due_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="contrib_amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="recovered_amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="UNCLAIMED" nillable="true" type="xsd:string"/>
+              <xsd:element name="net_amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="payment_addr" nillable="true" type="xsd:string"/>
+              <xsd:element name="payment_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="payment_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="overpayment_amount" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfassessed_instalments">
+<xsd:sequence>
+			<xsd:element name="ArrayOfassessed_instalmentsItem" type="tns:assessed_instalments" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfassessed_awards">
+<xsd:sequence>
+			<xsd:element name="ArrayOfassessed_awardsItem" type="tns:assessed_awards" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="get_awardReport" type="tns:get_awardReport"/>
+			<xsd:element name="get_awardReportResponse" type="tns:get_awardReportResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="get_awardReport_WSD_PortType_get_awardReportResponse">
+    <wsdl:part name="parameters" element="tns:get_awardReportResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="get_awardReport_WSD_PortType_get_awardReport">
+    <wsdl:part name="parameters" element="tns:get_awardReport">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="get_awardReport_WSD_PortType">
+    <wsdl:operation name="get_awardReport">
+      <wsdl:input message="tns:get_awardReport_WSD_PortType_get_awardReport">
+    </wsdl:input>
+      <wsdl:output message="tns:get_awardReport_WSD_PortType_get_awardReportResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Instalments_WSD_get_awardReport_WSD_Binder" type="tns:get_awardReport_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="get_awardReport">
+      <soap:operation soapAction="STEPS_UI_Student_Instalments_WSD_get_awardReport_WSD_Binder_get_awardReport" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="get_awardReport_WSD">
+    <wsdl:port name="STEPS_UI_Student_Instalments_WSD_get_awardReport_WSD_Port" binding="tns:STEPS_UI_Student_Instalments_WSD_get_awardReport_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Instalments.WSD:get_awardReport_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

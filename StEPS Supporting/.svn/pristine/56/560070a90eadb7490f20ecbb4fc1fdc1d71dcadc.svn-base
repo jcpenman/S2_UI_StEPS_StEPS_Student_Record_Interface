@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<wm-portlet-app version="1.0">
+	<wm-portlet>
+		<portlet-name>EmployeeActivity</portlet-name>
+		<portlet-preferences>
+			<preference>
+				<name>stud_ref_no</name>
+				<display-name>Student Reference</display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>editMode</name>
+				<display-name>Edit Mode</display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>renderPortlet</name>
+				<display-name>Render Portlet</display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>cancelURL</name>
+				<display-name>Cancel URL</display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>finishURL</name>
+				<display-name>Finish URL</display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>taskConfirmed</name>
+				<display-name>Task Confirmed</display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>Boolean</type>
+			</preference>
+			<preference>
+				<name>showDebug</name>
+				<display-name>Show Debug</display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>recordLockAlias</name>
+				<display-name>RecordLock Alias</display-name>
+				<description></description>
+				<scope>content</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>myAlias</name>
+				<display-name>My Alias</display-name>
+				<description></description>
+				<scope>content</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>navigationAlias</name>
+				<display-name>Navigation Alias</display-name>
+				<description></description>
+				<scope>content</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>navigationBarAlias</name>
+				<display-name>Navigation bar Alias</display-name>
+				<description></description>
+				<scope>content</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>inactiveTime</name>
+				<display-name>Inactive Time</display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference></portlet-preferences>
+	</wm-portlet>
+</wm-portlet-app>
+

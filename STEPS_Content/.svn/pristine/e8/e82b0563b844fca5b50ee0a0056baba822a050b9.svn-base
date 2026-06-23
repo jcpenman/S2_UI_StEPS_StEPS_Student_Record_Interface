@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getMessageMenuInfo_WSD" targetNamespace="http://saas93/STEPS_UI_Student.StudentMessages.WSD:getMessageMenuInfo_WSD" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:tns="http://saas93/STEPS_UI_Student.StudentMessages.WSD:getMessageMenuInfo_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas93/STEPS_UI_Student.StudentMessages.WSD:getMessageMenuInfo_WSD" xmlns:tns="http://saas93/STEPS_UI_Student.StudentMessages.WSD:getMessageMenuInfo_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="getMessageMenuInfo" type="tns:getMessageMenuInfo"/>
+          <xsd:element name="getMessageMenuInfoResponse" type="tns:getMessageMenuInfoResponse"/>
+          <xsd:complexType name="getMessageMenuInfo">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getMessageMenuInfoResponse">
+            <xsd:sequence>
+              <xsd:element maxOccurs="unbounded" name="MessageSubjectDD" nillable="true" type="tns:GenericDD"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="GenericDD">
+            <xsd:sequence>
+              <xsd:element name="value" nillable="true" type="xsd:string"/>
+              <xsd:element name="label" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getMessageMenuInfo_WSD_PortType_getMessageMenuInfo">
+    <wsdl:part name="parameters" element="tns:getMessageMenuInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getMessageMenuInfo_WSD_PortType_getMessageMenuInfoResponse">
+    <wsdl:part name="parameters" element="tns:getMessageMenuInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getMessageMenuInfo_WSD_PortType">
+    <wsdl:operation name="getMessageMenuInfo">
+      <wsdl:input message="tns:getMessageMenuInfo_WSD_PortType_getMessageMenuInfo">
+    </wsdl:input>
+      <wsdl:output message="tns:getMessageMenuInfo_WSD_PortType_getMessageMenuInfoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentMessages_WSD_getMessageMenuInfo_WSD_Binder" type="tns:getMessageMenuInfo_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getMessageMenuInfo">
+      <soap:operation soapAction="STEPS_UI_Student_StudentMessages_WSD_getMessageMenuInfo_WSD_Binder_getMessageMenuInfo" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.StudentMessages.WSD.getMessageMenuInfo_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudentMessages_WSD_getMessageMenuInfo_WSD_Port" binding="tns:STEPS_UI_Student_StudentMessages_WSD_getMessageMenuInfo_WSD_Binder">
+      <soap:address location="http://saas93:5555/ws/STEPS_UI_Student.StudentMessages.WSD.getMessageMenuInfo_WSD/STEPS_UI_Student_StudentMessages_WSD_getMessageMenuInfo_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

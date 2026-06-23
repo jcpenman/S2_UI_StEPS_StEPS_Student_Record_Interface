@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='StudyAbroadDefaultviewView' />
+  <property name='preferencesBean' value='StudyAbroad' />
+  <design-time-attribute name='portlet' value='StudyAbroad' />
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='grassStudyAbroadForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='blockPanel' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='propertyGroup' />
+        <property name='label' value='Study Abroad' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine' />
+          <property name='label' value='Studying Abroad' />
+          <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+            <property name='id' value='studyingAbroad' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.getStudyAbroad.result.STUDY_ABROAD}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine2' />
+          <property name='label' value='ERASMUS' />
+          <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+            <property name='id' value='erasmus' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.getStudyAbroad.result.ERASMUS}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine1' />
+          <property name='label' value='Study Country' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.getStudyAbroad.result.STUDY_COUNTRY}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine3' />
+          <property name='label' value='Start Date' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText1' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.getStudyAbroad.result.START_DATE}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine4' />
+          <property name='label' value='End Date' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText2' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.getStudyAbroad.result.END_DATE}' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='script' />
+      <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&quot;studyingAbroad&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;erasmus&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;' />
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+</view>

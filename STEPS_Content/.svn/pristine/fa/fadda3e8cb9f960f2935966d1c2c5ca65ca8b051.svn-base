@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="validateDependant_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/validateDependant_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/validateDependant_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/validateDependant_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/validateDependant_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="validateDependant">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="Dependant" nillable="true" type="tns:Dependants"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Dependants">
+            <xsd:sequence>
+              <xsd:element name="std_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="forename" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="relationshipId" nillable="true" type="xsd:string"/>
+              <xsd:element name="relationship" nillable="true" type="xsd:string"/>
+              <xsd:element name="dob" nillable="true" type="xsd:string"/>
+              <xsd:element name="start_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="end_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="income" nillable="true" type="xsd:string"/>
+              <xsd:element name="email_addr" nillable="true" type="xsd:string"/>
+              <xsd:element name="house_no_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l1" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l2" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l3" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l4" nillable="true" type="xsd:string"/>
+              <xsd:element name="post_code" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateDependantResponse">
+            <xsd:sequence>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="validationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="message" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="validateDependant" type="tns:validateDependant"/>
+			<xsd:element name="validateDependantResponse" type="tns:validateDependantResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateDependant_WSD_PortType_validateDependant">
+    <wsdl:part name="parameters" element="tns:validateDependant">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateDependant_WSD_PortType_validateDependantResponse">
+    <wsdl:part name="parameters" element="tns:validateDependantResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateDependant_WSD_PortType">
+    <wsdl:operation name="validateDependant">
+      <wsdl:input message="tns:validateDependant_WSD_PortType_validateDependant">
+    </wsdl:input>
+      <wsdl:output message="tns:validateDependant_WSD_PortType_validateDependantResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_SuppGrants_WSD_validateDependant_WSD_Binder" type="tns:validateDependant_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateDependant">
+      <soap:operation soapAction="STEPS_UI_Student_SuppGrants_WSD_validateDependant_WSD_Binder_validateDependant" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateDependant_WSD">
+    <wsdl:port name="STEPS_UI_Student_SuppGrants_WSD_validateDependant_WSD_Port" binding="tns:STEPS_UI_Student_SuppGrants_WSD_validateDependant_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:validateDependant_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

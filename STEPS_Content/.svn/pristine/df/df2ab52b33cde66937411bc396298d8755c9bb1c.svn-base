@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf13449563470480" configfile="/STEPS_UI_CaseWorkerNotes/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="Caseworkernotes/*" x="122" y="178" id="pf13452161788200" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf16933836368490" path="Caseworkernotes/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="Caseworkernotes/default.view" x="122" y="562" id="pf13452161788202" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" path="/Caseworkernotes/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="Caseworkernotes/default.xhtml" x="338" y="178" id="pf16933836368501" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf16933836368490" path="/Caseworkernotes/default.xhtml"/>
+  <links id="pf16933836368490" target="pf16933836368501" source="pf13452161788200" outcome="default"/>
+</pageflow:Pageflow>

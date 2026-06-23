@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='AvailableCoursesDefaultviewView' />
+  <property name='preferencesBean' value='AvailableCourses' />
+  <design-time-attribute name='portlet' value='AvailableCourses' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='availableCoursesForm' />
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='propertyGroup' />
+      <property name='label' value='Available Sessions' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine' />
+        <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+          <property name='disabledClass' value='disabled' />
+          <property name='enabledClass' value='enabled' />
+          <property name='id' value='htmlSelectOneMenu' />
+          <property name='onchange' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;refreshTreeHidden&apos;]}&quot;).raise();' />
+          <property name='value' value='#{AvailableCoursesDefaultviewView.getCourseTree.parameters.getSessionsAvailableCourseTree.session_code_in}' />
+          <property name='width' value='input20' />
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='nullSelectItem' />
+            <property name='itemLabel' value='Please select...' />
+          </control>
+          <control component-type='javax.faces.SelectItems' renderer-type=''>
+            <property name='id' value='availableSessionOptions' />
+            <property name='value' value='#{AvailableCoursesDefaultviewView.sessionCodesProvider}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+          <property name='action' value='#{AvailableCoursesDefaultviewView.refreshResults}' />
+          <property name='id' value='refreshTreeHidden' />
+          <property name='refresh' value='defaultForm:asyncTree' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='label' value='Available Courses' />
+      <control component-type='com.webmethods.caf.faces.tree.AsyncTree' renderer-type='com.webmethods.caf.faces.tree.AsyncTree'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='footerClass' value='portlet-section-footer' />
+        <property name='headerClass' value='portlet-section-subheader' />
+        <property name='id' value='asyncTree' />
+        <property name='onclick' value=' ' />
+        <property name='ondblclick' value=' ' />
+        <property name='onkeydown' value=' ' />
+        <property name='onkeypress' value=' ' />
+        <property name='onkeyup' value=' ' />
+        <property name='onmousedown' value=' ' />
+        <property name='onmousemove' value=' ' />
+        <property name='onmouseout' value=' ' />
+        <property name='onmouseover' value=' ' />
+        <property name='onmouseup' value=' ' />
+        <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+        <property name='selectedRowClass' value='portlet-section-selected' />
+        <property name='value' value='#{AvailableCoursesDefaultviewView.courseDetailsTreeProvider}' />
+        <property name='var' value='courseDetailsTree' />
+        <property name='width' value='100%' />
+        <facet name='header'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='Course Details Tree' />
+          </control>
+        </facet>
+        <facet name='footer'>
+          <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='style' value='text-align:center;' />
+            </control>
+          </control>
+        </facet>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{courseDetailsTree.rowId}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{courseDetailsTree.parentRowId}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{courseDetailsTree.nodeName}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.tree.TreeControl' renderer-type='com.webmethods.caf.faces.tree.TreeControl'>
+          <property name='id' value='treeControl' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText' />
+            <property name='value' value='#{courseDetailsTree.nodeName}' />
+          </control>
+        </control>
+        <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='label' value='DEFAULT_TERMS' />
+          <property name='sort' value='#{courseDetailsTree.DEFAULT_TERMS}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='Default Terms' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText2' />
+            <property name='value' value='#{courseDetailsTree.DEFAULT_TERMS}' />
+          </control>
+        </control>
+        <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='label' value='TERM_NO' />
+          <property name='sort' value='#{courseDetailsTree.TERM_NO}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText3' />
+              <property name='value' value='Term Number' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText4' />
+            <property name='value' value='#{courseDetailsTree.TERM_NO}' />
+          </control>
+        </control>
+        <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='label' value='START_DATE' />
+          <property name='sort' value='#{courseDetailsTree.START_DATE}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='value' value='Start Date' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText6' />
+            <property name='value' value='#{courseDetailsTree.START_DATE}' />
+          </control>
+        </control>
+        <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='label' value='END_DATE' />
+          <property name='sort' value='#{courseDetailsTree.END_DATE}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='value' value='End Date' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText8' />
+            <property name='value' value='#{courseDetailsTree.END_DATE}' />
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

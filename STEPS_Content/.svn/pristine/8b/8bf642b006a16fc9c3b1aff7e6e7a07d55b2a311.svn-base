@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/get_configData_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="get_configData_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/get_configData_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/get_configData_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/get_configData_WSD">
+          <xsd:complexType name="get_configData">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="get_configDataResponse">
+            <xsd:sequence>
+              <xsd:element name="path" nillable="true" type="xsd:string"/>
+              <xsd:element name="template" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="location" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="get_configData" type="tns:get_configData"/>
+			<xsd:element name="get_configDataResponse" type="tns:get_configDataResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="get_configData_WSD_PortType_get_configData">
+    <wsdl:part name="parameters" element="tns:get_configData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="get_configData_WSD_PortType_get_configDataResponse">
+    <wsdl:part name="parameters" element="tns:get_configDataResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="get_configData_WSD_PortType">
+    <wsdl:operation name="get_configData">
+      <wsdl:input message="tns:get_configData_WSD_PortType_get_configData">
+    </wsdl:input>
+      <wsdl:output message="tns:get_configData_WSD_PortType_get_configDataResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Instalments_WSD_get_configData_WSD_Binder" type="tns:get_configData_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="get_configData">
+      <soap:operation soapAction="STEPS_UI_Student_Instalments_WSD_get_configData_WSD_Binder_get_configData" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="get_configData_WSD">
+    <wsdl:port name="STEPS_UI_Student_Instalments_WSD_get_configData_WSD_Port" binding="tns:STEPS_UI_Student_Instalments_WSD_get_configData_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Instalments.WSD:get_configData_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

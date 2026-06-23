@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/validateFeeLoan_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="validateFeeLoan_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/validateFeeLoan_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/validateFeeLoan_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/validateFeeLoan_WSD">
+          
+          <xsd:complexType name="validateFeeLoan">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="FeeLoanDetails" nillable="true" type="tns:FeeLoan"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="FeeLoan">
+            <xsd:sequence>
+              <xsd:element name="max_fee_loan" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_amt" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_charged" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_given" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_sign_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="commence_session" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateFeeLoanResponse">
+            <xsd:sequence>
+              <xsd:element name="isValidFeeLoan" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="feeLoanValidationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="validateFeeLoan" type="tns:validateFeeLoan"/>
+			<xsd:element name="validateFeeLoanResponse" type="tns:validateFeeLoanResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateFeeLoan_WSD_PortType_validateFeeLoanResponse">
+    <wsdl:part name="parameters" element="tns:validateFeeLoanResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateFeeLoan_WSD_PortType_validateFeeLoan">
+    <wsdl:part name="parameters" element="tns:validateFeeLoan">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateFeeLoan_WSD_PortType">
+    <wsdl:operation name="validateFeeLoan">
+      <wsdl:input message="tns:validateFeeLoan_WSD_PortType_validateFeeLoan">
+    </wsdl:input>
+      <wsdl:output message="tns:validateFeeLoan_WSD_PortType_validateFeeLoanResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Loan_WSD_validateFeeLoan_WSD_Binder" type="tns:validateFeeLoan_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateFeeLoan">
+      <soap:operation soapAction="STEPS_UI_Student_Loan_WSD_validateFeeLoan_WSD_Binder_validateFeeLoan" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateFeeLoan_WSD">
+    <wsdl:port name="STEPS_UI_Student_Loan_WSD_validateFeeLoan_WSD_Port" binding="tns:STEPS_UI_Student_Loan_WSD_validateFeeLoan_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Loan.WSD:validateFeeLoan_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

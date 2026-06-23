@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getValidationInfo_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getValidationInfo_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getValidationInfo_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getValidationInfo_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getValidationInfo_WSD">
+          <xsd:complexType name="getValidationInfo">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getValidationInfoResponse">
+            <xsd:sequence>
+              <xsd:element name="availableGroups" nillable="true" type="tns:AvailableGroups"/>
+              <xsd:element name="ugpgGroup" nillable="true" type="tns:UgPgGroup"/>
+              <xsd:element name="nmsbGroup" nillable="true" type="tns:NMSBGroup"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="AvailableGroups">
+            <xsd:sequence>
+              <xsd:element name="isUgPgGroupVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isNMSBGroupVisible" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="UgPgGroup">
+            <xsd:sequence>
+              <xsd:element name="isTuitionFeesVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isAssesLoanVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isStudentLoanVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isBursaryVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isSMAVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isDependantsAllowanceVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isLPGVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isLPCGVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isCESBVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isPgEdPsychGrantVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isPgEdPsychFeesVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isPgEdPsychQepsVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isPgEdPsychDeclarationVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isGaStudent" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isCareLeaver" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="IsTOPVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isSAGVisable" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="NMSBGroup">
+            <xsd:sequence>
+              <xsd:element name="isTuitionFeesVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isInitialExpensesVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isNMSBVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isDependantsAllowanceVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isSPAVisible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isCAPVisible" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getValidationInfo" type="tns:getValidationInfo"/>
+			<xsd:element name="getValidationInfoResponse" type="tns:getValidationInfoResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getValidationInfo_WSD_PortType_getValidationInfo">
+    <wsdl:part name="parameters" element="tns:getValidationInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getValidationInfo_WSD_PortType_getValidationInfoResponse">
+    <wsdl:part name="parameters" element="tns:getValidationInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getValidationInfo_WSD_PortType">
+    <wsdl:operation name="getValidationInfo">
+      <wsdl:input message="tns:getValidationInfo_WSD_PortType_getValidationInfo">
+    </wsdl:input>
+      <wsdl:output message="tns:getValidationInfo_WSD_PortType_getValidationInfoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Award_WSD_getValidationInfo_WSD_Binder" type="tns:getValidationInfo_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getValidationInfo">
+      <soap:operation soapAction="STEPS_UI_Student_Award_WSD_getValidationInfo_WSD_Binder_getValidationInfo" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getValidationInfo_WSD">
+    <wsdl:port name="STEPS_UI_Student_Award_WSD_getValidationInfo_WSD_Port" binding="tns:STEPS_UI_Student_Award_WSD_getValidationInfo_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Award.WSD:getValidationInfo_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12287407553500" configfile="/STEPS_UI_StudentNavigation/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="StudentNavigation/*" x="122" y="178" id="pf12289294013350" referenceLink="//@navigationRule.0/@fromViewId|" path="StudentNavigation/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="DisplayPortlet/*" x="122" y="562" id="pf12289294013363" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf12289294013364" path="DisplayPortlet/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="DisplayPortlet/default.view" x="338" y="562" id="pf12289294013365" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf12289294013364" path="/DisplayPortlet/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="ApplicationWrapper/*" x="122" y="1330" id="pf12318565399590" referenceLink="//@navigationRule.2/@fromViewId|" path="ApplicationWrapper/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="ApplicationWrapper/default.view" x="122" y="2098" id="pf12318565399592" referenceLink="//@navigationRule.2/@navigationCase.0/@toViewId|" path="/ApplicationWrapper/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="DummyContentPortlet/*" x="122" y="946" id="pf12448184924210" referenceLink="//@navigationRule.1/@fromViewId|" outlinks="pf12448184924211" path="DummyContentPortlet/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="DummyContentPortlet/default.view" x="338" y="946" id="pf12448184924212" referenceLink="//@navigationRule.1/@navigationCase.0/@toViewId|" inlinks="pf12448184924211" path="/DummyContentPortlet/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="SessionNavigation/*" x="122" y="1714" id="pf13179129775120" referenceLink="//@navigationRule.2/@fromViewId|" outlinks="pf13179129775121" path="SessionNavigation/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="SessionNavigation/default.view" x="338" y="1714" id="pf13179129775122" referenceLink="//@navigationRule.2/@navigationCase.0/@toViewId|" inlinks="pf13179129775121" path="/SessionNavigation/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="PortletNavigation/*" x="122" y="2482" id="pf13179129775123" referenceLink="//@navigationRule.3/@fromViewId|" outlinks="pf13179129775124" path="PortletNavigation/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="PortletNavigation/default.view" x="338" y="2482" id="pf13179129775125" referenceLink="//@navigationRule.3/@navigationCase.0/@toViewId|" inlinks="pf13179129775124" path="/PortletNavigation/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentReferencePicker/*" x="122" y="2866" id="pf14152753014760" referenceLink="//@navigationRule.4/@fromViewId|" outlinks="pf14152753014761" path="StudentReferencePicker/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentReferencePicker/default.view" x="338" y="2866" id="pf14152753014762" referenceLink="//@navigationRule.4/@navigationCase.0/@toViewId|" inlinks="pf14152753014761" path="/StudentReferencePicker/default.view"/>
+  <links id="pf12289294013364" target="pf12289294013365" source="pf12289294013363" outcome="default"/>
+  <links id="pf12448184924211" target="pf12448184924212" source="pf12448184924210" outcome="default"/>
+  <links id="pf13179129775121" target="pf13179129775122" source="pf13179129775120" outcome="default"/>
+  <links id="pf13179129775124" target="pf13179129775125" source="pf13179129775123" outcome="default"/>
+  <links id="pf14152753014761" target="pf14152753014762" source="pf14152753014760" outcome="default"/>
+</pageflow:Pageflow>

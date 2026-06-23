@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='StudyAbroadDefaultviewView' />
+  <property name='preferencesBean' value='StudyAbroad' />
+  <design-time-attribute name='portlet' value='StudyAbroad' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='id' value='studyAbroadForm' />
+    <property name='onclick' value=' ' />
+    <property name='ondblclick' value=' ' />
+    <property name='onkeydown' value=' ' />
+    <property name='onkeypress' value=' ' />
+    <property name='onkeyup' value=' ' />
+    <property name='onmousedown' value=' ' />
+    <property name='onmousemove' value=' ' />
+    <property name='onmouseout' value=' ' />
+    <property name='onmouseover' value=' ' />
+    <property name='onmouseup' value=' ' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{StudyAbroadDefaultviewView.createClientSideError}' signature='java.lang.String action()' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='studyAbroadForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{StudyAbroadDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{StudyAbroadDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{StudyAbroadDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{StudyAbroadDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getStudyAbroadErrorScript' />
+          <property name='rendered' value='#{StudyAbroadDefaultviewView.getStudyAbroadInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{StudyAbroadDefaultviewView.getStudyAbroadInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setStudyAbroadErrorScript' />
+          <property name='rendered' value='#{StudyAbroadDefaultviewView.setStudyAbroad.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{StudyAbroadDefaultviewView.setStudyAbroad.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='validateStudyAbroadErrorScript' />
+          <property name='rendered' value='#{StudyAbroadDefaultviewView.validateStudyAbroad.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{StudyAbroadDefaultviewView.validateStudyAbroad.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{StudyAbroadDefaultviewView.studyAbroad.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+      <property name='id' value='studyAbroadPropertyGroup' />
+      <property name='label' value='STUDY ABROAD' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='syncBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='studyAbroadSyncPropertyLine' />
+          <property name='rendered' value='#{StudyAbroadDefaultviewView.synchroniseStudyAbroad==&apos;false&apos;}' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText10' />
+            <property name='style' value='color: Red; font-style: oblique; font-weight: bold' />
+            <property name='value' value='Details are not saved' />
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='studyAbroadBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine_sa' />
+          <property name='label' value='Study Abroad' />
+          <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+            <converter converter-id='javax.faces.Boolean'>
+            </converter>
+            <property name='id' value='studyingabroad' />
+            <property name='onclick' value='// Script to check if country field is not selected when study aborad is not checked/not selected&#13;&#10;var studyabroadcheckbox = CAF.model(&quot;#{activePageBean.clientIds[&apos;studyingabroad&apos;]}&quot;);&#13;&#10;var countryddobject = CAF.model(&quot;#{activePageBean.clientIds[&apos;countryDDSelectOneMenu&apos;]}&quot;);&#13;&#10;&#13;&#10;var exchangeTypeHideablePanel = CAF.model(&quot;#{activePageBean.clientIds[&apos;exchangeTypeHideablePanel&apos;]}&quot;);&#13;&#10;var exchangeTypeSelectOneRadioGroup = CAF.model(&quot;#{activePageBean.clientIds[&apos;exchangeTypeSelectOneRadioGroup&apos;]}&quot;);&#13;&#10;&#13;&#10;// Display exchange details&#13;&#10;if(exchangeTypeHideablePanel.isVisible()) {&#13;&#10;&#9;exchangeTypeHideablePanel.setVisible(false);&#9;&#13;&#10;&#9;exchangeTypeSelectOneRadioGroup.setValue(&quot;NONEXCHANGE&quot;);&#13;&#10;} else {&#13;&#10;&#9;exchangeTypeHideablePanel.setVisible(true);&#13;&#10;}&#13;&#10;&#13;&#10;// If Study abroad is un-checked clear the country field&#13;&#10;if(studyabroadcheckbox == &quot;true&quot;)&#13;&#10;{&#9;&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;startdate&apos;]}&quot;).setDisabled(false); // Defect 298 upgrade&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;enddate&apos;]}&quot;).setDisabled(false);&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;startdate&apos;]}&quot;).refresh();&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;enddate&apos;]}&quot;).refresh();&#13;&#10;    CAF.model(&quot;#{activePageBean.clientIds[&apos;exchangeTypeHideablePanel&apos;]}&quot;).setVisible(true);&#9; &#9;&#13;&#10;} else {&#13;&#10;&#9;/*countryddobject.setSelected(&quot;&quot;);&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;startdate&apos;]}&quot;).setValue(&quot;&quot;);&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;enddate&apos;]}&quot;).setValue(&quot;&quot;);&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;startdate&apos;]}&quot;).setDisabled(&quot;true&quot;);&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;enddate&apos;]}&quot;).setDisabled(&quot;true&quot;);*/&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;resetStudyAbroad&apos;]}&quot;).go();&#13;&#10;&#9;//CAF.model(&quot;#{activePageBean.clientIds[&apos;changeExchangeTypeHidden&apos;]}&quot;).go(); // Hides exchange type&#13;&#10;}&#13;&#10;&#13;&#10;' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.studyAbroadInfo.isStudyAbroad}' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+            <property name='action' value='#{StudyAbroadDefaultviewView.synchroniseStudyAbroad}' signature='java.lang.String action()' />
+            <property name='id' value='refreshStudyAbroadHidden' />
+            <property name='refresh' value='_none' />
+            <property name='toggle' value='_none' />
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='countryBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine11' />
+          <property name='label' value='Country' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='countryDDSelectOneMenu' />
+            <property name='onchange' value='//Script to check if study country is selected when study abroad is checked.&#13;&#10;&#13;&#10;var countryddobject = CAF.model(&quot;#{activePageBean.clientIds[&apos;countryDDSelectOneMenu&apos;]}&quot;);&#13;&#10;var selecteditemposition = countryddobject.selected();&#13;&#10;var studyabroadcheckbox = CAF.model(&quot;#{activePageBean.clientIds[&apos;studyingabroad&apos;]}&quot;);&#13;&#10;&#13;&#10;//Cannot select country when study abroad is un-checked&#13;&#10;&#13;&#10;if(studyabroadcheckbox!=&quot;true&quot; &amp;&amp; countryddobject!=&quot;&quot; )&#13;&#10;{&#13;&#10;    CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(&quot;Study Abroad&quot;);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(&quot;warning&quot;);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(&quot;Select Studying Abroad before selecting a Country&quot;);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;&#9;countryddobject.setSelected(&quot;&quot;);&#13;&#10;}&#13;&#10;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;changeExchangeTypeHidden&apos;]}&apos;).go();' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.studyAbroadInfo.studyCountry}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='countryNullSelectItem' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectItems' />
+              <property name='value' value='#{StudyAbroadDefaultviewView.studentCountryProvider}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+        <property name='id' value='exchangeTypeHideablePanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='exchangeTypePropertyLine' />
+          <property name='label' value='Exchange Type' />
+          <control component-type='com.webmethods.caf.faces.select.SelectOneRadio' renderer-type='com.webmethods.caf.faces.Radio'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='exchangeTypeSelectOneRadioGroup' />
+            <property name='onclick' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;changeExchangeTypeHidden&apos;]}&apos;).go();' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.studyAbroadInfo.exchangeType.exchangeType}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='erasmusSelectItem' />
+              <property name='itemLabel' value='ERASMUS' />
+              <property name='itemValue' value='ERASMUS' />
+              <property name='rendered' value='#{StudyAbroadDefaultviewView.getStudyAbroadInfo.result.studyAbroad.session_code &lt;= 2024}' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='turingSelectItem' />
+              <property name='itemLabel' value='TURING' />
+              <property name='itemValue' value='ERASMUS' />
+              <property name='rendered' value='#{StudyAbroadDefaultviewView.getStudyAbroadInfo.result.studyAbroad.session_code &gt; 2024}' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='nonErasmusSelectItem' />
+              <property name='itemLabel' value='Non ERASMUS' />
+              <property name='itemValue' value='NONERASMUS' />
+              <property name='rendered' value='#{StudyAbroadDefaultviewView.getStudyAbroadInfo.result.studyAbroad.session_code &lt;= 2024}' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='nonTuringSelectItem' />
+              <property name='itemLabel' value='Non TURING' />
+              <property name='itemValue' value='NONERASMUS' />
+              <property name='rendered' value='#{StudyAbroadDefaultviewView.getStudyAbroadInfo.result.studyAbroad.session_code &gt; 2024}' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='nonExchangeSelectItem' />
+              <property name='itemLabel' value='Non Exchange Abroad' />
+              <property name='itemValue' value='NONEXCHANGE' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='dateBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine3' />
+          <property name='label' value='Start Date' />
+          <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+            <property name='id' value='startdate' />
+            <property name='showTime' value='false' />
+            <property name='showTimezone' value='false' />
+            <property name='useClientSideValidation' value='false' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.studyAbroadInfo.startDate}' />
+            <property name='valuePattern' value='dd/MM/yyyy' />
+            <property name='width' value='input6' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine6' />
+          <property name='label' value='End Date' />
+          <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+            <property name='id' value='enddate' />
+            <property name='showTime' value='false' />
+            <property name='showTimezone' value='false' />
+            <property name='useClientSideValidation' value='false' />
+            <property name='value' value='#{StudyAbroadDefaultviewView.studyAbroadInfo.endDate}' />
+            <property name='valuePattern' value='dd/MM/yyyy' />
+            <property name='width' value='input6' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+        <property name='id' value='blockEdgePanel' />
+        <property name='style' value='clear: none; height: 10%;' />
+        <facet name='rightEdge'>
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{StudyAbroadDefaultviewView.updateStudyAbroad}' signature='java.lang.String action()' />
+            <property name='id' value='updateCommandButton' />
+            <property name='value' value='UPDATE' />
+          </control>
+        </facet>
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='initialiseExchangeTypeScript' />
+        <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;initialiseExchangeTypeHidden&apos;]}&apos;).go();&#9;&#13;&#10;&#13;&#10;&#9;' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{StudyAbroadDefaultviewView.initialiseExchangeType}' signature='java.lang.String action()' />
+        <property name='id' value='initialiseExchangeTypeHidden' />
+        <property name='refresh' value='studyAbroadForm:exchangeTypeHideablePanel' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{StudyAbroadDefaultviewView.updateExchangeType}' signature='java.lang.String action()' />
+        <property name='id' value='changeExchangeTypeHidden' />
+        <property name='refresh' value='studyAbroadForm:syncBlockPanel,studyAbroadForm:exchangeTypeHideablePanel' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{StudyAbroadDefaultviewView.resetStudyAbroad}' signature='java.lang.String action()' />
+        <property name='id' value='resetStudyAbroad' />
+        <property name='refresh' value='studyAbroadForm' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='validationModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText' />
+          <property name='value' value='Validation Messages' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='action' value='#{StudyAbroadDefaultviewView.clearValidationMessages}' signature='java.lang.String action()' />
+          <property name='id' value='htmlButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&quot;).hide();' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='_none' />
+          <property name='title' value='Close' />
+          <property name='toggle' value='_none' />
+          <property name='value' value='Close' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='validationBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{StudyAbroadDefaultviewView.validationMessagesProvider}' />
+          <property name='var' value='validationMessage' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{StudyAbroadDefaultviewView.validationMessagesProvider.rowCount} Validation Messages' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Validation Message' />
+            <property name='sort' value='#{validationMessage}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Validation Message' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{validationMessage}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='studyAbroadValidationScript' />
+      <property name='rendered' value='#{StudyAbroadDefaultviewView.isValidationMesagesPresent==&apos;true&apos;}' />
+      <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&quot;).show();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&quot;).refresh();&#13;&#10;}' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='initialiseScript' />
+      <property name='value' value='&#9;//Script to check if country field is not selected when study abroad is not checked/not selected&#13;&#10;&#9;//If Study abroad is un-checked clear the country field&#13;&#10;&#13;&#10;&#9;var studyabroadcheckbox = CAF.model(&quot;#{activePageBean.clientIds[&apos;studyingabroad&apos;]}&quot;);&#13;&#10;&#9;var countryddobject = CAF.model(&quot;#{activePageBean.clientIds[&apos;countryDDSelectOneMenu&apos;]}&quot;);&#13;&#10;&#13;&#10;&#13;&#10;&#9;if(studyabroadcheckbox == &quot;true&quot;)&#13;&#10;&#9;{&#9;&#13;&#10;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;startdate&apos;]}&quot;).setDisabled(false);&#13;&#10;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;enddate&apos;]}&quot;).setDisabled(false);&#13;&#10;    &#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;startdate&apos;]}&quot;).refresh();&#13;&#10;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;enddate&apos;]}&quot;).refresh();&#13;&#10;&#9;    CAF.model(&quot;#{activePageBean.clientIds[&apos;exchangeTypeHideablePanel&apos;]}&quot;).setVisible(true);&#9; &#9;&#9;&#9;&#13;&#10;&#9;} else {&#13;&#10;&#9;&#9;countryddobject.setSelected(&quot;&quot;);&#13;&#10;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;startdate&apos;]}&quot;).setValue(&quot;&quot;);&#13;&#10;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;enddate&apos;]}&quot;).setValue(&quot;&quot;);&#13;&#10;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;startdate&apos;]}&quot;).setDisabled(true);&#13;&#10;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;enddate&apos;]}&quot;).setDisabled(true);&#9;&#13;&#10;&#9;    CAF.model(&quot;#{activePageBean.clientIds[&apos;exchangeTypeHideablePanel&apos;]}&quot;).setVisible(false);&#9; &#9;&#9;&#9;&#13;&#10;&#9;}' />
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+    <design-time-attribute name='rolledUp' value='false' />
+  </control>
+</view>

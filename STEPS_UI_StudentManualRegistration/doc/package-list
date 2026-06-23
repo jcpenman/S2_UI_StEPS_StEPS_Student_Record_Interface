@@ -1,0 +1,9 @@
+com.webmethods.caf
+com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.manualregistration.wsd.getstuddata_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.manualregistration.wsd.getsupportinfo_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.manualregistration.wsd.registerstud_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.manualregistration.wsd.validatestud_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.addresslookupwrapper_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.firstlineaddresswrapper_wsd
+com.webmethods.caf.studentmanualregistration

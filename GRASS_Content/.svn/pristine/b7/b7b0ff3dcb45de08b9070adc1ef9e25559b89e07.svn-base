@@ -1,0 +1,4 @@
+com.webmethods.caf
+com.webmethods.caf.availablecourses
+com.webmethods.caf.is.wsclient.grass_ui.courses.wsd.getcoursetree_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getavailablecoursesessions_wsd

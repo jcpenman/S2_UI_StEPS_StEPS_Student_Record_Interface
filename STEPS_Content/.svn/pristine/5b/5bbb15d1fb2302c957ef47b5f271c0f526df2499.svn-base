@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="validateCourseDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/CourseDetails/WSD/validateCourseDetails_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/CourseDetails/WSD/validateCourseDetails_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/CourseDetails/WSD/validateCourseDetails_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/CourseDetails/WSD/validateCourseDetails_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="validateCourseDetails">
+            <xsd:sequence>
+              <xsd:element name="studCrseYearId" nillable="true" type="xsd:string"/>
+              <xsd:element name="validateCourseDetails" nillable="true" type="tns:CourseDetails"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CourseDetails">
+            <xsd:sequence>
+              <xsd:element name="SDS" nillable="true" type="tns:SDS"/>
+              <xsd:element name="StudentType" nillable="true" type="tns:StudentType"/>
+              <xsd:element name="CourseYearSuspend" nillable="true" type="tns:CourseYearSuspend"/>
+              <xsd:element name="Course" nillable="true" type="tns:Course"/>
+              <xsd:element name="Refusal" nillable="true" type="tns:Refusal"/>
+              <xsd:element name="SLCData" nillable="true" type="tns:SLCData"/>
+              <xsd:element name="BursaryDeduction" nillable="true" type="tns:BursaryDeductions"/>
+              <xsd:element name="sessionCode" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="SDS">
+            <xsd:sequence>
+              <xsd:element name="isSDSShareConsent" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isHEIShareConsent" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="HEIShareConsent" nillable="true" type="xsd:string"/>
+              <xsd:element name="SDSShareConsent" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudentType">
+            <xsd:sequence>
+              <xsd:element name="commenceSession" nillable="true" type="xsd:string"/>
+              <xsd:element name="studentType" nillable="true" type="xsd:string"/>
+              <xsd:element name="isCompletedLearnerJourney" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CourseYearSuspend">
+            <xsd:sequence>
+              <xsd:element name="isSuspended" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Course">
+            <xsd:sequence>
+              <xsd:element name="applicationStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="noTrace" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="instCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="crseCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="crseYear" nillable="true" type="xsd:string"/>
+              <xsd:element name="gradYear" nillable="true" type="xsd:string"/>
+              <xsd:element name="educationLevel" nillable="true" type="xsd:string"/>
+              <xsd:element name="subject" nillable="true" type="xsd:string"/>
+              <xsd:element name="studyStartDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="courseChangeDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="isPGCE" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isPartTimePG" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isSandwichPaid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isSandwichUnpaid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isRepeatYear" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="withdrawDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="awardEndReason" nillable="true" type="xsd:string"/>
+              <xsd:element name="isSelfFunding" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="missingInformation" nillable="true" type="xsd:string"/>
+              <xsd:element name="paymentRoute" nillable="true" type="xsd:string"/>
+              <xsd:element name="feeOverrideAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isPSASNonFeeLoan" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isCurrentlyCalculated" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isLatestSCY" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isPGCertDIP" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isERASMUS" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="schemeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="crseId" nillable="true" type="xsd:string"/>
+              <xsd:element name="isLeaveOfAbsenceNMSB" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="leaveOfAbsenceReturnDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="isCovidExtension" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isDSAOnly" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="prevStudyReviewed" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="prevStudyIneligible" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="isReviewedNull" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Refusal">
+            <xsd:sequence>
+              <xsd:element name="refusalStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="refusalDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="refusalCancelledDate" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="SLCData">
+            <xsd:sequence>
+              <xsd:element name="attendanceConfirmationRequested" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="attendanceConfirmationReceived" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="attendanceDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="nonAttendanceActioned" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="nonAttendanceDate" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="BursaryDeductions">
+            <xsd:sequence>
+              <xsd:element name="bursaryDeduction" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateCourseDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="validationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="validateCourseDetails" type="tns:validateCourseDetails"/>
+			<xsd:element name="validateCourseDetailsResponse" type="tns:validateCourseDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateCourseDetails_WSD_PortType_validateCourseDetails">
+    <wsdl:part name="parameters" element="tns:validateCourseDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateCourseDetails_WSD_PortType_validateCourseDetailsResponse">
+    <wsdl:part name="parameters" element="tns:validateCourseDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateCourseDetails_WSD_PortType">
+    <wsdl:operation name="validateCourseDetails">
+      <wsdl:input message="tns:validateCourseDetails_WSD_PortType_validateCourseDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:validateCourseDetails_WSD_PortType_validateCourseDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_CourseDetails_WSD_validateCourseDetails_WSD_Binder" type="tns:validateCourseDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateCourseDetails">
+      <soap:operation soapAction="STEPS_UI_Student_CourseDetails_WSD_validateCourseDetails_WSD_Binder_validateCourseDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateCourseDetails_WSD">
+    <wsdl:port name="STEPS_UI_Student_CourseDetails_WSD_validateCourseDetails_WSD_Port" binding="tns:STEPS_UI_Student_CourseDetails_WSD_validateCourseDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CourseDetails.WSD:validateCourseDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

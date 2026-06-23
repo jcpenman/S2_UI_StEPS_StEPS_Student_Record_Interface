@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getDep_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getDep_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getDep_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getDep_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getDep_WSD">
+          
+          <xsd:complexType name="getDep">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getDepResponse">
+            <xsd:sequence>
+              <xsd:element name="Dependants" nillable="true" type="tns:ArrayOfDependant"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Dependant">
+            <xsd:sequence>
+              <xsd:element name="std_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="forename" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="relationship" nillable="true" type="xsd:string"/>
+              <xsd:element name="dob" nillable="true" type="xsd:string"/>
+              <xsd:element name="start_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="end_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="income" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfDependant">
+<xsd:sequence>
+			<xsd:element name="ArrayOfDependantItem" type="tns:Dependant" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getDep" type="tns:getDep"/>
+			<xsd:element name="getDepResponse" type="tns:getDepResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getDep_WSD_PortType_getDep">
+    <wsdl:part name="parameters" element="tns:getDep">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getDep_WSD_PortType_getDepResponse">
+    <wsdl:part name="parameters" element="tns:getDepResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getDep_WSD_PortType">
+    <wsdl:operation name="getDep">
+      <wsdl:input message="tns:getDep_WSD_PortType_getDep">
+    </wsdl:input>
+      <wsdl:output message="tns:getDep_WSD_PortType_getDepResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GRASS_UI_SuppGrants_WSD_getDep_WSD_Binder" type="tns:getDep_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getDep">
+      <soap:operation soapAction="GRASS_UI_SuppGrants_WSD_getDep_WSD_Binder_getDep" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getDep_WSD">
+    <wsdl:port name="GRASS_UI_SuppGrants_WSD_getDep_WSD_Port" binding="tns:GRASS_UI_SuppGrants_WSD_getDep_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/GRASS_UI.SuppGrants.WSD:getDep_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

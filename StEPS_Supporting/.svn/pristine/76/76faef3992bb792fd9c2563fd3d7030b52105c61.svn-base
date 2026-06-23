@@ -1,0 +1,7 @@
+com.webmethods.caf
+com.webmethods.caf.dropalllockslogout
+com.webmethods.caf.is.wsclient.steps_ui_core.recordlocking.wsd.dropalllocks_wsd
+com.webmethods.caf.is.wsclient.steps_ui_core.recordlocking.wsd.droplock_wsd
+com.webmethods.caf.is.wsclient.steps_ui_core.recordlocking.wsd.islocked_wsd
+com.webmethods.caf.is.wsclient.steps_ui_core.recordlocking.wsd.requestlock_wsd
+com.webmethods.caf.recordlock

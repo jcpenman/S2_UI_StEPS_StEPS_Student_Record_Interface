@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/GRASS_UI/Income/WSD/getBenTwoIncome_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getBenTwoIncome_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/Income/WSD/getBenTwoIncome_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/GRASS_UI/Income/WSD/getBenTwoIncome_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/Income/WSD/getBenTwoIncome_WSD">
+          <xsd:complexType name="getBenTwoIncome">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getBenTwoIncomeResponse">
+            <xsd:sequence>
+              <xsd:element name="PAYE_INCOME" nillable="true" type="xsd:string"/>
+              <xsd:element name="P60_REQ" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="SCHED_E_REQ" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="SELF_EMPLOYMENT" nillable="true" type="xsd:string"/>
+              <xsd:element name="PROPERTY" nillable="true" type="xsd:string"/>
+              <xsd:element name="PENSION" nillable="true" type="xsd:string"/>
+              <xsd:element name="BENEFIT" nillable="true" type="xsd:string"/>
+              <xsd:element name="NAT_SAVING_INTEREST" nillable="true" type="xsd:string"/>
+              <xsd:element name="BANK_INTEREST" nillable="true" type="xsd:string"/>
+              <xsd:element name="DIVIDEND" nillable="true" type="xsd:string"/>
+              <xsd:element name="OTHER_INCOME" nillable="true" type="xsd:string"/>
+              <xsd:element name="OTHER_DEDUCT" nillable="true" type="xsd:string"/>
+              <xsd:element name="UNEMPLOYED" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="RETIRED" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="INCOME_STATUS" nillable="true" type="xsd:string"/>
+              <xsd:element name="INCOME_TYPE" nillable="true" type="xsd:string"/>
+              <xsd:element name="REQ_SENT_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_BOOLEAN" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_TEXT" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getBenTwoIncome" type="tns:getBenTwoIncome"/>
+			<xsd:element name="getBenTwoIncomeResponse" type="tns:getBenTwoIncomeResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getBenTwoIncome_WSD_PortType_getBenTwoIncomeResponse">
+    <wsdl:part name="parameters" element="tns:getBenTwoIncomeResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getBenTwoIncome_WSD_PortType_getBenTwoIncome">
+    <wsdl:part name="parameters" element="tns:getBenTwoIncome">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getBenTwoIncome_WSD_PortType">
+    <wsdl:operation name="getBenTwoIncome">
+      <wsdl:input message="tns:getBenTwoIncome_WSD_PortType_getBenTwoIncome">
+    </wsdl:input>
+      <wsdl:output message="tns:getBenTwoIncome_WSD_PortType_getBenTwoIncomeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GRASS_UI_Income_WSD_getBenTwoIncome_WSD_Binder" type="tns:getBenTwoIncome_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getBenTwoIncome">
+      <soap:operation soapAction="GRASS_UI_Income_WSD_getBenTwoIncome_WSD_Binder_getBenTwoIncome" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getBenTwoIncome_WSD">
+    <wsdl:port name="GRASS_UI_Income_WSD_getBenTwoIncome_WSD_Port" binding="tns:GRASS_UI_Income_WSD_getBenTwoIncome_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/GRASS_UI.Income.WSD:getBenTwoIncome_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

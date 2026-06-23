@@ -1,0 +1,890 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='DsaattachNomineeView' />
+  <property name='preferencesBean' value='Dsa' />
+  <design-time-attribute name='portlet' value='DSA' />
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='attachNomineeForm' />
+    <property name='onclick' value=' ' />
+    <property name='ondblclick' value=' ' />
+    <property name='onkeydown' value=' ' />
+    <property name='onkeypress' value=' ' />
+    <property name='onkeyup' value=' ' />
+    <property name='onmousedown' value=' ' />
+    <property name='onmousemove' value=' ' />
+    <property name='onmouseout' value=' ' />
+    <property name='onmouseover' value=' ' />
+    <property name='onmouseup' value=' ' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{DsaattachNomineeView.createClientSideError}' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='attachNomineeForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{DsaattachNomineeView.clientError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{DsaattachNomineeView.clientError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{DsaattachNomineeView.clientError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{DsaattachNomineeView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getStudNomineesErrorScript' />
+          <property name='rendered' value='#{DsaattachNomineeView.getStudNominees.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{DsaattachNomineeView.getStudNominees.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='insertStudNomineeErrorScript' />
+          <property name='value' value='#{DsaattachNomineeView.insertStudNominee.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='maintainNomineeSearchErrorScript' />
+          <property name='rendered' value='#{DsaattachNomineeView.searchNominee.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{DsaattachNomineeView.searchNominee.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='removeAllocatedNomineeErrorScript' />
+          <property name='value' value='#{DsaattachNomineeView.removeAllocatedNominee.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{DsadsaDetailsView.dsa.editMode!=&apos;true&apos; || (!securityRoles[&quot;STEPSDSARole&quot;])}' />
+      <property name='id' value='searchNominee' />
+      <property name='label' value='SEARCH NOMINEES CRITERIA' />
+      <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+        <property name='id' value='htmlInputHidden1' />
+        <property name='value' value='#{DsaattachNomineeView.searchNominee.parameters.maintainNomineeSearch.nomineeSearchCriteria.maxResults}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='validateNomineeSearch' />
+        <property name='rendered' value='#{DsaattachNomineeView.validNomineeSearch == false}' />
+        <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;validationCommand&apos;]}&apos;).raise();' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{DsaattachNomineeView.resetFlags}' />
+        <property name='id' value='validationCommand' />
+        <property name='refresh' value='_none' />
+        <property name='toggle' value='attachNomineeForm:validationModalDialog' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Nominee ID' />
+        <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='nominee' />
+          <property name='maxlength' value='10' />
+          <property name='value' value='#{DsaattachNomineeView.searchNominee.parameters.maintainNomineeSearch.nomineeSearchCriteria.nomineeID}' />
+          <property name='width' value='input10' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Forename' />
+        <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='searchfn' />
+          <property name='maxlength' value='25' />
+          <property name='value' value='#{DsaattachNomineeView.searchNominee.parameters.maintainNomineeSearch.nomineeSearchCriteria.forename}' />
+          <property name='width' value='input20' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Surname' />
+        <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='searchsn' />
+          <property name='maxlength' value='25' />
+          <property name='value' value='#{DsaattachNomineeView.searchNominee.parameters.maintainNomineeSearch.nomineeSearchCriteria.surname}' />
+          <property name='width' value='input20' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Company Name' />
+        <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='searchcn' />
+          <property name='maxlength' value='25' />
+          <property name='onblur' value=' ' />
+          <property name='onchange' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='onselect' value=' ' />
+          <property name='value' value='#{DsaattachNomineeView.searchNominee.parameters.maintainNomineeSearch.nomineeSearchCriteria.companyName}' />
+          <property name='width' value='input20' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Post Code' />
+        <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='searchpostcode' />
+          <property name='maxlength' value='8' />
+          <property name='onclick' value=' ' />
+          <property name='value' value='#{DsaattachNomineeView.searchNominee.parameters.maintainNomineeSearch.nomineeSearchCriteria.postCode}' />
+          <property name='width' value='input8' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Telephone No' />
+        <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='searchteleno' />
+          <property name='maxlength' value='13' />
+          <property name='value' value='#{DsaattachNomineeView.searchNominee.parameters.maintainNomineeSearch.nomineeSearchCriteria.telephoneNo}' />
+          <property name='width' value='input10' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Account No' />
+        <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+          <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+            <property name='customErrorMsg' value='Account Number must be numerical' />
+            <property name='pattern' value='^\d+$' />
+            <property name='showCAFErrorMsg' value='false' />
+          </validator>
+          <property name='id' value='searchaccountno' />
+          <property name='maxlength' value='8' />
+          <property name='value' value='#{DsaattachNomineeView.searchNominee.parameters.maintainNomineeSearch.nomineeSearchCriteria.accountNo}' />
+          <property name='width' value='input8' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Sort Code' />
+        <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+          <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+            <property name='customErrorMsg' value='Sort Code must be numerical' />
+            <property name='pattern' value='^\d+$' />
+            <property name='showCAFErrorMsg' value='false' />
+          </validator>
+          <property name='id' value='searchsortcode' />
+          <property name='maxlength' value='6' />
+          <property name='value' value='#{DsaattachNomineeView.searchNominee.parameters.maintainNomineeSearch.nomineeSearchCriteria.sortCode}' />
+          <property name='width' value='input6' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+        <property name='action' value='#{DsaattachNomineeView.searchNominees}' />
+        <property name='id' value='button' />
+        <property name='onclick' value=' ' />
+        <property name='refresh' value='attachNomineeForm:nomineeTable' />
+        <property name='value' value='SEARCH NOMINEE' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.HtmlButton' renderer-type='javax.faces.Button'>
+        <property name='id' value='htmlButton' />
+        <property name='label' value='CLEAR' />
+        <property name='onblur' value=' ' />
+        <property name='onclick' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;nominee&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;searchfn&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;searchsn&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;searchcn&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;searchpostcode&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;searchteleno&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;searchaccountno&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;searchsortcode&apos;]}&apos;).setValue(&quot;&quot;);' />
+        <property name='ondblclick' value=' ' />
+        <property name='onfocus' value=' ' />
+        <property name='onkeydown' value=' ' />
+        <property name='onkeypress' value=' ' />
+        <property name='onkeyup' value=' ' />
+        <property name='onmousedown' value=' ' />
+        <property name='onmousemove' value=' ' />
+        <property name='onmouseout' value=' ' />
+        <property name='onmouseover' value=' ' />
+        <property name='onmouseup' value=' ' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{DsadsaDetailsView.dsa.editMode!=&apos;true&apos; || (!securityRoles[&quot;STEPSDSARole&quot;])}' />
+      <property name='id' value='propertyGroup' />
+      <property name='label' value='SEARCH NOMINEES RESULTS' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='searchResultsBlockPanel' />
+        <property name='rendered' value='#{DsaattachNomineeView.showSearchResults==&apos;true&apos;}' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='nomineeSearchResultsTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{DsaattachNomineeView.nomineesProvider}' />
+          <property name='var' value='nominee' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText20' />
+              <property name='value' value='Nominees Provider' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <property name='id' value='prevNext' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='blockPanel' />
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  <property name='id' value='dataTotal' />
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn' />
+            <property name='label' value='Nominee_id' />
+            <property name='sort' value='#{nominee.nominee_id}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText18' />
+                <property name='value' value='Nominee_id' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText17' />
+              <property name='value' value='#{nominee.nominee_id}' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.SelectRowOnClick' renderer-type='com.webmethods.caf.faces.table.SelectRowOnClick'>
+              <property name='id' value='selectRowOnClick' />
+            </control>
+          </control>
+          <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column1' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText3' />
+                <property name='value' value='Contact Name' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.forename} #{DsaattachNomineeView.nomineesProvider.nominee.surname}' />
+            </control>
+          </control>
+          <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText4' />
+                <property name='value' value='Company Name' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.companyName}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column2' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText5' />
+                <property name='value' value='Payee Name' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.payeeName}' />
+            </control>
+          </control>
+          <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column3' />
+            <control component-type='com.webmethods.caf.faces.output.HtmlButton' renderer-type='javax.faces.Button'>
+              <property name='id' value='showSearchedNomineeContactDetailsButton' />
+              <property name='label' value='Show Contact Details' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PopupPanel' renderer-type='com.webmethods.caf.faces.panel.PopupPanel'>
+              <property name='for' value='attachNomineeForm:nomineeSearchResultsTable:showSearchedNomineeContactDetailsButton' />
+              <property name='id' value='searchedNomineeAddressPopupPanel' />
+              <property name='style' value='background-color: White; width:300px !important; border-right-style: dotted; border-top-width: thin; border-bottom-style: dotted; border-right-width: thin; border-left-width: thin; border-left-style: dotted; border-top-style: dotted; border-bottom-width: thin' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='propertyGroup' />
+                <property name='label' value='Contact Details' />
+                <property name='style' value='width:300px;' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine' />
+                  <property name='label' value='House No Name' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText6' />
+                    <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.houseNoName}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine1' />
+                  <property name='label' value='Addr 1' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText7' />
+                    <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.addr1}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine2' />
+                  <property name='label' value='Addr 2' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText8' />
+                    <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.addr2}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine3' />
+                  <property name='label' value='Addr 3' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText9' />
+                    <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.addr3}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine4' />
+                  <property name='label' value='Addr 4' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText10' />
+                    <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.addr4}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine5' />
+                  <property name='label' value='Post Code' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText11' />
+                    <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.postCode}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine6' />
+                  <property name='label' value='Tele No' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText12' />
+                    <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.teleNo}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column6' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText14' />
+                <property name='value' value='Bank Details' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText13' />
+              <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.bankAccount} #{DsaattachNomineeView.nomineesProvider.nominee.sortCode}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column7' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText16' />
+                <property name='value' value='Payment Method' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText15' />
+              <property name='value' value='#{DsaattachNomineeView.nomineesProvider.nominee.paymentMethod}' />
+            </control>
+          </control>
+          <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column4' />
+            <property name='label' value='Attach Nominee' />
+            <property name='sort' value='#{DsaattachNomineeView.attachNominee}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText19' />
+                <property name='value' value='Attach Nominee' />
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{DsaattachNomineeView.requestAttachNominee}' />
+              <property name='id' value='attachNomineeButton' />
+              <property name='refresh' value='attachNomineeForm:confirmNomineeBlockPanel' />
+              <property name='toggle' value='attachNomineeForm:confirmNomineeModalDialog' />
+              <property name='value' value='Attach Nominee' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='nomineeId' />
+                <property name='value' value='#{nominee.nominee_id}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='validationModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='htmlOutputText16' />
+          <property name='value' value='#{DsaattachNomineeView.validationMessageProvider.rowCount} Validation Messages' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='validationModalDialog' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+        <property name='footerClass' value='portlet-section-footer' />
+        <property name='headerClass' value='portlet-section-subheader' />
+        <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+        <property name='rows' value='10' />
+        <property name='selectedRowClass' value='portlet-section-selected' />
+        <property name='value' value='#{DsaattachNomineeView.validationMessageProvider}' />
+        <property name='var' value='validationMessage' />
+        <property name='width' value='100%' />
+        <facet name='header'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='Search Criteria Failed Validation' />
+          </control>
+        </facet>
+        <facet name='footer'>
+          <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='style' value='text-align:center;' />
+              <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+              </control>
+            </control>
+          </control>
+        </facet>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='label' value='Validation Message' />
+          <property name='sort' value='#{validationMessage}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='Validation Message' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{validationMessage}' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='confirmNomineeModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='htmlOutputText10' />
+          <property name='value' value='CONFIRM NOMINEE' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{DsaattachNomineeView.attachNominee}' />
+          <property name='disabled' value='#{DsadsaDetailsView.dsa.editMode!=&apos;true&apos; || (!securityRoles[&quot;STEPSDSARole&quot;])}' />
+          <property name='id' value='button2' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value='var table = CAF.model(&apos;#{activePageBean.clientIds[&quot;nomineeSearchResultsTable&quot;]}&apos;);&#13;&#10; table.selectNone();' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='toggle' value='attachNomineeForm:confirmNomineeModalDialog' />
+          <property name='value' value='YES' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='oneWayToggleButton2' />
+          <property name='onclick' value='var table = CAF.model(&apos;#{activePageBean.clientIds[&quot;nomineeSearchResultsTable&quot;]}&apos;);&#13;&#10; table.selectNone();' />
+          <property name='value' value='NO' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='confirmNomineeBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <property name='id' value='propertyGroup2' />
+          <property name='label' value='Nominee' />
+          <facet name='label'>
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='nomineeId' />
+              <property name='value' value='#{DsaattachNomineeView.insertStudNominee.parameters.insertStudNominee.nominee_id_in}' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine' />
+            <property name='label' value='Forename' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.forename}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine1' />
+            <property name='label' value='Surname' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.surname}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine2' />
+            <property name='label' value='Company Name' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText3' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.companyName}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine3' />
+            <property name='label' value='Payee Name' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText4' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.payeeName}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine4' />
+            <property name='label' value='House No Name' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.houseNoName}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine5' />
+            <property name='label' value='Addr 1' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText6' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.addr1}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine6' />
+            <property name='label' value='Addr 2' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.addr2}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine7' />
+            <property name='label' value='Addr 3' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText8' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.addr3}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine8' />
+            <property name='label' value='Addr 4' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText9' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.addr4}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine9' />
+            <property name='label' value='Post Code' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText11' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.postCode}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine10' />
+            <property name='label' value='Tele No' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText12' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.teleNo}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine11' />
+            <property name='label' value='Bank Account' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText13' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.bankAccount}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine12' />
+            <property name='label' value='Sort Code' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText14' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.sortCode}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine13' />
+            <property name='label' value='Payment Method' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText15' />
+              <property name='value' value='#{DsaattachNomineeView.nominee.paymentMethod}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+        <property name='id' value='htmlOutputText' />
+        <property name='style' value='color: DarkGreen; font-size: 10px; font-style: normal; font-weight: normal' />
+        <property name='value' value='DO YOU WISH TO ATTACH THE ABOVE NOMINEE?' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{DsadsaDetailsView.dsa.editMode!=&apos;true&apos; || (!securityRoles[&quot;STEPSDSARole&quot;])}' />
+      <property name='id' value='propertyGroup1' />
+      <property name='label' value='ALLOCATED NOMINEES' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='allocatedNomineesBlockPanel' />
+        <property name='rendered' value='#{DsaattachNomineeView.renderAllocatedNominees==&apos;true&apos;}' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='allocatedNomineesTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='style' value='border-right-color: Gainsboro; border-right-style: solid; border-bottom-color: Gainsboro; border-top-color: Gainsboro; border-bottom-style: solid; border-right-width: thin; border-left-width: thin; border-left-style: solid; border-top-style: none; border-left-color: Gainsboro; border-bottom-width: thin' />
+          <property name='value' value='#{DsaattachNomineeView.allocatedNomineeProvider}' />
+          <property name='var' value='studNominee' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText32' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <property name='id' value='prevNext' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='blockPanel' />
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  <property name='atEndMsg' value='Allocated Nominees does not exist' />
+                  <property name='emptyMsg' value='Allocated Nominees does not exist' />
+                  <property name='id' value='dataTotal' />
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='Nominee ID' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='nominee' />
+              <property name='value' value='#{studNominee.nominee_id}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn1' />
+            <property name='label' value='Addr_l 1' />
+            <property name='sort' value='#{studNominee.forename}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='Forename' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='#{studNominee.forename}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn2' />
+            <property name='label' value='Surname' />
+            <property name='sort' value='#{studNominee.surname}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText5' />
+                <property name='value' value='Surname' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText4' />
+              <property name='value' value='#{studNominee.surname}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn3' />
+            <property name='label' value='Company_name' />
+            <property name='sort' value='#{studNominee.company_name}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText7' />
+                <property name='value' value='Company Name' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText6' />
+              <property name='value' value='#{studNominee.company_name}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn4' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText8' />
+              <property name='value' value='#{studNominee.house_no_name}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn5' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText10' />
+              <property name='value' value='#{studNominee.addr_l1}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn6' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText12' />
+              <property name='value' value='#{studNominee.addr_l2}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn7' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText14' />
+              <property name='value' value='#{studNominee.addr_l3}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn8' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText16' />
+              <property name='value' value='#{studNominee.addr_l4}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn9' />
+            <property name='label' value='Post_code' />
+            <property name='sort' value='#{studNominee.post_code}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText19' />
+                <property name='value' value='Postcode' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText18' />
+              <property name='value' value='#{studNominee.post_code}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn15' />
+            <property name='label' value='Telephone_no' />
+            <property name='sort' value='#{studNominee.telephone_no}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText31' />
+                <property name='value' value='Telephone No' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText30' />
+              <property name='value' value='#{studNominee.telephone_no}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn10' />
+            <property name='label' value='Account_no' />
+            <property name='sort' value='#{studNominee.account_no}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText21' />
+                <property name='value' value='Bank Account' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText20' />
+              <property name='value' value='#{studNominee.account_no}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn11' />
+            <property name='label' value='Sort_code' />
+            <property name='sort' value='#{studNominee.sort_code}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText23' />
+                <property name='value' value='Sort code' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText22' />
+              <property name='value' value='#{studNominee.sort_code}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn16' />
+            <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+              <property name='action' value='#{DsaattachNomineeView.removeNominee}' />
+              <property name='id' value='link' />
+              <property name='onblur' value=' ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='refresh' value='attachNomineeForm:allocatedNomineesBlockPanel' />
+              <property name='value' value='Remove' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='nomineeId' />
+                <property name='value' value='#{studNominee.nominee_id}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn12' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText24' />
+              <property name='value' value='#{studNominee.payment_method}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn13' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText26' />
+              <property name='value' value='#{studNominee.last_updated_by}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn14' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText28' />
+              <property name='value' value='#{studNominee.last_updated_on}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/JointApp/WSD/setJACase_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="setJACase_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/JointApp/WSD/setJACase_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/JointApp/WSD/setJACase_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/JointApp/WSD/setJACase_WSD">
+          <xsd:complexType name="setJACase">
+            <xsd:sequence>
+              <xsd:element name="ja_case_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="JACase" nillable="true" type="tns:JACase"/>
+              <xsd:element name="employee_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="JACase">
+            <xsd:sequence>
+              <xsd:element name="ja_case_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="total_saas_supported" nillable="true" type="xsd:string"/>
+              <xsd:element name="total_non_saas_supported" nillable="true" type="xsd:string"/>
+              <xsd:element name="all_registered" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setJACaseResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setJACase" type="tns:setJACase"/>
+			<xsd:element name="setJACaseResponse" type="tns:setJACaseResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setJACase_WSD_PortType_setJACaseResponse">
+    <wsdl:part name="parameters" element="tns:setJACaseResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setJACase_WSD_PortType_setJACase">
+    <wsdl:part name="parameters" element="tns:setJACase">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setJACase_WSD_PortType">
+    <wsdl:operation name="setJACase">
+      <wsdl:input message="tns:setJACase_WSD_PortType_setJACase">
+    </wsdl:input>
+      <wsdl:output message="tns:setJACase_WSD_PortType_setJACaseResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_JointApp_WSD_setJACase_WSD_Binder" type="tns:setJACase_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setJACase">
+      <soap:operation soapAction="STEPS_UI_Student_JointApp_WSD_setJACase_WSD_Binder_setJACase" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setJACase_WSD">
+    <wsdl:port name="STEPS_UI_Student_JointApp_WSD_setJACase_WSD_Port" binding="tns:STEPS_UI_Student_JointApp_WSD_setJACase_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.JointApp.WSD:setJACase_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

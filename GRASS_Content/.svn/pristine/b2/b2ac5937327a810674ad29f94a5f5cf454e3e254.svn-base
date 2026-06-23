@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='CourseDetailsDefaultviewView' />
+  <property name='preferencesBean' value='CourseDetails' />
+  <design-time-attribute name='portlet' value='CourseDetails' />
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='grassCourseDetailsForm' />
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='label' value='COURSE DETAILS' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Student Type' />
+        <control component-type='javax.faces.HtmlSelectOneRadio' renderer-type='javax.faces.Radio'>
+          <property name='disabledClass' value='disabled' />
+          <property name='enabledClass' value='enabled' />
+          <property name='id' value='dearing' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.DEARING}' />
+          <property name='width' value='input20' />
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem' />
+            <property name='itemLabel' value='Dearing A' />
+            <property name='itemValue' value='A' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem1' />
+            <property name='itemLabel' value='RUK B' />
+            <property name='itemValue' value='B' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem2' />
+            <property name='itemLabel' value='SCOT C' />
+            <property name='itemValue' value='C' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem3' />
+            <property name='itemLabel' value='SCOT D' />
+            <property name='itemValue' value='D' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem4' />
+            <property name='itemLabel' value='RUK E' />
+            <property name='itemValue' value='E' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem5' />
+            <property name='itemLabel' value='SCOT F' />
+            <property name='itemValue' value='F' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem6' />
+            <property name='itemLabel' value='RUK G' />
+            <property name='itemValue' value='G' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem7' />
+            <property name='itemLabel' value='Non Dearing' />
+            <property name='itemValue' value='N' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem8' />
+            <property name='itemLabel' value='PART' />
+            <property name='itemValue' value='O' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem9' />
+            <property name='itemLabel' value='Dearing P (PGCE)' />
+            <property name='itemValue' value='P' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem10' />
+            <property name='itemLabel' value='Cubie P' />
+            <property name='itemValue' value='Q' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Application Status' />
+        <control component-type='javax.faces.HtmlSelectOneRadio' renderer-type='javax.faces.Radio'>
+          <property name='disabledClass' value='disabled' />
+          <property name='enabledClass' value='enabled' />
+          <property name='id' value='applicationStatus' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.APPLICATION_STATUS}' />
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem11' />
+            <property name='itemLabel' value='New Application' />
+            <property name='itemValue' value='N' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem12' />
+            <property name='itemLabel' value='Application Rejected' />
+            <property name='itemValue' value='R' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem13' />
+            <property name='itemLabel' value='Awards Calculated' />
+            <property name='itemValue' value='C' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem14' />
+            <property name='itemLabel' value='Student Withdrawn' />
+            <property name='itemValue' value='W' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem15' />
+            <property name='itemLabel' value='Returned' />
+            <property name='itemValue' value='T' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem16' />
+            <property name='itemLabel' value='Non Attendance' />
+            <property name='itemValue' value='A' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Institution' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.INST_NAME}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Institution Code' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.INST_CODE}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Course' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.CRSE_NAME}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Course Code' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.CRSE_CODE}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Course Year' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.CRSE_YEAR_NO}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Graduation Year' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.GRAD_SESSION}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Study Start Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.START_DATE}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Repeat Year' />
+        <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+          <converter converter-id='javax.faces.Boolean'>
+          </converter>
+          <property name='id' value='repeatYear' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.REPEAT_YEAR}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Paid Sandwich' />
+        <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+          <converter converter-id='javax.faces.Boolean'>
+          </converter>
+          <property name='id' value='paidSandwich' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.PAID_SANDWICH}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Unpaid Sandwich' />
+        <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+          <converter converter-id='javax.faces.Boolean'>
+          </converter>
+          <property name='id' value='unpaidSandwich' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.UNPAID_SANDWICH}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Course Change Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.CRSE_CHG}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Withdraw Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.WITHDRAW_DATE}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Institution Change' />
+        <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+          <converter converter-id='javax.faces.Boolean'>
+          </converter>
+          <property name='id' value='instChange' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.INST_CHANGE}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Self Funding' />
+        <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+          <converter converter-id='javax.faces.Boolean'>
+          </converter>
+          <property name='id' value='selfFunding' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.SELF_FUNDING}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Missing Information' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.PAGE_INCOMPLETE}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Student In Attendance' />
+        <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+          <converter converter-id='javax.faces.Boolean'>
+          </converter>
+          <property name='id' value='attendConfirmed' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.ATTEND_CONFIRMED}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='COA Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.HEI_DATE_ATTENDED}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Non Attendance Actioned' />
+        <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+          <converter converter-id='javax.faces.Boolean'>
+          </converter>
+          <property name='id' value='nonAttActioned' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.NON_ATT_ACTIONED}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Non Attendance Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.NON_ATT_ACTIONED_DATE}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Z Refusal Status' />
+        <control component-type='javax.faces.HtmlSelectOneRadio' renderer-type='javax.faces.Radio'>
+          <property name='disabledClass' value='disabled' />
+          <property name='enabledClass' value='enabled' />
+          <property name='id' value='zRefStatus' />
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.z_REF_STATUS}' />
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem17' />
+            <property name='itemLabel' value='Not Applicable' />
+            <property name='itemValue' value='N' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem18' />
+            <property name='itemLabel' value='Refused' />
+            <property name='itemValue' value='R' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='selectItem19' />
+            <property name='itemLabel' value='Reinstated' />
+            <property name='itemValue' value='I' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Z Refusal Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.z_REF_DATE}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='label' value='Z Refusal Cancelled Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{CourseDetailsDefaultviewView.getCrseDetails.result.z_REF_PROC_DATE}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='script' />
+      <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&quot;dearing&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;applicationStatus&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;repeatYear&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;paidSandwich&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;unpaidSandwich&quot;]}&apos;).setDisabled (true);  &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;instChange&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;selfFunding&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;attendConfirmed&quot;]}&apos;).setDisabled (true);  &#9;&#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;nonAttActioned&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;zRefStatus&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;' />
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+</view>

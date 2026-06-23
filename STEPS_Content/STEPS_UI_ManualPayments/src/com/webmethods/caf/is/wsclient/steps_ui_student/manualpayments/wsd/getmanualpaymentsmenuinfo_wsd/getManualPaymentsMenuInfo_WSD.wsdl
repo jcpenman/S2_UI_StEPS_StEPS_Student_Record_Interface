@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ManualPayments/WSD/getManualPaymentsMenuInfo_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getManualPaymentsMenuInfo_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ManualPayments/WSD/getManualPaymentsMenuInfo_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ManualPayments/WSD/getManualPaymentsMenuInfo_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ManualPayments/WSD/getManualPaymentsMenuInfo_WSD">
+          
+          <xsd:complexType name="getManualPaymentsMenuInfo">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getManualPaymentsMenuInfoResponse">
+            <xsd:sequence>
+              <xsd:element name="adhocTypeDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="GenericDD">
+            <xsd:sequence>
+              <xsd:element name="value" nillable="true" type="xsd:string"/>
+              <xsd:element name="label" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfGenericDD">
+<xsd:sequence>
+			<xsd:element name="ArrayOfGenericDDItem" type="tns:GenericDD" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getManualPaymentsMenuInfo" type="tns:getManualPaymentsMenuInfo"/>
+			<xsd:element name="getManualPaymentsMenuInfoResponse" type="tns:getManualPaymentsMenuInfoResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getManualPaymentsMenuInfo_WSD_PortType_getManualPaymentsMenuInfo">
+    <wsdl:part name="parameters" element="tns:getManualPaymentsMenuInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getManualPaymentsMenuInfo_WSD_PortType_getManualPaymentsMenuInfoResponse">
+    <wsdl:part name="parameters" element="tns:getManualPaymentsMenuInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getManualPaymentsMenuInfo_WSD_PortType">
+    <wsdl:operation name="getManualPaymentsMenuInfo">
+      <wsdl:input message="tns:getManualPaymentsMenuInfo_WSD_PortType_getManualPaymentsMenuInfo">
+    </wsdl:input>
+      <wsdl:output message="tns:getManualPaymentsMenuInfo_WSD_PortType_getManualPaymentsMenuInfoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_ManualPayments_WSD_getManualPaymentsMenuInfo_WSD_Binder" type="tns:getManualPaymentsMenuInfo_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getManualPaymentsMenuInfo">
+      <soap:operation soapAction="STEPS_UI_Student_ManualPayments_WSD_getManualPaymentsMenuInfo_WSD_Binder_getManualPaymentsMenuInfo" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getManualPaymentsMenuInfo_WSD">
+    <wsdl:port name="STEPS_UI_Student_ManualPayments_WSD_getManualPaymentsMenuInfo_WSD_Port" binding="tns:STEPS_UI_Student_ManualPayments_WSD_getManualPaymentsMenuInfo_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.ManualPayments.WSD:getManualPaymentsMenuInfo_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

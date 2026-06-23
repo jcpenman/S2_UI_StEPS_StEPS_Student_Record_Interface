@@ -1,0 +1,33 @@
+<CONFIG>
+	<CONTEXT alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app">
+		<folder name="Inbox" description="Student Task Inbox" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app.inbox" isTaskFolder="true">
+			<Mode type="sync">
+	            <page>
+	            	<row>
+	            		<column>
+	            			
+	            			<steps_ui_studentapplicationtask___studenttaskinboxbar 
+	                            name="Search For"
+	            				description="Search for Student Task"
+	                            alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app.inbox.bar">
+	                        </steps_ui_studentapplicationtask___studenttaskinboxbar>
+	                        
+	                        
+	                        <steps_ui_studentapplicationtask___studenttaskinboxresults
+	                            name="Task Results"
+	                            description="Student Task search results"
+	                            alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app.inbox.result"><relation
+	                            />
+								
+	                            <wiring name="queryString" portlet="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app.inbox.bar" property="lastSearchState"/>
+	                            
+	                        </steps_ui_studentapplicationtask___studenttaskinboxresults>
+	                        
+	                    </column>
+	                </row>
+	                <hobos/>
+	            </page>
+	        </Mode>
+        </folder>
+    </CONTEXT>
+</CONFIG>

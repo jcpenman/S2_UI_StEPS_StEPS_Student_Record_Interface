@@ -1,0 +1,907 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='StudentTaskInboxResultsDefaultviewView' />
+  <property name='preferencesBean' value='StudentTaskInboxResults' />
+  <design-time-attribute name='taskTypeID' value='2F833062-F1E1-75CF-F8A4-D8E322E50B9F' />
+  <design-time-attribute name='taskPortletType' value='taskInboxResult' />
+  <design-time-attribute name='portlet' value='StudentTaskInboxResults' />
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='searchResultsForm' />
+    <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='globalOnly' value='true' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.component.script.CustomClientScript' renderer-type='com.webmethods.caf.faces.render.html.script.CustomClientScriptRenderer'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='code' value='CAF.model(&apos;#{activePageBean.clientIds[&quot;searchResultsTableControl&quot;]}&apos;).addRowChangeListener(&#13;&#10;  function(id, rowId, type) {&#13;&#10;    var disabled = true;&#13;&#10;    if (  CAF.model ( id ).getRowSelectedCount () &gt; 0 ) &#13;&#10;    {&#13;&#10;      disabled = false;&#13;&#10;    }&#13;&#10;    CAF.model(&apos;#{activePageBean.clientIds[&quot;toggleDelegateDialog&quot;]}&apos;).setDisabled ( disabled );&#13;&#10;    CAF.model(&apos;#{activePageBean.clientIds[&quot;toggleUndelegateDialog&quot;]}&apos;).setDisabled ( disabled );&#13;&#10;  }&#13;&#10;);&#13;&#10;' />
+      <property name='event' value='none' />
+      <property name='id' value='buttonDisableScript' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='rendered' value='false' />
+      <facet name='leftEdge'>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='javax.faces.Group'>
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{activePageBean.taskSearchProvider.refresh}' />
+            <property name='id' value='button1' />
+            <property name='rendered' value='#{not activePageBean.searchBarAvailable}' />
+            <property name='value' value='#{activePreferencesBean.portletResources[&quot;button.action.refresh&quot;]}' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+            <property name='disabled' value='true' />
+            <property name='for' value='delegatePrincipalPicker' />
+            <property name='id' value='toggleDelegateDialog' />
+            <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;button.action.delegate&quot;]}' />
+            <property name='way' value='show' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+            <property name='disabled' value='true' />
+            <property name='for' value='dialogUndelegate' />
+            <property name='id' value='toggleUndelegateDialog' />
+            <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;button.action.undelegate&quot;]}' />
+            <property name='way' value='show' />
+          </control>
+        </control>
+      </facet>
+      <facet name='rightEdge'>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='javax.faces.Group'>
+          <control component-type='com.webmethods.caf.faces.component.portleturl.PortletUrlLink' renderer-type='javax.faces.Link'>
+            <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;button.action.manage.subscribe&quot;]}' />
+            <facet name='href'>
+              <control component-type='com.webmethods.caf.faces.component.portleturl.ExtendedPortletUrl' renderer-type=''>
+                <property name='baseUrl' value='webm.apps.workflow.inbox.subscription' />
+                <control component-type='com.webmethods.caf.faces.component.portleturl.ExtendedPortletUrl' renderer-type=''>
+                  <property name='portlet' value='webm.apps.workflow.inbox.subscription.portlet' />
+                  <control component-type='com.webmethods.caf.faces.component.portleturl.ExtendedParameter' renderer-type=''>
+                    <property name='name' value='source' />
+                    <property name='value' value='inbox' />
+                  </control>
+                </control>
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;button.action.manage.subscribe&quot;]}' />
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='escape' value='false' />
+            <property name='value' value='&amp;nbsp;&amp;nbsp;' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.component.portleturl.PortletUrlLink' renderer-type='javax.faces.Link'>
+            <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;button.action.manage.delegate&quot;]}' />
+            <facet name='href'>
+              <control component-type='com.webmethods.caf.faces.component.portleturl.ExtendedPortletUrl' renderer-type=''>
+                <property name='baseUrl' value='webm.apps.workflow.inbox.sched.delegation' />
+                <control component-type='com.webmethods.caf.faces.component.portleturl.ExtendedPortletUrl' renderer-type=''>
+                  <property name='portlet' value='webm.apps.workflow.inbox.sched.delegation.portlet' />
+                  <control component-type='com.webmethods.caf.faces.component.portleturl.ExtendedParameter' renderer-type=''>
+                    <property name='name' value='source' />
+                    <property name='value' value='inbox' />
+                  </control>
+                </control>
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;button.action.manage.delegate&quot;]}' />
+            </control>
+          </control>
+        </control>
+      </facet>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='refreshPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='createErrorTagScript' />
+        <property name='rendered' value='#{StudentTaskInboxResultsDefaultviewView.isErrorPresent}' />
+        <property name='value' value='#{StudentTaskInboxResultsDefaultviewView.createErrorTag.result.sharedMessage}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='script' />
+        <property name='value' value='window.onload=function(){&#13;&#10;&#9;var table = CAF.model(&apos;#activePageBean.clientIds[&quot;searchResultsTableControl&quot;]}&apos;);&#13;&#10;&#9;table.go(0,-1,&quot;sortableDateDue-&quot;);&#13;&#10;}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+        <property name='id' value='blockEdgePanel' />
+        <property name='rendered' value='#{securityRoles[&quot;STEPSTLRole&quot;] || securityRoles[&quot;STEPSSpecialistRole&quot;]}' />
+        <facet name='rightEdge'>
+          <control component-type='com.webmethods.caf.faces.export.ExportTableButton' renderer-type=''>
+            <property name='exportFileName' value='StudentTaskInbox.csv' />
+            <property name='for' value='searchResultsForm:searchResultsTableControl' />
+            <property name='id' value='exportTableButton' />
+          </control>
+        </facet>
+      </control>
+      <control component-type='com.webmethods.caf.faces.search.AsyncSearchResultTable' renderer-type='javax.faces.Table'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='exportButtonAvailable' value='false' />
+        <property name='flashOnChange' value='false' />
+        <property name='footerClass' value='portlet-section-footer' />
+        <property name='headerClass' value='portlet-section-subheader' />
+        <property name='id' value='searchResultsTableControl' />
+        <property name='maxOrdinal' value='1' />
+        <property name='onclick' value=' ' />
+        <property name='ondblclick' value=' ' />
+        <property name='onkeydown' value=' ' />
+        <property name='onkeypress' value=' ' />
+        <property name='onkeyup' value=' ' />
+        <property name='onmousedown' value=' ' />
+        <property name='onmousemove' value=' ' />
+        <property name='onmouseout' value=' ' />
+        <property name='onmouseover' value=' ' />
+        <property name='onmouseup' value=' ' />
+        <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+        <property name='rows' value='20' />
+        <property name='value' value='#{activePageBean.taskSearchProvider}' />
+        <property name='var' value='row' />
+        <property name='width' value='100%' />
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='taskAcceptedColumn' />
+          <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.accepted.header&quot;]}' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{row.taskInfo.currentUserAccepted}' />
+          <property name='width' value='1%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='javax.faces.Group'>
+              <property name='id' value='htmlPanelGroup' />
+              <control component-type='javax.faces.HtmlGraphicImage' renderer-type='javax.faces.Image'>
+                <property name='alt' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.accepted.tooltip&quot;]}' />
+                <property name='id' value='htmlGraphicImage5' />
+                <property name='style' value='border:0' />
+                <property name='title' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.accepted.tooltip&quot;]}' />
+                <property name='url' value='/img/icon_yellow_check.gif' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlGraphicImage' renderer-type='javax.faces.Image'>
+            <property name='alt' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.accepted.tooltip&quot;]}' />
+            <property name='id' value='htmlGraphicImage4' />
+            <property name='rendered' value='#{row.taskInfo.currentUserAccepted}' />
+            <property name='title' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.accepted.tooltip&quot;]}' />
+            <property name='url' value='/img/icon_yellow_check.gif' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='ascending' value='' />
+          <property name='exportable' value='' />
+          <property name='id' value='taskDelegatedFromIconColumn' />
+          <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.delegated.from.icon.header&quot;]}' />
+          <property name='ordinal' value='' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{activePageBean.taskDisplayProvider.delegatedFromCurrentUser}' />
+          <property name='width' value='1%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlGraphicImage' renderer-type='javax.faces.Image'>
+              <property name='alt' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.delegated.from.icon.tooltip&quot;]}' />
+              <property name='id' value='htmlGraphicImage1' />
+              <property name='ismap' value='' />
+              <property name='style' value='border:0' />
+              <property name='title' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.delegated.from.icon.tooltip&quot;]}' />
+              <property name='url' value='/img/icon_delegate_from.gif' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlGraphicImage' renderer-type='javax.faces.Image'>
+            <property name='alt' value='#{activePageBean.taskDisplayProvider.delegatedDisplayName}' />
+            <property name='id' value='htmlGraphicImage' />
+            <property name='rendered' value='#{activePageBean.taskDisplayProvider.delegatedFromCurrentUser}' />
+            <property name='style' value='border:0' />
+            <property name='title' value='#{activePageBean.taskDisplayProvider.delegatedDisplayName}' />
+            <property name='url' value='/img/icon_delegate_from.gif' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='ascending' value='' />
+          <property name='exportable' value='' />
+          <property name='id' value='taskDelegatedToIconColumn' />
+          <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.delegated.to.icon.header&quot;]}' />
+          <property name='ordinal' value='' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{activePageBean.taskDisplayProvider.delegatedToCurrentUser}' />
+          <property name='width' value='1%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlGraphicImage' renderer-type='javax.faces.Image'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='alt' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.delegated.to.icon.tooltip&quot;]}' />
+              <property name='id' value='htmlGraphicImage3' />
+              <property name='ismap' value='' />
+              <property name='style' value='border:0' />
+              <property name='title' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.delegated.to.icon.tooltip&quot;]}' />
+              <property name='url' value='/img/icon_delegate.gif' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlGraphicImage' renderer-type='javax.faces.Image'>
+            <property name='alt' value='#{activePageBean.taskDisplayProvider.delegatedDisplayName}' />
+            <property name='id' value='htmlGraphicImage2' />
+            <property name='rendered' value='#{activePageBean.taskDisplayProvider.delegatedToCurrentUser}' />
+            <property name='style' value='border:0' />
+            <property name='title' value='#{activePageBean.taskDisplayProvider.delegatedDisplayName}' />
+            <property name='url' value='/img/icon_delegate.gif' />
+          </control>
+        </control>
+        <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='selectColumn' />
+          <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.select.header&quot;]}' />
+          <property name='rendered' value='false' />
+          <facet name='header'>
+            <control component-type='com.webmethods.caf.faces.table.SelectAllRowsCheckbox' renderer-type='com.webmethods.caf.faces.table.SelectAllRowsCheckbox'>
+              <property name='id' value='selectAllRowsCheckbox' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.SelectRowIndividualCheckbox' renderer-type='com.webmethods.caf.faces.table.SelectRowIndividualCheckbox'>
+            <property name='id' value='selectRowIndividualCheckbox' />
+          </control>
+        </control>
+        <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='align' value='center' />
+          <property name='id' value='taskIdColumn' />
+          <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.id.header&quot;]}' />
+          <property name='ordinal' value='2' />
+          <property name='rendered' value='#{!StudentTaskInboxResultsDefaultviewView.hideNonSearchableResultsColumns}' />
+          <property name='sort' value='#{activePageBean.taskDisplayProvider.taskIDNumber}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.id.header&quot;]}' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlCommandLink' renderer-type='javax.faces.Link'>
+            <property name='action' value='#{activePageBean.acceptAndOpenTask}' />
+            <property name='id' value='openTaskCommandLink' />
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='currentTaskID' />
+              <property name='value' value='#{row.taskInfo.taskID}' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='#{row.taskInfo.taskID}' />
+            </control>
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='currentStudRef' />
+              <property name='value' value='#{row.taskData.student_Data.studRefNum}' />
+            </control>
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='currentStudCrseYearId' />
+              <property name='value' value='#{row.taskData.student_Data.studCrseYearId}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='align' value='center' />
+          <property name='id' value='StudRefNo' />
+          <property name='label' value='Stud Ref Num' />
+          <property name='sort' value='#{row.taskData.student_Data.studRefNum}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='value' value='STUDENT REFERENCE NUMBER' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlCommandLink' renderer-type='javax.faces.Link'>
+            <property name='action' value='#{activePageBean.acceptAndOpenTask}' />
+            <property name='id' value='htmlCommandLink' />
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='currentTaskID' />
+              <property name='value' value='#{row.taskInfo.taskID}' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{row.taskData.student_Data.studRefNum}' />
+            </control>
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='currentStudRef' />
+              <property name='value' value='#{row.taskData.student_Data.studRefNum}' />
+            </control>
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='currentStudCrseYearId' />
+              <property name='value' value='#{row.taskData.student_Data.studCrseYearId}' />
+            </control>
+            <control component-type='javax.faces.Parameter' renderer-type=''>
+              <property name='name' value='Refresh' />
+              <property name='value' value='true' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='SLCReference' />
+          <property name='label' value='Slc_ref_no' />
+          <property name='rendered' value='#{!StudentTaskInboxResultsDefaultviewView.hideNonSearchableResultsColumns}' />
+          <property name='sort' value='#{row.taskData.student_Data.slc_ref_no}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='value' value='SLC REFERENCE' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText6' />
+            <property name='value' value='#{row.taskData.student_Data.slc_ref_no}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='Forenames' />
+          <property name='label' value='Forenames' />
+          <property name='sort' value='#{row.taskData.student_Data.forenames}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText9' />
+              <property name='value' value='FORENAME(S)' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText8' />
+            <property name='value' value='#{row.taskData.student_Data.forenames}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='Surname' />
+          <property name='label' value='Surname' />
+          <property name='sort' value='#{row.taskData.student_Data.surname}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText11' />
+              <property name='value' value='SURNAME' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText10' />
+            <property name='value' value='#{row.taskData.student_Data.surname}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='ascending' value='false' />
+          <property name='id' value='Dob' />
+          <property name='label' value='Dob' />
+          <property name='sort' value='#{row.taskData.student_Data.sortableDob}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText13' />
+              <property name='value' value='DATE OF BIRTH' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText12' />
+            <property name='value' value='#{row.taskData.student_Data.dob}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{row.taskData.student_Data.sortableDob}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='PostCode' />
+          <property name='label' value='Post Code' />
+          <property name='sort' value='#{row.taskData.student_Data.postCode}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText15' />
+              <property name='value' value='POSTCODE' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText14' />
+            <property name='value' value='#{row.taskData.student_Data.postCode}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='Nino' />
+          <property name='label' value='Nino' />
+          <property name='rendered' value='#{!StudentTaskInboxResultsDefaultviewView.hideNonSearchableResultsColumns}' />
+          <property name='sort' value='#{row.taskData.student_Data.nino}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText17' />
+              <property name='value' value='NINO' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText16' />
+            <property name='value' value='#{row.taskData.student_Data.nino}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='InstCode' />
+          <property name='label' value='Inst Code' />
+          <property name='sort' value='#{row.taskData.student_Data.instCode}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText19' />
+              <property name='value' value='INSTITUTION CODE' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText18' />
+            <property name='value' value='#{row.taskData.student_Data.instCode}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='InstName' />
+          <property name='label' value='Inst Name' />
+          <property name='sort' value='#{row.taskData.student_Data.instName}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText21' />
+              <property name='value' value='INSTITUTION NAME' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText20' />
+            <property name='value' value='#{row.taskData.student_Data.instName}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='CourseCode' />
+          <property name='label' value='Crse Code' />
+          <property name='sort' value='#{row.taskData.student_Data.crseCode}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText23' />
+              <property name='value' value='COURSE CODE' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText22' />
+            <property name='value' value='#{row.taskData.student_Data.crseCode}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='CourseName' />
+          <property name='label' value='Crse Name' />
+          <property name='sort' value='#{row.taskData.student_Data.crseName}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText25' />
+              <property name='value' value='COURSE NAME' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText24' />
+            <property name='value' value='#{row.taskData.student_Data.crseName}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='TaskType' />
+          <property name='label' value='Task Type' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{row.taskData.task_Data.taskType}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText27' />
+              <property name='value' value='TASK TYPE' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText26' />
+            <property name='value' value='#{row.taskData.task_Data.taskType}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='TaskTypeDisplayLabel' />
+          <property name='label' value='Task Type Display Label' />
+          <property name='sort' value='#{row.taskData.task_Data.taskTypeDisplayLabel}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText29' />
+              <property name='value' value='TASK TYPE' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText28' />
+            <property name='value' value='#{row.taskData.task_Data.taskTypeDisplayLabel}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='label' value='Category' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{row.taskData.task_Data.category}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='Category' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{row.taskData.task_Data.category}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='categoryDisplayLabel' />
+          <property name='label' value='Category Display Label' />
+          <property name='sort' value='#{row.taskData.task_Data.categoryDisplayLabel}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='CATEGORY' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{row.taskData.task_Data.categoryDisplayLabel}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='taskAssignedColumn' />
+          <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.assignedto.header&quot;]}' />
+          <property name='rendered' value='#{!StudentTaskInboxResultsDefaultviewView.hideNonSearchableResultsColumns}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText30' />
+              <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.assignedto.header&quot;]}' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.list.DataList' renderer-type='com.webmethods.caf.faces.list.Simple'>
+            <property name='id' value='simple' />
+            <property name='rows' value='10' />
+            <property name='value' value='#{activePageBean.taskDisplayProvider.assignedPrincipalsListProvider}' />
+            <property name='var' value='assigned' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{assigned}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='taskAcceptedByColumn' />
+          <property name='label' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.acceptedby.header&quot;]}' />
+          <property name='rendered' value='#{!StudentTaskInboxResultsDefaultviewView.hideNonSearchableResultsColumns}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText31' />
+              <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.acceptedby.header&quot;]}' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.list.DataList' renderer-type='com.webmethods.caf.faces.list.Simple'>
+            <property name='id' value='simple1' />
+            <property name='rows' value='10' />
+            <property name='value' value='#{activePageBean.taskDisplayProvider.acceptedPrincipalsListProvider}' />
+            <property name='var' value='accepted' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{accepted}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='Status' />
+          <property name='label' value='Status' />
+          <property name='sort' value='#{row.taskData.task_Data.status}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText33' />
+              <property name='value' value='STATUS' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText32' />
+            <property name='value' value='#{row.taskData.task_Data.status}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='DateDue' />
+          <property name='label' value='Date Due' />
+          <property name='ordinal' value='2' />
+          <property name='sort' value='#{row.taskData.task_Data.sortableDateDue}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText35' />
+              <property name='value' value='DATE DUE' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='DateDueField' />
+            <property name='value' value='#{row.taskData.task_Data.dateDue}' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText34' />
+            <property name='rendered' value='false' />
+            <property name='value' value='#{row.taskData.task_Data.sortableDateDue}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{row.taskData.task_Data.sortableDateDue}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='label' value='Creation Date' />
+          <property name='rendered' value='false' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='Creation Date' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <converter converter-id='javax.faces.DateTime'>
+              <property name='pattern' value='#{user.profile[&quot;user.default.date.format&quot;]}' />
+            </converter>
+            <property name='value' value='#{row.taskInfo.createdDate}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='ascending' value='false' />
+          <property name='id' value='DateReceived' />
+          <property name='label' value='Date Received' />
+          <property name='sort' value='#{row.taskData.task_Data.sortableDateReceived}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText37' />
+              <property name='value' value='DATE RECEIVED' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText36' />
+            <property name='value' value='#{row.taskData.task_Data.dateReceived}' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText48' />
+            <property name='rendered' value='false' />
+            <property name='value' value='#{row.taskData.task_Data.sortableDateReceived}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{row.taskData.task_Data.sortableDateReceived}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='UserID' />
+          <property name='label' value='User ID' />
+          <property name='rendered' value='#{!StudentTaskInboxResultsDefaultviewView.hideNonSearchableResultsColumns}' />
+          <property name='sort' value='#{row.taskData.task_Data.userID}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText39' />
+              <property name='value' value='CASEWORKER USERNAME' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText38' />
+            <property name='rendered' value='#{row.taskData.task_Data.userID!=&apos;system&apos;&amp;&amp;(!row.taskData.task_Data.isAssignedToNonCaseworkRole||row.taskData.task_Data.taskType==&apos;STUDENTADHOCQA&apos;||row.taskData.task_Data.taskType==&apos;STUDENTADHOCQAREWORK&apos;)}' />
+            <property name='value' value='#{row.taskData.task_Data.userID}' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText46' />
+            <property name='rendered' value='#{row.taskData.task_Data.previousUserID!=&apos;system&apos;&amp;&amp;(row.taskData.task_Data.isAssignedToNonCaseworkRole&amp;&amp;row.taskData.task_Data.taskType!=&apos;STUDENTADHOCQA&apos;&amp;&amp;row.taskData.task_Data.taskType!=&apos;STUDENTADHOCQAREWORK&apos;)}' />
+            <property name='value' value='#{row.taskData.task_Data.previousUserID}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='PreviousQAID' />
+          <property name='label' value='Previous User ID' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{row.taskData.task_Data.previousUserID}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText41' />
+              <property name='value' value='PREVIOUS USER ID' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText40' />
+            <property name='rendered' value='#{row.taskData.task_Data.previousUserID!=&apos;system&apos;}' />
+            <property name='value' value='#{row.taskData.task_Data.previousUserID}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='QAID' />
+          <property name='label' value='Qa ID' />
+          <property name='rendered' value='#{!StudentTaskInboxResultsDefaultviewView.hideNonSearchableResultsColumns}' />
+          <property name='sort' value='#{row.taskData.task_Data.qaID}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText43' />
+              <property name='value' value='QA USER' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText42' />
+            <property name='rendered' value='#{row.taskData.task_Data.qaID!=&apos;system&apos;&amp;&amp;(!row.taskData.task_Data.isAssignedToNonCaseworkRole||row.taskData.task_Data.taskType==&apos;STUDENTADHOCQA&apos;||row.taskData.task_Data.taskType==&apos;STUDENTADHOCQAREWORK&apos;)}' />
+            <property name='value' value='#{row.taskData.task_Data.qaID}' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText47' />
+            <property name='rendered' value='#{row.taskData.task_Data.previousQAID!=&apos;system&apos;&amp;&amp;(row.taskData.task_Data.isAssignedToNonCaseworkRole&amp;&amp;row.taskData.task_Data.taskType!=&apos;STUDENTADHOCQA&apos;&amp;&amp;row.taskData.task_Data.taskType!=&apos;STUDENTADHOCQAREWORK&apos;)}' />
+            <property name='value' value='#{row.taskData.task_Data.previousQAID}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='id' value='PreviousUserID' />
+          <property name='label' value='Previous QAID' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{row.taskData.task_Data.previousQAID}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText45' />
+              <property name='value' value='PREVIOUS QA ID' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText44' />
+            <property name='rendered' value='#{row.taskData.task_Data.previousQAID!=&apos;system&apos;}' />
+            <property name='value' value='#{row.taskData.task_Data.previousQAID}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+          <property name='label' value='Is Assigned To Non Casework Role' />
+          <property name='rendered' value='false' />
+          <property name='sort' value='#{row.taskData.task_Data.isAssignedToNonCaseworkRole}' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='Is Assigned To Non Casework Role' />
+            </control>
+          </facet>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{row.taskData.task_Data.isAssignedToNonCaseworkRole}' />
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='blockPanel2' />
+        <property name='rendered' value='#{StudentTaskInboxResultsDefaultviewView.studentTaskInboxResults.showDebug}' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='staticRow2' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell5' />
+            <property name='style' value='font-size:25px;' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='Debug Information' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='searchResultsForm:hideablePanel' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='value' value='Show Debug' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='hideablePanel' />
+          <property name='visible' value='false' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+            <property name='id' value='propertyGroup' />
+            <property name='label' value='Debug' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine' />
+              <property name='label' value='Query String' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlInputText' />
+                <property name='style' value='margin-left:10px;' />
+                <property name='value' value='#{StudentTaskInboxResultsDefaultviewView.studentTaskInboxResults.queryString}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='label' value='Hide Accepted By Others' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='value' value='#{StudentTaskInboxResultsDefaultviewView.studentTaskInboxResults.hideAcceptedByOthers}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='label' value='Hide Non Searchable Columns' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='value' value='#{StudentTaskInboxResultsDefaultviewView.studentTaskInboxResults.hideNonSearchableColumns}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='dialogUndelegate' />
+      <property name='lazy' value='true' />
+      <property name='refreshOnShow' value='true' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;dialog.undelegate.header.text&quot;]}' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{activePageBean.commandUndelegate_action}' />
+          <property name='disabled' value='' />
+          <property name='id' value='commandUndelegate' />
+          <property name='onclick' value='CAF.model(&apos;#{activePageBean.clientIds[&quot;dialogUndelegate&quot;]}&apos;).hide()' />
+          <property name='rendered' value='' />
+          <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;button.action.undelegate&quot;]}' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{activePageBean.doDelegateCancel}' />
+          <property name='id' value='commandUndelegateCancel' />
+          <property name='onclick' value='CAF.model(&apos;#{activePageBean.clientIds[&quot;dialogUndelegate&quot;]}&apos;).hide()' />
+          <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;button.action.cancel&quot;]}' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.logic.If' renderer-type=''>
+        <property name='value' value='#{activePageBean.selectedTaskInfosProvider.rowCount &gt; 0 }' />
+        <control component-type='com.webmethods.caf.faces.list.DataList' renderer-type='com.webmethods.caf.faces.list.Simple'>
+          <property name='layout' value='ul' />
+          <property name='rows' value='10' />
+          <property name='selected' value='true' />
+          <property name='value' value='#{activePageBean.selectedTaskInfosProvider}' />
+          <property name='var' value='selectedTaskRow' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.dialog.task.list.text&quot;]} #{selectedTaskRow.taskID}' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.logic.If' renderer-type=''>
+            <property name='value' value='#{not activePageBean.taskDisplayProviderForDialog.delegatedFromCurrentUser}' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value=' - #{activePreferencesBean.portletResourcesProvider[&quot;task.confirm.not.delegated&quot;]}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.logic.If' renderer-type=''>
+            <property name='rendered' value='false' />
+            <property name='value' value='#{not activePageBean.taskContentProviderExtended.canUserDelegateTask}' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value=' - #{activePreferencesBean.portletResourcesProvider[&quot;task.dialog.action.notallowed&quot;]}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.logic.Else' renderer-type=''>
+        <property name='value' value='#{activePageBean.selectedTaskInfosProvider.rowCount &lt;= 0}' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.dialog.nonselected&quot;]}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PrincipalPickerModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <design-time-attribute name='controlGetterMethod' value='getDelegatePrincipalPicker' />
+      <property name='applyButtonAction' value='#{activePageBean.doDelegateSelectedTasks}' />
+      <property name='groupSearchAllowed' value='false' />
+      <property name='id' value='delegatePrincipalPicker' />
+      <property name='lazy' value='true' />
+      <property name='multipleSelectionsAllowed' value='false' />
+      <property name='refreshOnShow' value='true' />
+      <property name='roleSearchAllowed' value='false' />
+      <property name='targetValue' value='#{activePageBean.delegatePrincipal}' />
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <design-time-attribute name='controlGetterMethod' value='getPanelDelegateConfirm' />
+      <property name='id' value='panelDelegateConfirm' />
+      <property name='rendered' value='false' />
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+        <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.delegate.confirm.header&quot;]}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.logic.If' renderer-type=''>
+        <property name='value' value='#{activePageBean.selectedTaskInfosProvider.rowCount &gt; 0 }' />
+        <control component-type='com.webmethods.caf.faces.list.DataList' renderer-type='com.webmethods.caf.faces.list.Simple'>
+          <property name='layout' value='ul' />
+          <property name='rows' value='10' />
+          <property name='selected' value='true' />
+          <property name='value' value='#{activePageBean.selectedTaskInfosProvider}' />
+          <property name='var' value='selectedTaskRow' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.dialog.task.list.text&quot;]} #{selectedTaskRow.taskID}' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.logic.If' renderer-type=''>
+            <property name='value' value='#{not activePageBean.taskContentProviderExtendedForList.canUserDelegateTask}' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value=' - #{activePreferencesBean.portletResourcesProvider[&quot;task.dialog.action.notallowed&quot;]}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.logic.If' renderer-type=''>
+            <property name='value' value='#{activePageBean.taskDisplayProviderForDialog.delegatedFromCurrentUser}' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value=' - #{activePreferencesBean.portletResourcesProvider[&quot;task.confirm.already.delegated&quot;]}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.logic.Else' renderer-type=''>
+        <property name='value' value='#{activePageBean.selectedTaskInfosProvider.rowCount &lt;= 0}' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='value' value='#{activePreferencesBean.portletResourcesProvider[&quot;task.dialog.nonselected&quot;]}' />
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

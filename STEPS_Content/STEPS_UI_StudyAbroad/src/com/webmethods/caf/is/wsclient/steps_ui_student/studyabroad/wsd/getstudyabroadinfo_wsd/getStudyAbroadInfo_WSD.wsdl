@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudyAbroad/WSD/getStudyAbroadInfo_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getStudyAbroadInfo_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudyAbroad/WSD/getStudyAbroadInfo_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudyAbroad/WSD/getStudyAbroadInfo_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudyAbroad/WSD/getStudyAbroadInfo_WSD">
+          
+          <xsd:complexType name="getStudyAbroadInfo">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudyAbroadInfoResponse">
+            <xsd:sequence>
+              <xsd:element name="StudyAbroad" nillable="true" type="tns:StudyAbroad"/>
+              <xsd:element name="StudentCountry" nillable="true" type="tns:ArrayOfStudentCountry"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudyAbroad">
+            <xsd:sequence>
+              <xsd:element name="study_abroad_out" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="erasmus_out" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="non_erasmus_exchange_out" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="stud_country_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="start_date_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="end_date_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="session_code" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudentCountry">
+            <xsd:sequence>
+              <xsd:element name="country_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="long_name" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfStudentCountry">
+<xsd:sequence>
+			<xsd:element name="ArrayOfStudentCountryItem" type="tns:StudentCountry" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getStudyAbroadInfo" type="tns:getStudyAbroadInfo"/>
+			<xsd:element name="getStudyAbroadInfoResponse" type="tns:getStudyAbroadInfoResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudyAbroadInfo_WSD_PortType_getStudyAbroadInfoResponse">
+    <wsdl:part name="parameters" element="tns:getStudyAbroadInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudyAbroadInfo_WSD_PortType_getStudyAbroadInfo">
+    <wsdl:part name="parameters" element="tns:getStudyAbroadInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudyAbroadInfo_WSD_PortType">
+    <wsdl:operation name="getStudyAbroadInfo">
+      <wsdl:input message="tns:getStudyAbroadInfo_WSD_PortType_getStudyAbroadInfo">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudyAbroadInfo_WSD_PortType_getStudyAbroadInfoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudyAbroad_WSD_getStudyAbroadInfo_WSD_Binder" type="tns:getStudyAbroadInfo_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudyAbroadInfo">
+      <soap:operation soapAction="STEPS_UI_Student_StudyAbroad_WSD_getStudyAbroadInfo_WSD_Binder_getStudyAbroadInfo" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudyAbroadInfo_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudyAbroad_WSD_getStudyAbroadInfo_WSD_Port" binding="tns:STEPS_UI_Student_StudyAbroad_WSD_getStudyAbroadInfo_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudyAbroad.WSD:getStudyAbroadInfo_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

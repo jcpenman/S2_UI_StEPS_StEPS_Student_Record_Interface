@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/setSLC_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="setSLC_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/setSLC_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/setSLC_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/setSLC_WSD">
+          <xsd:complexType name="setSLC">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="SLCDetails" nillable="true" type="tns:SLC"/>
+              <xsd:element name="employee" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="SLC">
+            <xsd:sequence>
+              <xsd:element name="slc_ref_num" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_ass_last_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_ass_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_ass_first_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_app_last_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_app_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_app_first_sent" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setSLCResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setSLC" type="tns:setSLC"/>
+			<xsd:element name="setSLCResponse" type="tns:setSLCResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setSLC_WSD_PortType_setSLCResponse">
+    <wsdl:part name="parameters" element="tns:setSLCResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setSLC_WSD_PortType_setSLC">
+    <wsdl:part name="parameters" element="tns:setSLC">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setSLC_WSD_PortType">
+    <wsdl:operation name="setSLC">
+      <wsdl:input message="tns:setSLC_WSD_PortType_setSLC">
+    </wsdl:input>
+      <wsdl:output message="tns:setSLC_WSD_PortType_setSLCResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Loan_WSD_setSLC_WSD_Binder" type="tns:setSLC_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setSLC">
+      <soap:operation soapAction="STEPS_UI_Student_Loan_WSD_setSLC_WSD_Binder_setSLC" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setSLC_WSD">
+    <wsdl:port name="STEPS_UI_Student_Loan_WSD_setSLC_WSD_Port" binding="tns:STEPS_UI_Student_Loan_WSD_setSLC_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Loan.WSD:setSLC_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

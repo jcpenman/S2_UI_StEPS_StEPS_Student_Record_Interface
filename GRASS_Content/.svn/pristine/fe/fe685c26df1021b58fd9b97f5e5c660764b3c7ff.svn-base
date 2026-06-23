@@ -1,0 +1,5 @@
+com.webmethods.caf
+com.webmethods.caf.benefactor
+com.webmethods.caf.is.wsclient.grass_ui.benefactor.wsd.getbendep_wsd
+com.webmethods.caf.is.wsclient.grass_ui.benefactor.wsd.getbenonedetails_wsd
+com.webmethods.caf.is.wsclient.grass_ui.benefactor.wsd.getbentwodetails_wsd

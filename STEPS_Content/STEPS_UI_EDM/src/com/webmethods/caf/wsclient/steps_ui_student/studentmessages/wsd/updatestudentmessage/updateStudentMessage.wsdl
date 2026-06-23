@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="updateStudentMessage" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.StudentMessages.WSD:updateStudentMessage" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student.StudentMessages.WSD:updateStudentMessage" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.StudentMessages.WSD:updateStudentMessage" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student.StudentMessages.WSD:updateStudentMessage" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="UpdateStudentMessage" type="tns:UpdateStudentMessage"/>
+          <xsd:element name="UpdateStudentMessageResponse" type="tns:UpdateStudentMessageResponse"/>
+          <xsd:complexType name="UpdateStudentMessage">
+            <xsd:sequence>
+              <xsd:element name="updateStudMessage" nillable="true" type="tns:StudMessage"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudMessage">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="stud_msg_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="created_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="message_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="display_from" nillable="true" type="xsd:string"/>
+              <xsd:element name="display_to" nillable="true" type="xsd:string"/>
+              <xsd:element name="subject" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="UpdateStudentMessageResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="updateStudentMessage_PortType_UpdateStudentMessageResponse">
+    <wsdl:part name="parameters" element="tns:UpdateStudentMessageResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateStudentMessage_PortType_UpdateStudentMessage">
+    <wsdl:part name="parameters" element="tns:UpdateStudentMessage">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="updateStudentMessage_PortType">
+    <wsdl:operation name="UpdateStudentMessage">
+      <wsdl:input message="tns:updateStudentMessage_PortType_UpdateStudentMessage">
+    </wsdl:input>
+      <wsdl:output message="tns:updateStudentMessage_PortType_UpdateStudentMessageResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentMessages_WSD_updateStudentMessage_Binder" type="tns:updateStudentMessage_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="UpdateStudentMessage">
+      <soap:operation soapAction="STEPS_UI_Student_StudentMessages_WSD_updateStudentMessage_Binder_UpdateStudentMessage" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.StudentMessages.WSD.updateStudentMessage">
+    <wsdl:port name="STEPS_UI_Student_StudentMessages_WSD_updateStudentMessage_Port" binding="tns:STEPS_UI_Student_StudentMessages_WSD_updateStudentMessage_Binder">
+      <soap:address location="http://saas93:5555/ws/STEPS_UI_Student.StudentMessages.WSD.updateStudentMessage/STEPS_UI_Student_StudentMessages_WSD_updateStudentMessage_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

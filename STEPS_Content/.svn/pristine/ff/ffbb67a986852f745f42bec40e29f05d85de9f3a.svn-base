@@ -1,0 +1,456 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='StudentSummaryDefaultviewView' />
+  <property name='preferencesBean' value='StudentSummary' />
+  <design-time-attribute name='portlet' value='StudentSummary' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='studentSummaryForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='errorBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='getSummaryInfoErrorScript' />
+        <property name='rendered' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.error_text}' />
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='summaryBlockPanel' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='checkPreviousStudyBlockPanel' />
+        <property name='rendered' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.course.check_previous_study==&apos;N&apos;}' />
+        <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+          <property name='id' value='header2' />
+          <property name='style' value='color: #FF0000; font-style: oblique; text-align: center; font-weight: bold' />
+          <property name='value' value='CHECK PREVIOUS STUDY' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='problemcaseBlockPanel' />
+        <property name='rendered' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.problem_case==&apos;Y&apos;}' />
+        <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+          <property name='id' value='header' />
+          <property name='style' value='color: #FF0000; font-style: oblique; text-align: center; font-weight: bold' />
+          <property name='value' value='Sensitive Case' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='COCblockPanel' />
+        <property name='rendered' value='#{StudentSummaryDefaultviewView.cocExists.result.exists}' />
+        <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+          <property name='id' value='header1' />
+          <property name='style' value='color: #FF0000; font-style: oblique; text-align: center; font-weight: bold' />
+          <property name='value' value='Change Of Circumstance Task Outstanding For This Student' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='propertyGroup2' />
+        <property name='label' value='Student Summary' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='staticRow2' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell3' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertySubGroup1' />
+              <property name='label' value='Personal Information' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine' />
+                <property name='label' value='National Insurance Number' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText1' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.ni_no}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine1' />
+                <property name='label' value='SLC Reference Number' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText2' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.slc_ref_no}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine2' />
+                <property name='label' value='Title' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText3' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.title}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine3' />
+                <property name='label' value='Forenames' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText4' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.forenames}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine4' />
+                <property name='label' value='Surname' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText5' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.surname}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine5' />
+                <property name='label' value='Date of Birth' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText6' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.dob}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine6' />
+                <property name='label' value='Email Address' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText7' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.email_addr}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine7' />
+                <property name='label' value='Telephone Number' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText8' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.tel_no}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine8' />
+                <property name='label' value='Mobile Number' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText9' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.mobile_tel_no}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='plusOneUsedPropertyLine' />
+                <property name='label' value='Plus One Used' />
+                <control component-type='com.webmethods.caf.faces.select.SelectOneRadio' renderer-type='com.webmethods.caf.faces.Radio'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='plusOneUsedRBG' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.plus_one_used}' />
+                  <property name='width' value='input10' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='rbPlusOneUsedNo' />
+                    <property name='itemDisabled' value='true' />
+                    <property name='itemLabel' value='No' />
+                    <property name='itemValue' value='N' />
+                  </control>
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='rbPlusOneUsedYes' />
+                    <property name='itemDisabled' value='true' />
+                    <property name='itemLabel' value='Yes' />
+                    <property name='itemValue' value='Y' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine14' />
+                <property name='rendered' value='#{StudentSummaryDefaultviewView.showEUFlag==&apos;true&apos;}' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                  <property name='disabled' value='true' />
+                  <property name='id' value='htmlSelectBooleanCheckbox1' />
+                  <property name='label' value='EU Flag' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.studSessionInfo.eu_flag}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='propertySubGroup4' />
+              <property name='label' value='Attendance Confirmation' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine10' />
+                <property name='label' value='Enrolment Restricted' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText10' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getAttendanceConfirmation.result.attendanceConfirmation.RESTRICT_PAYMENTS_ENROL}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine11' />
+                <property name='label' value='Enrolment Release' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText11' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getAttendanceConfirmation.result.attendanceConfirmation.RELEASE_PAYMENTS_ENROL}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine12' />
+                <property name='label' value='Ongoing Restricted' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText12' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getAttendanceConfirmation.result.attendanceConfirmation.RESTRICT_PAYMENTS_ATTEND}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine15' />
+                <property name='label' value='Ongoing Release' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText15' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getAttendanceConfirmation.result.attendanceConfirmation.RELEASE_PAYMENTS_ATTEND}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine13' />
+                <property name='label' value='Fee Restricted' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText13' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getAttendanceConfirmation.result.attendanceConfirmation.RESTRICT_FEE_ATTEND}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine16' />
+                <property name='label' value='Fee Release' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText16' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getAttendanceConfirmation.result.attendanceConfirmation.RELEASE_FEE_ATTEND}' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell4' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertySubGroup2' />
+              <property name='label' value='Bank Details' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine19' />
+                <property name='label' value='Sort Code' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText20' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.sort_code}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine20' />
+                <property name='label' value='Account Number' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText21' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.personalInfo.account_no}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertySubGroup3' />
+              <property name='label' value='Course' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine21' />
+                <property name='label' value='College/University' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText22' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.course.institution}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine22' />
+                <property name='label' value='Course Year' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText23' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.course.course_year}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine23' />
+                <property name='label' value='Course' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText25' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.course.course}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertySubGroup6' />
+              <property name='label' value='Award' />
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='script' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine24' />
+                <property name='label' value='Last Calculated Date' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText26' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.course.last_calc_date}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine25' />
+                <property name='label' value='Last Letter Date' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText27' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.course.last_letter_sent}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine26' />
+                <property name='label' value='Application Status' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText28' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.course.app_status}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine27' />
+                <property name='label' value='Award Given' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText29' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.course.award_given}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine28' />
+                <property name='rendered' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.studSessionInfo.sessionCode&lt;2013}' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                  <property name='disabled' value='true' />
+                  <property name='id' value='htmlSelectBooleanCheckbox' />
+                  <property name='label' value=' Joint Application' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.studSessionInfo.ja_case}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine281' />
+                <property name='rendered' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.studSessionInfo.sessionCode&gt;2012}' />
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                  <property name='disabled' value='true' />
+                  <property name='id' value='htmlSelectBooleanCheckbox2' />
+                  <property name='label' value=' Family Student' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSummaryInfo.result.studSessionInfo.ja_case}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='staticRow3' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell5' />
+            <property name='style' value='width: 100%;' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertySubGroup' />
+              <property name='label' value='Suspend Details' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='propertyLine9' />
+                <property name='label' value='Student Suspend' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText' />
+                  <property name='style' value='color: #FF0000; font-size: 12px; font-weight: bold' />
+                  <property name='value' value='#{StudentSummaryDefaultviewView.getSuspendInfo.result.suspendInfo.studSuspend}' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                  <property name='id' value='staticRow1' />
+                  <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                    <property name='id' value='staticCell1' />
+                    <property name='width' value='49%' />
+                    <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                      <property name='footerClass' value='portlet-section-footer' />
+                      <property name='headerClass' value='portlet-section-subheader' />
+                      <property name='id' value='ssAsyncTable' />
+                      <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                      <property name='rows' value='10' />
+                      <property name='selectedRowClass' value='portlet-section-selected' />
+                      <property name='style' value='width : 50%;' />
+                      <property name='value' value='#{StudentSummaryDefaultviewView.sessionSuspendProvider}' />
+                      <property name='var' value='sessionSuspend' />
+                      <property name='width' value='100%' />
+                      <facet name='header'>
+                        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                          <property name='id' value='htmlOutputText2' />
+                          <property name='style' value='font-weight: bold;' />
+                          <property name='value' value='Suspended Sessions' />
+                        </control>
+                      </facet>
+                      <facet name='footer'>
+                        <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                          <property name='emptyMsg' value='There are no suspended sessions' />
+                          <property name='id' value='dataTotal' />
+                        </control>
+                      </facet>
+                      <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                        <property name='id' value='htmlTableColumn' />
+                        <property name='label' value='Session Suspend' />
+                        <property name='sort' value='#{sessionSuspend}' />
+                        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                          <property name='id' value='htmlOutputText' />
+                          <property name='style' value='color: #FF0000; font-size: 12px; font-weight: bold' />
+                          <property name='value' value='#{sessionSuspend}' />
+                        </control>
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                    <property name='id' value='staticCell2' />
+                    <property name='width' value='49%' />
+                    <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                      <property name='footerClass' value='portlet-section-footer' />
+                      <property name='headerClass' value='portlet-section-subheader' />
+                      <property name='id' value='scyAsyncTable' />
+                      <property name='onclick' value=' ' />
+                      <property name='ondblclick' value=' ' />
+                      <property name='onkeydown' value=' ' />
+                      <property name='onkeypress' value=' ' />
+                      <property name='onkeyup' value=' ' />
+                      <property name='onmousedown' value=' ' />
+                      <property name='onmousemove' value=' ' />
+                      <property name='onmouseout' value=' ' />
+                      <property name='onmouseover' value=' ' />
+                      <property name='onmouseup' value=' ' />
+                      <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                      <property name='rows' value='10' />
+                      <property name='selectedRowClass' value='portlet-section-selected' />
+                      <property name='style' value='WIDTH : 70%;' />
+                      <property name='value' value='#{StudentSummaryDefaultviewView.crseYearSuspendProvider}' />
+                      <property name='var' value='crseYearSuspend' />
+                      <property name='width' value='100%' />
+                      <facet name='header'>
+                        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                          <property name='id' value='htmlOutputText1' />
+                          <property name='style' value='font-weight: bold;' />
+                          <property name='value' value='Suspended Course Years' />
+                        </control>
+                      </facet>
+                      <facet name='footer'>
+                        <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                          <property name='emptyMsg' value='There are no suspended course years' />
+                          <property name='id' value='dataTotal' />
+                        </control>
+                      </facet>
+                      <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                        <property name='id' value='htmlTableColumn' />
+                        <property name='label' value='Crse Year Suspend' />
+                        <property name='sort' value='#{crseYearSuspend}' />
+                        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                          <property name='id' value='htmlOutputText' />
+                          <property name='style' value='color: #FF0000; font-size: 12px; font-weight: bold' />
+                          <property name='value' value='#{crseYearSuspend}' />
+                        </control>
+                      </control>
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

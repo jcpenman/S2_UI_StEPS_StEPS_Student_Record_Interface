@@ -1,0 +1,536 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='InstalmentsDefaultviewView' />
+  <property name='preferencesBean' value='Instalments' />
+  <design-time-attribute name='portlet' value='Instalments' />
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='instalmentsForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='action' value='#{InstalmentsDefaultviewView.createClientSideMessage}' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='incomeForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='commonFunctionalityScript' />
+        <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{InstalmentsDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{InstalmentsDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{InstalmentsDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{InstalmentsDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='errorScriptBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='contributionDetailsErrorScript' />
+          <property name='rendered' value='#{InstalmentsDefaultviewView.getContributionDetails.result.error_boolean == &apos;true&apos;}' />
+          <property name='value' value='#{InstalmentsDefaultviewView.get_configData.result.error_text};' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='loanAwardDetailsErrorScript' />
+          <property name='rendered' value='#{InstalmentsDefaultviewView.getLoanAwardDetails.result.error_boolean == &apos;true&apos;}' />
+          <property name='value' value='#{InstalmentsDefaultviewView.getLoanAwardDetails.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getInstalmentsScript' />
+          <property name='rendered' value='#{InstalmentsDefaultviewView.getAwardInstalments.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{InstalmentsDefaultviewView.getAwardInstalments.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='script' />
+          <property name='rendered' value='#{InstalmentsDefaultviewView.createAwardReport.result.error_boolean ==&apos;true&apos;}' />
+          <property name='value' value='#{InstalmentsDefaultviewView.createAwardReport.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='instalmentBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='propertyGroup' />
+        <property name='label' value='Instalments' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='propertySubGroup' />
+          <property name='label' value='Student Loan Assessment' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine' />
+            <property name='label' value='Total  Amount' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{InstalmentsDefaultviewView.getLoanAwardDetails.result.total_amount}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='asyncTable' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{InstalmentsDefaultviewView.loanAwardedProvider}' />
+            <property name='var' value='loanAwarded' />
+            <property name='width' value='100%' />
+            <facet name='footer'>
+              <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                <property name='id' value='prevNext' />
+                <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                  <property name='id' value='blockPanel' />
+                  <property name='style' value='text-align:center;' />
+                  <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                    <property name='id' value='dataTotal' />
+                  </control>
+                </control>
+              </control>
+            </facet>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column' />
+              <property name='label' value='Award Type' />
+              <property name='sort' value='#{loanAwarded.awardType}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText1' />
+                  <property name='value' value='Award Type' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='#{loanAwarded.awardType}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column1' />
+              <property name='label' value='Amount' />
+              <property name='sort' value='#{loanAwarded.amount}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText3' />
+                  <property name='value' value='Gross Amount' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='#{loanAwarded.amount}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column2' />
+              <property name='label' value='Contrib Amount' />
+              <property name='sort' value='#{loanAwarded.contribAmount}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText5' />
+                  <property name='value' value='Contribution Amount' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText4' />
+                <property name='value' value='#{loanAwarded.contribAmount}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column3' />
+              <property name='label' value='Unclaimed Amount' />
+              <property name='sort' value='#{loanAwarded.unclaimedAmount}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText7' />
+                  <property name='value' value='Unclaimed Amount' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText6' />
+                <property name='value' value='#{loanAwarded.unclaimedAmount}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='id' value='column4' />
+              <property name='label' value='Net Amount' />
+              <property name='sort' value='#{loanAwarded.netAmount}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText9' />
+                  <property name='value' value='Net Amount' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText8' />
+                <property name='value' value='#{loanAwarded.netAmount}' />
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='propertySubGroup2' />
+          <property name='label' value='Contribution' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='staticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell1' />
+              <property name='width' value='49%' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine1' />
+                <property name='label' value='Student' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText1' />
+                  <property name='value' value='&#163;#{InstalmentsDefaultviewView.getContributionDetails.result.contribution.student}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine2' />
+                <property name='label' value='Parental' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText2' />
+                  <property name='value' value='&#163;#{InstalmentsDefaultviewView.getContributionDetails.result.contribution.parental}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine3' />
+                <property name='label' value='Spouse' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText3' />
+                  <property name='value' value='&#163;#{InstalmentsDefaultviewView.getContributionDetails.result.contribution.spouse}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell' />
+              <property name='width' value='49%' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine4' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine6' />
+                <property name='label' value='Total' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText4' />
+                  <property name='value' value='&#163;#{InstalmentsDefaultviewView.getContributionDetails.result.contribution.total}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine5' />
+                <property name='label' value='Residual' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText5' />
+                  <property name='value' value='&#163;#{InstalmentsDefaultviewView.getContributionDetails.result.contribution.residual}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='instalmentsSubGroup' />
+          <property name='label' value='Instalment Totals' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='RepaymentPropertyLIne' />
+            <property name='rendered' value='#{InstalmentsDefaultviewView.getAwardInstalments.result.awaiting_return}' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText6' />
+              <property name='style' value='font-size: 14; font-weight: bold; color: red;' />
+              <property name='value' value='Please note student has instalment(s) with status Awaiting Return' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.tree.AsyncTree' renderer-type='com.webmethods.caf.faces.tree.AsyncTree'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='instalmentTree' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{InstalmentsDefaultviewView.awardInstalmentsProvider}' />
+            <property name='var' value='awardInstalment' />
+            <property name='width' value='100%' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='Award Instalments' />
+              </control>
+            </facet>
+            <facet name='footer'>
+              <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                  <property name='style' value='text-align:center;' />
+                  <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  </control>
+                </control>
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.tree.TreeControl' renderer-type='com.webmethods.caf.faces.tree.TreeControl'>
+              <property name='id' value='treeControl' />
+              <property name='sort' value='#{awardInstalment.nodeName}' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='style' value='font-weight: bold;' />
+                <property name='value' value='#{awardInstalment.nodeName}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='#{awardInstalment.rowId}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='#{awardInstalment.parentRowId}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText4' />
+                <property name='value' value='#{awardInstalment.awardId}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText5' />
+                <property name='value' value='#{awardInstalment.awardInstalmentId}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText3' />
+                <property name='value' value='#{awardInstalment.paymentDueDate}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Adhoc Type' />
+              <property name='rendered' value='#{InstalmentsDefaultviewView.isAdhoc}' />
+              <property name='sort' value='#{awardInstalment.adhocType}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='rendered' value='#{InstalmentsDefaultviewView.isAdhoc}' />
+                  <property name='value' value='Adhoc Type' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='#{awardInstalment.adhocType}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Amount' />
+              <property name='sort' value='#{awardInstalment.amount}' />
+              <property name='width' value='100px' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='Amount' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='rendered' value='#{!empty awardInstalment.parentRowId}' />
+                <property name='value' value='#{awardInstalment.amount}' />
+              </control>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText6' />
+                <property name='rendered' value='#{empty awardInstalment.parentRowId}' />
+                <property name='style' value='font-weight: bold; color: #757575' />
+                <property name='value' value='#{awardInstalment.amount}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Contribution Amount' />
+              <property name='sort' value='#{awardInstalment.contributionAmount}' />
+              <property name='width' value='100px' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='Contribution Amount' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='rendered' value='#{!empty awardInstalment.parentRowId}' />
+                <property name='value' value='#{awardInstalment.contributionAmount}' />
+              </control>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText7' />
+                <property name='rendered' value='#{empty awardInstalment.parentRowId}' />
+                <property name='style' value='font-weight: bold; color: #757575' />
+                <property name='value' value='#{awardInstalment.contributionAmount}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Recovered Amount' />
+              <property name='sort' value='#{awardInstalment.recoveredAmount}' />
+              <property name='width' value='100px' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='Recovered Amount' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='rendered' value='#{!empty awardInstalment.parentRowId}' />
+                <property name='value' value='#{awardInstalment.recoveredAmount}' />
+              </control>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText8' />
+                <property name='rendered' value='#{empty awardInstalment.parentRowId}' />
+                <property name='style' value='font-weight: bold; color: #757575' />
+                <property name='value' value='#{awardInstalment.recoveredAmount}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Net Amount' />
+              <property name='sort' value='#{awardInstalment.netAmount}' />
+              <property name='width' value='100px' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='Net Amount' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='rendered' value='#{!empty awardInstalment.parentRowId}' />
+                <property name='value' value='#{awardInstalment.netAmount}' />
+              </control>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText9' />
+                <property name='rendered' value='#{empty awardInstalment.parentRowId}' />
+                <property name='style' value='font-weight: bold; color: #757575' />
+                <property name='value' value='#{awardInstalment.netAmount}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Overpayment Amount' />
+              <property name='sort' value='#{awardInstalment.overpaymentAmount}' />
+              <property name='width' value='100px' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='Overpayment Amount' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='rendered' value='#{!empty awardInstalment.parentRowId}' />
+                <property name='value' value='#{awardInstalment.overpaymentAmount}' />
+              </control>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText10' />
+                <property name='rendered' value='#{empty awardInstalment.parentRowId}' />
+                <property name='style' value='font-weight: bold; color: #757575' />
+                <property name='value' value='#{awardInstalment.overpaymentAmount}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Unclaimed Fee Loan' />
+              <property name='sort' value='#{awardInstalment.unclaimedFeeLoan}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='Unclaimed Fee Loan' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='#{awardInstalment.unclaimedFeeLoan}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Method' />
+              <property name='sort' value='#{awardInstalment.method}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='Method' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='#{awardInstalment.method}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Payment Status' />
+              <property name='sort' value='#{awardInstalment.paymentStatus}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='Payment Status' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='#{awardInstalment.paymentStatus}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Returned' />
+              <property name='sort' value='#{awardInstalment.returned}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='Returned' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='#{awardInstalment.returned}' />
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='awardReportBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{InstalmentsDefaultviewView.generateAwardReportPDF}' />
+            <property name='disabled' value='#{!InstalmentsDefaultviewView.awardPopulated}' />
+            <property name='id' value='createAwardReportButton' />
+            <property name='onblur' value=' ' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='refresh' value='instalmentsForm:awardReportBlockPanel' />
+            <property name='toggle' value='_none' />
+            <property name='value' value='Create Award Report' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+            <property name='id' value='showAwardReportScript' />
+            <property name='rendered' value='#{InstalmentsDefaultviewView.generateAwardReport == &apos;true&apos;}' />
+            <property name='value' value='// Get path and file name&#13;&#10;var fileName = CAF.model(&apos;#{activePageBean.clientIds[&quot;fileNameHidden&quot;]}&apos;).getValue();&#13;&#10;var pathName = CAF.model(&apos;#{activePageBean.clientIds[&quot;reportPathHidden&quot;]}&apos;).getValue();&#13;&#10;&#13;&#10;try{&#13;&#10;&#9;&#9;&#9;// File name is returned still formatted with URL encoding.  Convert file name from URL encoding&#13;&#10;&#9;&#9;&#9;var newFileName = unescape(fileName);&#9;&#9;&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#13;&#10;&#9;&#9;&#9;// Open new window with PDF file&#13;&#10;&#9;&#9;&#9;window.open(pathName + newFileName + &quot;.pdf&quot;);&#13;&#10;} catch(e) {&#13;&#10;&#9;&#9;&#9;alert(&quot;Unable to open Award Report&quot;);&#13;&#10;}&#13;&#10;/*&#13;&#10;// If file exists display PDF&#13;&#10;if (fileName.length &gt; 0 ) {&#13;&#10;&#9;&#9;&#9;// File name is returned still formatted with URL encoding.  Convert file name from URL encoding&#13;&#10;&#9;&#9;&#9;var newFileName = unescape(fileName);&#9;&#9;&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#13;&#10;&#9;&#9;&#9;// Open new window with PDF file&#13;&#10;&#9;&#9;&#9;window.open(pathName + newFileName + &quot;.pdf&quot;);&#13;&#10;} else {&#13;&#10;&#9;window.sharedMessaging(&quot;Instalments&quot;, &quot;error&quot;,&quot;No file name has been specified. Unable to open PDF&quot;);&#9;&#13;&#10;}&#13;&#10;*/&#13;&#10; ' />
+          </control>
+          <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+            <property name='id' value='reportPathHidden' />
+            <property name='value' value='#{InstalmentsDefaultviewView.awardReportPathName}' />
+          </control>
+          <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+            <property name='id' value='fileNameHidden' />
+            <property name='value' value='#{InstalmentsDefaultviewView.awardReportFileName}' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+            <property name='id' value='error' />
+            <property name='rendered' value='' />
+            <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&quot;sharedMessagingBlockPanel&quot;]}&apos;).refresh();&#13;&#10;' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='action' value='#{InstalmentsDefaultviewView.refreshInstalments}' />
+      <property name='id' value='refreshInstalmentsCommand' />
+      <property name='refresh' value='instalmentsForm:instalmentTree' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='refreshInstalmentsScript' />
+      <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&quot;refreshInstalmentsCommand&quot;]}&apos;).raise();' />
+    </control>
+  </control>
+</view>

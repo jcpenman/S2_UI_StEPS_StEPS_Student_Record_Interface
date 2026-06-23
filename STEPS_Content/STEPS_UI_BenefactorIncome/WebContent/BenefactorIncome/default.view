@@ -1,0 +1,1408 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='BenefactorIncomeDefaultviewView' />
+  <property name='preferencesBean' value='BenefactorIncome' />
+  <design-time-attribute name='portlet' value='BenefactorIncome' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='benefactorIncomeForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{BenefactorIncomeDefaultviewView.createClientSideError}' signature='java.lang.String action()' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='benefactorIncomeForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='sharedMessagingScript' />
+        <property name='value' value='sharedMessaging=function(a,b,c) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;&#13;&#10;' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getIncomeMenuInfoErrorScript' />
+          <property name='rendered' value='#{BenefactorIncomeDefaultviewView.getIncomeMenuInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.getIncomeMenuInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getBenefactorIncomeInfoErrorScript' />
+          <property name='rendered' value='#{BenefactorIncomeDefaultviewView.getBenefactorIncomeInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.getBenefactorIncomeInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='validateBenefactorIncomeErrorScript' />
+          <property name='rendered' value='#{BenefactorIncomeDefaultviewView.validateBenefactorIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.validateBenefactorIncome.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setBenefactorIncomeErrorScript' />
+          <property name='rendered' value='#{BenefactorIncomeDefaultviewView.setBenefactorIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.setBenefactorIncome.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='insertBenefactorIncomeErrorScript' />
+          <property name='rendered' value='#{BenefactorIncomeDefaultviewView.insertBenefactorIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.insertBenefactorIncome.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='checkProvisionalIncomeErrorScript' />
+          <property name='rendered' value='#{BenefactorIncomeDefaultviewView.checkProvisionalIncome.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.checkProvisionalIncome.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='benefactorIncomePropertyGroup' />
+      <property name='label' value='Benefactor Income' />
+      <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='blockEdgePanel' />
+        <facet name='leftEdge'>
+          <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+            <property name='for' value='benefactorIncomeForm:incomeSummaryHideablePanel' />
+            <property name='id' value='toggleSummaryOfIncomeButton' />
+            <property name='value' value='Show/Hide Summary of Income' />
+          </control>
+        </facet>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='incomeSummaryHideablePanel' />
+        <property name='visible' value='false' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='summaryOfIncomePropertySubGroup' />
+          <property name='label' value='Summary of Income' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='studentIncomeHintTextPropertyLine' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='studentIncomeHintText' />
+              <property name='style' value='font-weight: bold' />
+              <property name='value' value='Student Income amounts are amended via the Student Income page.' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='studentIncomePropertyLine' />
+            <property name='label' value='Student Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='studentIncomeText' />
+              <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.summaryOfIncome.studentIncome}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='benefactorOneIncomePropertyLine' />
+            <property name='label' value='Benefactor One Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='benefactorOneIncomeText' />
+              <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.summaryOfIncome.benefactorOneIncome}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='benefactorTwoIncomePropertyLine' />
+            <property name='label' value='Benefactor Two Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='benefactorTwoIncomeText' />
+              <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.summaryOfIncome.benefactorTwoIncome}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='totalIncomePropertyLine' />
+            <property name='label' value='Total Household Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='totalIncomeText' />
+              <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.summaryOfIncome.totalIncome}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='benefactorIncomePropertySubGroup' />
+        <property name='label' value='Benefactor Income' />
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='switchBenefactorBlockEdgePanel' />
+          <property name='rendered' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorRenderStatus!=&apos;NO_BENEFACTOR&apos;}' />
+          <facet name='leftEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{BenefactorIncomeDefaultviewView.switchBenefactor}' signature='java.lang.String action()' />
+              <property name='disabled' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.renderIncomePanel.renderNoBenTwo==&apos;true&apos;}' />
+              <property name='id' value='switchBenOneButton' />
+              <property name='rendered' value='' />
+              <property name='value' value='Benefactor One' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='benefactorNumber' />
+                <property name='value' value='1' />
+              </control>
+            </control>
+          </facet>
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{BenefactorIncomeDefaultviewView.switchBenefactor}' signature='java.lang.String action()' />
+              <property name='disabled' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.renderIncomePanel.renderNoBenTwo==&apos;true&apos;}' />
+              <property name='id' value='switchBenTwoButton' />
+              <property name='value' value='Benefactor Two' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='benefactorNumber' />
+                <property name='value' value='2' />
+              </control>
+            </control>
+          </facet>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='selectedBenefactorBlockPanel' />
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='noBenefactorBlockPanel' />
+            <property name='rendered' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorRenderStatus==&apos;NO_BENEFACTOR&apos;}' />
+            <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='noBenefactorHeader' />
+              <property name='value' value='No Benefactor record exists for Benefactor 1 in this session - to add benefactor income details, a benefactor record must be present' />
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='noIncomeBlockPanel' />
+            <property name='rendered' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorRenderStatus eq &apos;NO_INCOME&apos;}' />
+            <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='noIncomeHeader' />
+              <property name='value' value='Benefactor #{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorNumber} does not have any Income associated. Please use the button below to add Income details.' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='insertBlockEdgePanel' />
+              <facet name='rightEdge'>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorIncomeDefaultviewView.requestInsertBenefactorIncome}' signature='java.lang.String action()' />
+                  <property name='disabled' value='#{BenefactorIncomeDefaultviewView.benefactorIncome.editMode!=&apos;true&apos; || !securityRoles[&quot;STEPSCWRole&quot;]}' />
+                  <property name='id' value='insertBenefactorIncomeButton' />
+                  <property name='onblur' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='refresh' value='benefactorIncomeForm:benefactorIncomeTransactionBlockPanel' />
+                  <property name='toggle' value='benefactorIncomeForm:benefactorIncomeTransactionModalDialog' />
+                  <property name='value' value='Add Income' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='transactionType' />
+                    <property name='value' value='INSERT' />
+                  </control>
+                </control>
+              </facet>
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='incomeBlockPanel' />
+            <property name='rendered' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorRenderStatus==&apos;AVAILABLE&apos;}' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='selectedBenefactorPropertySubGroup' />
+              <property name='label' value='Benefactor #{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorNumber} : #{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.benefactorName}' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <property name='id' value='selectedBenefactorStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='selectedBenefactorIncomeFlagsStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='benefactorHEIConsentPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <converter converter-id='javax.faces.Boolean'>
+                      </converter>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='benefactorHEIConsentCheckbox' />
+                      <property name='label' value='Benefactor HEI Consent' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.benefactorHEIConsent}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='documentsReceivedPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <converter converter-id='javax.faces.Boolean'>
+                      </converter>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='documentsReceivedCheckbox' />
+                      <property name='label' value='Documents Received' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.qaReceived}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='suppressReminderPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <converter converter-id='javax.faces.Boolean'>
+                      </converter>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='suppressReminderCheckbox' />
+                      <property name='label' value='Suppress Reminder' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.suppressReminder}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='retiredPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <converter converter-id='javax.faces.Boolean'>
+                      </converter>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='retiredCheckbox' />
+                      <property name='label' value='Retired' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.retired}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='unemployedPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <converter converter-id='javax.faces.Boolean'>
+                      </converter>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='unemployedCheckbox' />
+                      <property name='label' value='Unemployed' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.unemployed}' />
+                      <property name='width' value='input20' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='selectedBenefactorStatusesStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='incomeStatusPropertyLine' />
+                    <property name='label' value='Income Status' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabled' value='true' />
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='incomeStatusMenu' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.incomeStatus}' />
+                      <property name='width' value='input20' />
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='selectIncomeStatus' />
+                        <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeStatusDDProvider}' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='incomeTypePropertyLine' />
+                    <property name='label' value='Income Type' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabled' value='true' />
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='incomeTypeMenu' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.incomeType}' />
+                      <property name='width' value='input20' />
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='selectIncomeType' />
+                        <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeTypeDDProvider}' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='requestSentDatePropertyLine' />
+                    <property name='label' value='Request Sent Date' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='requestSentDateText' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.requestSentDate}' />
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='reasonNoIncomePropertyLine' />
+                    <property name='label' value='Reason No Income' />
+                    <property name='rendered' value='#{BenefactorIncomeDefaultviewView.getBenefactorIncomeInfo.result.studentBenefactorDetails.session_code &gt; 2015}' />
+                    <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                      <property name='disabled' value='true' />
+                      <property name='disabledClass' value='disabled' />
+                      <property name='enabledClass' value='enabled' />
+                      <property name='id' value='reasonNoIncMenu' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.reasonNoBenIncomeId}' />
+                      <property name='width' value='input20' />
+                      <control component-type='javax.faces.SelectItem' renderer-type=''>
+                        <property name='id' value='selectItem1' />
+                      </control>
+                      <control component-type='javax.faces.SelectItems' renderer-type=''>
+                        <property name='id' value='reasonNoIncDDselectItems' />
+                        <property name='value' value='#{BenefactorIncomeDefaultviewView.reason_no_ben_incomeDDProvider}' />
+                      </control>
+                    </control>
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='reasonNoIncomePropertyLinepre2016' />
+                    <property name='label' value='Reason No Income' />
+                    <property name='rendered' value='#{BenefactorIncomeDefaultviewView.getBenefactorIncomeInfo.result.studentBenefactorDetails.session_code &lt; 2016}' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='reasonNoIncomeText' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.reasonNoIncome}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='incomeAmountsPropertySubGroup' />
+              <property name='label' value='Benefactor #{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorNumber} Income Details' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='id' value='payeStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='payeAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='payeAmountPropertyLine' />
+                    <property name='label' value='PAYE Income' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='payeAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.payeIncome}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='payeFlagStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='payeFlagPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='payeFlagCheckbox' />
+                      <property name='label' value='P60' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.p60Req}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='id' value='selfEmploymentStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='selfEmploymentAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='selfEmploymentAmountPropertyLine' />
+                    <property name='label' value='Self Employment' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='selfEmploymentAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.selfEmployment}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='selfAssessmentFlagStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='selfAssessmentFlagPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='selfAssessmentFlagCheckbox' />
+                      <property name='label' value='Self Assessment' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.schedDReq}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='id' value='propertyStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='propertyAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyAmountPropertyLine' />
+                    <property name='label' value='Property Income' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='propertyAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.property}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='propertyFlagStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='propertyFlagPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='propertyFlagCheckbox' />
+                      <property name='label' value='Property Documents' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.schedAReq}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='id' value='pensionStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='pensionAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='pensionAmountPropertyLine' />
+                    <property name='label' value='Pension' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='pensionAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.pension}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='pensionFlagStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='pensionFlagPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='pensionFlagCheckbox' />
+                      <property name='label' value='Pension Documents' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.pensionReq}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='id' value='benefitStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='benefitAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='benefitAmountPropertyLine' />
+                    <property name='label' value='Benefits' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='benefitAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.benefit}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='benefitFlagStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='benefitFlagPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='benefitFlagCheckbox' />
+                      <property name='label' value='Benefit Documents' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.benefitReq}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='id' value='nationalSavingsStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='nationalSavingsAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='nationalSavingsAmountPropertyLine' />
+                    <property name='label' value='National Savings' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='nationalSavingsAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.nationalSavingsIncome}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='id' value='nationalSavingsSpacerStaticCell' />
+                  <property name='width' value='49%' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='id' value='bankInterestStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='bankInterestAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='bankInterestAmountPropertyLine' />
+                    <property name='label' value='Bank Interest' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='bankInterestAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.bankInterest}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='bankInterestSpacerStaticCell' />
+                  <property name='width' value='49%' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='true' />
+                <property name='id' value='dividendStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='dividendsAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='dividendsAmountPropertyLine' />
+                    <property name='label' value='Dividends' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='dividendsAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.dividend}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='dividendSpacerStaticCell' />
+                  <property name='width' value='49%' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='otherIncomeStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='otherIncomeAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='otherIncomeAmountPropertyLine' />
+                    <property name='label' value='Other Income' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='otherIncomeAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.otherIncome}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='otherIncomeSpacerStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='otherIncomeTextPropertyLine' />
+                    <property name='label' value='Details of Other Income' />
+                    <property name='rendered' value='#{BenefactorIncomeDefaultviewView.getBenefactorIncomeInfo.result.studentBenefactorDetails.session_code &gt; 2015}' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='otherIncomeOutputText' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.otherIncomeDetails}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='workingTaxCreditStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='workingTaxCreditAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='workingTaxCreditAmountPropertyLine' />
+                    <property name='label' value='Working Tax Credits' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='workingTaxCreditAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.workingTaxCredit}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='workingTaxCreditFlagStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='workingTaxCreditFlagPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='workingTaxCreditFlagCheckbox' />
+                      <property name='label' value='WTC Documents' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.workingTaxCreditReq}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='maintenanceDeductionsStaticRow' />
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='maintenanceDeductionsAmountStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='maintenanceDeductionsAmountPropertyLine' />
+                    <property name='label' value='Maintenance Deductions' />
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='maintenanceDeductionsAmountText' />
+                      <property name='value' value='&#163;#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.otherDeductions}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                  <property name='id' value='maintenanceDeductionsFlagStaticCell' />
+                  <property name='width' value='49%' />
+                  <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                    <property name='id' value='maintenanceDeductionsFlagPropertyLine' />
+                    <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                      <property name='disabled' value='true' />
+                      <property name='id' value='maintenanceDeductionsFlagCheckbox' />
+                      <property name='label' value='Maintenance Documents' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.otherDeductionsReq}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='updateBlockEdgePanel' />
+              <facet name='rightEdge'>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{BenefactorIncomeDefaultviewView.requestUpdateBenefactorIncome}' signature='java.lang.String action()' />
+                  <property name='disabled' value='#{BenefactorIncomeDefaultviewView.benefactorIncome.editMode!=&apos;true&apos; || !securityRoles[&quot;STEPSCWRole&quot;]}' />
+                  <property name='id' value='updateBenefactorIncomeButton' />
+                  <property name='refresh' value='benefactorIncomeForm:benefactorIncomeTransactionBlockPanel' />
+                  <property name='toggle' value='benefactorIncomeForm:benefactorIncomeTransactionModalDialog' />
+                  <property name='value' value='Update Income' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='transactionType' />
+                    <property name='value' value='UPDATE' />
+                  </control>
+                </control>
+              </facet>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='benefactorIncomeTransactionModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='benefactorIncomeTransactionModalTitleText' />
+          <property name='value' value='Benefactor Income' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorIncomeDefaultviewView.performTransaction}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{BenefactorIncomeDefaultviewView.benefactorIncome.editMode!=&apos;true&apos; || !securityRoles[&quot;STEPSCWRole&quot;]}' />
+          <property name='id' value='benefactorIncomeConfirmTransactionButton' />
+          <property name='onclick' value='function isIncomeDocumentRequired() {&#13;&#10;&#9;var payeFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;payeFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var selfAssessmentFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;selfAssessmentFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var propertyFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;propertyFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var pensionFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;pensionFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var benefitFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;benefitFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var workingTaxCreditFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;workingTaxCreditFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var maintenanceDeductionsFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;maintenanceDeductionsFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var incomeDocumentRequired = &#9;payeFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;selfAssessmentFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;propertyFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;pensionFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;benefitFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;workingTaxCreditFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;maintenanceDeductionsFlagModalCheckbox;&#13;&#10;&#9;if(!incomeDocumentRequired) {&#13;&#10;&#9;&#9;incomeDocumentRequired = false;&#13;&#10;&#9;}&#13;&#10;&#9;return incomeDocumentRequired;&#13;&#10;}&#13;&#10;&#13;&#10;function isSuppressReminderChecked() {&#13;&#10;&#9;var suppressReminderModalCheckbox = CAF.model(&apos;#{activePageBean.clientIds[&apos;suppressReminderModalCheckbox&apos;]}&apos;);&#13;&#10;&#9;var SuppressReminderChecked = false;&#13;&#10;&#9;if(suppressReminderModalCheckbox != null) {&#13;&#10;&#9;&#9;if(suppressReminderModalCheckbox.getValue() == &apos;true&apos;) {&#13;&#10;&#9;&#9;&#9;SuppressReminderChecked =  true;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;}&#13;&#10;&#9;return SuppressReminderChecked;&#13;&#10;}&#13;&#10;&#13;&#10;function isCurrentIncome() {&#13;&#10;var incomeTypeModalMenu = CAF.model(&apos;#{activePageBean.clientIds[&apos;incomeTypeModalMenu&apos;]}&apos;).selected();&#13;&#10;&#9;var CurrentIncome = false;&#13;&#10;&#9;if(incomeTypeModalMenu != null) {&#13;&#10;&#9;&#9;if(incomeTypeModalMenu == &apos;C&apos;) {&#13;&#10;&#9;&#9;&#9;CurrentIncome = true;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;}&#13;&#10;&#9;return CurrentIncome;&#13;&#10;}&#13;&#10;&#13;&#10;function updateSupressReminderToFalse() {&#13;&#10;&#9;var suppressReminderModalCheckbox = CAF.model(&apos;#{activePageBean.clientIds[&apos;suppressReminderModalCheckbox&apos;]}&apos;);&#13;&#10;&#9;if(suppressReminderModalCheckbox!=null) {&#13;&#10;&#9;&#9;suppressReminderModalCheckbox.setValue(false);&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;function updateDocumentsReceivedToFalse() {&#13;&#10;&#9;var documentsReceivedModalCheckbox = CAF.model(&apos;#{activePageBean.clientIds[&apos;documentsReceivedModalCheckbox&apos;]}&apos;);&#13;&#10;&#9;if(documentsReceivedModalCheckbox!=null) {&#13;&#10;&#9;&#9;if(documentsReceivedModalCheckbox.getValue()!= false) {&#13;&#10;&#9;&#9;&#9;documentsReceivedModalCheckbox.setValue(false);&#13;&#10;&#9;&#9;&#9;window.sharedMessaging(&quot;Benefactor Income&quot;,&quot;prompt&quot;,&quot;Documents Received has been unchecked as Documents Required checkboxes have been checked.&quot;);&#13;&#10;&#9;&#9;}&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;function updateReasonNoIncome(){&#13;&#10;&#9;var sessionCode = parseInt(CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenInputStudSessionCode&apos;]}&apos;).getValue());&#13;&#10;&#9;&#13;&#10;&#9;if(sessionCode &lt; 2016){&#13;&#10;&#9;&#9;var reasonNoIncomeText = CAF.model(&apos;#{activePageBean.clientIds[&apos;reasonNoIncomeText1&apos;]}&apos;);&#13;&#10;&#9;}&#13;&#10;&#9;else{&#13;&#10;&#9;&#9;var reasonNoIncomeText = CAF.model(&apos;#{activePageBean.clientIds[&apos;reasonNoIncModalMenu&apos;]}&apos;);&#13;&#10;&#9;}&#13;&#10;&#9;&#13;&#10;&#9;var payeIncome = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;payeAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var selfEmpIncome = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;selfEmploymentAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var propIncome = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;propertyAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var pensionIncome = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;pensionAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var benifitsIncome = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;benefitAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var natSavingsIncome = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;nationalSavingsAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var bankInterestIncome = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;bankInterestAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var dividendsIncome = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;dividendsAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var otherIncome = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;otherIncomeAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var workingTaxCredits = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;workingTaxCreditAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;var maintenanceDeduction = parseFloat(CAF.model(&apos;#{activePageBean.clientIds[&apos;maintenanceDeductionsAmountModalText&apos;]}&apos;).getValue());&#13;&#10;&#9;&#13;&#10;&#9;if(payeIncome &gt; 0.0 || selfEmpIncome &gt; 0.0 || propIncome &gt; 0.0 || pensionIncome &gt; 0.0 || benifitsIncome &gt; 0.0 || &#13;&#10;&#9;natSavingsIncome &gt; 0.0 || bankInterestIncome &gt; 0.0 || dividendsIncome &gt; 0.0 || otherIncome &gt; 0.0 || workingTaxCredits &gt; 0.0 || maintenanceDeduction &gt; 0.0){&#13;&#10;&#9;&#9;reasonNoIncomeText.setValue(&apos;&apos;);&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;function checkIncomeType() {&#13;&#10;&#9;var suppRem = isSuppressReminderChecked();&#13;&#10;&#9;var currInc = isCurrentIncome();&#13;&#10;&#9;if(suppRem &amp;&amp; !currInc) {&#13;&#10;&#9;&#9;updateSupressReminderToFalse();&#13;&#10;&#9;&#9;window.sharedMessaging(&quot;Benefactor Income&quot;,&quot;warning&quot;,&quot;In order to supress a reminder, Income Status must be set to Current. The Supress Reminder checkbox has been unchecked.&quot;);&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;function finaliseIncome(){&#13;&#10;&#9;if(isIncomeDocumentRequired()) {&#13;&#10;&#9;&#9;updateDocumentsReceivedToFalse();&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;checkIncomeType();&#13;&#10;finaliseIncome();&#13;&#10;updateReasonNoIncome();' />
+          <property name='refresh' value='benefactorIncomeForm:clientSideErrorBlockPanel,benefactorIncomeForm:benefactorIncomeTransactionBlockPanel' />
+          <property name='value' value='Confirm' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.output.HtmlButton' renderer-type='com.webmethods.caf.faces.Button'>
+          <property name='disabled' value='#{BenefactorIncomeDefaultviewView.benefactorIncome.editMode!=&apos;true&apos; || !securityRoles[&quot;STEPSCWRole&quot;]}' />
+          <property name='id' value='benefactorIncomeCancelTransactionButton' />
+          <property name='label' value='Cancel' />
+          <property name='onclick' value='// Don&apos;t hide the dialog if error exists - defect 338&#13;&#10;if (document.getElementsByClassName(&quot;portlet-msg-alert&quot;).length &lt; 1 ){&#13;&#10;&#9;CAF.model(&apos;#{caf:cid(&apos;benefactorIncomeTransactionModalDialog&apos;)}&apos;).hide();&#13;&#10;}' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='benefactorIncomeTransactionBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='selectedBenefactorTransactionPropertyGroup' />
+          <property name='label' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.transaction.transactionType} Benefactor #{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorNumber} Income' />
+          <facet name='label'>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='selectedBenefactorTransactionBlockPanel' />
+              <property name='rendered' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.transaction.transactionComplete==&apos;true&apos;}' />
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='selectedBenefactorTransactionSuccessScript' />
+                <property name='rendered' value='#{BenefactorIncomeDefaultviewView.validation.isValid==&apos;true&apos;}' />
+                <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;benefactorIncomePropertyGroup&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;benefactorIncomePropertyGroup&apos;]}&apos;).refresh();&#13;&#10;} &#13;&#10;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;benefactorIncomeTransactionModalDialog&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;benefactorIncomeTransactionModalDialog&apos;]}&apos;).hide();&#13;&#10;}&#13;&#10;' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='selectedBenefactorTransactionFailScript' />
+                <property name='rendered' value='#{BenefactorIncomeDefaultviewView.validation.isValid==&apos;false&apos;}' />
+                <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;validationMessagesModalDialog&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationMessagesModalDialog&apos;]}&apos;).show();&#13;&#10;}&#13;&#10;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;validationMessagesBlockPanel&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationMessagesBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}' />
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='incomeFlagsPropertySubGroup' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='selectedBenefactorModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='selectedBenefactorIncomeFlagsModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='id' value='benHEIConsentModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <converter converter-id='javax.faces.Boolean'>
+                    </converter>
+                    <property name='id' value='benHEIConsentModalCheckbox' />
+                    <property name='label' value='Benefactor HEI Consent' />
+                    <property name='onblur' value=' ' />
+                    <property name='onchange' value=' ' />
+                    <property name='onclick' value='var benHEIConsentModalCheckbox = CAF.model(&quot;#{activePageBean.clientIds[&quot;benHEIConsentModalCheckbox&quot;]}&quot;);&#13;&#10;var benHEIConsentModalCheckboxValue = benHEIConsentModalCheckbox.getValue();&#13;&#10;&#13;&#10;var confirmBenefactorHEIBursaryUncheckModalDialog = CAF.model(&quot;#{activePageBean.clientIds[&quot;confirmBenefactorHEIBursaryUncheckModalDialog&quot;]}&quot;);&#13;&#10;&#13;&#10;if(benHEIConsentModalCheckboxValue!=&apos;true&apos;) {&#13;&#10;&#9;confirmBenefactorHEIBursaryUncheckModalDialog.show();&#13;&#10;} ' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.benefactorHEIConsent}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='id' value='documentsReceivedModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <converter converter-id='javax.faces.Boolean'>
+                    </converter>
+                    <property name='id' value='documentsReceivedModalCheckbox' />
+                    <property name='label' value='Documents Received' />
+                    <property name='onblur' value=' ' />
+                    <property name='onchange' value=' ' />
+                    <property name='onclick' value='function isDocumentsReceivedChecked() {&#13;&#10;&#9;var documentsReceivedModalCheckbox = CAF.model(&apos;#{activePageBean.clientIds[&apos;documentsReceivedModalCheckbox&apos;]}&apos;);&#13;&#10;&#9;var DocumentsReceivedChecked = false;&#13;&#10;&#9;if(documentsReceivedModalCheckbox != null) {&#13;&#10;&#9;&#9;if(documentsReceivedModalCheckbox.getValue() == &apos;true&apos;) {&#13;&#10;&#9;&#9;&#9;DocumentsReceivedChecked = true;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;}&#13;&#10;&#9;return DocumentsReceivedChecked;&#13;&#10;}&#13;&#10;&#13;&#10;function isIncomeDocumentRequired() {&#13;&#10;&#9;var payeFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;payeFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var selfAssessmentFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;selfAssessmentFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var propertyFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;propertyFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var pensionFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;pensionFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var benefitFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;benefitFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var workingTaxCreditFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;workingTaxCreditFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var maintenanceDeductionsFlagModalCheckbox = &#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;maintenanceDeductionsFlagModalCheckbox&apos;]}&apos;).getValue();&#13;&#10;&#9;var incomeDocumentRequired = &#9;payeFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;selfAssessmentFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;propertyFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;pensionFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;benefitFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;workingTaxCreditFlagModalCheckbox ||&#13;&#10;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;maintenanceDeductionsFlagModalCheckbox;&#13;&#10;&#9;if(!incomeDocumentRequired) {&#13;&#10;&#9;&#9;incomeDocumentRequired = false;&#13;&#10;&#9;}&#13;&#10;&#9;return incomeDocumentRequired;&#13;&#10;}&#13;&#10;&#13;&#10;function updateIncomeStatusToFinal() {&#13;&#10;&#9;var incomeStatusModalMenu = CAF.model(&apos;#{activePageBean.clientIds[&apos;incomeStatusModalMenu&apos;]}&apos;);&#13;&#10;&#9;if(incomeStatusModalMenu!=null) {&#13;&#10;&#9;&#9;if(incomeStatusModalMenu.selected()!=&apos;F&apos;) {&#13;&#10;&#9;&#9;&#9;incomeStatusModalMenu.setSelected(&quot;F&quot;);&#13;&#10;&#9;&#9;&#9;window.sharedMessaging(&quot;Benefactor Income&quot;,&quot;prompt&quot;,&quot;Income Status has been set to Final as all Documents Required checkboxes have been unchecked.&quot;);&#13;&#10;&#9;&#9;}&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;&#13;&#10;function checkIncomeStatus() {&#13;&#10;&#9;if(isDocumentsReceivedChecked() &amp;&amp; !isIncomeDocumentRequired()) {&#13;&#10;&#9;&#9;updateIncomeStatusToFinal();&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;checkIncomeStatus();' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.qaReceived}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='id' value='suppressReminderModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <converter converter-id='javax.faces.Boolean'>
+                    </converter>
+                    <property name='id' value='suppressReminderModalCheckbox' />
+                    <property name='label' value='Suppress Reminder' />
+                    <property name='onclick' value='function isSuppressReminderChecked() {&#13;&#10;&#9;var suppressReminderModalCheckbox = CAF.model(&apos;#{activePageBean.clientIds[&apos;suppressReminderModalCheckbox&apos;]}&apos;);&#13;&#10;&#9;var SuppressReminderChecked = false;&#13;&#10;&#9;if(suppressReminderModalCheckbox != null) {&#13;&#10;&#9;&#9;if(suppressReminderModalCheckbox.getValue() == &apos;true&apos;) {&#13;&#10;&#9;&#9;&#9;SuppressReminderChecked =  true;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;}&#13;&#10;&#9;return SuppressReminderChecked;&#13;&#10;}&#13;&#10;&#13;&#10;function isCurrentIncome() {&#13;&#10;var incomeTypeModalMenu = CAF.model(&apos;#{activePageBean.clientIds[&apos;incomeTypeModalMenu&apos;]}&apos;).selected();&#13;&#10;&#9;var CurrentIncome = false;&#13;&#10;&#9;if(incomeTypeModalMenu != null) {&#13;&#10;&#9;&#9;if(incomeTypeModalMenu == &apos;C&apos;) {&#13;&#10;&#9;&#9;&#9;CurrentIncome = true;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;}&#13;&#10;&#9;return CurrentIncome;&#13;&#10;}&#13;&#10;&#13;&#10;function updateSupressReminderToFalse() {&#13;&#10;&#9;var suppressReminderModalCheckbox = CAF.model(&apos;#{activePageBean.clientIds[&apos;suppressReminderModalCheckbox&apos;]}&apos;);&#13;&#10;&#9;if(suppressReminderModalCheckbox!=null) {&#13;&#10;&#9;&#9;suppressReminderModalCheckbox.setValue(false);&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;function checkIncomeType() {&#13;&#10;&#9;var suppRem = isSuppressReminderChecked();&#13;&#10;&#9;var currInc = isCurrentIncome();&#13;&#10;&#9;if(suppRem &amp;&amp; !currInc) {&#13;&#10;&#9;&#9;updateSupressReminderToFalse();&#13;&#10;&#9;&#9;window.sharedMessaging(&quot;Benefactor Income&quot;,&quot;warning&quot;,&quot;In order to suppress a reminder, Income Status must be set to Current. The Suppress Reminder checkbox has been unchecked.&quot;);&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;&#13;&#10;checkIncomeType();' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.suppressReminder}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <design-time-attribute name='rolledUp' value='true' />
+                  <property name='id' value='retiredModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <converter converter-id='javax.faces.Boolean'>
+                    </converter>
+                    <property name='id' value='retiredModalCheckbox' />
+                    <property name='label' value='Retired' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.retired}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='id' value='unemployedModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <converter converter-id='javax.faces.Boolean'>
+                    </converter>
+                    <property name='id' value='unemployedModalCheckbox' />
+                    <property name='label' value='Unemployed' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.unemployed}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='selectedBenefactorIncomeStatusesModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='id' value='incomeStatusModalPropertyLine' />
+                  <property name='label' value='Income Status' />
+                  <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='incomeStatusModalMenu' />
+                    <property name='onblur' value=' ' />
+                    <property name='onchange' value=' ' />
+                    <property name='onclick' value=' ' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.incomeStatus}' />
+                    <property name='width' value='input20' />
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='selectIncomeStatusModal' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeStatusDDProvider}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='id' value='incomeTypeModalPropertyLine' />
+                  <property name='label' value='Income Type' />
+                  <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='incomeTypeModalMenu' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.incomeType}' />
+                    <property name='width' value='input20' />
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='selectIncomeTypeModal' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeTypeDDProvider}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='id' value='reasonNoIncomeModalPropertyLine' />
+                  <property name='label' value='Reason No Income' />
+                  <property name='rendered' value='#{BenefactorIncomeDefaultviewView.getBenefactorIncomeInfo.result.studentBenefactorDetails.session_code &gt; 2015}' />
+                  <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                    <property name='disabledClass' value='disabled' />
+                    <property name='enabledClass' value='enabled' />
+                    <property name='id' value='reasonNoIncModalMenu' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.reasonNoBenIncomeId}' />
+                    <property name='width' value='input20' />
+                    <control component-type='javax.faces.SelectItem' renderer-type=''>
+                      <property name='id' value='selectItem' />
+                    </control>
+                    <control component-type='javax.faces.SelectItems' renderer-type=''>
+                      <property name='id' value='reasonNoIncselectItems' />
+                      <property name='value' value='#{BenefactorIncomeDefaultviewView.reason_no_ben_incomeDDProvider}' />
+                    </control>
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='reasonNoIncomePropertyLine1' />
+                  <property name='label' value='Reason No Income' />
+                  <property name='rendered' value='#{BenefactorIncomeDefaultviewView.getBenefactorIncomeInfo.result.studentBenefactorDetails.session_code &lt; 2016}' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='reasonNoIncomeText1' />
+                    <property name='maxlength' value='60' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.reasonNoIncome}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                  <property name='id' value='hiddenInputStudSessionCode' />
+                  <property name='value' value='#{BenefactorIncomeDefaultviewView.getBenefactorIncomeInfo.result.studentBenefactorDetails.session_code}' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='incomeAmountTransactionPropertySubGroup' />
+            <property name='label' value='Income Amounts' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='payeModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='payeAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <design-time-attribute name='rolledUp' value='false' />
+                  <property name='id' value='payeAmountModalPropertyLine' />
+                  <property name='label' value='PAYE Income' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='PAYE Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='payeAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.payeIncome}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='payeFlagModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='payeFlagModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <property name='id' value='payeFlagModalCheckbox' />
+                    <property name='label' value='P60' />
+                    <property name='onblur' value=' ' />
+                    <property name='onchange' value=' ' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.p60Req}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='selfEmploymentModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='selfEmploymentAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='selfEmploymentAmountModalPropertyLine' />
+                  <property name='label' value='Self Employment' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='Self Employment Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='selfEmploymentAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.selfEmployment}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='selfAssessmentFlagModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='selfAssessmentFlagModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <property name='id' value='selfAssessmentFlagModalCheckbox' />
+                    <property name='label' value='Self Assessment' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.schedDReq}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='propertyModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='propertyAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyAmountModalPropertyLine' />
+                  <property name='label' value='Property Income' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='Property Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='propertyAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.property}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='propertyFlagModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyFlagModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <property name='id' value='propertyFlagModalCheckbox' />
+                    <property name='label' value='Property Documents' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.schedAReq}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='pensionModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='pensionAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='pensionAmountModalPropertyLine' />
+                  <property name='label' value='Pension' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='Pension Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='pensionAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.pension}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='pensionFlagModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='pensionFlagModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <property name='id' value='pensionFlagModalCheckbox' />
+                    <property name='label' value='Pension Documents' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.pensionReq}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='benefitModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='benefitAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='benefitAmountModalPropertyLine' />
+                  <property name='label' value='Benefits' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='Benefit Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='benefitAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.benefit}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='benefitFlagModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='benefitFlagModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <property name='id' value='benefitFlagModalCheckbox' />
+                    <property name='label' value='Benefit Documents' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.benefitReq}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='nationalSavingsModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='nationalSavingsAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='nationalSavingsAmountModalPropertyLine' />
+                  <property name='label' value='National Savings' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='National Savings Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='nationalSavingsAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.nationalSavingsIncome}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='nationalSavingsSpacerModalStaticCell' />
+                <property name='width' value='49%' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='bankInterestModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='bankInterestAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='bankInterestAmountModalPropertyLine' />
+                  <property name='label' value='Bank Interest' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='Bank Interest Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='bankInterestAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.bankInterest}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='bankInterestSpacerModalStaticCell' />
+                <property name='width' value='49%' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='dividendModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='dividendsAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='dividendsAmountModalPropertyLine' />
+                  <property name='label' value='Dividends' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='Dividends Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='dividendsAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.dividend}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='dividendSpacerModalStaticCell' />
+                <property name='width' value='49%' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='otherIncomeModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='otherIncomeAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='otherIncomeAmountModalPropertyLine' />
+                  <property name='label' value='Other Income' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='Other Income Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='otherIncomeAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.otherIncome}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='otherIncomeSpacerModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='otherIncomeTextPropertyLine1' />
+                  <property name='label' value='Details of Other Income' />
+                  <property name='rendered' value='#{BenefactorIncomeDefaultviewView.getBenefactorIncomeInfo.result.studentBenefactorDetails.session_code &gt; 2015}' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='otherIncomeInputText' />
+                    <property name='maxlength' value='50' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.otherIncomeDetails}' />
+                    <property name='width' value='input20' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='true' />
+              <property name='id' value='workingTaxCreditModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='workingTaxCreditAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='workingTaxCreditAmountModalPropertyLine' />
+                  <property name='label' value='Working Tax Credits' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='Working Tax Credit Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='workingTaxCreditAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.workingTaxCredit}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='workingTaxCreditFlagModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='workingTaxCreditFlagModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <property name='id' value='workingTaxCreditFlagModalCheckbox' />
+                    <property name='label' value='WTC Documents' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.workingTaxCreditReq}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='maintenanceDeductionsModalStaticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='maintenanceDeductionsAmountModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='maintenanceDeductionsAmountModalPropertyLine' />
+                  <property name='label' value='Maintenance Deductions' />
+                  <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                      <property name='customErrorMsg' value='Maintenance Deductions Amount must be in currency format (X.XX)' />
+                      <property name='pattern' value='^\d+\.?\d{2}$' />
+                    </validator>
+                    <property name='id' value='maintenanceDeductionsAmountModalText' />
+                    <property name='maxlength' value='9' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.otherDeductions}' />
+                    <property name='width' value='input8' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='id' value='maintenanceDeductionsFlagModalStaticCell' />
+                <property name='width' value='49%' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='maintenanceDeductionsFlagModalPropertyLine' />
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                    <property name='id' value='maintenanceDeductionsFlagModalCheckbox' />
+                    <property name='label' value='Maintenance Documents' />
+                    <property name='value' value='#{BenefactorIncomeDefaultviewView.benefactorIncomeDetails.selectedBenefactorIncomeInfo.otherDeductionsReq}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='confirmBenefactorHEIBursaryUncheckModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='confirmBenefactorHEIBursaryUncheckModalTitleText' />
+          <property name='value' value='Change Benefactor HEI Bursary Confirmation' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.output.HtmlButton' renderer-type='com.webmethods.caf.faces.Button'>
+          <property name='disabled' value='#{BenefactorIncomeDefaultviewView.benefactorIncome.editMode!=&apos;true&apos; || !securityRoles[&quot;STEPSCWRole&quot;]}' />
+          <property name='id' value='confirmUnselectHEIConsentButton' />
+          <property name='label' value='Yes' />
+          <property name='onclick' value='var confirmBenefactorHEIBursaryUncheckModalDialog = CAF.model(&quot;#{activePageBean.clientIds[&quot;confirmBenefactorHEIBursaryUncheckModalDialog&quot;]}&quot;);&#13;&#10;confirmBenefactorHEIBursaryUncheckModalDialog.hide();' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.output.HtmlButton' renderer-type='com.webmethods.caf.faces.Button'>
+          <property name='disabled' value='#{BenefactorIncomeDefaultviewView.benefactorIncome.editMode!=&apos;true&apos; || !securityRoles[&quot;STEPSCWRole&quot;]}' />
+          <property name='id' value='cancelUnselectHEIConsentButton' />
+          <property name='label' value='No' />
+          <property name='onclick' value='var benHEIConsentModalCheckbox = CAF.model(&quot;#{activePageBean.clientIds[&quot;benHEIConsentModalCheckbox&quot;]}&quot;);&#13;&#10;var confirmBenefactorHEIBursaryUncheckModalDialog = CAF.model(&quot;#{activePageBean.clientIds[&quot;confirmBenefactorHEIBursaryUncheckModalDialog&quot;]}&quot;);&#13;&#10;benHEIConsentModalCheckbox.setValue(true);&#13;&#10;confirmBenefactorHEIBursaryUncheckModalDialog.hide();&#13;&#10;' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+        <property name='id' value='unselectHEIConsentWarningText' />
+        <property name='value' value='Unselecting Benefactor HEI Bursary Consent will mean we cannot share details with the SLC, do you wish to update this?' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='validationMessagesModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='validationModalTitleText' />
+          <property name='value' value='Validation Messages' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{BenefactorIncomeDefaultviewView.resetValidation}' signature='java.lang.String action()' />
+          <property name='id' value='confirmValidationMessagesButton' />
+          <property name='refresh' value='benefactorIncomeForm:validationMessagesBlockPanel' />
+          <property name='toggle' value='benefactorIncomeForm:validationMessagesModalDialog' />
+          <property name='value' value='Ok' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='validationMessagesBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='validationMessagesAsyncTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{BenefactorIncomeDefaultviewView.validationMessagesProvider}' />
+          <property name='var' value='validationMessage' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='validationMessagesCountText' />
+              <property name='value' value='#{BenefactorIncomeDefaultviewView.validationMessagesProvider.rowCount} Validation Messages' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <property name='id' value='prevNext' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='blockPanel' />
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  <property name='id' value='dataTotal' />
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='validationMessagesColumn' />
+            <property name='label' value='Validation Message' />
+            <property name='sort' value='#{validationMessage}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='validationMessagesTitleText' />
+                <property name='value' value='Validation Message' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='validationMessageText' />
+              <property name='value' value='#{validationMessage}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getStudEnquirySupportInfo_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquirySupportInfo_WSD" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquirySupportInfo_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquirySupportInfo_WSD" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquirySupportInfo_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="getStudEnquirySupportInfo" type="tns:getStudEnquirySupportInfo"/>
+          <xsd:element name="getStudEnquirySupportInfoResponse" type="tns:getStudEnquirySupportInfoResponse"/>
+          <xsd:complexType name="getStudEnquirySupportInfo">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudEnquirySupportInfoResponse">
+            <xsd:sequence>
+              <xsd:element maxOccurs="unbounded" name="enquiryOptionsDD" nillable="true" type="tns:GenericDD"/>
+              <xsd:element name="currentSession" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="GenericDD">
+            <xsd:sequence>
+              <xsd:element name="value" nillable="true" type="xsd:string"/>
+              <xsd:element name="label" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudEnquirySupportInfo_WSD_PortType_getStudEnquirySupportInfoResponse">
+    <wsdl:part name="parameters" element="tns:getStudEnquirySupportInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudEnquirySupportInfo_WSD_PortType_getStudEnquirySupportInfo">
+    <wsdl:part name="parameters" element="tns:getStudEnquirySupportInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudEnquirySupportInfo_WSD_PortType">
+    <wsdl:operation name="getStudEnquirySupportInfo">
+      <wsdl:input message="tns:getStudEnquirySupportInfo_WSD_PortType_getStudEnquirySupportInfo">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudEnquirySupportInfo_WSD_PortType_getStudEnquirySupportInfoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentEnquiry_WSD_getStudEnquirySupportInfo_WSD_Binder" type="tns:getStudEnquirySupportInfo_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudEnquirySupportInfo">
+      <soap:operation soapAction="STEPS_UI_Student_StudentEnquiry_WSD_getStudEnquirySupportInfo_WSD_Binder_getStudEnquirySupportInfo" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.StudentEnquiry.WSD.getStudEnquirySupportInfo_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudentEnquiry_WSD_getStudEnquirySupportInfo_WSD_Port" binding="tns:STEPS_UI_Student_StudentEnquiry_WSD_getStudEnquirySupportInfo_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentEnquiry.WSD:getStudEnquirySupportInfo_WSD/STEPS_UI_Student_StudentEnquiry_WSD_getStudEnquirySupportInfo_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

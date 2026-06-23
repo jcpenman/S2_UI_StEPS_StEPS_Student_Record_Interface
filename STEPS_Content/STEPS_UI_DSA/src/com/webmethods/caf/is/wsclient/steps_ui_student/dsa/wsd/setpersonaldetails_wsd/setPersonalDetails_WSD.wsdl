@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="setPersonalDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/setPersonalDetails_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/setPersonalDetails_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/setPersonalDetails_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/setPersonalDetails_WSD">
+          <xsd:complexType name="setPersonalDetails">
+            <xsd:sequence>
+              <xsd:element name="dsa_app_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="disability_type_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="date_application_received_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="priority_app_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="referred_flag_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="date_ref_access_centre_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dsa_referral_reason_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="assessment_centre_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="rejected_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dsa_rejection_reason_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="consent_ticked_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="other_information_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dsa_student_type_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="needs_assessor_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="date_assess_rep_received_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="date_assess_rep_processed_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="assessor_hourly_rate_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="processing_days_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="assess_fee_amount_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="more_info_req_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="exceptional_case_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="user_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="part_time_course_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dsa_app_status_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="is_online_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dis_hearing_impairment_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dis_learning_difficulty_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dis_long_standing_illness_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dis_mental_health_cond_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dis_phys_impairment_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dis_soc_or_comms_impairment_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dis_visual_impairment_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dis_not_listed_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dis_other_disability_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="extension_end_date_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setPersonalDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="row_count_da" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setPersonalDetails" type="tns:setPersonalDetails"/>
+			<xsd:element name="setPersonalDetailsResponse" type="tns:setPersonalDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setPersonalDetails_WSD_PortType_setPersonalDetails">
+    <wsdl:part name="parameters" element="tns:setPersonalDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setPersonalDetails_WSD_PortType_setPersonalDetailsResponse">
+    <wsdl:part name="parameters" element="tns:setPersonalDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setPersonalDetails_WSD_PortType">
+    <wsdl:operation name="setPersonalDetails">
+      <wsdl:input message="tns:setPersonalDetails_WSD_PortType_setPersonalDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:setPersonalDetails_WSD_PortType_setPersonalDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_WSD_setPersonalDetails_WSD_Binder" type="tns:setPersonalDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setPersonalDetails">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_WSD_setPersonalDetails_WSD_Binder_setPersonalDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setPersonalDetails_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_WSD_setPersonalDetails_WSD_Port" binding="tns:STEPS_UI_Student_DSA_WSD_setPersonalDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.DSA.WSD:setPersonalDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

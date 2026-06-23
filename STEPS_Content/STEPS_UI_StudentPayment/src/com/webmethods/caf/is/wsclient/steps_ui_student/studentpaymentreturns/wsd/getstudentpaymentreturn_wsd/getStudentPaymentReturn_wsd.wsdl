@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentPaymentReturns/WSD/getStudentPaymentReturn_wsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getStudentPaymentReturn_wsd" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentPaymentReturns/WSD/getStudentPaymentReturn_wsd">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentPaymentReturns/WSD/getStudentPaymentReturn_wsd" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentPaymentReturns/WSD/getStudentPaymentReturn_wsd">
+          
+          <xsd:complexType name="getStudentPayments">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudentPaymentsResponse">
+            <xsd:sequence>
+              <xsd:element name="StudentPaymentReturns" nillable="true" type="tns:ArrayOfStudentPaymentsReturns"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudentPaymentsReturns">
+            <xsd:sequence>
+              <xsd:element name="PaymentDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentReceiptRef" nillable="true" type="xsd:string"/>
+              <xsd:element name="BatchRef" nillable="true" type="xsd:string"/>
+              <xsd:element name="PayeeRef" nillable="true" type="xsd:string"/>
+              <xsd:element name="PayeeName" nillable="true" type="xsd:string"/>
+              <xsd:element name="AccountNumber" nillable="true" type="xsd:string"/>
+              <xsd:element name="SortCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentReceiptMethod" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="ReceiptAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="Session" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfStudentPaymentsReturns">
+<xsd:sequence>
+			<xsd:element name="ArrayOfStudentPaymentsReturnsItem" type="tns:StudentPaymentsReturns" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getStudentPayments" type="tns:getStudentPayments"/>
+			<xsd:element name="getStudentPaymentsResponse" type="tns:getStudentPaymentsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudentPaymentReturn_wsd_PortType_getStudentPayments">
+    <wsdl:part name="parameters" element="tns:getStudentPayments">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudentPaymentReturn_wsd_PortType_getStudentPaymentsResponse">
+    <wsdl:part name="parameters" element="tns:getStudentPaymentsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudentPaymentReturn_wsd_PortType">
+    <wsdl:operation name="getStudentPaymentsReturns">
+      <wsdl:input message="tns:getStudentPaymentReturn_wsd_PortType_getStudentPayments">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudentPaymentReturn_wsd_PortType_getStudentPaymentsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentPaymentReturns_WSD_getStudentPaymentReturn_wsd_Binder" type="tns:getStudentPaymentReturn_wsd_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudentPaymentsReturns">
+      <soap:operation soapAction="STEPS_UI_Student_StudentPaymentReturns_WSD_getStudentPaymentReturn_wsd_Binder_getStudentPaymentsReturns" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudentPaymentReturn_wsd">
+    <wsdl:port name="STEPS_UI_Student_StudentPaymentReturns_WSD_getStudentPaymentReturn_wsd_Port" binding="tns:STEPS_UI_Student_StudentPaymentReturns_WSD_getStudentPaymentReturn_wsd_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentPaymentReturns.WSD:getStudentPaymentReturn_wsd"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.JointApplication.WSD:getJointMembers_WSD" name="getJointMembers_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.jointapplication.wsd.getjointmembers_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/jointapplication/wsd/getjointmembers_wsd/getJointMembers_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.JointApplication.WSD:getJointMembers_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.jointapplication.wsd.getjointmembers_wsd.IgetJointMembers_WSD_PortType">
+<wsclient managedBean="GetJointMembers" operation="getJointMembers"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.JointApplication.WSD:getJointApplication_WSD" name="getJointApplication_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.jointapplication.wsd.getjointapplication_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/jointapplication/wsd/getjointapplication_wsd/getJointApplication_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.JointApplication.WSD:getJointApplication_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.jointapplication.wsd.getjointapplication_wsd.IgetJointApplication_WSD_PortType">
+<wsclient managedBean="GetJointApplication" operation="getJointApplication"/>
+</wsproxy>
+</webservice>
+</wsclients>

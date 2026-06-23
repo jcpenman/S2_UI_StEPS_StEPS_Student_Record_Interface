@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getCASSUpdatesBySRN_WSD" targetNamespace="http://WMSTEPSIS/StEPS_CASS_Updater.wsd:getCASSUpdatesBySRN_WSD" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:tns="http://WMSTEPSIS/StEPS_CASS_Updater.wsd:getCASSUpdatesBySRN_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/StEPS_CASS_Updater.wsd:getCASSUpdatesBySRN_WSD" xmlns:tns="http://WMSTEPSIS/StEPS_CASS_Updater.wsd:getCASSUpdatesBySRN_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="getCASSUpdatesBySRN" type="tns:getCASSUpdatesBySRN"/>
+          <xsd:element name="getCASSUpdatesBySRNResponse" type="tns:getCASSUpdatesBySRNResponse"/>
+          <xsd:complexType name="getCASSUpdatesBySRN">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getCASSUpdatesBySRNResponse">
+            <xsd:sequence>
+              <xsd:element maxOccurs="unbounded" name="cassRecordList" nillable="true" type="tns:CASSRecord"/>
+              <xsd:element name="noOfResults" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CASSRecord">
+            <xsd:sequence>
+              <xsd:element name="headerReportGenerationDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="headerEnvelopeSequenceNumber" nillable="true" type="xsd:string"/>
+              <xsd:element name="aosn" nillable="true" type="xsd:string"/>
+              <xsd:element name="effectiveDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="origAccountNumber" nillable="true" type="xsd:string"/>
+              <xsd:element name="origSortCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="originalProcDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="originatorName" nillable="true" type="xsd:string"/>
+              <xsd:element name="payerAccountNumber" nillable="true" type="xsd:string"/>
+              <xsd:element name="payerSortCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="payerName" nillable="true" type="xsd:string"/>
+              <xsd:element name="payerRefId" nillable="true" type="xsd:string"/>
+              <xsd:element name="payerType" nillable="true" type="xsd:string"/>
+              <xsd:element name="payerNewAccountNumber" nillable="true" type="xsd:string"/>
+              <xsd:element name="payerNewSortCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="reasonCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="recordType" nillable="true" type="xsd:string"/>
+              <xsd:element name="reference" nillable="true" type="xsd:string"/>
+              <xsd:element name="transactionCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="userNumber" nillable="true" type="xsd:string"/>
+              <xsd:element name="updatedOn" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getCASSUpdatesBySRN_WSD_PortType_getCASSUpdatesBySRNResponse">
+    <wsdl:part name="parameters" element="tns:getCASSUpdatesBySRNResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getCASSUpdatesBySRN_WSD_PortType_getCASSUpdatesBySRN">
+    <wsdl:part name="parameters" element="tns:getCASSUpdatesBySRN">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getCASSUpdatesBySRN_WSD_PortType">
+    <wsdl:operation name="getCASSUpdatesBySRN">
+      <wsdl:input message="tns:getCASSUpdatesBySRN_WSD_PortType_getCASSUpdatesBySRN">
+    </wsdl:input>
+      <wsdl:output message="tns:getCASSUpdatesBySRN_WSD_PortType_getCASSUpdatesBySRNResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="StEPS_CASS_Updater_wsd_getCASSUpdatesBySRN_WSD_Binder" type="tns:getCASSUpdatesBySRN_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getCASSUpdatesBySRN">
+      <soap:operation soapAction="StEPS_CASS_Updater_wsd_getCASSUpdatesBySRN_WSD_Binder_getCASSUpdatesBySRN" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="StEPS_CASS_Updater.wsd.getCASSUpdatesBySRN_WSD">
+    <wsdl:port name="StEPS_CASS_Updater_wsd_getCASSUpdatesBySRN_WSD_Port" binding="tns:StEPS_CASS_Updater_wsd_getCASSUpdatesBySRN_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/StEPS_CASS_Updater.wsd:getCASSUpdatesBySRN_WSD/StEPS_CASS_Updater_wsd_getCASSUpdatesBySRN_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

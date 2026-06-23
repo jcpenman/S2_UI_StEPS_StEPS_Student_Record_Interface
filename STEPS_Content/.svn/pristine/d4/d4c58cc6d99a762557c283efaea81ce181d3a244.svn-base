@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/insertTermAddress_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="insertTermAddress_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/insertTermAddress_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/insertTermAddress_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/insertTermAddress_WSD">
+          <xsd:complexType name="insertTermAddress">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="Term" nillable="true" type="tns:TermAddress"/>
+              <xsd:element name="employee" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="TermAddress">
+            <xsd:sequence>
+              <xsd:element name="Location" nillable="true" type="xsd:string"/>
+              <xsd:element name="TermAddrDetails" nillable="true" type="tns:Address"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Address">
+            <xsd:sequence>
+              <xsd:element name="StartDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="EndDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="HouseNameNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL1" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL2" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL3" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL4" nillable="true" type="xsd:string"/>
+              <xsd:element name="Postcode" nillable="true" type="xsd:string"/>
+              <xsd:element name="TelephoneNumber" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="insertTermAddressResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="insertTermAddress" type="tns:insertTermAddress"/>
+			<xsd:element name="insertTermAddressResponse" type="tns:insertTermAddressResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="insertTermAddress_WSD_PortType_insertTermAddressResponse">
+    <wsdl:part name="parameters" element="tns:insertTermAddressResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="insertTermAddress_WSD_PortType_insertTermAddress">
+    <wsdl:part name="parameters" element="tns:insertTermAddress">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="insertTermAddress_WSD_PortType">
+    <wsdl:operation name="insertTermAddress">
+      <wsdl:input message="tns:insertTermAddress_WSD_PortType_insertTermAddress">
+    </wsdl:input>
+      <wsdl:output message="tns:insertTermAddress_WSD_PortType_insertTermAddressResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentDetails_WSD_insertTermAddress_WSD_Binder" type="tns:insertTermAddress_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="insertTermAddress">
+      <soap:operation soapAction="STEPS_UI_Student_StudentDetails_WSD_insertTermAddress_WSD_Binder_insertTermAddress" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="insertTermAddress_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudentDetails_WSD_insertTermAddress_WSD_Port" binding="tns:STEPS_UI_Student_StudentDetails_WSD_insertTermAddress_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentDetails.WSD:insertTermAddress_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

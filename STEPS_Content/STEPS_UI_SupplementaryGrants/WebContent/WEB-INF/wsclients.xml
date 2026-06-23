@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.Shared.Flow:getLatestStudAddress" name="getLatestStudAddress" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.flow.getlateststudaddress" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/flow/getlateststudaddress/getLatestStudAddress.wsdl">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.flow.getlateststudaddress.ISTEPS_UI_Student_Shared_FlowPortType">
+<wsclient annotated="true" managedBean="GetLatestStudAddress" operation="getLatestStudAddress"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\flow\getlateststudaddress\ISTEPS_UI_Student_Shared_FlowPortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\flow\getlateststudaddress\STEPS_UI_Student_Shared_FlowServiceHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\flow\getlateststudaddress\__StudAddress.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\flow\getlateststudaddress\STEPS_UI_Student_Shared_FlowService.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.Flow:getSAG" name="getSAG" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.flow.getsag" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/flow/getsag/getSAG.wsdl">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.flow.getsag.ISTEPS_UI_Student_SuppGrants_FlowPortType">
+<wsclient annotated="true" managedBean="GetSAG" operation="getSAG"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\flow\getsag\ISTEPS_UI_Student_SuppGrants_FlowPortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\flow\getsag\STEPS_UI_Student_SuppGrants_FlowServiceHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\flow\getsag\__SAG.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\flow\getsag\STEPS_UI_Student_SuppGrants_FlowService.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:getDependants_WSD" name="getDependants_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.getdependants_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/getdependants_wsd/getDependants_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:getDependants_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.getdependants_wsd.IgetDependants_WSD_PortType">
+<wsclient annotated="true" managedBean="GetDependants" operation="getDependants"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:validateDependant_WSD" name="validateDependant_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.validatedependant_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/validatedependant_wsd/validateDependant_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.SuppGrants.WSD:validateDependant_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.validatedependant_wsd.IvalidateDependant_WSD_PortType">
+<wsclient annotated="true" managedBean="ValidateDependant" operation="validateDependant"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\validatedependant_wsd\IvalidateDependant_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\validatedependant_wsd\validateDependant_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\validatedependant_wsd\validateDependant.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\validatedependant_wsd\Dependants.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\validatedependant_wsd\validateDependantResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\validatedependant_wsd\validateDependant_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient annotated="true" managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Shared.WSD:addressLookupWrapper_WSD?WSDL" isService="STEPS_UI_Student.Shared.WSD:addressLookupWrapper_WSD" name="addressLookupWrapper_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.addresslookupwrapper_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="z608087" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/wsd/addresslookupwrapper_wsd/addressLookupWrapper_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Shared.WSD:addressLookupWrapper_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.addresslookupwrapper_wsd.IaddressLookupWrapper_WSD_PortType">
+<wsclient annotated="true" managedBean="AddressLookupWrapper" operation="addressLookupWrapper"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\IaddressLookupWrapper_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\addressLookupWrapper_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\addressLookupWrapper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\commercial.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\address.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\premises.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\additionalDetails2.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\residential.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\addressLookupWrapperResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\additionalDetails.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\addresslookupwrapper_wsd\addressLookupWrapper_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:setDependants_WSD" name="setDependants_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.setdependants_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/setdependants_wsd/setDependants_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.SuppGrants.WSD:setDependants_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.setdependants_wsd.IsetDependants_WSD_PortType">
+<wsclient annotated="true" managedBean="SetDependants" operation="setDependants"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\setdependants_wsd\IsetDependants_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\setdependants_wsd\setDependants_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\setdependants_wsd\setDependants.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\setdependants_wsd\setDependantsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\wsd\setdependants_wsd\setDependants_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:checkDupSpouse_WSD" name="checkDupSpouse_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.checkdupspouse_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/checkdupspouse_wsd/checkDupSpouse_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:checkDupSpouse_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.checkdupspouse_wsd.IcheckDupSpouse_WSD_PortType">
+<wsclient annotated="true" managedBean="CheckDupSpouse" operation="checkDupSpouse"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:checkDupDep_WSD" name="checkDupDep_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.checkdupdep_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/checkdupdep_wsd/checkDupDep_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:checkDupDep_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.checkdupdep_wsd.IcheckDupDep_WSD_PortType">
+<wsclient annotated="true" managedBean="CheckDupDep" operation="checkDupDep"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:getLPCG_WSD" name="getLPCG_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.getlpcg_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/getlpcg_wsd/getLPCG_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:getLPCG_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.getlpcg_wsd.IgetLPCG_WSD_PortType">
+<wsclient annotated="true" managedBean="GetLPCG" operation="getLPCG"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:addDependants_WSD" name="addDependants_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.adddependants_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/adddependants_wsd/addDependants_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:addDependants_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.adddependants_wsd.IaddDependants_WSD_PortType">
+<wsclient annotated="true" managedBean="AddDependants" operation="addDependants"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.Flow:setSAG" name="setSAG" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.flow.setsag" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/flow/setsag/setSAG.wsdl">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.flow.setsag.ISTEPS_UI_Student_SuppGrants_FlowPortType">
+<wsclient annotated="true" managedBean="SetSAG" operation="setSAG"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\flow\setsag\ISTEPS_UI_Student_SuppGrants_FlowPortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\flow\setsag\STEPS_UI_Student_SuppGrants_FlowServiceHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\flow\setsag\__SAG.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\suppgrants\flow\setsag\STEPS_UI_Student_SuppGrants_FlowService.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:deleteDependants_WSD" name="deleteDependants_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.deletedependants_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/deletedependants_wsd/deleteDependants_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:deleteDependants_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.deletedependants_wsd.IdeleteDependants_WSD_PortType">
+<wsclient annotated="true" managedBean="DeleteDependants" operation="deleteDependants"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Shared.WSD:firstLineAddressWrapper_WSD?WSDL" isService="STEPS_UI_Student.Shared.WSD:firstLineAddressWrapper_WSD" name="firstLineAddressWrapper_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.firstlineaddresswrapper_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="z608087" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/wsd/firstlineaddresswrapper_wsd/firstLineAddressWrapper_WSD.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.Shared.WSD:firstLineAddressWrapper_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.firstlineaddresswrapper_wsd.IfirstLineAddressWrapper_WSD_PortType">
+<wsclient annotated="true" managedBean="FirstLineAddressWrapper" operation="firstLineAddressWrapper"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\firstlineaddresswrapper_wsd\IfirstLineAddressWrapper_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\firstlineaddresswrapper_wsd\firstLineAddressWrapper_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\firstlineaddresswrapper_wsd\firstLineAddressWrapperOutput.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\firstlineaddresswrapper_wsd\firstLineAddressWrapperInput.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\shared\wsd\firstlineaddresswrapper_wsd\firstLineAddressWrapper_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:getSupGrantsMenuInfo_WSD" name="getSupGrantsMenuInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.getsupgrantsmenuinfo_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/getsupgrantsmenuinfo_wsd/getSupGrantsMenuInfo_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:getSupGrantsMenuInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.getsupgrantsmenuinfo_wsd.IgetSupGrantsMenuInfo_WSD_PortType">
+<wsclient annotated="true" managedBean="GetSupGrantsMenuInfo" operation="getSupGrantsMenuInfo"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.35:5555" isService="STEPS_UI_Student.SuppGrants.WSD:setLPCG_WSD" name="setLPCG_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.setlpcg_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/suppgrants/wsd/setlpcg_wsd/setLPCG_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:setLPCG_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.suppgrants.wsd.setlpcg_wsd.IsetLPCG_WSD_PortType">
+<wsclient annotated="true" managedBean="SetLPCG" operation="setLPCG"/>
+</wsproxy>
+</webservice>
+</wsclients>

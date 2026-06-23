@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getStudent_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getStudent_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getStudent_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getStudent_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getStudent_WSD">
+          
+          <xsd:complexType name="getStudent">
+            <xsd:sequence>
+              <xsd:element name="studRefNo" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudentResponse">
+            <xsd:sequence>
+              <xsd:element name="QueriedStudent" nillable="true" type="tns:Student"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Student">
+            <xsd:sequence>
+              <xsd:element name="studRefNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="NINO" nillable="true" type="xsd:string"/>
+              <xsd:element name="Name" nillable="true" type="xsd:string"/>
+              <xsd:element name="DateOfBirth" nillable="true" type="xsd:string"/>
+              <xsd:element name="Sex" nillable="true" type="xsd:string"/>
+              <xsd:element name="MaritalStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="ResidenceStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="CountryOfBirth" nillable="true" type="xsd:string"/>
+              <xsd:element name="CountryOfResidence" nillable="true" type="xsd:string"/>
+              <xsd:element name="Nationality" nillable="true" type="xsd:string"/>
+              <xsd:element name="BirthDistrict" nillable="true" type="xsd:string"/>
+              <xsd:element name="EDM" nillable="true" type="tns:ArrayOfEDM"/>
+              <xsd:element name="CaseNotes" nillable="true" type="tns:ArrayOfCaseNotes"/>
+              <xsd:element name="DocumentRegister" nillable="true" type="tns:ArrayOfDocumentRegister"/>
+              <xsd:element name="StudentPayments" nillable="true" type="tns:ArrayOfStudentPayments"/>
+              <xsd:element name="Addresses" nillable="true" type="tns:StudentAddresses"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="EDM">
+            <xsd:sequence>
+              <xsd:element name="unique_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="viewed_doc" nillable="true" type="xsd:string"/>
+              <xsd:element name="source_db" nillable="true" type="xsd:string"/>
+              <xsd:element name="attachment_type_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="batch_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="batch_type_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_type_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_type_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="object_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="scan_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="session_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="upload_date" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfEDM">
+<xsd:sequence>
+			<xsd:element name="ArrayOfEDMItem" type="tns:EDM" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="CaseNotes">
+            <xsd:sequence>
+              <xsd:element name="notes_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="session_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="created_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="notes_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="notes_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfCaseNotes">
+<xsd:sequence>
+			<xsd:element name="ArrayOfCaseNotesItem" type="tns:CaseNotes" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="DocumentRegister">
+            <xsd:sequence>
+              <xsd:element name="session_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="doc_type_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="received_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="returned_date" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfDocumentRegister">
+<xsd:sequence>
+			<xsd:element name="ArrayOfDocumentRegisterItem" type="tns:DocumentRegister" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="StudentPayments">
+            <xsd:sequence>
+              <xsd:element name="PaymentRef" nillable="true" type="xsd:string"/>
+              <xsd:element name="BatchRef" nillable="true" type="xsd:string"/>
+              <xsd:element name="PayeeRef" nillable="true" type="xsd:string"/>
+              <xsd:element name="PayeeName" nillable="true" type="xsd:string"/>
+              <xsd:element name="AccountNumber" nillable="true" type="xsd:string"/>
+              <xsd:element name="SortCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentMethod" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentRunDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="ReturnedDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="PaymentStatus" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfStudentPayments">
+<xsd:sequence>
+			<xsd:element name="ArrayOfStudentPaymentsItem" type="tns:StudentPayments" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="StudentAddresses">
+            <xsd:sequence>
+              <xsd:element name="HomeAddresses" nillable="true" type="tns:ArrayOfHomeAddress"/>
+              <xsd:element name="TermAddresses" nillable="true" type="tns:ArrayOfTermAddress"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="HomeAddress">
+            <xsd:sequence>
+              <xsd:element name="OutsideUK" nillable="true" type="xsd:string"/>
+              <xsd:element name="HomeAddrDetails" nillable="true" type="tns:Address"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Address">
+            <xsd:sequence>
+              <xsd:element name="StartDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="EndDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="HouseNameNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL1" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL2" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL3" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL4" nillable="true" type="xsd:string"/>
+              <xsd:element name="Postcode" nillable="true" type="xsd:string"/>
+              <xsd:element name="TelephoneNumber" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfHomeAddress">
+<xsd:sequence>
+			<xsd:element name="ArrayOfHomeAddressItem" type="tns:HomeAddress" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="TermAddress">
+            <xsd:sequence>
+              <xsd:element name="Location" nillable="true" type="xsd:string"/>
+              <xsd:element name="TermAddrDetails" nillable="true" type="tns:Address"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfTermAddress">
+<xsd:sequence>
+			<xsd:element name="ArrayOfTermAddressItem" type="tns:TermAddress" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getStudent" type="tns:getStudent"/>
+			<xsd:element name="getStudentResponse" type="tns:getStudentResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudent_WSD_PortType_getStudentResponse">
+    <wsdl:part name="parameters" element="tns:getStudentResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudent_WSD_PortType_getStudent">
+    <wsdl:part name="parameters" element="tns:getStudent">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudent_WSD_PortType">
+    <wsdl:operation name="getStudent">
+      <wsdl:input message="tns:getStudent_WSD_PortType_getStudent">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudent_WSD_PortType_getStudentResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Query_WSD_getStudent_WSD_Binder" type="tns:getStudent_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudent">
+      <soap:operation soapAction="STEPS_UI_Student_Query_WSD_getStudent_WSD_Binder_getStudent" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudent_WSD">
+    <wsdl:port name="STEPS_UI_Student_Query_WSD_getStudent_WSD_Port" binding="tns:STEPS_UI_Student_Query_WSD_getStudent_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Query.WSD:getStudent_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/AttendanceData/WSD/getProcAttDataRec_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getProcAttDataRec_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/AttendanceData/WSD/getProcAttDataRec_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/AttendanceData/WSD/getProcAttDataRec_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/AttendanceData/WSD/getProcAttDataRec_WSD">
+          
+          <xsd:complexType name="getProcessedAttendanceDataRec">
+            <xsd:sequence>
+              <xsd:element name="studRefNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="studCrseYearID" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getProcessedAttendanceDataRecResponse">
+            <xsd:sequence>
+              <xsd:element name="attendanceReceived" nillable="true" type="tns:ArrayOfattendanceReceived"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="attendanceReceived">
+            <xsd:sequence>
+              <xsd:element name="ATTENDANCE_DATA_RECEIVED_ID" nillable="true" type="xsd:string"/>
+              <xsd:element name="FILE_CREATION_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="INSTITUTION" nillable="true" type="xsd:string"/>
+              <xsd:element name="SESSION_CODE" nillable="true" type="xsd:string"/>
+              <xsd:element name="STUD_REF_NO" nillable="true" type="xsd:string"/>
+              <xsd:element name="STATUS" nillable="true" type="xsd:string"/>
+              <xsd:element name="EFFECTIVE_DATE_WITHDRAWN" nillable="true" type="xsd:string"/>
+              <xsd:element name="REPEAT_YEAR_REASON" nillable="true" type="xsd:string"/>
+              <xsd:element name="LOA_REASON" nillable="true" type="xsd:string"/>
+              <xsd:element name="COURSE_CODE" nillable="true" type="xsd:string"/>
+              <xsd:element name="COURSE_TITLE" nillable="true" type="xsd:string"/>
+              <xsd:element name="CONFIRMED_CRSE_YEAR" nillable="true" type="xsd:string"/>
+              <xsd:element name="DATE_COURSE_CHANGED" nillable="true" type="xsd:string"/>
+              <xsd:element name="ADDITIONAL_INFO" nillable="true" type="xsd:string"/>
+              <xsd:element name="DATE_REC_CREATED" nillable="true" type="xsd:string"/>
+              <xsd:element name="DUPLICATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="PROCESSED" nillable="true" type="xsd:string"/>
+              <xsd:element name="LAST_UPDATED_BY" nillable="true" type="xsd:string"/>
+              <xsd:element name="LAST_UPDATED_ON" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfattendanceReceived">
+<xsd:sequence>
+			<xsd:element name="ArrayOfattendanceReceivedItem" type="tns:attendanceReceived" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getProcessedAttendanceDataRec" type="tns:getProcessedAttendanceDataRec"/>
+			<xsd:element name="getProcessedAttendanceDataRecResponse" type="tns:getProcessedAttendanceDataRecResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getProcAttDataRec_WSD_PortType_getProcessedAttendanceDataRecResponse">
+    <wsdl:part name="parameters" element="tns:getProcessedAttendanceDataRecResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getProcAttDataRec_WSD_PortType_getProcessedAttendanceDataRec">
+    <wsdl:part name="parameters" element="tns:getProcessedAttendanceDataRec">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getProcAttDataRec_WSD_PortType">
+    <wsdl:operation name="getProcessedAttendanceDataRec">
+      <wsdl:input message="tns:getProcAttDataRec_WSD_PortType_getProcessedAttendanceDataRec">
+    </wsdl:input>
+      <wsdl:output message="tns:getProcAttDataRec_WSD_PortType_getProcessedAttendanceDataRecResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_AttendanceData_WSD_getProcAttDataRec_WSD_Binder" type="tns:getProcAttDataRec_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getProcessedAttendanceDataRec">
+      <soap:operation soapAction="STEPS_UI_Student_AttendanceData_WSD_getProcAttDataRec_WSD_Binder_getProcessedAttendanceDataRec" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getProcAttDataRec_WSD">
+    <wsdl:port name="STEPS_UI_Student_AttendanceData_WSD_getProcAttDataRec_WSD_Port" binding="tns:STEPS_UI_Student_AttendanceData_WSD_getProcAttDataRec_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.AttendanceData.WSD:getProcAttDataRec_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

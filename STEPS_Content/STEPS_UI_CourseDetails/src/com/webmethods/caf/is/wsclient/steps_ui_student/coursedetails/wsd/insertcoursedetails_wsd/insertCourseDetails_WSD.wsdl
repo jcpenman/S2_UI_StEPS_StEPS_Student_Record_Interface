@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/CourseDetails/WSD/insertCourseDetails_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="insertCourseDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/CourseDetails/WSD/insertCourseDetails_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/CourseDetails/WSD/insertCourseDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/CourseDetails/WSD/insertCourseDetails_WSD">
+          <xsd:complexType name="insertCourseDetails">
+            <xsd:sequence>
+              <xsd:element name="current_stud_crse_year_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="CourseChange" nillable="true" type="tns:CourseChangeDetails"/>
+              <xsd:element name="employee_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CourseChangeDetails">
+            <xsd:sequence>
+              <xsd:element name="instCode" type="xsd:string"/>
+              <xsd:element name="crseCode" type="xsd:string"/>
+              <xsd:element name="crseYear" type="xsd:string"/>
+              <xsd:element name="startDate" type="xsd:string"/>
+              <xsd:element name="crseChange" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="insertCourseDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="insertCourseDetails" type="tns:insertCourseDetails"/>
+			<xsd:element name="insertCourseDetailsResponse" type="tns:insertCourseDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="insertCourseDetails_WSD_PortType_insertCourseDetailsResponse">
+    <wsdl:part name="parameters" element="tns:insertCourseDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="insertCourseDetails_WSD_PortType_insertCourseDetails">
+    <wsdl:part name="parameters" element="tns:insertCourseDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="insertCourseDetails_WSD_PortType">
+    <wsdl:operation name="insertCourseDetails">
+      <wsdl:input message="tns:insertCourseDetails_WSD_PortType_insertCourseDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:insertCourseDetails_WSD_PortType_insertCourseDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_CourseDetails_WSD_insertCourseDetails_WSD_Binder" type="tns:insertCourseDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="insertCourseDetails">
+      <soap:operation soapAction="STEPS_UI_Student_CourseDetails_WSD_insertCourseDetails_WSD_Binder_insertCourseDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="insertCourseDetails_WSD">
+    <wsdl:port name="STEPS_UI_Student_CourseDetails_WSD_insertCourseDetails_WSD_Port" binding="tns:STEPS_UI_Student_CourseDetails_WSD_insertCourseDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CourseDetails.WSD:insertCourseDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

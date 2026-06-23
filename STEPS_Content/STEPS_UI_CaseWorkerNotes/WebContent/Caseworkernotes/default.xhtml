@@ -1,0 +1,850 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<ui:composition>
+	<caf_f:view pageManagedBean="CaseworkernotesDefaultviewView"
+		preferencesBean="Caseworkernotes">
+		<caf_f:design-time-attribute name="portlet" value="caseworkernotes"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="convertedFile" value="true"></caf_f:design-time-attribute>
+		<caf_h:form id="caseNotesForm">
+			<caf_h:panelBlock id="sharedMessagingBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<caf_h:asyncCommandHidden
+					refresh="caseNotesForm:clientSideErrorBlockPanel"
+					action="#{CaseworkernotesDefaultviewView.createClientSideError}"
+					id="clientSideMessageHiddenCmd"></caf_h:asyncCommandHidden>
+				<caf_h:panelBlock id="clientSideErrorBlockPanel">
+					<h:inputHidden id="hiddenClientSideErrorTitle"
+						value="#{CaseworkernotesDefaultviewView.clientSideError.title}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorStyle"
+						value="#{CaseworkernotesDefaultviewView.clientSideError.style}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorMessage"
+						value="#{CaseworkernotesDefaultviewView.clientSideError.message}"></h:inputHidden>
+					<caf_h:scriptBlock id="createErrorTagScript"
+						value="#{CaseworkernotesDefaultviewView.createErrorTag.result.sharedMessage}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+				<caf_h:panelBlock id="errorBlockPanel">
+					<caf_h:scriptBlock
+						rendered='#{CaseworkernotesDefaultviewView.getCaseNotes.result.error_boolean == "true"}'
+						id="getCaseNotesErrorScript"
+						value="#{CaseworkernotesDefaultviewView.getCaseNotes.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CaseworkernotesDefaultviewView.addCaseNotes.result.error_boolean == "true"}'
+						id="addCaseNotesErrorScript"
+						value="#{CaseworkernotesDefaultviewView.addCaseNotes.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CaseworkernotesDefaultviewView.setCaseNote.result.error_boolean == "true"}'
+						id="setCaseNotesErrorScript"
+						value='#{CaseworkernotesDefaultviewView.setCaseNote.result.error_text}&#10;alert("");'></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CaseworkernotesDefaultviewView.deleteCaseNotes.result.error_boolean == "true"}'
+						id="deleteCaseNotesErrorScript"
+						value="#{CaseworkernotesDefaultviewView.deleteCaseNotes.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CaseworkernotesDefaultviewView.getProblemCase.result.error_boolean == "true"}'
+						id="getProblemCaseErrorScript"
+						value="#{CaseworkernotesDefaultviewView.getProblemCase.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{CaseworkernotesDefaultviewView.setProblemCase.result.error_boolean == "true"}'
+						id="setProblemCaseErrorScript"
+						value="#{CaseworkernotesDefaultviewView.setProblemCase.result.error_text}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+			</caf_h:panelBlock>
+			<caf_h:panelBlock id="displayCaseNotesBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<caf_h:panelPropertyGroup
+					disabled='#{CaseworkernotesDefaultviewView.caseworkernotes.editMode != "true"}'
+					id="propertyGroup" label="Case Notes">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="label">
+						<caf_h:panelBlockEdge id="blockEdgePanel">
+							<f:facet name="leftEdge">
+								<caf_h:asyncCommandButton
+									action="#{CaseworkernotesDefaultviewView.requestAddNote}"
+									disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"]}'
+									id="addButton" value="ADD"
+									refresh="caseNotesForm:notesModalDialog"
+									toggle="caseNotesForm:notesModalDialog">
+									<f:param name="transactionType" value="ADD"></f:param>
+								</caf_h:asyncCommandButton>
+							</f:facet>
+							<f:facet name="rightEdge">
+								<caf_h:asyncCommandButton
+									disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"]}'
+									id="button" value="Search"
+									refresh="caseNotesForm:searchModalDialog"
+									toggle="caseNotesForm:searchModalDialog"></caf_h:asyncCommandButton>
+								<caf_h:asyncCommandButton value="Clear Search" id="clearSearch"
+									disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"]}'
+									action="#{CaseworkernotesDefaultviewView.clearSearchAction}"></caf_h:asyncCommandButton>
+							</f:facet>
+						</caf_h:panelBlockEdge>
+					</f:facet>
+					<caf_h:panelBlock id="notesBlockPanel">
+						<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+						<caf_h:panelBlock
+							rendered='#{CaseworkernotesDefaultviewView.showNotesTable != "true"}'
+							id="noCaseNotesBlockPanel">
+							<caf_h:outputHeader id="noNotesHeader"
+								value="There are no case notes to display"></caf_h:outputHeader>
+						</caf_h:panelBlock>
+						<caf_h:panelBlock
+							rendered='#{CaseworkernotesDefaultviewView.showNotesTable == "true"}'
+							id="caseWorkersTableBlockPanel">
+							<caf_h:dataAsyncTable
+								rowClasses="portlet-section-body,portlet-section-alternate"
+								id="caseWorkerNotesTable"
+								value="#{CaseworkernotesDefaultviewView.caseNotesProvider}"
+								var="note" headerClass="portlet-section-subheader"
+								footerClass="portlet-section-footer"
+								selectedRowClass="portlet-section-selected" width="100%"
+								fixedHeight="false" rows="15">
+								<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+								<f:facet name="caption"></f:facet>
+								<f:facet name="header"></f:facet>
+								<f:facet name="footer">
+									<caf_h:dataPrevNext id="prevNext">
+										<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+											<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+										</caf_h:panelBlock>
+									</caf_h:dataPrevNext>
+								</f:facet>
+								<f:facet name="empty"></f:facet>
+								<caf_h:columnHidden id="noteIdColumn">
+									<f:facet name="header"></f:facet>
+									<caf_h:outputText id="idText" value="#{note.id}"></caf_h:outputText>
+								</caf_h:columnHidden>
+								<caf_h:columnStandard label="Notes_date"
+									sort="#{note.sortableNotesDate}" width="141px"
+									id="noteDateColumn">
+									<f:facet name="header">
+										<caf_h:outputText id="notesDateColumnHeaderText"
+											value="Notes Date"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText id="noteDateText" value="#{note.notes_date}"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard label="Session_code"
+									sort="#{note.session_code}" id="sessionCodeColumn">
+									<f:facet name="header">
+										<caf_h:outputText id="sessionCodeColumnHeaderText"
+											value="Session Code"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText id="sessionCodeText"
+										value="#{note.session_code}"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard label="Notes_type"
+									sort="#{note.notes_type}" id="notesTypeColumn">
+									<f:facet name="header">
+										<caf_h:outputText id="notesTypeColumnHeaderText"
+											value="Notes Type"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText rendered="false" id="notesTypeTableText"
+										value="#{note.notes_type}"></caf_h:outputText>
+									<caf_h:outputText id="typeText" value="#{note.type_text}"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard label="Created_by"
+									sort="#{note.created_by}" id="createdByColumn">
+									<f:facet name="header">
+										<caf_h:outputText id="createdByColumnHeaderText"
+											value="Created By"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText id="createdByText" value="#{note.created_by}"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn">
+									<f:facet name="header">
+										<caf_h:outputText id="lastUpdatedColumnHeaderText"
+											value="Last updated"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText id="lastUpdatedText"
+										value="#{note.last_updated_by} on #{note.last_updated_on}"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:column id="noteTextColumn">
+									<f:facet name="header">
+										<caf_h:outputText id="notesTextColumnHeaderText"
+											value="Notes Text"></caf_h:outputText>
+									</f:facet>
+									<f:facet name="footer"></f:facet>
+									<caf_h:formattedText monospace="false" truncate="0"
+										id="formattedNotesText" value="#{note.notes_text}"></caf_h:formattedText>
+								</caf_h:column>
+								<caf_h:column id="editButtonColumn">
+									<f:facet name="header"></f:facet>
+									<f:facet name="footer"></f:facet>
+									<caf_h:asyncCommandButton onmousemove=" " onfocus=" "
+										onmouseup=" " onmouseover=" "
+										action="#{CaseworkernotesDefaultviewView.requestSelectedNote}"
+										disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"]}'
+										id="editButton" onkeydown=" " value="EDIT" onblur=" "
+										onkeyup=" " refresh="caseNotesForm:notesModalDialog"
+										toggle="caseNotesForm:notesModalDialog" onkeypress=" "
+										ondblclick=" "
+										rendered='#{note.notes_type != "SYS VALIDATION"}'
+										onmouseout=" " onmousedown=" ">
+										<f:param name="CaseNoteId" value="#{note.id}"></f:param>
+										<f:param name="transactionType" value="EDIT"></f:param>
+									</caf_h:asyncCommandButton>
+								</caf_h:column>
+								<caf_h:column id="deleteButtonColumn">
+									<f:facet name="header"></f:facet>
+									<f:facet name="footer"></f:facet>
+									<caf_h:asyncCommandButton onmousemove="null" onfocus="null"
+										onmouseup="null" onmouseover="null"
+										action="#{CaseworkernotesDefaultviewView.requestSelectedNote}"
+										disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"] or not securityRoles["STEPSTLRole"]}'
+										id="deleteButton" onkeydown="null" value="DELETE"
+										onblur="null" onclick="null" onkeyup="null"
+										refresh="caseNotesForm:displayCaseNotesBlockPanel"
+										toggle="caseNotesForm:deleteModalDialog" onkeypress="null"
+										ondblclick="null"
+										rendered='#{note.notes_type != "SYS VALIDATION"}'
+										onmouseout="null" onmousedown="null">
+										<f:param name="CaseNoteId" value="#{note.id}"></f:param>
+										<f:param name="transactionType" value="DELETE"></f:param>
+									</caf_h:asyncCommandButton>
+								</caf_h:column>
+							</caf_h:dataAsyncTable>
+						</caf_h:panelBlock>
+					</caf_h:panelBlock>
+				</caf_h:panelPropertyGroup>
+			</caf_h:panelBlock>
+			<caf_h:panelBlock id="caseNoteblockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<h:inputHidden id="tempProbCase"></h:inputHidden>
+			</caf_h:panelBlock>
+			<caf_h:panelPropertyLine id="propertyLine10" label="SENSITIVE CASE">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<caf_h:selectBooleanCheckbox onmousemove=" " onfocus=" "
+					onmouseup=" " onmouseover=" "
+					disabled='#{CaseworkernotesDefaultviewView.caseworkernotes.editMode != "true" or not securityRoles["STEPSTLRole"]}'
+					id="problemCaseCheckBox" onkeydown=" "
+					value="#{CaseworkernotesDefaultviewView.getProblemCase.result.problem_case_out}"
+					onblur=" "
+					onclick="CAF.model('#{activePageBean.clientIds[&quot;sensitiveReasonBlockPanel&quot;]}').refresh();&#10;CAF.model('#{activePageBean.clientIds[&quot;updateProblemCaseModalDialog&quot;]}').setVisible(true);  "
+					onkeyup=" " onchange=" " onkeypress=" " ondblclick=" "
+					onmouseout=" " onmousedown=" ">
+					<caf_f:convertBoolean></caf_f:convertBoolean>
+				</caf_h:selectBooleanCheckbox>
+			</caf_h:panelPropertyLine>
+			<caf_h:modalDialog progressFlashOnComplete="false"
+				id="searchModalDialog">
+				<f:facet name="title">
+					<caf_h:outputText raw="true" id="htmlOutputText5"
+						value="CASE NOTES - SEARCH"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:asyncCommandButton
+						action="#{CaseworkernotesDefaultviewView.SearchAction}"
+						id="Search" value="Apply Search" toggle="_none"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton value="Cancel" id="button1"
+						toggle="caseNotesForm:searchModalDialog" refresh="_none"></caf_h:asyncCommandButton>
+					<caf_h:oneWayToggleButton for="caseNotesForm:searchModalDialog"
+						id="oneWayToggleButton" value="Cancel" rendered="false"></caf_h:oneWayToggleButton>
+				</f:facet>
+				<f:facet name="ther">
+
+				</f:facet>
+				<caf_h:panelBlock id="blockPanel">
+					<caf_h:panelPropertyGroup id="propertyGroup2"
+						label="ENTER SEARCH CRITERIA">
+						<f:facet name="label"></f:facet>
+						<caf_h:panelPropertyLine id="propertyLine2" label="Notes Date">
+							<caf_h:panelStaticRow id="staticRow">
+								<caf_h:panelStaticCell width="33%" id="staticCell">
+									<caf_h:panelPropertyLine id="propertyLine11" label="From">
+										<caf_h:inputDate pattern="dd/MM/yyyy" id="dateInput"
+											value="#{CaseworkernotesDefaultviewView.searchCriteria.notesDateFrom}"
+											showTime="false" valuePattern="dd/MM/yyyy" width="input6"></caf_h:inputDate>
+									</caf_h:panelPropertyLine>
+								</caf_h:panelStaticCell>
+								<caf_h:panelStaticCell width="33%" id="staticCell1">
+									<caf_h:panelPropertyLine id="propertyLine12" label="To">
+										<caf_h:inputDate pattern="dd/MM/yyyy" id="dateInput1"
+											value="#{CaseworkernotesDefaultviewView.searchCriteria.notesDateTo}"
+											showTime="false" valuePattern="dd/MM/yyyy" width="input6"></caf_h:inputDate>
+									</caf_h:panelPropertyLine>
+								</caf_h:panelStaticCell>
+								<caf_h:panelStaticCell width="34%" id="staticCell4"></caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="propertyLine3" label="Session Code">
+							<caf_h:selectOneMenu enabledClass="enabled"
+								id="searchSessionCodeSelect"
+								value="#{CaseworkernotesDefaultviewView.searchCriteria.sessionCode}"
+								disabledClass="disabled" width="input20">
+								<caf_f:selectItem id="selectItem1"></caf_f:selectItem>
+								<caf_f:selectItems id="selectItems1"
+									value="#{CaseworkernotesDefaultviewView.availSessProvider}"></caf_f:selectItems>
+							</caf_h:selectOneMenu>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="propertyLine4" label="Notes Type">
+							<caf_h:selectOneMenu enabledClass="enabled"
+								id="htmlSelectOneMenu"
+								value="#{CaseworkernotesDefaultviewView.searchCriteria.notesType}"
+								disabledClass="disabled" width="input20">
+								<caf_f:selectItem id="selectItem2"></caf_f:selectItem>
+								<caf_f:selectItems id="selectItems2"
+									value="#{CaseworkernotesDefaultviewView.searchNoteTypeProvider}"></caf_f:selectItems>
+							</caf_h:selectOneMenu>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="propertyLine5" label="Created By">
+							<caf_h:selectOneMenu enabledClass="enabled"
+								id="htmlSelectOneMenu1"
+								value="#{CaseworkernotesDefaultviewView.searchCriteria.notesCreatedBy}"
+								disabledClass="disabled" width="input20">
+								<caf_f:selectItem id="selectItem3"></caf_f:selectItem>
+								<caf_f:selectItems id="selectItems3"
+									value="#{CaseworkernotesDefaultviewView.searchCreatedByProvider}"></caf_f:selectItems>
+							</caf_h:selectOneMenu>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="propertyLine6" label="Last Updated">
+							<caf_h:panelStaticRow id="staticRow1">
+								<caf_h:panelStaticCell width="33%" id="staticCell2">
+									<caf_h:panelPropertyLine id="propertyLine13" label="From">
+										<caf_h:inputDate pattern="dd/MM/yyyy" id="dateInput2"
+											value="#{CaseworkernotesDefaultviewView.searchCriteria.lastUpdatedFrom}"
+											showTime="false" valuePattern="dd/MM/yyyy" width="input6"></caf_h:inputDate>
+									</caf_h:panelPropertyLine>
+								</caf_h:panelStaticCell>
+								<caf_h:panelStaticCell width="33%" id="staticCell3">
+									<caf_h:panelPropertyLine id="propertyLine14" label="To">
+										<caf_h:inputDate pattern="dd/MM/yyyy" id="dateInput3"
+											value="#{CaseworkernotesDefaultviewView.searchCriteria.lastUpdatedTo}"
+											showTime="false" valuePattern="dd/MM/yyyy" width="input6"></caf_h:inputDate>
+									</caf_h:panelPropertyLine>
+								</caf_h:panelStaticCell>
+								<caf_h:panelStaticCell width="34%" id="staticCell5"></caf_h:panelStaticCell>
+							</caf_h:panelStaticRow>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="propertyLine7" label="Notes Text">
+							<caf_h:inputText id="htmlInputText"
+								value="#{CaseworkernotesDefaultviewView.searchCriteria.notesText}"
+								width="input20"></caf_h:inputText>
+						</caf_h:panelPropertyLine>
+					</caf_h:panelPropertyGroup>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog defaultFocus="sessioncodeEdit"
+				id="notesModalDialog">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="title">
+					<caf_h:outputText id="htmlOutputText2"
+						value="#{CaseworkernotesDefaultviewView.transaction.type} Case Note"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:asyncCommandButton
+						action="#{CaseworkernotesDefaultviewView.performTransaction}"
+						disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"]}'
+						id="updateCaseNoteButton"
+						value="#{CaseworkernotesDefaultviewView.transaction.type}"
+						refresh="caseNotesForm:caseNotesTransactionBlockPanel, caseNotesForm:errorBlockPanel"
+						toggle="_none"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton onmousemove="null" onfocus="null"
+						onmouseup="null" onmouseover="null"
+						action="#{CaseworkernotesDefaultviewView.cancelUpdateButton}"
+						id="cancelUpdateButton" onkeydown="null" value="CANCEL"
+						onblur="null"
+						onclick="var table = CAF.model('#{activePageBean.clientIds[&quot;caseWorkerNotesTable&quot;]}');&#10;&#10;if (table != null )&#10;{&#10;	table.selectNone();&#10;}&#10;"
+						onkeyup="null" refresh="_none"
+						toggle="caseNotesForm:notesModalDialog" onkeypress="null"
+						ondblclick="null" onmouseout="null" onmousedown="null"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="caseNotesTransactionBlockPanel">
+					<caf_h:panelPropertyGroup id="propertyGroup1"
+						label="Case Note Details">
+						<f:facet name="label">
+							<caf_h:panelBlock id="transactionBlockPanel">
+								<caf_h:scriptBlock
+									rendered="#{CaseworkernotesDefaultviewView.validateCaseNote.result.isValid == true and CaseworkernotesDefaultviewView.transaction.isTransactionComplete == true}"
+									id="transactionSuccessScript"
+									value='if(CAF.model("#{activePageBean.clientIds["sharedMessagingBlockPanel"]}") != null) {&#10;	CAF.model("#{activePageBean.clientIds["sharedMessagingBlockPanel"]}").refresh();&#10;}&#10;&#10;if(CAF.model("#{activePageBean.clientIds["notesBlockPanel"]}") != null) {&#10;	CAF.model("#{activePageBean.clientIds["notesBlockPanel"]}").refresh();&#10;}&#10;&#10;if(CAF.model("#{activePageBean.clientIds["notesModalDialog"]}") != null) {&#10;	CAF.model("#{activePageBean.clientIds["notesModalDialog"]}").hide();&#10;}&#10;'></caf_h:scriptBlock>
+								<caf_h:scriptBlock
+									rendered="#{CaseworkernotesDefaultviewView.transaction.isValidNote == false and CaseworkernotesDefaultviewView.transaction.isTransactionComplete == true}"
+									id="transactionValidationScript"
+									value='if(CAF.model("#{activePageBean.clientIds["validationBlockPanel"]}")!=null) {&#10;	CAF.model("#{activePageBean.clientIds["validationBlockPanel"]}").refresh();&#10;} &#10;&#10;if(CAF.model("#{activePageBean.clientIds["validationModalDialog"]}")!=null) {&#10;	CAF.model("#{activePageBean.clientIds["validationModalDialog"]}").show();&#10;} &#10;&#10;if(CAF.model("#{activePageBean.clientIds["validationBlockPanel"]}")!=null) {&#10;	CAF.model("#{activePageBean.clientIds["sharedMessagingBlockPanel"]}").refresh();&#10;} '></caf_h:scriptBlock>
+							</caf_h:panelBlock>
+						</f:facet>
+						<h:inputHidden id="originalNotesTypeHidden"
+							value="#{CaseworkernotesDefaultviewView.selectedNote.notes_type}"></h:inputHidden>
+						<caf_h:panelPropertyLine id="propertyLine1" label="Notes Date">
+							<caf_h:outputText id="notesdateEdit"
+								value="#{CaseworkernotesDefaultviewView.selectedNote.notes_date}"></caf_h:outputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="propertyLine8" label="Session Code">
+							<caf_h:selectOneMenu enabledClass="enabled" id="sessioncodeEdit"
+								value="#{CaseworkernotesDefaultviewView.selectedNote.session_code}"
+								disabledClass="disabled" width="input20">
+								<caf_f:selectItem id="selectItem"></caf_f:selectItem>
+								<caf_f:selectItems id="selectItems"
+									value="#{CaseworkernotesDefaultviewView.availSessProvider}"></caf_f:selectItems>
+							</caf_h:selectOneMenu>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine labelWidth="25%" id="propertyLine9"
+							label="Created By">
+							<caf_h:outputText id="createdbyEdit"
+								value="#{CaseworkernotesDefaultviewView.selectedNote.created_by}"></caf_h:outputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="propertyLine15" label="Notes Type">
+							<caf_h:selectOneMenu enabledClass="enabled" readonly="true"
+								id="notesType"
+								value="#{CaseworkernotesDefaultviewView.selectedNote.notes_type}"
+								onchange="var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&quot;notesType&quot;]}&quot;);&#10;var originalCaseNoteType = CAF.model(&quot;#{activePageBean.clientIds[&quot;originalNotesTypeHidden&quot;]}&quot;);&#10;&#10;function keepChange() {&#10;	originalCaseNoteType.setValue(dropdown.selected());&#10;}&#10;&#10;function revertChange() {&#10;	dropdown.setSelected(originalCaseNoteType);&#10;}&#10;&#10;if(dropdown.getValue() == 'SYS VALIDATION') {&#10;	revertChange();&#10;} else {&#10;	keepChange();&#10;}&#10;"
+								disabledClass="disabled" width="input20">
+								<caf_f:selectItems
+									value="#{CaseworkernotesDefaultviewView.caseNoteTypeProvider}"></caf_f:selectItems>
+							</caf_h:selectOneMenu>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="propertyLine" label="Notes Text">
+							<caf_h:inputTextarea id="notestextEdit"
+								value="#{CaseworkernotesDefaultviewView.selectedNote.notes_text}"
+								cols="60" rows="8" width="input40">
+								<f:validateLength maximum="300" minimum="0"></f:validateLength>
+							</caf_h:inputTextarea>
+						</caf_h:panelPropertyLine>
+					</caf_h:panelPropertyGroup>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog style="width: 400px; height: 50px"
+				id="deleteModalDialog">
+
+				<f:facet name="title">
+					<caf_h:outputText id="qq"
+						value="Are you sure you wish to delete the selected record?"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:asyncCommandButton onmousemove=" " onfocus=" " onmouseup=" "
+						onmouseover=" "
+						action="#{CaseworkernotesDefaultviewView.performTransaction}"
+						disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"]}'
+						id="deleteNoteButton" onkeydown=" " value="YES" onblur=" "
+						onclick=" " onkeyup=" "
+						refresh="caseNotesForm:errorBlockPanel,caseNotesForm:notesBlockPanel"
+						toggle="caseNotesForm:deleteModalDialog" onkeypress=" "
+						ondblclick=" " onmouseout=" " onmousedown=" "></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton id="oneWayToggleButton3" value="NO"
+						onclick="&#10;" refresh="_none"
+						toggle="caseNotesForm:deleteModalDialog"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog style="width: 600px; height: 100px"
+				id="updateProblemCaseModalDialog">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+				<f:facet name="title">
+					<caf_h:outputText id="htmlOutputText1"
+						value="Are you sure you wish to change the status of problem case?"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:asyncCommandButton
+						action="#{CaseworkernotesDefaultviewView.updateProblemCase}"
+						disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"]}'
+						id="confirmSensitivityButton" value="Confirm"
+						toggle="caseNotesForm:updateProblemCaseModalDialog"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton onmousemove=" " onfocus=" " onmouseup=" "
+						onmouseover=" " action="#{CaseworkernotesDefaultviewView.refresh}"
+						id="cancelSensitivityButton" onkeydown=" " value="Cancel"
+						onblur=" "
+						onclick="//Get the value of problem case field and set it back to original value if the user does not wish to update the status&#10;var a =CAF.model('#{activePageBean.clientIds[&quot;tempProbCase&quot;]}').getValue();&#10;CAF.model('#{activePageBean.clientIds[&quot;problemCaseCheckBox&quot;]}').setValue(a);&#10;&#10;//To hide update problem case modal dialog &#10;CAF.model('#{activePageBean.clientIds[&quot;updateProblemCaseModalDialog&quot;]}').setVisible(false);&#10;"
+						onkeyup=" " refresh="caseNotesForm:propertyLine10" onkeypress=" "
+						ondblclick=" " onmouseout=" " onmousedown=" "></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="sensitiveReasonBlockPanel">
+					<caf_h:panelPropertyGroup id="sensitivityPropertyGroup">
+						<f:facet name="label"></f:facet>
+						<caf_h:panelPropertyLine id="sensitivityLabelPropertyLine">
+							<caf_h:outputText id="htmlOutputText"
+								value="Please state the reason the case is being marked as Sensitive."></caf_h:outputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine id="sensitivtyReasonPropertyLine">
+							<caf_h:inputText id="sensitivityReasonText"
+								value="#{CaseworkernotesDefaultviewView.sensitiveReason}"
+								maxlength="200" size="200" width="input20"></caf_h:inputText>
+							<caf_h:outputText id="htmlOutputText4" value="Max 200 char."></caf_h:outputText>
+						</caf_h:panelPropertyLine>
+					</caf_h:panelPropertyGroup>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="validationModalDialog">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="title">
+					<caf_h:outputText id="htmlOutputText3" value="Validation Messages"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit"></f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton onmousemove=" " onfocus=" " onmouseup=" "
+						onmouseover=" "
+						action="#{CaseworkernotesDefaultviewView.clearValidationMessages}"
+						id="confirmValidationMessagesButton" onkeydown=" " value="OK"
+						onblur=" " onclick=" " onkeyup=" "
+						refresh="caseNotesForm:validationBlockPanel"
+						toggle="caseNotesForm:validationModalDialog" onkeypress=" "
+						ondblclick=" " onmouseout=" " onmousedown=" "></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="validationBlockPanel">
+					<caf_h:dataAsyncTable
+						rowClasses="portlet-section-body,portlet-section-alternate"
+						id="asyncTable"
+						value="#{CaseworkernotesDefaultviewView.transaction.validationMessages}"
+						var="validationMessage" rows="10"
+						headerClass="portlet-section-subheader"
+						footerClass="portlet-section-footer"
+						selectedRowClass="portlet-section-selected" width="100%">
+						<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+						<f:facet name="caption"></f:facet>
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText2"
+								value="Validation Messages"></caf_h:outputText>
+						</f:facet>
+						<f:facet name="footer">
+							<caf_h:dataPrevNext id="prevNext">
+								<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+									<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+								</caf_h:panelBlock>
+							</caf_h:dataPrevNext>
+						</f:facet>
+						<f:facet name="empty"></f:facet>
+						<caf_h:columnStandard label="Validation Messages[i]"
+							sort="#{validationMessage}" id="htmlTableColumn">
+							<f:facet name="header">
+								<caf_h:outputText id="htmlOutputText1"
+									value="Validation Messages[i]"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText id="htmlOutputText"
+								value="#{validationMessage}"></caf_h:outputText>
+						</caf_h:columnStandard>
+					</caf_h:dataAsyncTable>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+		</caf_h:form>
+		<caf_h:form defaultFocus="_first" id="futureReviewForm">
+			<caf_h:panelBlock id="displayFutureReviewBlockPanel">
+				<caf_h:panelPropertyGroup label="FUTURE REVIEW"
+					id="displayFutureReviewPropertyGroup">
+					<f:facet name="label">
+						<caf_h:panelBlockEdge id="addFutureReviewBlockEdgePanel">
+							<f:facet name="leftEdge">
+								<caf_h:asyncCommandButton value="ADD" id="addFutureReviewButton"
+									action="#{CaseworkernotesDefaultviewView.showAddFutureReviewForm}"
+									toggle="futureReviewForm:futureReviewModalDialog"
+									refresh="futureReviewForm:futureReviewModalDialog"
+									disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"]}'>
+									<f:param id="parameter" name="transactionType" value="ADD"></f:param>
+								</caf_h:asyncCommandButton>
+							</f:facet>
+							<f:facet name="rightEdge"></f:facet>
+						</caf_h:panelBlockEdge>
+					</f:facet>
+					<caf_h:panelBlock id="futureReviewListBlockPanel">
+						<caf_h:panelBlock id="noFutureReviewsBlockPanel" rendered='#{CaseworkernotesDefaultviewView.showFutureReviewTable != "true"}'>
+							<caf_h:outputHeader value="There are no future reviews to display" id="noFutureReviewsHeader"></caf_h:outputHeader>
+						</caf_h:panelBlock>
+						<caf_h:panelBlock id="futureReviewTableBlockPanel" rendered='#{CaseworkernotesDefaultviewView.showFutureReviewTable == "true"}'>
+							<caf_h:dataAsyncTable rows="10" var="fr_cursor" width="100%"
+								headerClass="portlet-section-subheader"
+								footerClass="portlet-section-footer"
+								rowClasses="portlet-section-body,portlet-section-alternate"
+								selectedRowClass="portlet-section-selected" id="asyncTable"
+								value="#{CaseworkernotesDefaultviewView.futureReviewListProvider}">
+								<f:facet name="caption"></f:facet>
+								<f:facet name="header"></f:facet>
+								<f:facet name="footer">
+									<caf_h:dataPrevNext id="prevNext">
+										<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+											<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+										</caf_h:panelBlock>
+									</caf_h:dataPrevNext>
+								</f:facet>
+								<f:facet name="empty"></f:facet>
+								<caf_h:columnStandard id="htmlTableColumn4"
+									sort="#{fr_cursor.future_review_id}" label="Future_review_id"
+									rendered="false">
+									<f:facet name="header">
+										<caf_h:outputText value="Future_review_id" raw="true"
+											id="htmlOutputText9"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{fr_cursor.future_review_id}"
+										raw="true" id="htmlOutputText10"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn3"
+									sort="#{fr_cursor.created_on}" label="Created_on">
+									<f:facet name="header">
+										<caf_h:outputText value="CREATED ON" raw="true"
+											id="htmlOutputText7"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{fr_cursor.created_on}" raw="true"
+										id="htmlOutputText8"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn5"
+									sort="#{fr_cursor.created_by}" label="Created_by">
+									<f:facet name="header">
+										<caf_h:outputText value="CREATED BY" raw="true"
+											id="htmlOutputText11"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{fr_cursor.created_by}" raw="true"
+										id="htmlOutputText12"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn6"
+									sort="#{fr_cursor.last_updated_on}" label="Last_updated_on">
+									<f:facet name="header">
+										<caf_h:outputText value="LAST UPDATED ON" raw="true"
+											id="htmlOutputText13"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{fr_cursor.last_updated_on}"
+										raw="true" id="htmlOutputText14"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn7"
+									sort="#{fr_cursor.last_updated_by}" label="Last_updated_by">
+									<f:facet name="header">
+										<caf_h:outputText value="LAST UPDATED BY" raw="true"
+											id="htmlOutputText15"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{fr_cursor.last_updated_by}"
+										raw="true" id="htmlOutputText16"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn8"
+									sort="#{fr_cursor.action_date}" label="Action_date">
+									<f:facet name="header">
+										<caf_h:outputText value="ACTION DATE" raw="true"
+											id="htmlOutputText17"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{fr_cursor.action_date}" raw="true"
+										id="htmlOutputText18"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn9"
+									sort="#{fr_cursor.review_reason}" label="Review_reason">
+									<f:facet name="header">
+										<caf_h:outputText value="REASON" raw="true"
+											id="htmlOutputText19"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{fr_cursor.review_reason}" raw="true"
+										id="htmlOutputText20"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn10"
+									sort="#{fr_cursor.other_info}" label="Other_info">
+									<f:facet name="header">
+										<caf_h:outputText value="OTHER INFO" raw="true"
+											id="htmlOutputText21"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{fr_cursor.other_info}" raw="true"
+										id="htmlOutputText22"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn11"
+									sort="#{fr_cursor.task_stop}" label="Task_stop">
+									<f:facet name="header">
+										<caf_h:outputText value="TASK NOT REQUIRED" raw="true"
+											id="htmlOutputText23"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{fr_cursor.task_stop}" raw="true"
+										id="htmlOutputText24"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn">
+									<f:facet name="header">
+										<caf_h:outputText raw="true" id="htmlOutputText"></caf_h:outputText>
+									</f:facet>
+									<caf_h:asyncCommandButton value="VIEW"
+										id="viewFutureReviewButton"
+										action="#{CaseworkernotesDefaultviewView.showViewFutureReviewForm}"
+										toggle="futureReviewForm:futureReviewModalDialog"
+										refresh="futureReviewForm:futureReviewModalDialog"
+										disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"]}'>
+										<f:param id="paramFutureReviewId" name="futureReviewId"
+											value="#{fr_cursor.future_review_id}"></f:param>
+										<f:param id="paramTransactionType" name="transactionType"
+											value="VIEW"></f:param>
+										<f:param id="paramCreatedOn" name="createdOn"
+											value="#{fr_cursor.created_on}"></f:param>
+										<f:param id="paramCreatedBy" name="createdBy"
+											value="#{fr_cursor.created_by}"></f:param>
+										<f:param id="paramLastUpdatedOn" name="lastUpdatedOn"
+											value="#{fr_cursor.last_updated_on}"></f:param>
+										<f:param id="paramLastUpdatedBy" name="lastUpdatedBy"
+											value="#{fr_cursor.last_updated_by}"></f:param>
+										<f:param id="paramActionDate" name="actionDate"
+											value="#{fr_cursor.action_date}"></f:param>
+										<f:param id="paramReviewReason" name="reviewReason"
+											value="#{fr_cursor.review_reason}"></f:param>
+										<f:param id="paramOtherInfo" name="otherInfo"
+											value="#{fr_cursor.other_info}"></f:param>
+										<f:param id="paramTaskStop" name="taskStop"
+											value="#{fr_cursor.task_stop}"></f:param>
+									</caf_h:asyncCommandButton>
+								</caf_h:columnStandard>
+
+							</caf_h:dataAsyncTable>
+						</caf_h:panelBlock>
+						
+					</caf_h:panelBlock>
+
+				</caf_h:panelPropertyGroup>
+			</caf_h:panelBlock>
+			<caf_h:modalDialog id="futureReviewModalDialog"
+				progressFlashOnComplete="false">
+				<f:facet name="title">
+					<caf_h:outputText
+						value="#{CaseworkernotesDefaultviewView.transaction.type} Future Review"
+						raw="false" id="futureReviewModalTitleText"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+				</f:facet>
+				<f:facet name="cancel">
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="futureReviewTransactionBlockPanel">
+					<caf_h:panelPropertyGroup label="FUTURE REVIEW ENTRY"
+						id="futureReviewTransactionPropertyGroup">
+						<f:facet name="label">
+							<caf_h:panelBlock id="futureReviewScriptBlockPanel">
+								<caf_h:scriptBlock id="futureReviewTransactionSuccessScript" rendered="#{CaseworkernotesDefaultviewView.transaction.isValidFutureReview == true and CaseworkernotesDefaultviewView.transaction.isTransactionComplete == true}" value="if(CAF.model(&quot;#{activePageBean.clientIds[&quot;futureReviewModalDialog&quot;]}&quot;) != null) {&#10;	CAF.model(&quot;#{activePageBean.clientIds[&quot;futureReviewModalDialog&quot;]}&quot;).hide();&#10;}&#10;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&quot;displayFutureReviewPropertyGroup&quot;]}&quot;)!=null) {&#10;	CAF.model(&quot;#{activePageBean.clientIds[&quot;displayFutureReviewPropertyGroup&quot;]}&quot;).refresh();&#10;} &#10;//alert('future review success script');"></caf_h:scriptBlock>
+								<caf_h:scriptBlock id="futureReviewTransactionValidationScript" rendered="#{CaseworkernotesDefaultviewView.transaction.isValidFutureReview == false and CaseworkernotesDefaultviewView.transaction.isTransactionComplete == true}" value='if(CAF.model("#{activePageBean.clientIds["futureReviewValidationBlockPanel"]}")!=null) {&#10;	CAF.model("#{activePageBean.clientIds["futureReviewValidationBlockPanel"]}").refresh();&#10;} &#10;&#10;if(CAF.model("#{activePageBean.clientIds["futureReviewValidationModalDialog"]}")!=null) {&#10;	CAF.model("#{activePageBean.clientIds["futureReviewValidationModalDialog"]}").show();&#10;} &#10;&#10;'></caf_h:scriptBlock>
+							</caf_h:panelBlock>
+
+						</f:facet>
+						<caf_h:panelPropertyLine label="Created Date"
+							id="createdDatePropertyLine">
+							<caf_h:inputDate width="input6" id="createdDateInput" showTime="false" disabled="true" value="#{CaseworkernotesDefaultviewView.futureReview.createdOn}" pattern="dd/MM/yyyy" valuePattern="dd/MM/yyyy"></caf_h:inputDate>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine label="Created By"
+							id="createdByPropertyLine">
+							<caf_h:inputText width="input20" id="createdByText" disabled="true" value="#{CaseworkernotesDefaultviewView.futureReview.createdByUser}"></caf_h:inputText>
+						</caf_h:panelPropertyLine>
+
+
+
+
+
+						<caf_h:panelPropertyLine label="Last Updated Date"
+							id="lastUpdatedDatePropertyLine" rendered="#{CaseworkernotesDefaultviewView.transaction.type!='ADD'}">
+							<caf_h:inputDate width="input6" id="lastUpdatedDateInput" showTime="false" disabled="true" value="#{CaseworkernotesDefaultviewView.futureReview.lastUpdatedOn}" pattern="dd/MM/yyyy" valuePattern="dd/MM/yyyy"></caf_h:inputDate>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine label="Last Updated By"
+							id="lastUpdatedBy" rendered="#{CaseworkernotesDefaultviewView.transaction.type!='ADD'}">
+							<caf_h:inputText width="input20" id="lastUpdatedByText" disabled="true" value="#{CaseworkernotesDefaultviewView.futureReview.lastUpdatedByUser}"></caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine label="Action Date"
+							id="actionDatePropertyLine">
+							<caf_h:inputDate width="input6" id="actionDateInput" showTime="false" value="#{CaseworkernotesDefaultviewView.futureReview.actionDate}" pattern="dd/MM/yyyy" valuePattern="dd/MM/yyyy" disabled="#{CaseworkernotesDefaultviewView.transaction.type=='VIEW'}"></caf_h:inputDate>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine label="Reason" id="reasonPropertyLine">
+							<caf_h:selectOneMenu width="input20" disabledClass="disabled"
+								enabledClass="enabled" id="reasonDropdownMenu" value="#{CaseworkernotesDefaultviewView.futureReview.reviewReason}" disabled="#{CaseworkernotesDefaultviewView.transaction.type=='VIEW'}">
+								<caf_f:selectItem id="selectItem" value="Please Select" itemValue="Please Select"></caf_f:selectItem>
+								<caf_f:selectItems id="selectItems"
+									value="#{CaseworkernotesDefaultviewView.futureReviewReasonListProvider}"></caf_f:selectItems>
+
+							</caf_h:selectOneMenu>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine label="Other Information"
+							id="otherInformationPropertyLine">
+							<caf_h:inputTextarea width="input40" rows="8"
+								id="otherInformationTextArea" cols="60" value="#{CaseworkernotesDefaultviewView.futureReview.otherInfo}" disabled="#{CaseworkernotesDefaultviewView.transaction.type=='VIEW'}">
+								<f:validateLength maximum="400" minimum="0"></f:validateLength>
+							</caf_h:inputTextarea>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine label="Task Not Required"
+							id="taskNotRequiredPropertyLine" rendered="#{CaseworkernotesDefaultviewView.transaction.type!='ADD'}">
+							<caf_h:selectBooleanCheckbox id="taskNotRequiredCheckbox" disabled="#{CaseworkernotesDefaultviewView.transaction.type=='VIEW'}" value="#{CaseworkernotesDefaultviewView.futureReview.taskStop}"></caf_h:selectBooleanCheckbox>
+						</caf_h:panelPropertyLine>
+					</caf_h:panelPropertyGroup>
+				</caf_h:panelBlock>
+				<caf_h:panelBlockEdge id="futureReviewBlockEdgePanel"
+					style="margin-top:10px&#10;">
+					<f:facet name="leftEdge">
+						<caf_h:asyncCommandButton value="Delete"
+							id="deleteFutureReviewButton" style="margin-left:10px;"
+							width="button8"
+							rendered="#{CaseworkernotesDefaultviewView.transaction.type!='ADD'}"
+							disabled='#{not CaseworkernotesDefaultviewView.caseworkernotes.editMode == "true" or securityRoles["STEPSRegRole"] or not securityRoles["STEPSTLRole"]}'
+							toggle="deleteFutureReviewModalDialog"
+							refresh="deleteFutureReviewModalDialog"></caf_h:asyncCommandButton>
+						<caf_h:asyncCommandButton value="Edit" id="editFutureReviewButton"
+							width="button8" style="margin-left:10px;"
+							rendered="#{CaseworkernotesDefaultviewView.transaction.type!='ADD'}"
+							refresh="futureReviewForm:futureReviewModalDialog"
+							action="#{CaseworkernotesDefaultviewView.showEditFutureReviewForm}"
+							disabled="#{CaseworkernotesDefaultviewView.transaction.type=='EDIT'}">
+
+							<f:param id="parameter1" name="transactionType" value="EDIT"></f:param>
+
+						</caf_h:asyncCommandButton>
+
+
+					</f:facet>
+					<f:facet name="rightEdge">
+						<caf_h:asyncCommandButton value="Save" id="saveFutureReviewButton"
+							width="button8" style="margin-right:10px;"
+							disabled="#{CaseworkernotesDefaultviewView.transaction.type=='VIEW'}"
+							action="#{CaseworkernotesDefaultviewView.saveFutureReviewEntry}" refresh="futureReviewTransactionPropertyGroup" toggle="_none"></caf_h:asyncCommandButton>
+						<caf_h:asyncCommandButton value="Close"
+							id="closeFutureReviewButton" toggle="futureReviewModalDialog"
+							style="margin-right:10px;" disabled="false" width="button8" action="#{CaseworkernotesDefaultviewView.closeFutureReviewEntry}"></caf_h:asyncCommandButton>
+					</f:facet>
+				</caf_h:panelBlockEdge>
+
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="deleteFutureReviewModalDialog"
+				progressFlashOnComplete="false" style="width: 350px; height: 100px">
+				<f:facet name="title">
+					<caf_h:outputText value="Delete Future Review" raw="true"
+						id="deleteModalTitleText"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:asyncCommandButton value="Yes"
+						id="applyDeleteFutureReviewEntry" width="button4"
+						style="margin-right:10px;"
+						action="#{CaseworkernotesDefaultviewView.deleteFutureReviewEntry}" refresh="displayFutureReviewBlockPanel" toggle="deleteFutureReviewModalDialog, futureReviewModalDialog"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="submit">
+
+					<caf_h:oneWayToggleButton value="No"
+						for="deleteFutureReviewModalDialog" id="cancelDeleteToggleButton"
+						width="button4" style="margin-right:10px;"></caf_h:oneWayToggleButton>
+				</f:facet>
+
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="confirmDeleteBlockPanel">
+
+					<caf_h:panelPropertyGroup id="confirmDeletePropertyGroup">
+						<f:facet name="label"></f:facet>
+						<caf_h:outputText
+							value="Are you sure you wish to delete this entry from the Future Review list?"
+							raw="true" id="confirmDeleteText"></caf_h:outputText>
+					</caf_h:panelPropertyGroup>
+				</caf_h:panelBlock>
+			</caf_h:modalDialog>
+			<caf_h:modalDialog id="futureReviewValidationModalDialog"
+				progressFlashOnComplete="false">
+				<f:facet name="title">
+					<caf_h:outputText value="Validation Messages" raw="true"
+						id="validationMessagesTitleText"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+					<caf_h:asyncCommandButton value="OK"
+						id="closeValidationMessagesButton"
+						toggle="futureReviewValidationModalDialog" width="button4"
+						refresh="_none"></caf_h:asyncCommandButton>
+				</f:facet>
+				<f:facet name="cancel">
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				<caf_h:panelBlock id="futureReviewValidationBlockPanel"><caf_h:dataAsyncTable rows="10" var="validationMessage" width="100%" headerClass="portlet-section-subheader" footerClass="portlet-section-footer" rowClasses="portlet-section-body,portlet-section-alternate" selectedRowClass="portlet-section-selected" id="asyncTable1" value="#{CaseworkernotesDefaultviewView.transaction.validationMessages}"><f:facet name="caption"></f:facet><f:facet name="header"></f:facet><f:facet name="footer"><caf_h:dataPrevNext id="prevNext"><caf_h:panelBlock style="text-align:center;" id="blockPanel"><caf_h:dataTotal id="dataTotal"></caf_h:dataTotal></caf_h:panelBlock></caf_h:dataPrevNext></f:facet><f:facet name="empty"></f:facet><caf_h:columnStandard id="htmlTableColumn" sort="#{validationMessage}" label="Validation Messages[i]"><f:facet name="header"></f:facet><caf_h:outputText value="#{validationMessage}" raw="true" id="htmlOutputText2"></caf_h:outputText></caf_h:columnStandard></caf_h:dataAsyncTable></caf_h:panelBlock>
+			</caf_h:modalDialog>
+		</caf_h:form>
+		<caf_h:formattedMessages></caf_h:formattedMessages>
+	</caf_f:view>
+</ui:composition>
+</html>

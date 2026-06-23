@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<wm-portlet-app version="1.0">
+	<wm-portlet>
+		<portlet-name>RecordLock</portlet-name>
+		<portlet-preferences>
+			<preference>
+				<name>executeLock</name>
+				<display-name></display-name>
+				<description></description>
+				<scope>session</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>Boolean</type>
+			</preference>
+			<preference>
+				<name>referenceID</name>
+				<display-name></display-name>
+				<description></description>
+				<scope>session</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>referenceIDType</name>
+				<display-name></display-name>
+				<description></description>
+				<scope>content</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>editMode</name>
+				<display-name></display-name>
+				<description></description>
+				<scope>session</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>Boolean</type>
+			</preference>
+			<preference>
+				<name>showDebug</name>
+				<display-name></display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>Boolean</type>
+			</preference>
+			<preference>
+				<name>showUpdateButton</name>
+				<display-name></display-name>
+				<description></description>
+				<scope>session</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>Boolean</type>
+			</preference>
+			<preference>
+				<name>refreshInterval</name>
+				<display-name></display-name>
+				<description></description>
+				<scope>content</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>taskViewPortletAlias</name>
+				<display-name></display-name>
+				<description></description>
+				<scope>content</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>displayPortletAlias</name>
+				<display-name></display-name>
+				<description></description>
+				<scope>content</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>edmFileUpload</name>
+				<display-name>edmFileUpload</display-name>
+				<description></description>
+				<scope>session</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>true</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference></portlet-preferences>
+	</wm-portlet>
+
+	<wm-portlet>
+		<portlet-name>DropAllLocksLogout</portlet-name>
+	</wm-portlet>
+</wm-portlet-app>
+

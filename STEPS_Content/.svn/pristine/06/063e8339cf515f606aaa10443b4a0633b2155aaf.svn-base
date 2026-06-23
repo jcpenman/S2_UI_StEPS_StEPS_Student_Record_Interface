@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/validateBankDetails_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="validateBankDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/validateBankDetails_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/validateBankDetails_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/validateBankDetails_WSD">
+          
+          <xsd:complexType name="validateBankDetails">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="Bank" nillable="true" type="tns:BankDetails"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="BankDetails">
+            <xsd:sequence>
+              <xsd:element name="AccountNumber" nillable="true" type="xsd:string"/>
+              <xsd:element name="SortCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="DuplicatebankDetails" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="DuplicateReason" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateBankDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="validationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="validateBankDetails" type="tns:validateBankDetails"/>
+			<xsd:element name="validateBankDetailsResponse" type="tns:validateBankDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateBankDetails_WSD_PortType_validateBankDetails">
+    <wsdl:part name="parameters" element="tns:validateBankDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateBankDetails_WSD_PortType_validateBankDetailsResponse">
+    <wsdl:part name="parameters" element="tns:validateBankDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateBankDetails_WSD_PortType">
+    <wsdl:operation name="validateBankDetails">
+      <wsdl:input message="tns:validateBankDetails_WSD_PortType_validateBankDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:validateBankDetails_WSD_PortType_validateBankDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentDetails_WSD_validateBankDetails_WSD_Binder" type="tns:validateBankDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateBankDetails">
+      <soap:operation soapAction="STEPS_UI_Student_StudentDetails_WSD_validateBankDetails_WSD_Binder_validateBankDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateBankDetails_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudentDetails_WSD_validateBankDetails_WSD_Port" binding="tns:STEPS_UI_Student_StudentDetails_WSD_validateBankDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentDetails.WSD:validateBankDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

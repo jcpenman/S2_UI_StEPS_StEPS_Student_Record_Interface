@@ -1,0 +1,22 @@
+#Tue Jun 10 10:27:58 BST 2014
+javax.portlet.preference.description.refreshInterval=
+javax.portlet.preference.name.taskViewPortletAlias=taskViewPortletAlias
+javax.portlet.preference.description.referenceID=
+javax.portlet.preference.name.showDebug=showDebug
+javax.portlet.preference.name.executeLock=executeLock
+javax.portlet.keywords=
+javax.portlet.short-title=
+javax.portlet.preference.name.editMode=editMode
+javax.portlet.preference.name.referenceIDType=referenceIDType
+javax.portlet.preference.name.showUpdateButton=showUpdateButton
+javax.portlet.preference.description.referenceIDType=
+javax.portlet.preference.name.referenceID=referenceID
+javax.portlet.preference.description.taskViewPortletAlias=
+javax.portlet.preference.description.showUpdateButton=
+javax.portlet.title=RecordLock
+javax.portlet.preference.description.editMode=
+javax.portlet.preference.description.executeLock=
+javax.portlet.preference.name.displayPortletAlias=displayPortletAlias
+javax.portlet.preference.description.showDebug=
+javax.portlet.preference.description.displayPortletAlias=
+javax.portlet.preference.name.refreshInterval=refreshInterval

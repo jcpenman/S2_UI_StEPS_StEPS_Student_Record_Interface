@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getCompleteLoanDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/getCompleteLoanDetails_WSD" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/getCompleteLoanDetails_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/getCompleteLoanDetails_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/getCompleteLoanDetails_WSD">
+          <xsd:complexType name="getCompleteLoanDetails">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getCompleteLoanDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="CompleteLoanDetails" nillable="true" type="tns:LoanDetails"/>
+              <xsd:element name="session_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="LoanDetails">
+            <xsd:sequence>
+              <xsd:element name="LoanContactOne" nillable="true" type="tns:LoanContact"/>
+              <xsd:element name="loanContactOneRecordCount" nillable="true" type="xsd:string"/>
+              <xsd:element name="LoanContactTwo" nillable="true" type="tns:LoanContact"/>
+              <xsd:element name="loanContactTwoRecordCount" nillable="true" type="xsd:string"/>
+              <xsd:element name="StudentLoanDetails" nillable="true" type="tns:Loan"/>
+              <xsd:element name="FeeLoanDetails" nillable="true" type="tns:FeeLoan"/>
+              <xsd:element name="feeLoanRecordCount" nillable="true" type="xsd:string"/>
+              <xsd:element name="SLCDetails" nillable="true" type="tns:SLC"/>
+              <xsd:element name="SLCFeeLoanDetails" nillable="true" type="tns:SLCFeeLoan"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="LoanContact">
+            <xsd:sequence>
+              <xsd:element name="contact_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="relationship" nillable="true" type="xsd:string"/>
+              <xsd:element name="addrl1" nillable="true" type="xsd:string"/>
+              <xsd:element name="addrl2" nillable="true" type="xsd:string"/>
+              <xsd:element name="addrl3" nillable="true" type="xsd:string"/>
+              <xsd:element name="postcode" nillable="true" type="xsd:string"/>
+              <xsd:element name="tele_no" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Loan">
+            <xsd:sequence>
+              <xsd:element name="maximum_loan" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_given" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_sign_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="no_nino_reason" nillable="true" type="xsd:string"/>
+              <xsd:element name="bankrupt" nillable="true" type="xsd:string"/>
+              <xsd:element name="nino" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="FeeLoan">
+            <xsd:sequence>
+              <xsd:element name="max_fee_loan" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_amt" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_charged" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_given" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_sign_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="commence_session" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="SLC">
+            <xsd:sequence>
+              <xsd:element name="slc_ref_num" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_ass_last_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_ass_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_ass_first_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_app_last_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_app_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_app_first_sent" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="SLCFeeLoan">
+            <xsd:sequence>
+              <xsd:element name="slc_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_ass_sent_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_ass_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_app_sent_date" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getCompleteLoanDetails" type="tns:getCompleteLoanDetails"/>
+			<xsd:element name="getCompleteLoanDetailsResponse" type="tns:getCompleteLoanDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getCompleteLoanDetails_WSD_PortType_getCompleteLoanDetails">
+    <wsdl:part name="parameters" element="tns:getCompleteLoanDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getCompleteLoanDetails_WSD_PortType_getCompleteLoanDetailsResponse">
+    <wsdl:part name="parameters" element="tns:getCompleteLoanDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getCompleteLoanDetails_WSD_PortType">
+    <wsdl:operation name="getCompleteLoanDetails">
+      <wsdl:input message="tns:getCompleteLoanDetails_WSD_PortType_getCompleteLoanDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:getCompleteLoanDetails_WSD_PortType_getCompleteLoanDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Loan_WSD_getCompleteLoanDetails_WSD_Binder" type="tns:getCompleteLoanDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getCompleteLoanDetails">
+      <soap:operation soapAction="STEPS_UI_Student_Loan_WSD_getCompleteLoanDetails_WSD_Binder_getCompleteLoanDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getCompleteLoanDetails_WSD">
+    <wsdl:port name="STEPS_UI_Student_Loan_WSD_getCompleteLoanDetails_WSD_Port" binding="tns:STEPS_UI_Student_Loan_WSD_getCompleteLoanDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Loan.WSD:getCompleteLoanDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

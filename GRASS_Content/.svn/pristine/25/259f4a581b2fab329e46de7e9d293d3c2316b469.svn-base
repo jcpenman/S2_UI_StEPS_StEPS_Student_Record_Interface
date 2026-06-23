@@ -1,0 +1,5 @@
+com.webmethods.caf
+com.webmethods.caf.grassinstalments
+com.webmethods.caf.is.wsclient.grass_ui.instalments.wsd.getinstalments_wsd
+com.webmethods.caf.is.wsclient.grass_ui.instalments.wsd.getloanawarddetails_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getstudcrseyearpkeys_wsd

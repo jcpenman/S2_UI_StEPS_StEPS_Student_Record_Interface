@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/GRASS_UI/Benefactor/WSD/getBenOneDetails_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getBenOneDetails_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/Benefactor/WSD/getBenOneDetails_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/GRASS_UI/Benefactor/WSD/getBenOneDetails_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/Benefactor/WSD/getBenOneDetails_WSD">
+          <xsd:complexType name="getBenOneDetails">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getBenOneDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="STUD_HEI_BURSARY_CONSENT" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="TITLE" nillable="true" type="xsd:string"/>
+              <xsd:element name="INITIALS" nillable="true" type="xsd:string"/>
+              <xsd:element name="BEN_NI_NO" nillable="true" type="xsd:string"/>
+              <xsd:element name="FORENAMES" nillable="true" type="xsd:string"/>
+              <xsd:element name="SURNAME" nillable="true" type="xsd:string"/>
+              <xsd:element name="HOUSE_NO_NAME" nillable="true" type="xsd:string"/>
+              <xsd:element name="ADDR_L1" nillable="true" type="xsd:string"/>
+              <xsd:element name="ADDR_L2" nillable="true" type="xsd:string"/>
+              <xsd:element name="ADDR_L3" nillable="true" type="xsd:string"/>
+              <xsd:element name="ADDR_L4" nillable="true" type="xsd:string"/>
+              <xsd:element name="POST_CODE" nillable="true" type="xsd:string"/>
+              <xsd:element name="TELE_NO" nillable="true" type="xsd:string"/>
+              <xsd:element name="BEN1_REL_ID" nillable="true" type="xsd:string"/>
+              <xsd:element name="BEN_HEI_BURSARY_CONSENT" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ERROR_BOOLEAN" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_TEXT" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getBenOneDetails" type="tns:getBenOneDetails"/>
+			<xsd:element name="getBenOneDetailsResponse" type="tns:getBenOneDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getBenOneDetails_WSD_PortType_getBenOneDetails">
+    <wsdl:part name="parameters" element="tns:getBenOneDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getBenOneDetails_WSD_PortType_getBenOneDetailsResponse">
+    <wsdl:part name="parameters" element="tns:getBenOneDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getBenOneDetails_WSD_PortType">
+    <wsdl:operation name="getBenOneDetails">
+      <wsdl:input message="tns:getBenOneDetails_WSD_PortType_getBenOneDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:getBenOneDetails_WSD_PortType_getBenOneDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GRASS_UI_Benefactor_WSD_getBenOneDetails_WSD_Binder" type="tns:getBenOneDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getBenOneDetails">
+      <soap:operation soapAction="GRASS_UI_Benefactor_WSD_getBenOneDetails_WSD_Binder_getBenOneDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getBenOneDetails_WSD">
+    <wsdl:port name="GRASS_UI_Benefactor_WSD_getBenOneDetails_WSD_Port" binding="tns:GRASS_UI_Benefactor_WSD_getBenOneDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/GRASS_UI.Benefactor.WSD:getBenOneDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

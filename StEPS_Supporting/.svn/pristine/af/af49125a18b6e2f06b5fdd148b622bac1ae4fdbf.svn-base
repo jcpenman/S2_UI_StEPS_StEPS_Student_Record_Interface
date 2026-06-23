@@ -1,0 +1,16 @@
+#Mon Mar 24 12:15:22 GMT 2014
+javax.portlet.title=PortletNavigation
+javax.portlet.preference.name.portletProvide=Portlet Provide
+javax.portlet.preference.name.sessionCode=Session Code
+javax.portlet.preference.description.inactiveTime=
+javax.portlet.preference.name.showDebug=Show Debug
+javax.portlet.preference.name.stud_crse_year_id=Student Course Year Id
+javax.portlet.preference.name.db=Database
+javax.portlet.preference.description.portletProvide=
+javax.portlet.preference.description.showDebug=
+javax.portlet.preference.description.stud_crse_year_id=
+javax.portlet.short-title=
+javax.portlet.keywords=
+javax.portlet.preference.description.db=
+javax.portlet.preference.name.inactiveTime=Inactive Time
+javax.portlet.preference.description.sessionCode=

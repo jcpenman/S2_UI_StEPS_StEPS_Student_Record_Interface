@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/GRASS_UI/CaseNotes/WSD/getStudNotes_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getStudNotes_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/CaseNotes/WSD/getStudNotes_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/GRASS_UI/CaseNotes/WSD/getStudNotes_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/GRASS_UI/CaseNotes/WSD/getStudNotes_WSD">
+          
+          <xsd:complexType name="getStudNotes">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudNotesResponse">
+            <xsd:sequence>
+              <xsd:element name="studNotesOutput" nillable="true" type="tns:studNotesOutput"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="studNotesOutput">
+            <xsd:sequence>
+              <xsd:element name="studNotes" nillable="true" type="tns:ArrayOfstudNotes"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="studNotes">
+            <xsd:sequence>
+              <xsd:element name="notes_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="session_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="created_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="notes_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="notes_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstudNotes">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstudNotesItem" type="tns:studNotes" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getStudNotes" type="tns:getStudNotes"/>
+			<xsd:element name="getStudNotesResponse" type="tns:getStudNotesResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudNotes_WSD_PortType_getStudNotesResponse">
+    <wsdl:part name="parameters" element="tns:getStudNotesResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudNotes_WSD_PortType_getStudNotes">
+    <wsdl:part name="parameters" element="tns:getStudNotes">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudNotes_WSD_PortType">
+    <wsdl:operation name="getStudNotes">
+      <wsdl:input message="tns:getStudNotes_WSD_PortType_getStudNotes">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudNotes_WSD_PortType_getStudNotesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GRASS_UI_CaseNotes_WSD_getStudNotes_WSD_Binder" type="tns:getStudNotes_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudNotes">
+      <soap:operation soapAction="GRASS_UI_CaseNotes_WSD_getStudNotes_WSD_Binder_getStudNotes" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudNotes_WSD">
+    <wsdl:port name="GRASS_UI_CaseNotes_WSD_getStudNotes_WSD_Port" binding="tns:GRASS_UI_CaseNotes_WSD_getStudNotes_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/GRASS_UI.CaseNotes.WSD:getStudNotes_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

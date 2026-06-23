@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12371356159921" configfile="/STEPS_UI_DSA/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="Dsa/*" x="122" y="754" id="pf12580375498190" referenceLink="//@navigationRule.4/@fromViewId|" outlinks="pf12580375498191 pf12580375498192 pf12580375498193 pf12580375498194 pf16716242210740" path="Dsa/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="Dsa/default.view" x="338" y="178" id="pf12580375498195" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf12580375498191" path="/Dsa/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="Dsa/attachNominee.view" x="338" y="562" id="pf12580375498196" referenceLink="//@navigationRule.1/@navigationCase.0/@toViewId|" inlinks="pf12580375498192" path="/Dsa/attachNominee.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="Dsa/payments.view" x="338" y="946" id="pf12580375498197" referenceLink="//@navigationRule.2/@navigationCase.0/@toViewId|" inlinks="pf12580375498193" path="/Dsa/payments.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="Dsa/dsaDetails.view" x="338" y="1330" id="pf12580375498198" referenceLink="//@navigationRule.3/@navigationCase.0/@toViewId|" inlinks="pf12580375498194" path="/Dsa/dsaDetails.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="Dsa/disabilityDetails.view" x="108" y="24" id="pf16716242210741" referenceLink="//@navigationRule.4/@navigationCase.0/@toViewId|" inlinks="pf16716242210740" path="/Dsa/disabilityDetails.view"/>
+  <links id="pf12580375498191" target="pf12580375498195" source="pf12580375498190" outcome="default"/>
+  <links id="pf12580375498192" target="pf12580375498196" source="pf12580375498190" outcome="attachNominee"/>
+  <links id="pf12580375498193" target="pf12580375498197" source="pf12580375498190" outcome="payments"/>
+  <links id="pf12580375498194" target="pf12580375498198" source="pf12580375498190" outcome="dsaDetails"/>
+  <links id="pf16716242210740" target="pf16716242210741" source="pf12580375498190" outcome="disabilityDetails"/>
+</pageflow:Pageflow>

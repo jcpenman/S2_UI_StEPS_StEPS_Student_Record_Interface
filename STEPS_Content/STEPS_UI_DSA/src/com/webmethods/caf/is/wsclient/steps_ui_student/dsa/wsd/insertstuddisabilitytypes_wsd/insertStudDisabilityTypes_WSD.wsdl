@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="insertStudDisabilityTypes_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.DSA.Flow.Application" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://s5957v/STEPS_UI_Student.DSA.Flow.Application" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns1="http://WMSTEPSIS/STEPS_UI_Student.DSA.Flow.Application">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.DSA.Flow.Application" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student.DSA.Flow.Application" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="insertStudDisabilityTypes" type="tns:insertStudDisabilityTypes"/>
+          <xsd:complexType name="insertStudDisabilityTypes">
+            <xsd:sequence>
+              <xsd:element name="studRefIn" nillable="true" type="xsd:string"/>
+              <xsd:element name="sessionIn" nillable="true" type="xsd:string"/>
+              <xsd:element maxOccurs="unbounded" name="studDisabilityTypes" nillable="true" type="tns:studDisabilityTypes"/>
+              <xsd:element name="lastUpdatedBy" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="studDisabilityTypes">
+            <xsd:sequence>
+              <xsd:element name="typeId" nillable="true" type="xsd:string"/>
+              <xsd:element name="notListedInfo" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="insertStudDisabilityTypes_WSD_PortType_insertStudDisabilityTypes">
+    <wsdl:part name="parameters" element="tns1:insertStudDisabilityTypes">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="insertStudDisabilityTypes_WSD_PortType">
+    <wsdl:operation name="insertStudDisabilityTypes">
+      <wsdl:input message="tns1:insertStudDisabilityTypes_WSD_PortType_insertStudDisabilityTypes">
+    </wsdl:input>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_Flow_Application_insertStudDisabilityTypes_WSD_Binder" type="tns1:insertStudDisabilityTypes_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="insertStudDisabilityTypes">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_Flow_Application_insertStudDisabilityTypes_WSD_Binder_insertStudDisabilityTypes" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.DSA.WSD.insertStudDisabilityTypes_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_Flow_Application_insertStudDisabilityTypes_WSD_Port" binding="tns1:STEPS_UI_Student_DSA_Flow_Application_insertStudDisabilityTypes_WSD_Binder">
+      <soap:address location="http://s5957v:5555/ws/STEPS_UI_Student.DSA.WSD:insertStudDisabilityTypes_WSD/STEPS_UI_Student_DSA_Flow_Application_insertStudDisabilityTypes_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

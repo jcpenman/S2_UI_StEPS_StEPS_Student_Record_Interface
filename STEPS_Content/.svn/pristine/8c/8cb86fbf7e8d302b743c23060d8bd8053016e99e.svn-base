@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="setSLCFeeLoan_WSD" targetNamespace="http://saas204/STEPS_UI_Student.Loan.Flow" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:tns="http://saas204/STEPS_UI_Student.Loan.Flow" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas204/STEPS_UI_Student.Loan.Flow" xmlns:tns="http://saas204/STEPS_UI_Student.Loan.Flow" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="setSLCFeeLoan" type="tns:setSLCFeeLoan"/>
+          <xsd:element name="setSLCFeeLoanResponse" type="tns:setSLCFeeLoanResponse"/>
+          <xsd:complexType name="setSLCFeeLoan">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id_" nillable="true" type="xsd:string"/>
+              <xsd:element name="employee" nillable="true" type="xsd:string"/>
+              <xsd:element name="SLCFeeLoanDetails" nillable="true" type="tns:SLCFeeLoan"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="SLCFeeLoan">
+            <xsd:sequence>
+              <xsd:element name="slc_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_ass_sent_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_ass_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="fee_loan_app_sent_date" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setSLCFeeLoanResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setSLCFeeLoan_WSD_PortType_setSLCFeeLoanResponse">
+    <wsdl:part name="parameters" element="tns:setSLCFeeLoanResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setSLCFeeLoan_WSD_PortType_setSLCFeeLoan">
+    <wsdl:part name="parameters" element="tns:setSLCFeeLoan">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setSLCFeeLoan_WSD_PortType">
+    <wsdl:operation name="setSLCFeeLoan">
+      <wsdl:input message="tns:setSLCFeeLoan_WSD_PortType_setSLCFeeLoan">
+    </wsdl:input>
+      <wsdl:output message="tns:setSLCFeeLoan_WSD_PortType_setSLCFeeLoanResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Loan_Flow_setSLCFeeLoan_WSD_Binder" type="tns:setSLCFeeLoan_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setSLCFeeLoan">
+      <soap:operation soapAction="STEPS_UI_Student_Loan_Flow_setSLCFeeLoan_WSD_Binder_setSLCFeeLoan" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.Loan.WSD.setSLCFeeLoan_WSD">
+    <wsdl:port name="STEPS_UI_Student_Loan_Flow_setSLCFeeLoan_WSD_Port" binding="tns:STEPS_UI_Student_Loan_Flow_setSLCFeeLoan_WSD_Binder">
+      <soap:address location="http://saas204:5555/ws/STEPS_UI_Student.Loan.WSD.setSLCFeeLoan_WSD/STEPS_UI_Student_Loan_Flow_setSLCFeeLoan_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

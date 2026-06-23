@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='EmployeeActivityDefaultviewView' />
+  <property name='preferencesBean' value='EmployeeActivity' />
+  <design-time-attribute name='portlet' value='EmployeeActivity' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='employeeActivityForm' />
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='script_refresh' />
+      <property name='value' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;hideablePanel_refresh&apos;]}&quot;).refresh();&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;hideablePanel_message&apos;]}&quot;).refresh();' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+      <property name='id' value='hideablePanel_refresh' />
+      <property name='progressDelay' value='-1' />
+      <property name='progressFlashOnComplete' value='false' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='formBlockPanel' />
+        <property name='rendered' value='#{EmployeeActivityDefaultviewView.employeeActivity.renderPortlet==&apos;true&apos;}' />
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='refreshBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+            <property name='id' value='resetEmployeeActivityTimerScript' />
+            <property name='value' value='function initialiseTimerEA() {&#13;&#10;&#9;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextEA&apos;]}&apos;) != null) {&#13;&#10;&#9;&#9;var timeLeft = CAF.model(&apos;#{activePageBean.clientIds[&apos;timerTextEA&apos;]}&apos;).getValue()  * 60;&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextEA&apos;]}&apos;).setValue(timeLeft);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timerBlockPanelEA&apos;]}&apos;).refresh();&#13;&#10;&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;initialiseTimerEA();' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='propertyGroup' />
+            <property name='label' value='Employee Activity' />
+            <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+              <property name='id' value='confirmBlockEdgePanel' />
+              <facet name='leftEdge'>
+                <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                  <property name='disabled' value='#{EmployeeActivityDefaultviewView.employeeActivity.taskConfirmed &amp;&amp; EmployeeActivityDefaultviewView.employeeActivity.editMode==&apos;true&apos;}' />
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='employeeActivitySelectOneMenu' />
+                  <property name='onchange' value='&#13;&#10;var employeeActivitySelectOneMenu = CAF.model(&quot;#{activePageBean.clientIds[&apos;employeeActivitySelectOneMenu&apos;]}&quot;);&#13;&#10;var selecteditem = employeeActivitySelectOneMenu.selected();&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;var originalEmployeeActivityInputHidden = CAF.model(&quot;#{activePageBean.clientIds[&apos;originalEmployeeActivityInputHidden&apos;]}&quot;);&#13;&#10;var original_value = originalEmployeeActivityInputHidden.getValue();&#13;&#10;&#13;&#10;&#13;&#10;if(selecteditem==&quot;&quot; || selecteditem == null)&#13;&#10;{&#13;&#10;&#9;employeeActivitySelectOneMenu.setSelected(original_value);&#13;&#10;&#13;&#10;} else {&#13;&#10;&#9;originalEmployeeActivityInputHidden.setValue(selecteditem);&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;confirmButton&apos;]}&quot;).setDisabled(false);&#13;&#10;}&#13;&#10;CAF.model(&quot;#{activePageBean.clientIds[&apos;debugBlockPanel&apos;]}&quot;).refresh();' />
+                  <property name='useClientSideValidation' value='false' />
+                  <property name='value' value='#{EmployeeActivityDefaultviewView.currentWorkType}' />
+                  <property name='width' value='input20' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='selectItem' />
+                    <property name='itemLabel' value='Please select...' />
+                  </control>
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.adHocEmpActivitiesProvider}' />
+                  </control>
+                </control>
+              </facet>
+              <facet name='rightEdge'>
+                <control component-type='javax.faces.HtmlCommandButton' renderer-type='com.webmethods.caf.faces.Button'>
+                  <property name='action' value='#{EmployeeActivityDefaultviewView.confirmTaskType}' signature='java.lang.String action()' />
+                  <property name='disabled' value='#{EmployeeActivityDefaultviewView.employeeActivity.taskConfirmed &amp;&amp; EmployeeActivityDefaultviewView.employeeActivity.editMode==&apos;true&apos;}' />
+                  <property name='id' value='confirmButton' />
+                  <property name='value' value='Confirm &amp; Update Record' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='executeLock' />
+                    <property name='value' value='true' />
+                  </control>
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='renderPortlet' />
+                    <property name='value' value='true' />
+                  </control>
+                </control>
+              </facet>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+              <property name='id' value='staticRow' />
+              <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+                <property name='height' value='5px' />
+                <property name='id' value='staticCell' />
+                <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                  <property name='id' value='originalEmployeeActivityInputHidden' />
+                  <property name='immediate' value='true' />
+                  <property name='value' value='#{EmployeeActivityDefaultviewView.currentWorkType}' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                  <property name='id' value='initialiseScript' />
+                  <property name='value' value='var employeeActivitySelectOneMenu = CAF.model(&quot;#{activePageBean.clientIds[&apos;employeeActivitySelectOneMenu&apos;]}&quot;);&#13;&#10;var selecteditem = employeeActivitySelectOneMenu.selected();&#13;&#10;if(selecteditem==&quot;&quot; || selecteditem == null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;confirmButton&apos;]}&quot;).setDisabled(true);&#13;&#10;}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+              <property name='id' value='completeBlockEdgePanel1' />
+              <facet name='leftEdge'>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{EmployeeActivityDefaultviewView.cancelAndReturnToSearch}' signature='java.lang.String action()' />
+                  <property name='disabled' value='#{EmployeeActivityDefaultviewView.employeeActivity.taskConfirmed &amp;&amp; EmployeeActivityDefaultviewView.employeeActivity.editMode==&apos;true&apos;}' />
+                  <property name='id' value='cancelButton' />
+                  <property name='value' value='Cancel &amp; Return to Search' />
+                </control>
+              </facet>
+              <facet name='rightEdge'>
+                <control component-type='javax.faces.HtmlCommandButton' renderer-type='com.webmethods.caf.faces.Button'>
+                  <property name='action' value='#{EmployeeActivityDefaultviewView.completeTask}' signature='java.lang.String action()' />
+                  <property name='disabled' value='#{EmployeeActivityDefaultviewView.employeeActivity.editMode!=&apos;true&apos;}' />
+                  <property name='id' value='completeButton' />
+                  <property name='value' value='Complete &amp; Return To Search' />
+                  <control component-type='javax.faces.Parameter' renderer-type=''>
+                    <property name='name' value='currentWorkType' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.currentWorkType}' />
+                  </control>
+                </control>
+              </facet>
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='errorTextBlockPanel' />
+            <property name='rendered' value='#{EmployeeActivityDefaultviewView.auditEmployeeActivity.result.error_boolean==&apos;true&apos;}' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='propertyGroup2' />
+              <property name='label' value='Employee Activity Output' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine6' />
+                <property name='label' value='Error_boolean' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText6' />
+                  <property name='value' value='#{EmployeeActivityDefaultviewView.auditEmployeeActivity.result.error_boolean}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine7' />
+                <property name='label' value='Error_text' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText7' />
+                  <property name='value' value='#{EmployeeActivityDefaultviewView.auditEmployeeActivity.result.error_text}' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine8' />
+                <property name='label' value='Row_count' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText8' />
+                  <property name='value' value='#{EmployeeActivityDefaultviewView.auditEmployeeActivity.result.row_count}' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+            <property name='id' value='debugHideablePanel' />
+            <property name='visible' value='false' />
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='debugBlockPanel' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='propertyGroup1' />
+                <property name='label' value='Inactive Time' />
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine' />
+                  <property name='label' value='Stud_ref_no' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.employeeActivity.stud_ref_no}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine1' />
+                  <property name='label' value='Edit Mode' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText1' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.employeeActivity.editMode}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine2' />
+                  <property name='label' value='Render Portlet' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText2' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.employeeActivity.renderPortlet}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine3' />
+                  <property name='label' value='Cancel URL' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText3' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.employeeActivity.cancelURL}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine4' />
+                  <property name='label' value='Finish URL' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText4' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.employeeActivity.finishURL}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine5' />
+                  <property name='label' value='Task Confirmed' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <converter converter-id='javax.faces.Boolean'>
+                    </converter>
+                    <property name='id' value='htmlOutputText5' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.employeeActivity.taskConfirmed}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine10' />
+                  <property name='label' value='Record Lock Alias' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText10' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.employeeActivity.recordLockAlias}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine11' />
+                  <property name='label' value='Employee' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText11' />
+                    <property name='value' value='#{facesContext.externalContext.userPrincipal.name}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine9' />
+                  <property name='label' value='Current Work Type' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText9' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.currentWorkType}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                  <property name='id' value='propertyLine15' />
+                  <property name='label' value='Inactive Time' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText12' />
+                    <property name='value' value='#{EmployeeActivityDefaultviewView.employeeActivity.inactiveTime}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+            <property name='for' value='employeeActivityForm:debugHideablePanel' />
+            <property name='id' value='oneWayToggleButton' />
+            <property name='rendered' value='#{EmployeeActivityDefaultviewView.employeeActivity.showDebug==&apos;true&apos;}' />
+            <property name='value' value='Show Debug' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='timerHideablePanel' />
+        <property name='visible' value='false' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='timerSubGroup' />
+          <property name='label' value='Employee Activity Refresh Timer' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine12' />
+            <property name='label' value='Last request' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='lastRequestTimeTextEA' />
+              <property name='value' value='#{EmployeeActivityDefaultviewView.lastRequestTime}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine13' />
+            <property name='label' value='Inactivity Time' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='timerTextEA' />
+              <property name='value' value='#{EmployeeActivityDefaultviewView.inactivityTime}' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='unitText' />
+              <property name='value' value=' minutes' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine14' />
+            <property name='label' value='Time Left(sec)' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='timeLeftTextEA' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{EmployeeActivityDefaultviewView.refreshPortlet}' signature='java.lang.String action()' />
+        <property name='id' value='refreshPortletHiddenCommandEA' />
+        <property name='refresh' value='employeeActivityForm:refreshBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='timerBlockPanelEA' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='initialiseRefreshScriptEA' />
+          <property name='rendered' value='#{facesContext.externalContext.userPrincipal.name!=&apos;SysAdmin&apos;}' />
+          <property name='value' value='function resetTimerEA() {&#13;&#10;&#9;var timeLeft = CAF.model(&apos;#{activePageBean.clientIds[&apos;timerTextEA&apos;]}&apos;).getValue()  * 60;&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextEA&apos;]}&apos;).setValue(timeLeft);&#13;&#10;}&#13;&#10;&#13;&#10;function decrementRefreshTimerEA() {&#13;&#10;&#9;var timeRemaining = CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextEA&apos;]}&apos;).getValue();&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;timeLeftTextEA&apos;]}&apos;).setValue(timeRemaining - 1);&#13;&#10;&#9;if(timeRemaining &gt; 1) {&#13;&#10;&#9;&#9;setTimeout(&quot;decrementRefreshTimerEA()&quot;,1000);&#13;&#10;&#9;} else {&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;refreshPortletHiddenCommandEA&apos;]}&apos;).go();&#13;&#10;&#9;}&#13;&#10;}&#13;&#10;resetTimerEA();&#13;&#10;decrementRefreshTimerEA();' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='refreshFormScript' />
+        <property name='rendered' value='#{EmployeeActivityDefaultviewView.employeeActivity.taskConfirmed==&apos;true&apos;}' />
+        <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;formBlockPanel&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;formBlockPanel&apos;]}&quot;).refresh();&#13;&#10;} ' />
+      </control>
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+    <property name='id' value='hideablePanel_message' />
+    <property name='progressDelay' value='-1' />
+    <property name='progressFlashOnComplete' value='false' />
+    <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+      <property name='id' value='errorMessages' />
+    </control>
+  </control>
+</view>

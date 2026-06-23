@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/validateSLC_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="validateSLC_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/validateSLC_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/validateSLC_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Loan/WSD/validateSLC_WSD">
+          
+          <xsd:complexType name="validateSLC">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="SLCDetails" nillable="true" type="tns:SLC"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="SLC">
+            <xsd:sequence>
+              <xsd:element name="slc_ref_num" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_ass_last_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_ass_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_ass_first_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_app_last_sent" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_app_status" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_app_first_sent" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateSLCResponse">
+            <xsd:sequence>
+              <xsd:element name="isValidLoan" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="loanValidationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="validateSLC" type="tns:validateSLC"/>
+			<xsd:element name="validateSLCResponse" type="tns:validateSLCResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateSLC_WSD_PortType_validateSLC">
+    <wsdl:part name="parameters" element="tns:validateSLC">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateSLC_WSD_PortType_validateSLCResponse">
+    <wsdl:part name="parameters" element="tns:validateSLCResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateSLC_WSD_PortType">
+    <wsdl:operation name="validateSLC">
+      <wsdl:input message="tns:validateSLC_WSD_PortType_validateSLC">
+    </wsdl:input>
+      <wsdl:output message="tns:validateSLC_WSD_PortType_validateSLCResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Loan_WSD_validateSLC_WSD_Binder" type="tns:validateSLC_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateSLC">
+      <soap:operation soapAction="STEPS_UI_Student_Loan_WSD_validateSLC_WSD_Binder_validateSLC" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateSLC_WSD">
+    <wsdl:port name="STEPS_UI_Student_Loan_WSD_validateSLC_WSD_Port" binding="tns:STEPS_UI_Student_Loan_WSD_validateSLC_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Loan.WSD:validateSLC_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

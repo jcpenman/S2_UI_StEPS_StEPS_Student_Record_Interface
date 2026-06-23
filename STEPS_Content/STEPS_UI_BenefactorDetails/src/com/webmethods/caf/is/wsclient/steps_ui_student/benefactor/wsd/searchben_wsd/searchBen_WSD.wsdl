@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="searchBen_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/searchBen_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/searchBen_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/searchBen_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/searchBen_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="searchBen">
+            <xsd:sequence>
+              <xsd:element name="nino" nillable="true" type="xsd:string"/>
+              <xsd:element name="forenames" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="postcode" nillable="true" type="xsd:string"/>
+              <xsd:element name="ben_id_1" nillable="true" type="xsd:string"/>
+              <xsd:element name="ben_id_2" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="searchBenResponse">
+            <xsd:sequence>
+              <xsd:element name="PossibleMatches" nillable="true" type="tns:ArrayOfPossibleMatches"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="PossibleMatches">
+            <xsd:sequence>
+              <xsd:element name="ben_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="Benefactor" nillable="true" type="tns:Benefactor"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Benefactor">
+            <xsd:sequence>
+              <xsd:element name="ben_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="title" nillable="true" type="xsd:string"/>
+              <xsd:element name="nino" nillable="true" type="xsd:string"/>
+              <xsd:element name="initials" nillable="true" type="xsd:string"/>
+              <xsd:element name="forenames" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="house_no_name" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l1" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l2" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l3" nillable="true" type="xsd:string"/>
+              <xsd:element name="addr_l4" nillable="true" type="xsd:string"/>
+              <xsd:element name="post_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="mailsort" nillable="true" type="xsd:string"/>
+              <xsd:element name="tele_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="consent_to_share_student" nillable="true" type="xsd:string"/>
+              <xsd:element name="email_addr" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfPossibleMatches">
+<xsd:sequence>
+			<xsd:element name="ArrayOfPossibleMatchesItem" type="tns:PossibleMatches" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="searchBen" type="tns:searchBen"/>
+			<xsd:element name="searchBenResponse" type="tns:searchBenResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="searchBen_WSD_PortType_searchBenResponse">
+    <wsdl:part name="parameters" element="tns:searchBenResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="searchBen_WSD_PortType_searchBen">
+    <wsdl:part name="parameters" element="tns:searchBen">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="searchBen_WSD_PortType">
+    <wsdl:operation name="searchBen">
+      <wsdl:input message="tns:searchBen_WSD_PortType_searchBen">
+    </wsdl:input>
+      <wsdl:output message="tns:searchBen_WSD_PortType_searchBenResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Benefactor_WSD_searchBen_WSD_Binder" type="tns:searchBen_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="searchBen">
+      <soap:operation soapAction="STEPS_UI_Student_Benefactor_WSD_searchBen_WSD_Binder_searchBen" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="searchBen_WSD">
+    <wsdl:port name="STEPS_UI_Student_Benefactor_WSD_searchBen_WSD_Port" binding="tns:STEPS_UI_Student_Benefactor_WSD_searchBen_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Benefactor.WSD:searchBen_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

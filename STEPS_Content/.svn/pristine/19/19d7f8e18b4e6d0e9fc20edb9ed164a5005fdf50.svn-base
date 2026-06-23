@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/insertStudentIncome_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="insertStudentIncome_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/insertStudentIncome_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/insertStudentIncome_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/insertStudentIncome_WSD">
+          <xsd:complexType name="insertStudentIncome">
+            <xsd:sequence>
+              <xsd:element name="newStudentIncome" nillable="true" type="tns:ComplexStudentIncome"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ComplexStudentIncome">
+            <xsd:sequence>
+              <xsd:element name="studIncomeId" nillable="true" type="xsd:string"/>
+              <xsd:element name="studSessionId" nillable="true" type="xsd:string"/>
+              <xsd:element name="incomeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="lastUpdatedBy" nillable="true" type="xsd:string"/>
+              <xsd:element name="lastUpdatedOn" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="insertStudentIncomeResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="insertStudentIncome" type="tns:insertStudentIncome"/>
+			<xsd:element name="insertStudentIncomeResponse" type="tns:insertStudentIncomeResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="insertStudentIncome_WSD_PortType_insertStudentIncomeResponse">
+    <wsdl:part name="parameters" element="tns:insertStudentIncomeResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="insertStudentIncome_WSD_PortType_insertStudentIncome">
+    <wsdl:part name="parameters" element="tns:insertStudentIncome">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="insertStudentIncome_WSD_PortType">
+    <wsdl:operation name="insertStudentIncome">
+      <wsdl:input message="tns:insertStudentIncome_WSD_PortType_insertStudentIncome">
+    </wsdl:input>
+      <wsdl:output message="tns:insertStudentIncome_WSD_PortType_insertStudentIncomeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Income_WSD_insertStudentIncome_WSD_Binder" type="tns:insertStudentIncome_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="insertStudentIncome">
+      <soap:operation soapAction="STEPS_UI_Student_Income_WSD_insertStudentIncome_WSD_Binder_insertStudentIncome" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="insertStudentIncome_WSD">
+    <wsdl:port name="STEPS_UI_Student_Income_WSD_insertStudentIncome_WSD_Port" binding="tns:STEPS_UI_Student_Income_WSD_insertStudentIncome_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Income.WSD:insertStudentIncome_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

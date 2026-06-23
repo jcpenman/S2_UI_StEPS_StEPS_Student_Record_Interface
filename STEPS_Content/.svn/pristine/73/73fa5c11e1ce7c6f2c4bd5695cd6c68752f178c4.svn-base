@@ -1,0 +1,1336 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='ManualPaymentsDefaultviewView' />
+  <property name='preferencesBean' value='ManualPayments' />
+  <design-time-attribute name='portlet' value='ManualPayments' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='manualPaymentsForm' />
+    <property name='onclick' value=' ' />
+    <property name='ondblclick' value=' ' />
+    <property name='onkeydown' value=' ' />
+    <property name='onkeypress' value=' ' />
+    <property name='onkeyup' value=' ' />
+    <property name='onmousedown' value=' ' />
+    <property name='onmousemove' value=' ' />
+    <property name='onmouseout' value=' ' />
+    <property name='onmouseover' value=' ' />
+    <property name='onmouseup' value=' ' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='commonFunctionalityScript' />
+        <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{ManualPaymentsDefaultviewView.createClientSideMessage}' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='manualPaymentsForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getManualPaymentsInfErrorScript' />
+          <property name='rendered' value='#{ManualPaymentsDefaultviewView.getManualPaymentsInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.getManualPaymentsInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getAwardInstalmentsErrorScript' />
+          <property name='rendered' value='#{ManualPaymentsDefaultviewView.getAwardInstalments.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.getAwardInstalments.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setAwardInstalmentErrorScript' />
+          <property name='rendered' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='addAwardInstalmentErrorScript' />
+          <property name='rendered' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.result.error_text} ' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='validateAwardInstalmentErrorScript' />
+          <property name='rendered' value='#{ManualPaymentsDefaultviewView.validateAwardInstalment.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.validateAwardInstalment.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='manualPaymentsPropertyGroup' />
+      <property name='label' value='Manual Payments' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='staticRow' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell' />
+          <property name='width' value='49%' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='termDatesPropertySubGroup' />
+            <property name='label' value='Term Dates' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine' />
+              <property name='label' value='Default Terms' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='disabled' value='true' />
+                <property name='id' value='defaultTermsCheckbox' />
+                <property name='value' value='#{ManualPaymentsDefaultviewView.getManualPaymentsInfo.result.termDates.defaultTerms}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+              <property name='footerClass' value='portlet-section-footer' />
+              <property name='headerClass' value='portlet-section-subheader' />
+              <property name='id' value='termDatesTable' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+              <property name='rows' value='12' />
+              <property name='selectedRowClass' value='portlet-section-selected' />
+              <property name='value' value='#{ManualPaymentsDefaultviewView.termDatesProvider}' />
+              <property name='var' value='termdate' />
+              <property name='width' value='100%' />
+              <facet name='footer'>
+                <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='style' value='text-align:center;' />
+                    <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                    </control>
+                  </control>
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='label' value='Term_no' />
+                <property name='sort' value='#{termdate.termNo}' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='termNumberTermDatesColumnTitleText' />
+                    <property name='value' value='Term' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='termNumberTermDatesColumnText' />
+                  <property name='value' value='#{termdate.termNo}' />
+                </control>
+              </control>
+              <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='label' value='Start_date' />
+                <property name='sort' value='#{termdate.startDate}' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='startDateTermDatesColumnTitleText' />
+                    <property name='value' value='Start Date' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='startDateTermDatesColumnText' />
+                  <property name='value' value='#{termdate.startDate}' />
+                </control>
+              </control>
+              <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='label' value='End_date' />
+                <property name='sort' value='#{termdate.endDate}' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='endDateTermDatesColumnTitleText' />
+                    <property name='value' value='End Date' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='endDateTermDatesColumnText' />
+                  <property name='value' value='#{termdate.endDate}' />
+                </control>
+              </control>
+              <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='label' value='Days' />
+                <property name='sort' value='#{termdate.days}' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='daysTermDatesColumnTitleText' />
+                    <property name='value' value='Days' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='daysTermDatesColumnText' />
+                  <property name='value' value='#{termdate.days}' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='opAndCPropertySubGroup' />
+            <property name='label' value='Outstanding Overpayments &amp; Contribution' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine1' />
+              <property name='label' value='Overpayment' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='overpaymentText' />
+                <property name='value' value='#{ManualPaymentsDefaultviewView.getManualPaymentsInfo.result.outstandingMonies.overpayment}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine2' />
+              <property name='label' value='Contribution' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='contributionText' />
+                <property name='value' value='#{ManualPaymentsDefaultviewView.getManualPaymentsInfo.result.outstandingMonies.contribution}' />
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell1' />
+          <property name='width' value='49%' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='paymentDatesPropertySubGroup' />
+            <property name='label' value='Payment Dates' />
+            <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+              <property name='footerClass' value='portlet-section-footer' />
+              <property name='headerClass' value='portlet-section-subheader' />
+              <property name='id' value='paymentDatesTable' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+              <property name='rows' value='12' />
+              <property name='selectedRowClass' value='portlet-section-selected' />
+              <property name='value' value='#{ManualPaymentsDefaultviewView.paymentDatesProvider}' />
+              <property name='var' value='paymentDate' />
+              <property name='width' value='100%' />
+              <facet name='footer'>
+                <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                    <property name='style' value='text-align:center;' />
+                    <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                    </control>
+                  </control>
+                </control>
+              </facet>
+              <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='label' value='Payment Date' />
+                <property name='sort' value='#{paymentDate}' />
+                <property name='width' value='10%' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='paymentDateColumnTitleText' />
+                    <property name='value' value='Payment Date' />
+                  </control>
+                </facet>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText1' />
+                  <property name='value' value='#{paymentDate}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='awardTypesBlockPanel' />
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='noEditableAwardsBlockPanel' />
+          <property name='rendered' value='#{ManualPaymentsDefaultviewView.editableAwards!=&apos;true&apos;}' />
+          <property name='style' value='text-align: center' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='noEditableAwardsText' />
+            <property name='style' value='font-size: 12px; font-weight: bolder' />
+            <property name='value' value='There are no editable award types for this students course year' />
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='editableAwardsBlockPanel' />
+          <property name='rendered' value='#{ManualPaymentsDefaultviewView.editableAwards==&apos;true&apos;}' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='staticRow1' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell2' />
+              <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='footerClass' value='portlet-section-footer' />
+                <property name='headerClass' value='portlet-section-subheader' />
+                <property name='id' value='editableAwardsTable' />
+                <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                <property name='rows' value='1' />
+                <property name='selectedRowClass' value='portlet-section-selected' />
+                <property name='value' value='#{ManualPaymentsDefaultviewView.studentsAwardTypesProvider}' />
+                <property name='var' value='studentsAwardType' />
+                <property name='width' value='100%' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='awardTypeTableTitleText' />
+                    <property name='value' value='#{ManualPaymentsDefaultviewView.studentsAwardTypesProvider.rowCount} Student Award Types' />
+                  </control>
+                </facet>
+                <facet name='footer'>
+                  <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                    <property name='id' value='prevNext' />
+                    <property name='showAlways' value='' />
+                    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                      <property name='id' value='blockPanel' />
+                      <property name='style' value='text-align:center;' />
+                      <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                        <property name='id' value='dataTotal' />
+                      </control>
+                    </control>
+                  </control>
+                </facet>
+                <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText' />
+                    <property name='value' value='#{studentsAwardType.award_id}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn1' />
+                  <property name='label' value='Stud_award_type' />
+                  <property name='sort' value='#{studentsAwardType.stud_award_type}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText3' />
+                      <property name='value' value='Award Type' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText2' />
+                    <property name='value' value='#{studentsAwardType.stud_award_type}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn2' />
+                  <property name='label' value='Award_type_descript' />
+                  <property name='sort' value='#{studentsAwardType.award_type_descript}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText5' />
+                      <property name='value' value='Award Type Description' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText4' />
+                    <property name='value' value='#{studentsAwardType.award_type_descript}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn3' />
+                  <property name='label' value='Amount' />
+                  <property name='sort' value='#{studentsAwardType.amount}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText7' />
+                      <property name='value' value='Gross Amount' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText6' />
+                    <property name='value' value='#{studentsAwardType.amount}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn4' />
+                  <property name='label' value='Overpayment_amount' />
+                  <property name='sort' value='#{studentsAwardType.overpayment_amount}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText9' />
+                      <property name='value' value='Debt Recovered' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText8' />
+                    <property name='value' value='#{ManualPaymentsDefaultviewView.studentsAwardTypesProvider.recovered_amount}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn5' />
+                  <property name='label' value='Contrib_amount' />
+                  <property name='sort' value='#{studentsAwardType.contrib_amount}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText11' />
+                      <property name='value' value='Contribution Amount' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText10' />
+                    <property name='value' value='#{studentsAwardType.contrib_amount}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn6' />
+                  <property name='label' value='Net_amount' />
+                  <property name='sort' value='#{studentsAwardType.net_amount}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText13' />
+                      <property name='value' value='Net Amount' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText12' />
+                    <property name='value' value='#{studentsAwardType.net_amount}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='column' />
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <property name='action' value='#{ManualPaymentsDefaultviewView.selectAwardType}' />
+                    <property name='id' value='selectAwardTypeButton' />
+                    <property name='onclick' value=' ' />
+                    <property name='refresh' value='manualPaymentsForm:awardTypesBlockPanel' />
+                    <property name='toggle' value='_none' />
+                    <property name='value' value='Select' />
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='awardId' />
+                      <property name='value' value='#{studentsAwardType.award_id}' />
+                    </control>
+                    <control component-type='javax.faces.Parameter' renderer-type=''>
+                      <property name='name' value='awardType' />
+                      <property name='value' value='#{studentsAwardType.stud_award_type}' />
+                    </control>
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow2' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell3' />
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='instalmentsBlockPanel' />
+              <property name='rendered' value='#{ ManualPaymentsDefaultviewView.instalmentSelected==&apos;true&apos; }' />
+              <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='footerClass' value='portlet-section-footer' />
+                <property name='headerClass' value='portlet-section-subheader' />
+                <property name='id' value='instalmentsTable' />
+                <property name='onclick' value=' ' />
+                <property name='ondblclick' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                <property name='rows' value='12' />
+                <property name='selectedRowClass' value='portlet-section-selected' />
+                <property name='value' value='#{ManualPaymentsDefaultviewView.awardInstalmentsProvider}' />
+                <property name='var' value='awardInstalment' />
+                <property name='width' value='100%' />
+                <facet name='header'>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='awardInstalmentTableTitletext' />
+                    <property name='value' value='#{ManualPaymentsDefaultviewView.getAwardInstalments.result.row_count} Award Instalments' />
+                  </control>
+                </facet>
+                <facet name='footer'>
+                  <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                    <property name='id' value='prevNext' />
+                    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                      <property name='id' value='blockPanel' />
+                      <property name='style' value='text-align:center;' />
+                      <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                        <property name='id' value='dataTotal' />
+                      </control>
+                    </control>
+                  </control>
+                </facet>
+                <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText' />
+                    <property name='value' value='#{awardInstalment.awardInstalmentId}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn1' />
+                  <property name='label' value='Sortable Date String' />
+                  <property name='sort' value='#{awardInstalment.sortableDateString}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText3' />
+                      <property name='value' value='Payment Due Date' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText4' />
+                    <property name='value' value='#{awardInstalment.date}' />
+                  </control>
+                  <control component-type='com.webmethods.caf.faces.table.SelectRowOnClick' renderer-type='com.webmethods.caf.faces.table.SelectRowOnClick'>
+                    <property name='id' value='selectRowOnClick' />
+                    <property name='multiple' value='false' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn3' />
+                  <property name='label' value='Award Type' />
+                  <property name='sort' value='#{awardInstalment.awardType}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText2' />
+                      <property name='value' value='Award Type' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText1' />
+                    <property name='value' value='#{awardInstalment.awardType}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='column1' />
+                  <property name='label' value='Adhoc Type Description' />
+                  <property name='sort' value='#{awardInstalment.adhocTypeDescription}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='value' value='Adhoc Type Description' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='value' value='#{awardInstalment.adhocTypeDescription}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn4' />
+                  <property name='label' value='Instalment Amount' />
+                  <property name='sort' value='#{awardInstalment.instalmentAmount}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText9' />
+                      <property name='value' value='Instalment Amount' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText8' />
+                    <property name='value' value='#{awardInstalment.instalmentAmount}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn6' />
+                  <property name='label' value='Debt' />
+                  <property name='sort' value='#{awardInstalment.debt}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText13' />
+                      <property name='value' value='Debt Recovered' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText12' />
+                    <property name='value' value='#{awardInstalment.debt}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn5' />
+                  <property name='label' value='Contribution' />
+                  <property name='sort' value='#{awardInstalment.contribution}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText11' />
+                      <property name='value' value='Contribution Amount' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText10' />
+                    <property name='value' value='#{awardInstalment.contribution}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn7' />
+                  <property name='label' value='Net Amount' />
+                  <property name='sort' value='#{awardInstalment.netAmount}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText15' />
+                      <property name='value' value='Net Amount' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText14' />
+                    <property name='value' value='#{awardInstalment.netAmount}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn8' />
+                  <property name='label' value='Status' />
+                  <property name='sort' value='#{awardInstalment.status}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText17' />
+                      <property name='value' value='Status' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText16' />
+                    <property name='value' value='#{awardInstalment.status}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn9' />
+                  <property name='label' value='Payee Reference' />
+                  <property name='sort' value='#{awardInstalment.payeeReference}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText19' />
+                      <property name='value' value='Payee Reference' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText18' />
+                    <property name='value' value='#{awardInstalment.payeeReference}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn10' />
+                  <property name='label' value='Returned' />
+                  <property name='sort' value='#{awardInstalment.returned}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText21' />
+                      <property name='value' value='Returned' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                    <property name='id' value='htmlOutputText20' />
+                    <property name='value' value='#{awardInstalment.returned}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='htmlTableColumn11' />
+                  <property name='label' value='CHAPS' />
+                  <property name='sort' value='#{awardInstalment.CHAPS}' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                      <property name='id' value='htmlOutputText23' />
+                      <property name='value' value='CHAPS' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+                    <converter converter-id='javax.faces.Boolean'>
+                    </converter>
+                    <property name='disabled' value='true' />
+                    <property name='id' value='chapsAwardInstalmentTableCheckbox' />
+                    <property name='rendered' value='#{ManualPaymentsDefaultviewView.getAwardInstalments.result.row_count &gt; 0}' />
+                    <property name='value' value='#{awardInstalment.CHAPS}' />
+                  </control>
+                </control>
+                <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='column' />
+                  <facet name='header'>
+                    <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                      <property name='action' value='#{ManualPaymentsDefaultviewView.requestCreateNewInstalment}' />
+                      <property name='disabled' value='#{ManualPaymentsDefaultviewView.manualPayments.editMode!=&apos;true&apos; || ((!securityRoles[&quot;STEPSTLRole&quot;]) &amp;&amp; (!securityRoles[&quot;STEPSSpecialistRole&quot;]))}' />
+                      <property name='id' value='addAwardInstalmentButton' />
+                      <property name='refresh' value='manualPaymentsForm:newAwardInstalmentPropertyGroup' />
+                      <property name='toggle' value='manualPaymentsForm:addInstalmentModalDialog' />
+                      <property name='value' value='Add Instalment' />
+                    </control>
+                  </facet>
+                  <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                    <property name='action' value='#{ManualPaymentsDefaultviewView.selectAwardInstalment}' />
+                    <property name='disabled' value='#{ManualPaymentsDefaultviewView.manualPayments.editMode!=&apos;true&apos; || ((!securityRoles[&quot;STEPSTLRole&quot;]) &amp;&amp; (!securityRoles[&quot;STEPSSpecialistRole&quot;]))}' />
+                    <property name='id' value='updateAwardInstalmentButton' />
+                    <property name='onblur' value=' ' />
+                    <property name='onclick' value=' ' />
+                    <property name='ondblclick' value=' ' />
+                    <property name='onfocus' value=' ' />
+                    <property name='onkeydown' value=' ' />
+                    <property name='onkeypress' value=' ' />
+                    <property name='onkeyup' value=' ' />
+                    <property name='onmousedown' value=' ' />
+                    <property name='onmousemove' value=' ' />
+                    <property name='onmouseout' value=' ' />
+                    <property name='onmouseover' value=' ' />
+                    <property name='onmouseup' value=' ' />
+                    <property name='refresh' value='manualPaymentsForm:amendedAwardInstalmentPropertyGroup' />
+                    <property name='rendered' value='#{!empty awardInstalment.awardInstalmentId}' />
+                    <property name='toggle' value='manualPaymentsForm:editInstalmentModalDialog' />
+                    <property name='value' value='Update' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='addInstalmentModalDialog' />
+      <property name='style' value='&#13;&#10;' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='addAwardInstalmentModalTitleText' />
+          <property name='value' value='Add Instalment' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ManualPaymentsDefaultviewView.createNewInstalment}' />
+          <property name='id' value='addAwardInstalmentButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value='// check for null date&#13;&#10;var editDate = CAF.model(&apos;#{activePageBean.clientIds[&apos;payemntDueDateAddAwardInstalmentDateInput&apos;]}&apos;).getValue();&#13;&#10;&#13;&#10;// If no date selected send message to user&#13;&#10;if(editDate ==&apos;&apos;|| editDate == null) {&#13;&#10;&#9;window.sharedMessaging(&quot;Manual Payments&quot;, &quot;error&quot;, &quot;Please select a date&quot;);&#13;&#10;&#9;return false;&#13;&#10;}  ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='toggle' value='manualPaymentsForm:addInstalmentModalDialog' />
+          <property name='value' value='Apply' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='cancelAddAwardInstalmentButton' />
+          <property name='immediate' value='true' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value='/* On cancel reset values to exit error state*/&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;payemntDueDateAddAwardInstalmentDateInput&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentAmount&apos;]}&apos;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentContribution&apos;]}&apos;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentDebt&apos;]}&apos;).setValue(&quot;0.00&quot;);&#13;&#10;&#9;&#13;&#10; ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='toggle' value='manualPaymentsForm:addInstalmentModalDialog' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='newAwardInstalmentPropertyGroup' />
+        <property name='label' value='Award Instalment' />
+        <facet name='label'>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='addAwardInstalmentControlBlockPanel' />
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='addNetAmountBlockPanel' />
+              <property name='rendered' value='#{ManualPaymentsDefaultviewView.showNetIncomeScript.showAddAIScript==&apos;true&apos;}' />
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <property name='id' value='updateNetAmountAddAIScript' />
+                <property name='value' value='var addedAwardInstalmentAmount = CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentAmount&apos;]}&apos;).getValue()* 1;&#13;&#10;var addedAwardInstalmentContribution = CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentContribution&apos;]}&apos;).getValue()* 1;&#13;&#10;var addedAwardInstalmentDebt = CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentDebt&apos;]}&apos;).getValue()* 1;&#13;&#10;&#13;&#10;var netAmount = (Math.round((addedAwardInstalmentAmount - (addedAwardInstalmentContribution + addedAwardInstalmentDebt))*100)/100).toFixed(2);&#13;&#10;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentNetAmount&apos;]}&apos;).setValue(netAmount);&#13;&#10;' />
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='addAwardInstalmentSuccessBlockPanel' />
+              <property name='rendered' value='#{ManualPaymentsDefaultviewView.addInstalmentControl.activeRequest==&apos;true&apos;}' />
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='addSuccessScript' />
+                <property name='rendered' value='#{ManualPaymentsDefaultviewView.addInstalmentControl.successfulAddInstalment==&apos;true&apos;}' />
+                <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;manualPaymentsPropertyGroup&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;manualPaymentsPropertyGroup&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;addInstalmentModalDialog&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;addInstalmentModalDialog&apos;]}&apos;).hide();&#13;&#10;}&#13;&#10;' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='showAddValidationErrorsScript' />
+                <property name='rendered' value='#{ManualPaymentsDefaultviewView.addInstalmentControl.successfulAddInstalment!=&apos;true&apos;}' />
+                <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;validationMessagesBlockPanel&apos;]}&apos;).refresh();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationMessagesModalDialog&apos;]}&apos;).show();' />
+              </control>
+            </control>
+          </control>
+        </facet>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Date' />
+          <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+            <property name='id' value='payemntDueDateAddAwardInstalmentDateInput' />
+            <property name='showTime' value='false' />
+            <property name='showTimezone' value='false' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.parameters.addAwardInstalment.newAwardInstalment.date}' />
+            <property name='valuePattern' value='dd/MM/yyyy' />
+            <property name='width' value='input6' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine14' />
+          <property name='label' value='Award Type' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.parameters.addAwardInstalment.newAwardInstalment.awardType}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='adhocTypeAddAwardInstalmentPropertyLine' />
+          <property name='label' value='Ad Hoc Type' />
+          <property name='rendered' value='#{ManualPaymentsDefaultviewView.adhocTypesAllowed==&apos;true&apos; &amp;&amp; (ManualPaymentsDefaultviewView.selectedAwardType==&apos;ADHOC&apos; || ManualPaymentsDefaultviewView.selectedAwardType==&apos;SNADHOC&apos;)}' />
+          <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='htmlSelectOneMenu' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value=' ' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.parameters.addAwardInstalment.newAwardInstalment.adhocType}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='addAwardNullAdhocTypeSelectItem' />
+              <property name='itemLabel' value='Please select...' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='value' value='#{ManualPaymentsDefaultviewView.adhocTypeDDProvider}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Instalment Amount' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='You must enter currency in the range 0 to 9999.99. When pence is not valid award is rounded to the nearest pound.' />
+              <property name='pattern' value='^([0-9][0-9]?[0-9]?[0-9]?(\.[0-9]?[0-9]?)?)$' />
+              <property name='showCAFErrorMsg' value='false' />
+            </validator>
+            <property name='id' value='addedAwardInstalmentAmount' />
+            <property name='maxlength' value='7' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value='var penceRemoved = false;&#13;&#10;if (#{!ManualPaymentsDefaultviewView.showPence}){&#13;&#10;&#9;var addedAwardInstalmentAmount = CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentAmount&apos;]}&apos;).getValue();&#13;&#10;&#9;if (addedAwardInstalmentAmount.indexOf(&quot;.&quot;) &gt; -1){&#13;&#10;&#9;&#9;if (addedAwardInstalmentAmount &gt; 9999) {&#13;&#10;&#9;&#9;&#9;addedAwardInstalmentAmount = 9999;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;addedAwardInstalmentAmount = Math.round(addedAwardInstalmentAmount);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentAmount&apos;]}&apos;).setValue(addedAwardInstalmentAmount);&#13;&#10;   &#9;&#9;penceRemoved = true;&#13;&#10;    }&#13;&#10;    CAF.model(&apos;#{activePageBean.clientIds[&apos;addNetAmountBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10; // If pence removed send message to user&#13;&#10;if(penceRemoved ==true) {&#13;&#10;&#9;window.sharedMessaging(&quot;Manual Payments&quot;, &quot;warning&quot;, &quot;When pence is not valid award is rounded to the nearest pound&quot;);&#13;&#10;&#9;return false;&#13;&#10;}' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='onselect' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.parameters.addAwardInstalment.newAwardInstalment.instalmentAmount}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Contribution' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='You must enter currency in the range 0 to 9999.99. When pence is not valid award is rounded to the nearest pound.' />
+              <property name='pattern' value='^([0-9][0-9]?[0-9]?[0-9]?(\.[0-9]?[0-9]?)?)$' />
+              <property name='showCAFErrorMsg' value='false' />
+            </validator>
+            <property name='disabled' value='#{ManualPaymentsDefaultviewView.adhocTypesAllowed==&apos;true&apos;}' />
+            <property name='id' value='addedAwardInstalmentContribution' />
+            <property name='maxlength' value='7' />
+            <property name='onchange' value='var penceRemoved = false;&#13;&#10;if (#{!ManualPaymentsDefaultviewView.showPence}){&#13;&#10;&#9;var addedAwardInstalmentContribution = CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentContribution&apos;]}&apos;).getValue();&#13;&#10;&#9;if (addedAwardInstalmentContribution.indexOf(&quot;.&quot;) &gt; -1){&#13;&#10;&#9;&#9;if (addedAwardInstalmentContribution &gt; 9999) {&#13;&#10;&#9;&#9;&#9;addedAwardInstalmentContribution = 9999;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;addedAwardInstalmentAmount = Math.round(addedAwardInstalmentContribution);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentContribution&apos;]}&apos;).setValue(addedAwardInstalmentContribution);&#13;&#10;&#9;&#9;penceRemoved = true;&#13;&#10;&#9;}&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;addNetAmountBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10; // If pence removed send message to user&#13;&#10;if(penceRemoved ==true) {&#13;&#10;&#9;window.sharedMessaging(&quot;Manual Payments&quot;, &quot;warning&quot;, &quot;When pence is not valid award is rounded to the nearest pound&quot;);&#13;&#10;&#9;return false;&#13;&#10;}' />
+            <property name='onclick' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.parameters.addAwardInstalment.newAwardInstalment.contribution}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Debt' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='You must enter currency in the range 0 to 9999.99. When pence is not valid award is rounded to the nearest pound.' />
+              <property name='pattern' value='^([0-9][0-9]?[0-9]?[0-9]?(\.[0-9]?[0-9]?)?)$' />
+              <property name='showCAFErrorMsg' value='false' />
+            </validator>
+            <property name='id' value='addedAwardInstalmentDebt' />
+            <property name='maxlength' value='7' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value='var penceRemoved = false;&#13;&#10;if (#{!ManualPaymentsDefaultviewView.showPence}){&#13;&#10;&#9;var addedAwardInstalmentDebt = CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentDebt&apos;]}&apos;).getValue();&#13;&#10;&#9;if (addedAwardInstalmentDebt.indexOf(&quot;.&quot;) &gt; -1){&#13;&#10;&#9;&#9;if (addedAwardInstalmentDebt &gt; 9999) {&#13;&#10;&#9;&#9;&#9;addedAwardInstalmentDebt = 9999;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;addedAwardInstalmentDebt = Math.round(addedAwardInstalmentDebt);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;addedAwardInstalmentDebt&apos;]}&apos;).setValue(addedAwardInstalmentDebt);&#13;&#10;&#9;&#9;penceRemoved = true;&#13;&#10;&#9;}&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;addNetAmountBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10; // If pence removed send message to user&#13;&#10;if(penceRemoved ==true) {&#13;&#10;&#9;window.sharedMessaging(&quot;Manual Payments&quot;, &quot;warning&quot;, &quot;When pence is not valid award is rounded to the nearest pound&quot;);&#13;&#10;&#9;return false;&#13;&#10;}' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='onselect' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.parameters.addAwardInstalment.newAwardInstalment.debt}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='netAmountAddBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine3' />
+            <property name='label' value='Net Amount' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='addedAwardInstalmentNetAmount' />
+              <property name='value' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.parameters.addAwardInstalment.newAwardInstalment.netAmount}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='CHAPS' />
+          <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+            <converter converter-id='javax.faces.Boolean'>
+            </converter>
+            <property name='id' value='chapsAddAwardInstalmentCheckbox' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.addAwardInstalment.parameters.addAwardInstalment.newAwardInstalment.CHAPS}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='editInstalmentModalDialog' />
+      <property name='refreshOnShow' value='true' />
+      <property name='style' value='&#13;&#10;' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='editAwardInstalmentModalTitleText' />
+          <property name='value' value='Edit Award Instalment' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ManualPaymentsDefaultviewView.updateAwardInstalment}' />
+          <property name='id' value='updateAwardInstalmentButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value='// check for null date&#13;&#10;var editDate = CAF.model(&apos;#{activePageBean.clientIds[&apos;paymentDueDateEditAwardInstalmentDateInput&apos;]}&apos;).getValue();&#13;&#10;&#13;&#10;// If no date selected send message to user&#13;&#10;if(editDate ==&apos;&apos;|| editDate == null) {&#13;&#10;&#9;window.sharedMessaging(&quot;Manual Payments&quot;, &quot;error&quot;, &quot;Please select a date&quot;);&#13;&#10;&#9;return false;&#13;&#10;} ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='toggle' value='manualPaymentsForm:editInstalmentModalDialog' />
+          <property name='value' value='Apply' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='cancelEditAwardInstalmentButton' />
+          <property name='immediate' value='true' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value='/* On cancel reset values to exit error state*/&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;paymentDueDateEditAwardInstalmentDateInput&apos;]}&apos;).setValue(&quot;&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentAmount&apos;]}&apos;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentContribution&apos;]}&apos;).setValue(&quot;0.00&quot;);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentDebt&apos;]}&apos;).setValue(&quot;0.00&quot;);&#13;&#10;&#9;&#13;&#10; ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='toggle' value='manualPaymentsForm:editInstalmentModalDialog' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='amendedAwardInstalmentPropertyGroup' />
+        <property name='label' value='Award Instalment' />
+        <facet name='label'>
+          <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+            <design-time-attribute name='rolledUp' value='false' />
+            <property name='id' value='blockPanel' />
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <design-time-attribute name='rolledUp' value='false' />
+              <property name='id' value='updateNetAmountBlockPanel' />
+              <property name='rendered' value='#{ManualPaymentsDefaultviewView.showNetIncomeScript.showEditAIScript==&apos;true&apos;}' />
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='updateNetAmountEditAIScript' />
+                <property name='value' value='var amendedAwardInstalmentAmount = CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentAmount&apos;]}&apos;).getValue()* 1;&#13;&#10;var amendedAwardInstalmentContribution = CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentContribution&apos;]}&apos;).getValue()* 1;&#13;&#10;var amendedAwardInstalmentDebt = CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentDebt&apos;]}&apos;).getValue()* 1;&#13;&#10;var netAmount = (Math.round((amendedAwardInstalmentAmount - (amendedAwardInstalmentContribution + amendedAwardInstalmentDebt))*100)/100).toFixed(2);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentNetAmount&apos;]}&apos;).setValue(netAmount);&#13;&#10;' />
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='editAwardInstalmentSuccessBlockPanel' />
+              <property name='rendered' value='#{ManualPaymentsDefaultviewView.editInstalmentControl.activeRequest==&apos;true&apos;}' />
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='editSuccessScript' />
+                <property name='rendered' value='#{ManualPaymentsDefaultviewView.editInstalmentControl.successfulEditInstalment==&apos;true&apos;}' />
+                <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;manualPaymentsPropertyGroup&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;manualPaymentsPropertyGroup&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;editInstalmentModalDialog&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;editInstalmentModalDialog&apos;]}&apos;).hide();&#13;&#10;}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+                <property name='id' value='showEditValidationErrorsScript' />
+                <property name='rendered' value='#{ManualPaymentsDefaultviewView.editInstalmentControl.successfulEditInstalment!=&apos;true&apos;}' />
+                <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;validationMessagesBlockPanel&apos;]}&apos;).refresh();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationMessagesModalDialog&apos;]}&apos;).show();' />
+              </control>
+            </control>
+          </control>
+        </facet>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine5' />
+          <property name='label' value='Date' />
+          <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+            <property name='disabled' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.status!=&apos;U&apos;}' />
+            <property name='id' value='paymentDueDateEditAwardInstalmentDateInput' />
+            <property name='showTime' value='false' />
+            <property name='showTimezone' value='false' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.date}' />
+            <property name='valuePattern' value='dd/MM/yyyy' />
+            <property name='width' value='input6' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine6' />
+          <property name='label' value='Award Type' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='awardTypeEditAwardInstalmentText' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.awardType}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='adhocTypeEditAwardInstalmentPropertyLine' />
+          <property name='label' value='Ad Hoc Type' />
+          <property name='rendered' value='#{ManualPaymentsDefaultviewView.adhocTypesAllowed==&apos;true&apos; &amp;&amp; (ManualPaymentsDefaultviewView.selectedAwardType==&apos;ADHOC&apos; || ManualPaymentsDefaultviewView.selectedAwardType==&apos;SNADHOC&apos;)}' />
+          <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='htmlSelectOneMenu1' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value=' ' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.adhocType}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='editAwardNullAdhocTypeSelectItem' />
+              <property name='itemLabel' value='Please select...' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='value' value='#{ManualPaymentsDefaultviewView.adhocTypeDDProvider}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine7' />
+          <property name='label' value='Instalment Amount' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='You must enter currency in the range 0 to 9999.99. When pence is not valid award is rounded to the nearest pound.' />
+              <property name='pattern' value='^([0-9][0-9]?[0-9]?[0-9]?(\.[0-9]?[0-9]?)?)$' />
+              <property name='showCAFErrorMsg' value='false' />
+            </validator>
+            <property name='disabled' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.status!=&apos;U&apos;}' />
+            <property name='id' value='amendedAwardInstalmentAmount' />
+            <property name='maxlength' value='7' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value='var penceRemoved = false;&#13;&#10;if (#{!ManualPaymentsDefaultviewView.showPence}){&#13;&#10;&#9;var amendedAwardInstalmentAmount = CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentAmount&apos;]}&apos;).getValue();&#13;&#10;&#9;if (amendedAwardInstalmentAmount.indexOf(&quot;.&quot;) &gt; -1){&#13;&#10;&#9;&#9;if (amendedAwardInstalmentAmount &gt; 9999) {&#13;&#10;&#9;&#9;&#9;amendedAwardInstalmentAmount = 9999;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;amendedAwardInstalmentAmount = Math.round(amendedAwardInstalmentAmount);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentAmount&apos;]}&apos;).setValue(amendedAwardInstalmentAmount);&#13;&#10;&#9;&#9;penceRemoved = true;&#13;&#10;&#9;}&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;updateNetAmountBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10; &#13;&#10; // If pence removed send message to user&#13;&#10;if(penceRemoved ==true) {&#13;&#10;&#9;window.sharedMessaging(&quot;Manual Payments&quot;, &quot;warning&quot;, &quot;When pence is not valid, award is rounded to the nearest pound&quot;);&#13;&#10;&#9;return false;&#13;&#10;}&#13;&#10; ' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='onselect' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.instalmentAmount}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine8' />
+          <property name='label' value='Contribution' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='You must enter currency in the range 0 to 9999.99. When pence is not valid award is rounded to the nearest pound.' />
+              <property name='pattern' value='^([0-9][0-9]?[0-9]?[0-9]?(\.[0-9]?[0-9]?)?)$' />
+              <property name='showCAFErrorMsg' value='false' />
+            </validator>
+            <property name='disabled' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.status!=&apos;U&apos; || ManualPaymentsDefaultviewView.adhocTypesAllowed==&apos;true&apos;}' />
+            <property name='id' value='amendedAwardInstalmentContribution' />
+            <property name='maxlength' value='7' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value='var penceRemoved = false;&#13;&#10;if (#{!ManualPaymentsDefaultviewView.showPence}){&#13;&#10;&#9;var amendedAwardInstalmentContribution = CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentContribution&apos;]}&apos;).getValue();&#13;&#10;&#9;if (amendedAwardInstalmentContribution.indexOf(&quot;.&quot;) &gt; -1){&#13;&#10;&#9;&#9;if (amendedAwardInstalmentContribution &gt; 9999) {&#13;&#10;&#9;&#9;&#9;amendedAwardInstalmentContribution = 9999;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;amendedAwardInstalmentContribution = Math.round(amendedAwardInstalmentContribution);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentContribution&apos;]}&apos;).setValue(amendedAwardInstalmentContribution);&#13;&#10;&#9;&#9;penceRemoved = true;&#13;&#10;&#9;}&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;updateNetAmountBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;// If pence removed send message to user&#13;&#10;if(penceRemoved ==true) {&#13;&#10;&#9;window.sharedMessaging(&quot;Manual Payments&quot;, &quot;warning&quot;, &quot;When pence is not valid award is rounded to the nearest pound&quot;);&#13;&#10;&#9;return false;&#13;&#10;}' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='onselect' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.contribution}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine9' />
+          <property name='label' value='Debt' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='You must enter currency in the range 0 to 9999.99. When pence is not valid award is rounded to the nearest pound.' />
+              <property name='pattern' value='^([0-9][0-9]?[0-9]?[0-9]?(\.[0-9]?[0-9]?)?)$' />
+              <property name='showCAFErrorMsg' value='false' />
+            </validator>
+            <property name='disabled' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.status!=&apos;U&apos;}' />
+            <property name='id' value='amendedAwardInstalmentDebt' />
+            <property name='maxlength' value='7' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value='var penceRemoved = false;&#13;&#10;if (#{!ManualPaymentsDefaultviewView.showPence}){&#13;&#10;&#9;var amendedAwardInstalmentDebt = CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentDebt&apos;]}&apos;).getValue();&#13;&#10;&#9;if (amendedAwardInstalmentDebt.indexOf(&quot;.&quot;) &gt; -1){&#13;&#10;&#9;&#9;if (amendedAwardInstalmentDebt &gt; 9999) {&#13;&#10;&#9;&#9;&#9;amendedAwardInstalmentDebt = 9999;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;&#9;amendedAwardInstalmentDebt = Math.round(amendedAwardInstalmentDebt);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;amendedAwardInstalmentDebt&apos;]}&apos;).setValue(amendedAwardInstalmentDebt);&#13;&#10;&#9;&#9;penceRemoved = true;&#13;&#10;&#9;}&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;updateNetAmountBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;// If pence removed send message to user&#13;&#10;if(penceRemoved ==true) {&#13;&#10;&#9;window.sharedMessaging(&quot;Manual Payments&quot;, &quot;warning&quot;, &quot;When pence is not valid award is rounded to the nearest pound&quot;);&#13;&#10;&#9;return false;&#13;&#10;}' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='onselect' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.debt}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='netAmountEditBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine4' />
+            <property name='label' value='Net Amount' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='amendedAwardInstalmentNetAmount' />
+              <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.netAmount}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine10' />
+          <property name='label' value='Status' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='statusEditAwardInstalmentText' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.status}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine11' />
+          <property name='label' value='Payee Reference' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+            <property name='disabled' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.status!=&apos;U&apos;}' />
+            <property name='id' value='payeeReferenceEditAwardInstalmentText' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value=' ' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='onselect' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.payeeReference}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine12' />
+          <property name='label' value='Returned' />
+          <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+            <property name='disabled' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.status==&apos;U&apos;}' />
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='returnedEditAwardInstalmentRadioButtonGroup' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value=' ' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.returned}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='editYesSelectItem' />
+              <property name='itemLabel' value='Yes' />
+              <property name='itemValue' value='Y' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='editNoSelectItem' />
+              <property name='itemLabel' value='No' />
+              <property name='itemValue' value='N' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='editReIssueSelectItem' />
+              <property name='itemLabel' value='Returned - Re-issue pended' />
+              <property name='itemValue' value='T' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='editAwaitingReturnSelectItem' />
+              <property name='itemLabel' value='Awaiting Return. Do not issue new payment. ' />
+              <property name='itemValue' value='A' />
+            </control>
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='editIssueNewPaymentSelectItem' />
+              <property name='itemLabel' value='Awaiting Return - Issue new Payment' />
+              <property name='itemValue' value='P' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine13' />
+          <property name='label' value='CHAPS' />
+          <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+            <converter converter-id='javax.faces.Boolean'>
+            </converter>
+            <property name='disabled' value='true' />
+            <property name='id' value='chapsEditAwardInstalmentCheckBox' />
+            <property name='value' value='#{ManualPaymentsDefaultviewView.setAwardInstalment.parameters.setAwardInstalment.amendedAwardInstalment.CHAPS}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='validationMessagesModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='validationModalTitleText' />
+          <property name='value' value='Validation Messages' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='validationMessagesCancelButton' />
+          <property name='toggle' value='manualPaymentsForm:validationMessagesModalDialog' />
+          <property name='value' value='Ok' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='validationMessagesBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='validationMessagesTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{ManualPaymentsDefaultviewView.validationMessagesProvider}' />
+          <property name='var' value='validationMessage' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='validationTableTitleText' />
+              <property name='value' value='#{ManualPaymentsDefaultviewView.validationMessagesProvider.rowCount} Validation Messages' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <property name='id' value='prevNext' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='blockPanel' />
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  <property name='id' value='dataTotal' />
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='validationMessagesColumn' />
+            <property name='label' value='Validation Message' />
+            <property name='sort' value='#{validationMessage}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='validationMessageTitleText' />
+                <property name='value' value='Validation Message' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='validationMessageText' />
+              <property name='value' value='#{validationMessage}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="updateAwardStatus_WSD" targetNamespace="http://saas93/STEPS_UI_Student.AwardStatus.WSD:updateAwardStatus_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://saas93/STEPS_UI_Student.AwardStatus.WSD:updateAwardStatus_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas93/STEPS_UI_Student.AwardStatus.WSD:updateAwardStatus_WSD" xmlns:tns="http://saas93/STEPS_UI_Student.AwardStatus.WSD:updateAwardStatus_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="updateAwardStatus" type="tns:updateAwardStatus"/>
+          <xsd:element name="updateAwardStatusResponse" type="tns:updateAwardStatusResponse"/>
+          <xsd:complexType name="updateAwardStatus">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="fees_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="loan_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="lp_grant_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="bursary_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dep_grant_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="user_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="care_exp_bursary_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="calc_pgedpsych_grant_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="calc_pgedpsych_fees_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="calc_pgedpsych_qeps_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="calc_pgedpsych_grant_phd_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="calc_pgedpsych_fees_phd_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="updateAwardStatusResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="updateAwardStatus_WSD_PortType_updateAwardStatusResponse">
+    <wsdl:part name="parameters" element="tns:updateAwardStatusResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateAwardStatus_WSD_PortType_updateAwardStatus">
+    <wsdl:part name="parameters" element="tns:updateAwardStatus">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="updateAwardStatus_WSD_PortType">
+    <wsdl:operation name="updateAwardStatus">
+      <wsdl:input message="tns:updateAwardStatus_WSD_PortType_updateAwardStatus">
+    </wsdl:input>
+      <wsdl:output message="tns:updateAwardStatus_WSD_PortType_updateAwardStatusResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_AwardStatus_WSD_updateAwardStatus_WSD_Binder" type="tns:updateAwardStatus_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="updateAwardStatus">
+      <soap:operation soapAction="STEPS_UI_Student_AwardStatus_WSD_updateAwardStatus_WSD_Binder_updateAwardStatus" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.AwardStatus.WSD.updateAwardStatus_WSD">
+    <wsdl:port name="STEPS_UI_Student_AwardStatus_WSD_updateAwardStatus_WSD_Port" binding="tns:STEPS_UI_Student_AwardStatus_WSD_updateAwardStatus_WSD_Binder">
+      <soap:address location="http://s5957v:5555/ws/STEPS_UI_Student.AwardStatus.WSD:updateAwardStatus_WSD/STEPS_UI_Student_AwardStatus_WSD_updateAwardStatus_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

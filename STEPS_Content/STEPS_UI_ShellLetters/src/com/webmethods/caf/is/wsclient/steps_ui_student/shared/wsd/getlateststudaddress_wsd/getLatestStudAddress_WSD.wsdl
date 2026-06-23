@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getLatestStudAddress_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Shared/WSD/getLatestStudAddress_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Shared/WSD/getLatestStudAddress_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Shared/WSD/getLatestStudAddress_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Shared/WSD/getLatestStudAddress_WSD">
+          <xsd:complexType name="getLatestStudAddress">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getLatestStudAddressResponse">
+            <xsd:sequence>
+              <xsd:element name="latestStudAddress" nillable="true" type="tns:StudAddress"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudAddress">
+            <xsd:sequence>
+              <xsd:element name="TITLE" nillable="true" type="xsd:string"/>
+              <xsd:element name="FORENAMES" nillable="true" type="xsd:string"/>
+              <xsd:element name="SURNAME" nillable="true" type="xsd:string"/>
+              <xsd:element name="HOUSE_NO_NAME" nillable="true" type="xsd:string"/>
+              <xsd:element name="ADDR_L1" nillable="true" type="xsd:string"/>
+              <xsd:element name="ADDR_L2" nillable="true" type="xsd:string"/>
+              <xsd:element name="ADDR_L3" nillable="true" type="xsd:string"/>
+              <xsd:element name="ADDR_L4" nillable="true" type="xsd:string"/>
+              <xsd:element name="POST_CODE" nillable="true" type="xsd:string"/>
+              <xsd:element name="MAILSORT" nillable="true" type="xsd:string"/>
+              <xsd:element name="TELE_NO" nillable="true" type="xsd:string"/>
+              <xsd:element name="START_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="EMAIL_ADDR" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getLatestStudAddress" type="tns:getLatestStudAddress"/>
+			<xsd:element name="getLatestStudAddressResponse" type="tns:getLatestStudAddressResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getLatestStudAddress_WSD_PortType_getLatestStudAddressResponse">
+    <wsdl:part name="parameters" element="tns:getLatestStudAddressResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getLatestStudAddress_WSD_PortType_getLatestStudAddress">
+    <wsdl:part name="parameters" element="tns:getLatestStudAddress">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getLatestStudAddress_WSD_PortType">
+    <wsdl:operation name="getLatestStudAddress">
+      <wsdl:input message="tns:getLatestStudAddress_WSD_PortType_getLatestStudAddress">
+    </wsdl:input>
+      <wsdl:output message="tns:getLatestStudAddress_WSD_PortType_getLatestStudAddressResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Shared_WSD_getLatestStudAddress_WSD_Binder" type="tns:getLatestStudAddress_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getLatestStudAddress">
+      <soap:operation soapAction="STEPS_UI_Student_Shared_WSD_getLatestStudAddress_WSD_Binder_getLatestStudAddress" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getLatestStudAddress_WSD">
+    <wsdl:port name="STEPS_UI_Student_Shared_WSD_getLatestStudAddress_WSD_Port" binding="tns:STEPS_UI_Student_Shared_WSD_getLatestStudAddress_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Shared.WSD:getLatestStudAddress_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

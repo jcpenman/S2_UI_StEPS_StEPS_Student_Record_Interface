@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/deleteDependants_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="deleteDependants_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/deleteDependants_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/deleteDependants_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/SuppGrants/WSD/deleteDependants_WSD">
+          <xsd:complexType name="deleteDependants">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="std_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="user_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="deleteDependantsResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="row_count" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="deleteDependants" type="tns:deleteDependants"/>
+			<xsd:element name="deleteDependantsResponse" type="tns:deleteDependantsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="deleteDependants_WSD_PortType_deleteDependants">
+    <wsdl:part name="parameters" element="tns:deleteDependants">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteDependants_WSD_PortType_deleteDependantsResponse">
+    <wsdl:part name="parameters" element="tns:deleteDependantsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="deleteDependants_WSD_PortType">
+    <wsdl:operation name="deleteDependants">
+      <wsdl:input message="tns:deleteDependants_WSD_PortType_deleteDependants">
+    </wsdl:input>
+      <wsdl:output message="tns:deleteDependants_WSD_PortType_deleteDependantsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_SuppGrants_WSD_deleteDependants_WSD_Binder" type="tns:deleteDependants_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="deleteDependants">
+      <soap:operation soapAction="STEPS_UI_Student_SuppGrants_WSD_deleteDependants_WSD_Binder_deleteDependants" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="deleteDependants_WSD">
+    <wsdl:port name="STEPS_UI_Student_SuppGrants_WSD_deleteDependants_WSD_Port" binding="tns:STEPS_UI_Student_SuppGrants_WSD_deleteDependants_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.SuppGrants.WSD:deleteDependants_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

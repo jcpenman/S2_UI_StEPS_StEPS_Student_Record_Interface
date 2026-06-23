@@ -1,0 +1,19 @@
+<CONFIG>
+	<CONTEXT alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app">
+		<folder name="Start" description="Student Task Start" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app.start.page" isTaskFolder="false">
+			<Mode type="sync">
+	            <page>
+	            	<row>
+	            		<column>
+	            			<steps_ui_studentapplicationtask___studenttaskstart name="Task Start" alias="2F833062-F1E1-75CF-F8A4-D8E322E50B9F.task.app.start.portlet">
+	                            <layout name="titlebar" value="false"/>
+	                            <layout name="border" value="false"/>            			
+	            			</steps_ui_studentapplicationtask___studenttaskstart>
+	                    </column>
+	                </row>
+	                <hobos/>
+	            </page>
+	        </Mode>
+        </folder>
+    </CONTEXT>
+</CONFIG>

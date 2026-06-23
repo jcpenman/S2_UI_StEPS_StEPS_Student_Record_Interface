@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="validateIncomeFlags_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/validateIncomeFlags_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/validateIncomeFlags_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/validateIncomeFlags_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/validateIncomeFlags_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="validateIncomeFlags">
+            <xsd:sequence>
+              <xsd:element name="studSessionId" nillable="true" type="xsd:string"/>
+              <xsd:element name="validateStudentIncomeFlags" nillable="true" type="tns:ComplexStudentIncomeFlags"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ComplexStudentIncomeFlags">
+            <xsd:sequence>
+              <xsd:element name="studentHEIBursaryConsent" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="benefactorExempt" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="benefactorExemptAvailable" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="YSBOverride" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ISBOverride" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="careLeaver" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="estranged" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="estrangedEvidence" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateIncomeFlagsResponse">
+            <xsd:sequence>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="validationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="validateIncomeFlags" type="tns:validateIncomeFlags"/>
+			<xsd:element name="validateIncomeFlagsResponse" type="tns:validateIncomeFlagsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateIncomeFlags_WSD_PortType_validateIncomeFlags">
+    <wsdl:part name="parameters" element="tns:validateIncomeFlags">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateIncomeFlags_WSD_PortType_validateIncomeFlagsResponse">
+    <wsdl:part name="parameters" element="tns:validateIncomeFlagsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateIncomeFlags_WSD_PortType">
+    <wsdl:operation name="validateIncomeFlags">
+      <wsdl:input message="tns:validateIncomeFlags_WSD_PortType_validateIncomeFlags">
+    </wsdl:input>
+      <wsdl:output message="tns:validateIncomeFlags_WSD_PortType_validateIncomeFlagsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Income_WSD_validateIncomeFlags_WSD_Binder" type="tns:validateIncomeFlags_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateIncomeFlags">
+      <soap:operation soapAction="STEPS_UI_Student_Income_WSD_validateIncomeFlags_WSD_Binder_validateIncomeFlags" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateIncomeFlags_WSD">
+    <wsdl:port name="STEPS_UI_Student_Income_WSD_validateIncomeFlags_WSD_Port" binding="tns:STEPS_UI_Student_Income_WSD_validateIncomeFlags_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Income.WSD:validateIncomeFlags_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

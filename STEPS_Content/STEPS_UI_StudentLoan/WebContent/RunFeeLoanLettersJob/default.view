@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='RunFeeLoanLettersJobDefaultviewView' />
+  <property name='preferencesBean' value='RunFeeLoanLettersJob' />
+  <design-time-attribute name='portlet' value='RunFeeLoanLettersJob' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='defaultForm' />
+    <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+      <property name='action' value='#{RunFeeLoanLettersJobDefaultviewView.generateFeeLoanLetters.refresh}' />
+      <property name='id' value='button' />
+      <property name='onclick' value='alert(&apos;Fee Loan Letter job started ...&apos;);' />
+      <property name='value' value='Generate Fee Loan Letters' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+      <property name='id' value='errorScript' />
+      <property name='rendered' value='#{RunFeeLoanLettersJobDefaultviewView.generateFeeLoanLetters.result.error_boolean==&apos;true&apos;}' />
+      <property name='value' value='#{RunFeeLoanLettersJobDefaultviewView.generateFeeLoanLetters.result.error_text}' />
+    </control>
+  </control>
+</view>

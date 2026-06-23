@@ -1,0 +1,1015 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='AttendanceDataDefaultviewView' />
+  <property name='preferencesBean' value='AttendanceData' />
+  <design-time-attribute name='portlet' value='AttendanceData' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='attendanceDataForm' />
+    <property name='onclick' value=' ' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='script' />
+        <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{AttendanceDataDefaultviewView.createClientSideError}' signature='java.lang.String action()' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='attendanceDataForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{AttendanceDataDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{AttendanceDataDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{AttendanceDataDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{AttendanceDataDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='propertyGroup' />
+      <property name='label' value='Attendance Data' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow1' />
+        <property name='width' value='100%' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell1' />
+          <property name='width' value='50%' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='true' />
+            <property name='disabled' value='#{AttendanceDataDefaultviewView.attendanceData.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+            <property name='id' value='propertySubGroup' />
+            <property name='label' value='Attendance' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='style' value='font:bold;' />
+              <property name='value' value='Enrolment Confirmation :' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine1' />
+              <property name='label' value='Enrolment Confirmation Requested' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='disabled' value='true' />
+                <property name='id' value='htmlSelectBooleanCheckbox' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ENROL_REQUIRED}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine5' />
+              <property name='label' value='Enrolment Confirmation Received' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <design-time-attribute name='rolledUp' value='false' />
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='disabled' value='#{AttendanceDataDefaultviewView.enrolRecDatePresent &amp;&amp; AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ENROL_CONFIRMED || !AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ENROL_REQUIRED}' />
+                <property name='id' value='htmlSelectBooleanCheckbox6' />
+                <property name='onblur' value=' ' />
+                <property name='onchange' value=' ' />
+                <property name='onclick' value=' ' />
+                <property name='ondblclick' value=' ' />
+                <property name='onfocus' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ENROL_CONFIRMED}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine2' />
+              <property name='label' value='Date Applied' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='dateInput' />
+                <property name='readonly' value='true' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ENROL_APPLIED_DATE}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine3' />
+              <property name='label' value='Date Received' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='dateInput1' />
+                <property name='readonly' value='#{AttendanceDataDefaultviewView.enrolRecDatePresent &amp;&amp; AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ENROL_CONFIRMED || !AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ENROL_REQUIRED}' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ENROL_RECEIVED_DATE}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine4' />
+              <property name='label' value='Updated by' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='dateInput2' />
+                <property name='readonly' value='true' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ENROL_UPDATED_BY}' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='style' value='font:bold;padding:5px;' />
+              <property name='value' value='Ongoing Attendance Confirmation :' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine6' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='disabled' value='true' />
+                <property name='id' value='htmlSelectBooleanCheckbox1' />
+                <property name='label' value='Ongoing Attendance Requested' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ONGOING_REQUIRED}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='disabled' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ONGOING_ATTENDANCE_CONFIRMED &amp;&amp; AttendanceDataDefaultviewView.ongoingRecDatePresent || !AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ONGOING_REQUIRED}' />
+                <property name='id' value='htmlSelectBooleanCheckbox5' />
+                <property name='label' value='Ongoing Attendance Confirmation Received' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ONGOING_ATTENDANCE_CONFIRMED}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine7' />
+              <property name='label' value='Date Applied' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='dateInput3' />
+                <property name='readonly' value='true' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ATTEND_APPLIED_DATE}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine8' />
+              <property name='label' value='Date Received' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='dateInput4' />
+                <property name='readonly' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ONGOING_ATTENDANCE_CONFIRMED &amp;&amp; AttendanceDataDefaultviewView.ongoingRecDatePresent || !AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ONGOING_REQUIRED}' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ATTEND_RECEIVED_DATE}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine9' />
+              <property name='label' value='Updated by' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlInputText' />
+                <property name='readonly' value='true' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ATTEND_UPDATED_BY}' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine10' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ATTENDANCE_OVERRIDE == &apos;true&apos;}' />
+                <property name='id' value='attendanceDataOverrideCheckbox' />
+                <property name='label' value='Attendance Data Override' />
+                <property name='onblur' value=' ' />
+                <property name='onchange' value=' ' />
+                <property name='onclick' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;confirmOverrideModalDialog&apos;]}&apos;) != null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;confirmOverrideModalDialog&apos;]}&apos;).show(); &#13;&#10;}' />
+                <property name='ondblclick' value=' ' />
+                <property name='onfocus' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.ATTENDANCE_OVERRIDE}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{AttendanceDataDefaultviewView.updateAction}' signature='java.lang.String action()' />
+              <property name='id' value='button' />
+              <property name='onblur' value=' ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='refresh' value='attendanceDataForm' />
+              <property name='value' value='UPDATE' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell3' />
+          <property name='width' value='50%' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <design-time-attribute name='rolledUp' value='true' />
+            <property name='id' value='propertySubGroup1' />
+            <property name='label' value='Payments' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='style' value='font:bold;' />
+              <property name='value' value='Payments :' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine11' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='disabled' value='true' />
+                <property name='id' value='htmlSelectBooleanCheckbox2' />
+                <property name='label' value='Enrolment Data - Support restricted' />
+                <property name='readonly' value='true' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.RESTRICT_SUPPORT_ENROL}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine12' />
+              <property name='label' value='Date restricted' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='dateInput5' />
+                <property name='readonly' value='true' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.RESTRICT_PAYMENTS_ENROL}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine13' />
+              <property name='label' value='Release Date' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='dateInput6' />
+                <property name='readonly' value='true' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.RELEASE_PAYMENTS_ENROL}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine20' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='disabled' value='true' />
+                <property name='id' value='htmlSelectBooleanCheckbox4' />
+                <property name='label' value='Ongoing Attendance - Support restricted' />
+                <property name='readonly' value='true' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.RESTRICT_SUPPORT_ATTEND}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine14' />
+              <property name='label' value='Date restricted' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='htmlInputText1' />
+                <property name='readonly' value='true' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.RESTRICT_PAYMENTS_ATTEND}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine15' />
+              <property name='label' value='Release Date' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='dateInput9' />
+                <property name='readonly' value='true' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.RELEASE_PAYMENTS_ATTEND}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine16' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <converter converter-id='javax.faces.Boolean'>
+                </converter>
+                <property name='disabled' value='true' />
+                <property name='id' value='htmlSelectBooleanCheckbox3' />
+                <property name='label' value='Attendance Data - Fee restricted' />
+                <property name='readonly' value='true' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.RESTRICT_FEE_SUPPORT_ATTEND}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine17' />
+              <property name='label' value='Date restricted' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='dateInput7' />
+                <property name='readonly' value='true' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.RESTRICT_FEE_ATTEND}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine18' />
+              <property name='label' value='Release Date' />
+              <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                <property name='id' value='dateInput8' />
+                <property name='readonly' value='true' />
+                <property name='showTime' value='false' />
+                <property name='showTimezone' value='false' />
+                <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.attendance.RELEASE_FEE_ATTEND}' />
+                <property name='valuePattern' value='dd/MM/yyyy' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='ReceivedPropertySubGroup' />
+        <property name='label' value='Attendance Records Received' />
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AttendanceDataDefaultviewView.viewProcessedRecordsAction}' signature='java.lang.String action()' />
+          <property name='dir' value='rtl' />
+          <property name='id' value='button1' />
+          <property name='refresh' value='attendanceDataForm:ReceivedPropertySubGroup' />
+          <property name='rendered' value='#{!AttendanceDataDefaultviewView.showProcessedList}' />
+          <property name='value' value='View Processed Records' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='rendered' value='#{!AttendanceDataDefaultviewView.showProcessedList}' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{AttendanceDataDefaultviewView.attendanceReceivedProvider}' />
+          <property name='var' value='attendanceReceived' />
+          <property name='width' value='100%' />
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='FILE_CREATION_DATE' />
+            <property name='sort' value='#{attendanceReceived.FILE_CREATION_DATE}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='File Creation Date' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.FILE_CREATION_DATE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='INSTITUTION' />
+            <property name='sort' value='#{attendanceReceived.INSTITUTION}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Institution' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.INSTITUTION}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='SESSION_CODE' />
+            <property name='sort' value='#{attendanceReceived.SESSION_CODE}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Session' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.SESSION_CODE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='STUD_REF_NO' />
+            <property name='rendered' value='false' />
+            <property name='sort' value='#{attendanceReceived.STUD_REF_NO}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='STUD_REF_NO' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.STUD_REF_NO}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='STATUS' />
+            <property name='sort' value='#{attendanceReceived.STATUS}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Status' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.STATUS}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='EFFECTIVE_DATE_WITHDRAWN' />
+            <property name='sort' value='#{attendanceReceived.EFFECTIVE_DATE_WITHDRAWN}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Effective Date Withdrawn' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.EFFECTIVE_DATE_WITHDRAWN}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='REPEAT_YEAR_REASON' />
+            <property name='sort' value='#{attendanceReceived.REPEAT_YEAR_REASON}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Repeat Reason Year' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.REPEAT_YEAR_REASON}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='LOA_REASON' />
+            <property name='sort' value='#{attendanceReceived.LOA_REASON}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='LOA Reason' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.LOA_REASON}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='COURSE_CODE' />
+            <property name='sort' value='#{attendanceReceived.COURSE_CODE}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Course Code' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.COURSE_CODE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='COURSE_TITLE' />
+            <property name='sort' value='#{attendanceReceived.COURSE_TITLE}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Course Title' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.COURSE_TITLE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='CONFIRMED_CRSE_YEAR' />
+            <property name='sort' value='#{attendanceReceived.CONFIRMED_CRSE_YEAR}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Confirmed Course Year' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.CONFIRMED_CRSE_YEAR}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='DATE_COURSE_CHANGED' />
+            <property name='sort' value='#{attendanceReceived.DATE_COURSE_CHANGED}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Date Course Changed' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.DATE_COURSE_CHANGED}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='ADDITIONAL_INFO' />
+            <property name='sort' value='#{attendanceReceived.ADDITIONAL_INFO}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Additional Info' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.ADDITIONAL_INFO}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='DATE_REC_CREATED' />
+            <property name='sort' value='#{attendanceReceived.DATE_REC_CREATED}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Date Record Created' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.DATE_REC_CREATED}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='DUPLICATE' />
+            <property name='sort' value='#{attendanceReceived.DUPLICATE}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Duplicate Record' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.DUPLICATE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='PROCESSED' />
+            <property name='sort' value='#{attendanceReceived.PROCESSED}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Processed' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.PROCESSED}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='LAST_UPDATED_BY' />
+            <property name='rendered' value='false' />
+            <property name='sort' value='#{attendanceReceived.LAST_UPDATED_BY}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='LAST_UPDATED_BY' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.LAST_UPDATED_BY}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='LAST_UPDATED_ON' />
+            <property name='rendered' value='false' />
+            <property name='sort' value='#{attendanceReceived.LAST_UPDATED_ON}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='LAST_UPDATED_ON' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceReceived.LAST_UPDATED_ON}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.HideablePanel' renderer-type='com.webmethods.caf.faces.panel.HideablePanel'>
+          <property name='id' value='hideablePanel' />
+          <property name='rendered' value='#{AttendanceDataDefaultviewView.showProcessedList}' />
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{AttendanceDataDefaultviewView.processedAttendanceReceivedProvider}' />
+            <property name='var' value='attendanceReceived' />
+            <property name='width' value='100%' />
+            <facet name='footer'>
+              <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                  <property name='style' value='text-align:center;' />
+                  <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  </control>
+                </control>
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='FILE_CREATION_DATE' />
+              <property name='sort' value='#{attendanceReceived.FILE_CREATION_DATE}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='File Creation Date' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.FILE_CREATION_DATE}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='INSTITUTION' />
+              <property name='sort' value='#{attendanceReceived.INSTITUTION}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Institution' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.INSTITUTION}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='SESSION_CODE' />
+              <property name='sort' value='#{attendanceReceived.SESSION_CODE}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Session' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.SESSION_CODE}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='STUD_REF_NO' />
+              <property name='rendered' value='false' />
+              <property name='sort' value='#{attendanceReceived.STUD_REF_NO}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='STUD_REF_NO' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.STUD_REF_NO}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='STATUS' />
+              <property name='sort' value='#{attendanceReceived.STATUS}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Status' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.STATUS}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='EFFECTIVE_DATE_WITHDRAWN' />
+              <property name='sort' value='#{attendanceReceived.EFFECTIVE_DATE_WITHDRAWN}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Effective Date Withdrawn' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.EFFECTIVE_DATE_WITHDRAWN}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='REPEAT_YEAR_REASON' />
+              <property name='sort' value='#{attendanceReceived.REPEAT_YEAR_REASON}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Repeat Reason Year' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.REPEAT_YEAR_REASON}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='LOA_REASON' />
+              <property name='sort' value='#{attendanceReceived.LOA_REASON}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='LOA Reason' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.LOA_REASON}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='COURSE_CODE' />
+              <property name='sort' value='#{attendanceReceived.COURSE_CODE}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Course Code' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.COURSE_CODE}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='COURSE_TITLE' />
+              <property name='sort' value='#{attendanceReceived.COURSE_TITLE}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Course Title' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.COURSE_TITLE}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='CONFIRMED_CRSE_YEAR' />
+              <property name='sort' value='#{attendanceReceived.CONFIRMED_CRSE_YEAR}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Confirmed Course Year' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.CONFIRMED_CRSE_YEAR}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='DATE_COURSE_CHANGED' />
+              <property name='sort' value='#{attendanceReceived.DATE_COURSE_CHANGED}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Date Course Changed' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.DATE_COURSE_CHANGED}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='ADDITIONAL_INFO' />
+              <property name='sort' value='#{attendanceReceived.ADDITIONAL_INFO}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Additional Info' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.ADDITIONAL_INFO}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='DATE_REC_CREATED' />
+              <property name='sort' value='#{attendanceReceived.DATE_REC_CREATED}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Date Record Created' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.DATE_REC_CREATED}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='DUPLICATE' />
+              <property name='sort' value='#{attendanceReceived.DUPLICATE}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Duplicate Record' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.DUPLICATE}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='PROCESSED' />
+              <property name='sort' value='#{attendanceReceived.PROCESSED}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='Processed' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.PROCESSED}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='LAST_UPDATED_BY' />
+              <property name='rendered' value='false' />
+              <property name='sort' value='#{attendanceReceived.LAST_UPDATED_BY}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='LAST_UPDATED_BY' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.LAST_UPDATED_BY}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='LAST_UPDATED_ON' />
+              <property name='rendered' value='false' />
+              <property name='sort' value='#{attendanceReceived.LAST_UPDATED_ON}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='value' value='LAST_UPDATED_ON' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='#{attendanceReceived.LAST_UPDATED_ON}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{AttendanceDataDefaultviewView.backAction}' signature='java.lang.String action()' />
+            <property name='id' value='button2' />
+            <property name='refresh' value='attendanceDataForm:ReceivedPropertySubGroup' />
+            <property name='value' value='View Unprocessed Records' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='propertySubGroup3' />
+        <property name='label' value='Attendance Data Messages' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{AttendanceDataDefaultviewView.attendanceMsgProvider}' />
+          <property name='var' value='attendanceMsg' />
+          <property name='width' value='100%' />
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='SESSION' />
+            <property name='sort' value='#{attendanceMsg.SESSION}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Session' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceMsg.SESSION}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='LAST_UPDATED_ON' />
+            <property name='sort' value='#{attendanceMsg.LAST_UPDATED_ON}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Date' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceMsg.LAST_UPDATED_ON}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='LAST_UPDATED_BY' />
+            <property name='sort' value='#{attendanceMsg.LAST_UPDATED_BY}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Created By' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceMsg.LAST_UPDATED_BY}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='TYPE' />
+            <property name='sort' value='#{attendanceMsg.TYPE}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Type' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceMsg.TYPE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='MESSAGE' />
+            <property name='sort' value='#{attendanceMsg.MESSAGE}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Note Text' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{attendanceMsg.MESSAGE}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='confirmOverrideModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText3' />
+          <property name='value' value='Confirm override Attendance Data' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AttendanceDataDefaultviewView.override}' signature='java.lang.String action()' />
+          <property name='id' value='button3' />
+          <property name='value' value='Confirm' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='confirmOverrideModalDialog' />
+          <property name='id' value='cancelOverrideButton' />
+          <property name='value' value='Cancel' />
+          <property name='way' value='hide' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+        <property name='id' value='htmlOutputText4' />
+        <property name='value' value='Please confirm that you wish to override the current attendance data details.' />
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='errorBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='getAttendanceDataInfoErrorScript' />
+        <property name='rendered' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{AttendanceDataDefaultviewView.getAttendanceDataInfo.result.error_text}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='updateAttendanceDataErrorScript' />
+        <property name='rendered' value='#{AttendanceDataDefaultviewView.updateAttendanceData.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{AttendanceDataDefaultviewView.updateAttendanceData.result.error_text}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='getProcessedAttendanceDataRecErrorScript' />
+        <property name='rendered' value='#{AttendanceDataDefaultviewView.getProcessedAttendanceDataRec.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{AttendanceDataDefaultviewView.getProcessedAttendanceDataRec.result.error_text}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='overrideAttendanceDataErrorScript' />
+        <property name='rendered' value='#{AttendanceDataDefaultviewView.overrideAttendanceData.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{AttendanceDataDefaultviewView.overrideAttendanceData.result.error_text}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='reloadPageScript' />
+        <property name='value' value='#{AttendanceDataDefaultviewView.reloadPageScript}' />
+      </control>
+    </control>
+  </control>
+</view>

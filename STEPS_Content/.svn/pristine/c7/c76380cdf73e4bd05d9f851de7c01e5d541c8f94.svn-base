@@ -1,0 +1,10 @@
+com.webmethods.caf
+com.webmethods.caf.instalments
+com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.instalments.wsd.createawardreport_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.instalments.wsd.get_awardreport_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.instalments.wsd.get_configdata_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.instalments.wsd.getawardinstalments_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.instalments.wsd.getcontributiondetails_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.instalments.wsd.getloanawarddetails_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getstudcrseyearpkeys_wsd

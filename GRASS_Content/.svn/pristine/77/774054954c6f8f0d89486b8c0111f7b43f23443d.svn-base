@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getLpcg_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getLpcg_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getLpcg_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getLpcg_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/SuppGrants/WSD/getLpcg_WSD">
+          <xsd:complexType name="getLpcg">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getLpcgResponse">
+            <xsd:sequence>
+              <xsd:element name="MAX_LPCG_PAID" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="LPCG_PAID_AMOUNT" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_BOOLEAN" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_TEXT" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getLpcg" type="tns:getLpcg"/>
+			<xsd:element name="getLpcgResponse" type="tns:getLpcgResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getLpcg_WSD_PortType_getLpcg">
+    <wsdl:part name="parameters" element="tns:getLpcg">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getLpcg_WSD_PortType_getLpcgResponse">
+    <wsdl:part name="parameters" element="tns:getLpcgResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getLpcg_WSD_PortType">
+    <wsdl:operation name="getLpcg">
+      <wsdl:input message="tns:getLpcg_WSD_PortType_getLpcg">
+    </wsdl:input>
+      <wsdl:output message="tns:getLpcg_WSD_PortType_getLpcgResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GRASS_UI_SuppGrants_WSD_getLpcg_WSD_Binder" type="tns:getLpcg_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getLpcg">
+      <soap:operation soapAction="GRASS_UI_SuppGrants_WSD_getLpcg_WSD_Binder_getLpcg" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getLpcg_WSD">
+    <wsdl:port name="GRASS_UI_SuppGrants_WSD_getLpcg_WSD_Port" binding="tns:GRASS_UI_SuppGrants_WSD_getLpcg_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/GRASS_UI.SuppGrants.WSD:getLpcg_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

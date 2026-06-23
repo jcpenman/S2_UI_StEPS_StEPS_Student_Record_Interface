@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getStudentDetailsMenuInfo_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/getStudentDetailsMenuInfo_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/getStudentDetailsMenuInfo_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/getStudentDetailsMenuInfo_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/getStudentDetailsMenuInfo_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="getStudentDetailsMenuInfo">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudentDetailsMenuInfoResponse">
+            <xsd:sequence>
+              <xsd:element name="locationDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="maritalstatusDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="nationalityDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="residenceDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="residencetypeDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="bankdupDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="residencecategoryDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="euSettledStatusesDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="euResidenceTypesDD" nillable="true" type="tns:ArrayOfGenericDD"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="GenericDD">
+            <xsd:sequence>
+              <xsd:element name="value" nillable="true" type="xsd:string"/>
+              <xsd:element name="label" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfGenericDD">
+<xsd:sequence>
+			<xsd:element name="ArrayOfGenericDDItem" type="tns:GenericDD" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getStudentDetailsMenuInfo" type="tns:getStudentDetailsMenuInfo"/>
+			<xsd:element name="getStudentDetailsMenuInfoResponse" type="tns:getStudentDetailsMenuInfoResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudentDetailsMenuInfo_WSD_PortType_getStudentDetailsMenuInfoResponse">
+    <wsdl:part name="parameters" element="tns:getStudentDetailsMenuInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudentDetailsMenuInfo_WSD_PortType_getStudentDetailsMenuInfo">
+    <wsdl:part name="parameters" element="tns:getStudentDetailsMenuInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudentDetailsMenuInfo_WSD_PortType">
+    <wsdl:operation name="getStudentDetailsMenuInfo">
+      <wsdl:input message="tns:getStudentDetailsMenuInfo_WSD_PortType_getStudentDetailsMenuInfo">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudentDetailsMenuInfo_WSD_PortType_getStudentDetailsMenuInfoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentDetails_WSD_getStudentDetailsMenuInfo_WSD_Binder" type="tns:getStudentDetailsMenuInfo_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudentDetailsMenuInfo">
+      <soap:operation soapAction="STEPS_UI_Student_StudentDetails_WSD_getStudentDetailsMenuInfo_WSD_Binder_getStudentDetailsMenuInfo" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudentDetailsMenuInfo_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudentDetails_WSD_getStudentDetailsMenuInfo_WSD_Port" binding="tns:STEPS_UI_Student_StudentDetails_WSD_getStudentDetailsMenuInfo_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentDetails.WSD:getStudentDetailsMenuInfo_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:setPersonalDetails_WSD" name="setPersonalDetails_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.setpersonaldetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/setpersonaldetails_wsd/setPersonalDetails_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:setPersonalDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.setpersonaldetails_wsd.IsetPersonalDetails_WSD_PortType">
+<wsclient annotated="true" managedBean="SetPersonalDetails" operation="setPersonalDetails"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\setpersonaldetails_wsd\IsetPersonalDetails_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\setpersonaldetails_wsd\setPersonalDetails_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\setpersonaldetails_wsd\setPersonalDetails.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\setpersonaldetails_wsd\setPersonalDetailsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\setpersonaldetails_wsd\setPersonalDetails_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getPaymentDetails_WSD" name="getPaymentDetails_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getpaymentdetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getpaymentdetails_wsd/getPaymentDetails_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getPaymentDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getpaymentdetails_wsd.IgetPaymentDetails_WSD_PortType">
+<wsclient annotated="true" managedBean="GetPaymentDetails" operation="getPaymentDetails"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:removeAllocatedNominee_WSD" name="removeAllocatedNominee_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.removeallocatednominee_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/removeallocatednominee_wsd/removeAllocatedNominee_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:removeAllocatedNominee_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.removeallocatednominee_wsd.IremoveAllocatedNominee_WSD_PortType">
+<wsclient annotated="true" managedBean="RemoveAllocatedNominee" operation="removeAllocatedNominee"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\IremoveAllocatedNominee_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\removeAllocatedNominee_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\removeAllocatedNomineeResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\removeAllocatedNominee.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\removeAllocatedNominee_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:isDSAApplicationRecordPresent_WSD" name="isDSAApplicationRecordPresent_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.isdsaapplicationrecordpresent_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/isdsaapplicationrecordpresent_wsd/isDSAApplicationRecordPresent_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:isDSAApplicationRecordPresent_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.isdsaapplicationrecordpresent_wsd.IisDSAApplicationRecordPresent_WSD_PortType">
+<wsclient annotated="true" managedBean="IsDSAApplicationRecordPresent" operation="isDSAApplicationRecordPresent"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\IremoveAllocatedNominee_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\removeAllocatedNominee_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\removeAllocatedNomineeResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\removeAllocatedNominee.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\removeallocatednominee_wsd\removeAllocatedNominee_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:showAllowanceRecords_WSD" name="showAllowanceRecords_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.showallowancerecords_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/showallowancerecords_wsd/showAllowanceRecords_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:showAllowanceRecords_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.showallowancerecords_wsd.IshowAllowanceRecords_WSD_PortType">
+<wsclient annotated="true" managedBean="ShowAllowanceRecords" operation="showAllowanceRecords"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\showallowancerecords_wsd\IshowAllowanceRecords_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\showallowancerecords_wsd\showAllowanceRecords_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\showallowancerecords_wsd\showAllowanceRecord.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\showallowancerecords_wsd\showAllowanceRecordResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\showallowancerecords_wsd\allowanceRecord.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\showallowancerecords_wsd\showAllowanceRecords_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getDSADetails_DDInfo_WSD" name="getDSADetails_DDInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdsadetails_ddinfo_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getdsadetails_ddinfo_wsd/getDSADetails_DDInfo_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getDSADetails_DDInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdsadetails_ddinfo_wsd.IgetDSADetails_DDInfo_WSD_PortType">
+<wsclient annotated="true" managedBean="GetDSADetails_DDInfo" operation="getDSADetails_DDInfo"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdsadetails_ddinfo_wsd\IgetDSADetails_DDInfo_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdsadetails_ddinfo_wsd\getDSADetails_DDInfo_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdsadetails_ddinfo_wsd\getDSADetails_DDInfo.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdsadetails_ddinfo_wsd\getDSADetails_DDInfoResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdsadetails_ddinfo_wsd\GenericDD.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdsadetails_ddinfo_wsd\getDSADetails_DDInfo_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getAllowanceSummary_WSD" name="getAllowanceSummary_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getallowancesummary_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getallowancesummary_wsd/getAllowanceSummary_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getAllowanceSummary_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getallowancesummary_wsd.IgetAllowanceSummary_WSD_PortType">
+<wsclient annotated="true" managedBean="GetAllowanceSummary" operation="getAllowanceSummary"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getallowancesummary_wsd\IgetAllowanceSummary_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getallowancesummary_wsd\getAllowanceSummary_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getallowancesummary_wsd\getAllowanceSummary.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getallowancesummary_wsd\getAllowanceSummaryResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getallowancesummary_wsd\allowanceSummary.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getallowancesummary_wsd\getAllowanceSummary_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:insertStudDisabilityTypes_WSD?WSDL" isService="STEPS_UI_Student.DSA.WSD:insertStudDisabilityTypes_WSD" name="insertStudDisabilityTypes_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.insertstuddisabilitytypes_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/insertstuddisabilitytypes_wsd/insertStudDisabilityTypes_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:insertStudDisabilityTypes_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.insertstuddisabilitytypes_wsd.IinsertStudDisabilityTypes_WSD_PortType">
+<wsclient annotated="true" managedBean="InsertStudDisabilityTypes" operation="insertStudDisabilityTypes"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertstuddisabilitytypes_wsd\IinsertStudDisabilityTypes_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertstuddisabilitytypes_wsd\insertStudDisabilityTypes_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertstuddisabilitytypes_wsd\studDisabilityTypes.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertstuddisabilitytypes_wsd\insertStudDisabilityTypes.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertstuddisabilitytypes_wsd\insertStudDisabilityTypes_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Shared.WSD:getSession_WSD" name="getSession_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getsession_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/wsd/getsession_wsd/getSession_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Shared.WSD:getSession_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getsession_wsd.IgetSession_WSD_PortType">
+<wsclient annotated="true" managedBean="GetSession" operation="getSession"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient annotated="true" managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:deletePayment_WSD" name="deletePayment_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.deletepayment_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/deletepayment_wsd/deletePayment_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:deletePayment_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.deletepayment_wsd.IdeletePayment_WSD_PortType">
+<wsclient annotated="true" managedBean="DeletePayment" operation="deletePayment"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getAllowanceDetails_WSD" name="getAllowanceDetails_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getallowancedetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getallowancedetails_wsd/getAllowanceDetails_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getAllowanceDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getallowancedetails_wsd.IgetAllowanceDetails_WSD_PortType">
+<wsclient annotated="true" managedBean="GetAllowanceDetails" operation="getAllowanceDetails"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Shared.WSD:getStudCrseYearPKeys_WSD" name="getStudCrseYearPKeys_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getstudcrseyearpkeys_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/wsd/getstudcrseyearpkeys_wsd/getStudCrseYearPKeys_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Shared.WSD:getStudCrseYearPKeys_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.getstudcrseyearpkeys_wsd.IgetStudCrseYearPKeys_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudCrseYearPkeys" operation="getStudCrseYearPkeys"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Maintenance.Nominee.WSD:searchNominee_WSD" name="searchNominee_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_maintenance.nominee.wsd.searchnominee_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_maintenance/nominee/wsd/searchnominee_wsd/searchNominee_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Maintenance.Nominee.WSD:searchNominee_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_maintenance.nominee.wsd.searchnominee_wsd.IsearchNominee_WSD_PortType">
+<wsclient annotated="true" managedBean="SearchNominee" operation="searchNominee"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getDSACategory_DDInfo_WSD" name="getDSACategory_DDInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdsacategory_ddinfo_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getdsacategory_ddinfo_wsd/getDSACategory_DDInfo_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getDSACategory_DDInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdsacategory_ddinfo_wsd.IgetDSACategory_DDInfo_WSD_PortType">
+<wsclient annotated="true" managedBean="GetDSACategory_DDInfo" operation="getDSACategory_DDInfo"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getPersonalDetails_WSD" name="getPersonalDetails_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getpersonaldetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getpersonaldetails_wsd/getPersonalDetails_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getPersonalDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getpersonaldetails_wsd.IgetPersonalDetails_WSD_PortType">
+<wsclient annotated="true" managedBean="GetPersonalDetails" operation="getPersonalDetails"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getpersonaldetails_wsd\IgetPersonalDetails_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getpersonaldetails_wsd\getPersonalDetails_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getpersonaldetails_wsd\PersonalDetails.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getpersonaldetails_wsd\getPersonalDetailsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getpersonaldetails_wsd\getPersonalDetails.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getpersonaldetails_wsd\getPersonalDetails_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getStudNominees_WSD" name="getStudNominees_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getstudnominees_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getstudnominees_wsd/getStudNominees_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getStudNominees_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getstudnominees_wsd.IgetStudNominees_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudNominees" operation="getStudNominees"/>
+<wsclient annotated="true" managedBean="GetDDStudNominees" operation="getStudNominees"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:updateAllowanceDetails_WSD" name="updateAllowanceDetails_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.updateallowancedetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/updateallowancedetails_wsd/updateAllowanceDetails_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:updateAllowanceDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.updateallowancedetails_wsd.IupdateAllowanceDetails_WSD_PortType">
+<wsclient annotated="true" managedBean="UpdateAllowanceDetails" operation="updateAllowanceDetails"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\updateallowancedetails_wsd\IupdateAllowanceDetails_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\updateallowancedetails_wsd\updateAllowanceDetails_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\updateallowancedetails_wsd\updateAllowanceDetailsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\updateallowancedetails_wsd\updateAllowanceDetails.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\updateallowancedetails_wsd\updateAllowanceDetails_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getNomineeName_WSD" name="getNomineeName_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getnomineename_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getnomineename_wsd/getNomineeName_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getNomineeName_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getnomineename_wsd.IgetNomineeName_WSD_PortType">
+<wsclient annotated="true" managedBean="GetNomineeName" operation="getNomineeName"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:updatePayment_WSD" name="updatePayment_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.updatepayment_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/updatepayment_wsd/updatePayment_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:updatePayment_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.updatepayment_wsd.IupdatePayment_WSD_PortType">
+<wsclient annotated="true" managedBean="UpdatePayment" operation="updatePayment"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:needsAssessReq_WSD" name="needsAssessReq_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.needsassessreq_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/needsassessreq_wsd/needsAssessReq_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:needsAssessReq_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.needsassessreq_wsd.IneedsAssessReq_WSD_PortType">
+<wsclient annotated="true" managedBean="IsNeedsAssessmentReportRequired" operation="isNeedsAssessmentReportRequired"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:processReceipt_WSD" name="processReceipt_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.processreceipt_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/processreceipt_wsd/processReceipt_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:processReceipt_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.processreceipt_wsd.IprocessReceipt_WSD_PortType">
+<wsclient annotated="true" managedBean="ProcessReceipt" operation="processReceipt"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:deleteAllowanceDetails_WSD" name="deleteAllowanceDetails_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.deleteallowancedetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/deleteallowancedetails_wsd/deleteAllowanceDetails_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:deleteAllowanceDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.deleteallowancedetails_wsd.IdeleteAllowanceDetails_WSD_PortType">
+<wsclient annotated="true" managedBean="DeleteAllowanceDetails" operation="deleteAllowanceDetails"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getDisabilityTypesDD_WSD?WSDL" isService="STEPS_UI_Student.DSA.WSD:getDisabilityTypesDD_WSD" name="getDisabilityTypesDD_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdisabilitytypesdd_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="wss" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getdisabilitytypesdd_wsd/getDisabilityTypesDD_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getDisabilityTypesDD_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdisabilitytypesdd_wsd.STEPS_UI_StudentDSAWSDGetDisabilityTypesDD_WSDStub">
+<wsclient annotated="false" managedBean="GetDisabilityTypesDD" operation="getDisabilityTypesDD"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdisabilitytypesdd_wsd\STEPS_UI_StudentDSAWSDGetDisabilityTypesDD_WSDStub.java</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getDSAStudentAllowanceLimits_WSD" name="getDSAStudentAllowanceLimits_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdsastudentallowancelimits_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getdsastudentallowancelimits_wsd/getDSAStudentAllowanceLimits_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getDSAStudentAllowanceLimits_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdsastudentallowancelimits_wsd.IgetDSAStudentAllowanceLimits_WSD_PortType">
+<wsclient annotated="true" managedBean="GetDSAStudentAllowanceLimits" operation="getDSAStudentAllowanceLimits"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getPayment_WSD" name="getPayment_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getpayment_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getpayment_wsd/getPayment_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getPayment_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getpayment_wsd.IgetPayment_WSD_PortType">
+<wsclient annotated="true" managedBean="GetPayment" operation="getPayment"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:insertAllowanceDetails_WSD" name="insertAllowanceDetails_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.insertallowancedetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/insertallowancedetails_wsd/insertAllowanceDetails_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:insertAllowanceDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.insertallowancedetails_wsd.IinsertAllowanceDetails_WSD_PortType">
+<wsclient annotated="true" managedBean="InsertAllowanceDetails" operation="insertAllowanceDetails"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertallowancedetails_wsd\IinsertAllowanceDetails_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertallowancedetails_wsd\insertAllowanceDetails_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertallowancedetails_wsd\insertAllowanceDetailsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertallowancedetails_wsd\insertAllowanceDetails.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\insertallowancedetails_wsd\insertAllowanceDetails_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getStudDisabilityTypes_WSD?WSDL" isService="STEPS_UI_Student.DSA.WSD:getStudDisabilityTypes_WSD" name="getStudDisabilityTypes_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getstuddisabilitytypes_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getstuddisabilitytypes_wsd/getStudDisabilityTypes_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getStudDisabilityTypes_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getstuddisabilitytypes_wsd.IgetStudDisabilityTypes_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudDisabilityTypes" operation="getStudDisabilityTypes"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getstuddisabilitytypes_wsd\IgetStudDisabilityTypes_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getstuddisabilitytypes_wsd\getStudDisabilityTypes_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getstuddisabilitytypes_wsd\getStudDisabilityTypes.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getstuddisabilitytypes_wsd\studDisabilityTypes.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getstuddisabilitytypes_wsd\getStudDisabilityTypes_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:insertDefaultDSAApplication_WSD" name="insertDefaultDSAApplication_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.insertdefaultdsaapplication_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/insertdefaultdsaapplication_wsd/insertDefaultDSAApplication_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:insertDefaultDSAApplication_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.insertdefaultdsaapplication_wsd.IinsertDefaultDSAApplication_WSD_PortType">
+<wsclient annotated="true" managedBean="InsertDefaultDSAApplication" operation="insertDefaultDSAApplication"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getDefaultDisabilities_WSD?WSDL" isService="STEPS_UI_Student.DSA.WSD:getDefaultDisabilities_WSD" name="getDefaultDisabilities_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdefaultdisabilities_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getdefaultdisabilities_wsd/getDefaultDisabilities_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getDefaultDisabilities_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdefaultdisabilities_wsd.IgetDefaultDisabilities_WSD_PortType">
+<wsclient annotated="true" managedBean="GetDefaultDisabilities" operation="getDefaultDisabilities"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdefaultdisabilities_wsd\IgetDefaultDisabilities_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdefaultdisabilities_wsd\getDefaultDisabilities_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdefaultdisabilities_wsd\getDefaultDisabilities.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdefaultdisabilities_wsd\DisabilityMap.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\getdefaultdisabilities_wsd\getDefaultDisabilities_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:setAllowanceDetails_WSD" name="setAllowanceDetails_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.setallowancedetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/setallowancedetails_wsd/setAllowanceDetails_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:setAllowanceDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.setallowancedetails_wsd.IsetAllowanceDetails_WSD_PortType">
+<wsclient annotated="true" managedBean="SetAllowanceDetails" operation="setAllowanceDetails"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:insertStudNominee_WSD" name="insertStudNominee_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.insertstudnominee_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/insertstudnominee_wsd/insertStudNominee_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:insertStudNominee_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.insertstudnominee_wsd.IinsertStudNominee_WSD_PortType">
+<wsclient annotated="true" managedBean="InsertStudNominee" operation="insertStudNominee"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.DSA.WSD:getDSAPmtMenuInfo_WSD" name="getDSAPmtMenuInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdsapmtmenuinfo_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/getdsapmtmenuinfo_wsd/getDSAPmtMenuInfo_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.DSA.WSD:getDSAPmtMenuInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.getdsapmtmenuinfo_wsd.IgetDSAPmtMenuInfo_WSD_PortType">
+<wsclient annotated="true" managedBean="GetDSAPaymentsMenuInfo" operation="getDSAPaymentsMenuInfo"/>
+</wsproxy>
+</webservice>
+</wsclients>

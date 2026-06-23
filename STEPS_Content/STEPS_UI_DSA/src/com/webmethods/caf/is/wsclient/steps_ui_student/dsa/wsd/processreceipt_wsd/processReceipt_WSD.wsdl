@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/processReceipt_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="processReceipt_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/processReceipt_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/processReceipt_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/processReceipt_WSD">
+          <xsd:complexType name="processReceipt">
+            <xsd:sequence>
+              <xsd:element name="newPayment" nillable="true" type="tns:newPayment"/>
+              <xsd:element name="stud_crse_year_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="employee_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="newPayment">
+            <xsd:sequence>
+              <xsd:element name="studAwardType" nillable="true" type="xsd:string"/>
+              <xsd:element name="studAwardTypeDescription" nillable="true" type="xsd:string"/>
+              <xsd:element name="allowanceId" nillable="true" type="xsd:string"/>
+              <xsd:element name="paymentType" nillable="true" type="xsd:string"/>
+              <xsd:element name="nomineeId" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeId" nillable="true" type="xsd:string"/>
+              <xsd:element name="categoryId" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="reference" nillable="true" type="xsd:string"/>
+              <xsd:element name="period" nillable="true" type="xsd:string"/>
+              <xsd:element name="travelElement" nillable="true" type="xsd:string"/>
+              <xsd:element name="dueDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="invoiceRef" nillable="true" type="xsd:string"/>
+              <xsd:element name="amountRate" nillable="true" type="xsd:string"/>
+              <xsd:element name="periodStartDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="periodEndDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="notes" nillable="true" type="xsd:string"/>
+              <xsd:element name="receiptRequired" nillable="true" type="xsd:string"/>
+              <xsd:element name="receiptReceived" nillable="true" type="xsd:string"/>
+              <xsd:element name="receiptAmount" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="processReceiptResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="processReceipt" type="tns:processReceipt"/>
+			<xsd:element name="processReceiptResponse" type="tns:processReceiptResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="processReceipt_WSD_PortType_processReceiptResponse">
+    <wsdl:part name="parameters" element="tns:processReceiptResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="processReceipt_WSD_PortType_processReceipt">
+    <wsdl:part name="parameters" element="tns:processReceipt">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="processReceipt_WSD_PortType">
+    <wsdl:operation name="processReceipt">
+      <wsdl:input message="tns:processReceipt_WSD_PortType_processReceipt">
+    </wsdl:input>
+      <wsdl:output message="tns:processReceipt_WSD_PortType_processReceiptResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_WSD_processReceipt_WSD_Binder" type="tns:processReceipt_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="processReceipt">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_WSD_processReceipt_WSD_Binder_processReceipt" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="processReceipt_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_WSD_processReceipt_WSD_Port" binding="tns:STEPS_UI_Student_DSA_WSD_processReceipt_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.DSA.WSD:processReceipt_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

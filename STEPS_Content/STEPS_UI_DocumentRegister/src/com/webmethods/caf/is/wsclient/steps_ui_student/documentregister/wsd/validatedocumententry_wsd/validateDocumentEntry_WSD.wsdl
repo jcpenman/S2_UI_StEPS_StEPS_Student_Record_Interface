@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DocumentRegister/WSD/validateDocumentEntry_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="validateDocumentEntry_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DocumentRegister/WSD/validateDocumentEntry_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DocumentRegister/WSD/validateDocumentEntry_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DocumentRegister/WSD/validateDocumentEntry_WSD">
+          
+          <xsd:complexType name="validateDocumentEntry">
+            <xsd:sequence>
+              <xsd:element name="DocumentEntry" nillable="true" type="tns:DocumentRegister"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="DocumentRegister">
+            <xsd:sequence>
+              <xsd:element name="applic_reg_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="session_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="doc_type_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="document_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="received_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="returned_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="last_updated_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="last_updated_on" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateDocumentEntryResponse">
+            <xsd:sequence>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="validationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="validateDocumentEntry" type="tns:validateDocumentEntry"/>
+			<xsd:element name="validateDocumentEntryResponse" type="tns:validateDocumentEntryResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateDocumentEntry_WSD_PortType_validateDocumentEntryResponse">
+    <wsdl:part name="parameters" element="tns:validateDocumentEntryResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateDocumentEntry_WSD_PortType_validateDocumentEntry">
+    <wsdl:part name="parameters" element="tns:validateDocumentEntry">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateDocumentEntry_WSD_PortType">
+    <wsdl:operation name="validateDocumentEntry">
+      <wsdl:input message="tns:validateDocumentEntry_WSD_PortType_validateDocumentEntry">
+    </wsdl:input>
+      <wsdl:output message="tns:validateDocumentEntry_WSD_PortType_validateDocumentEntryResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DocumentRegister_WSD_validateDocumentEntry_WSD_Binder" type="tns:validateDocumentEntry_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateDocumentEntry">
+      <soap:operation soapAction="STEPS_UI_Student_DocumentRegister_WSD_validateDocumentEntry_WSD_Binder_validateDocumentEntry" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateDocumentEntry_WSD">
+    <wsdl:port name="STEPS_UI_Student_DocumentRegister_WSD_validateDocumentEntry_WSD_Port" binding="tns:STEPS_UI_Student_DocumentRegister_WSD_validateDocumentEntry_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.DocumentRegister.WSD:validateDocumentEntry_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

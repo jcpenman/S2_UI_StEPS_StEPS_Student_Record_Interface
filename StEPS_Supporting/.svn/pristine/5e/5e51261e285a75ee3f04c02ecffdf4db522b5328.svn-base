@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getSession_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getSession_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getSession_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getSession_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Query/WSD/getSession_WSD">
+          
+          <xsd:complexType name="getSession">
+            <xsd:sequence>
+              <xsd:element name="studSessionId" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getSessionResponse">
+            <xsd:sequence>
+              <xsd:element name="QueriedSession" nillable="true" type="tns:Session"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Session">
+            <xsd:sequence>
+              <xsd:element name="studSessionId" nillable="true" type="xsd:string"/>
+              <xsd:element name="SessionCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="EUFlag" nillable="true" type="xsd:string"/>
+              <xsd:element name="Income" nillable="true" type="tns:Income"/>
+              <xsd:element name="JointApplication" nillable="true" type="tns:JointApplication"/>
+              <xsd:element name="StudentIncome" nillable="true" type="tns:StudentIncome"/>
+              <xsd:element name="BenefactorIncome" nillable="true" type="tns:BenefactorIncome"/>
+              <xsd:element name="FamilyStudents" nillable="true" type="tns:FamilyStudents"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Income">
+            <xsd:sequence>
+              <xsd:element name="Student" nillable="true" type="tns:Student"/>
+              <xsd:element name="Benefactor" nillable="true" type="tns:Benefactor"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Student">
+            <xsd:sequence>
+              <xsd:element name="NetIncome" nillable="true" type="xsd:string"/>
+              <xsd:element name="PensionIncome" nillable="true" type="xsd:string"/>
+              <xsd:element name="TrustIncome" nillable="true" type="xsd:string"/>
+              <xsd:element name="WorkingTaxCredit" nillable="true" type="xsd:string"/>
+              <xsd:element name="StudHEIBursaryConsent" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ParentalContributionExempt" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="PayYSB" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="PayISB" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="JobseekersAllowance" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="InvalidityBenefit" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="IncomeSupport" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="IncapacityBenefit" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="EmploymentSupportAllowance" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Benefactor">
+            <xsd:sequence>
+              <xsd:element name="HouseholdIncome" nillable="true" type="xsd:string"/>
+              <xsd:element name="BenefactorDependantCount" nillable="true" type="xsd:string"/>
+              <xsd:element name="Benefactors" nillable="true" type="tns:ArrayOfBenefactors"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Benefactors">
+            <xsd:sequence>
+              <xsd:element name="Name" nillable="true" type="xsd:string"/>
+              <xsd:element name="Relationship" nillable="true" type="xsd:string"/>
+              <xsd:element name="IncomeStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="IncomeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="PAYE" nillable="true" type="tns:PAYE"/>
+              <xsd:element name="SelfEmployed" nillable="true" type="tns:SelfEmployed"/>
+              <xsd:element name="Property" nillable="true" type="tns:Property"/>
+              <xsd:element name="Pension" nillable="true" type="tns:Pension"/>
+              <xsd:element name="Benefit" nillable="true" type="tns:Benefit"/>
+              <xsd:element name="Savings" nillable="true" type="xsd:string"/>
+              <xsd:element name="BankInterest" nillable="true" type="xsd:string"/>
+              <xsd:element name="Dividends" nillable="true" type="xsd:string"/>
+              <xsd:element name="OtherIncome" nillable="true" type="xsd:string"/>
+              <xsd:element name="OtherDeductions" nillable="true" type="xsd:string"/>
+              <xsd:element name="WorkingTaxCredit" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="PAYE">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="SelfEmployed">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Property">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Pension">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Benefit">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfBenefactors">
+<xsd:sequence>
+			<xsd:element name="ArrayOfBenefactorsItem" type="tns:Benefactors" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="JointApplication">
+            <xsd:sequence>
+              <xsd:element name="isJAMember" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="JACaseDetails" nillable="true" type="tns:JACaseDetails"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="JACaseDetails">
+            <xsd:sequence>
+              <xsd:element name="JACaseType" nillable="true" type="xsd:string"/>
+              <xsd:element name="TotalSAASSupported" nillable="true" type="xsd:string"/>
+              <xsd:element name="TotalNonSAASSupported" nillable="true" type="xsd:string"/>
+              <xsd:element name="isAllRegistered" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="JAStudDetails" nillable="true" type="tns:JAStudDetails"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="JAStudDetails">
+            <xsd:sequence>
+              <xsd:element name="JAStudType" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudentIncome">
+            <xsd:sequence>
+              <xsd:element name="StudentIncomeFlags" nillable="true" type="tns:StudentIncomeFlags"/>
+              <xsd:element name="IncomeTypes" nillable="true" type="tns:ArrayOfIncomeTypes"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudentIncomeFlags">
+            <xsd:sequence>
+              <xsd:element name="studentHEIBursaryConsent" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="benefactorExempt" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="benefactorExemptAvailable" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="YSBOverride" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ISBOverride" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="IncomeTypes">
+            <xsd:sequence>
+              <xsd:element name="incomeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfIncomeTypes">
+<xsd:sequence>
+			<xsd:element name="ArrayOfIncomeTypesItem" type="tns:IncomeTypes" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="BenefactorIncome">
+            <xsd:sequence>
+              <xsd:element name="Benefactors" nillable="true" type="tns:ArrayOfBenefactors2"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Benefactors2">
+            <xsd:sequence>
+              <xsd:element name="Name" nillable="true" type="xsd:string"/>
+              <xsd:element name="Relationship" nillable="true" type="xsd:string"/>
+              <xsd:element name="IncomeStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="IncomeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="PAYE" nillable="true" type="tns:PAYE2"/>
+              <xsd:element name="SelfEmployed" nillable="true" type="tns:SelfEmployed2"/>
+              <xsd:element name="Property" nillable="true" type="tns:Property2"/>
+              <xsd:element name="Pension" nillable="true" type="tns:Pension2"/>
+              <xsd:element name="Benefit" nillable="true" type="tns:Benefit2"/>
+              <xsd:element name="WorkingTaxCredit" nillable="true" type="tns:WorkingTaxCredit3"/>
+              <xsd:element name="Savings" nillable="true" type="xsd:string"/>
+              <xsd:element name="BankInterest" nillable="true" type="xsd:string"/>
+              <xsd:element name="Dividends" nillable="true" type="xsd:string"/>
+              <xsd:element name="OtherIncome" nillable="true" type="xsd:string"/>
+              <xsd:element name="OtherDeductions" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="PAYE2">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="SelfEmployed2">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Property2">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Pension2">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Benefit2">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="WorkingTaxCredit3">
+            <xsd:sequence>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isDocsRequested" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfBenefactors2">
+<xsd:sequence>
+			<xsd:element name="ArrayOfBenefactorsItem" type="tns:Benefactors2" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="FamilyStudents">
+            <xsd:sequence>
+              <xsd:element name="Students" nillable="true" type="tns:ArrayOfStudents"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Students">
+            <xsd:sequence>
+              <xsd:element name="studRefNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="forenames" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="gender" nillable="true" type="xsd:string"/>
+              <xsd:element name="dateOfBirth" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfStudents">
+<xsd:sequence>
+			<xsd:element name="ArrayOfStudentsItem" type="tns:Students" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getSession" type="tns:getSession"/>
+			<xsd:element name="getSessionResponse" type="tns:getSessionResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getSession_WSD_PortType_getSessionResponse">
+    <wsdl:part name="parameters" element="tns:getSessionResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getSession_WSD_PortType_getSession">
+    <wsdl:part name="parameters" element="tns:getSession">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getSession_WSD_PortType">
+    <wsdl:operation name="getSession">
+      <wsdl:input message="tns:getSession_WSD_PortType_getSession">
+    </wsdl:input>
+      <wsdl:output message="tns:getSession_WSD_PortType_getSessionResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Query_WSD_getSession_WSD_Binder" type="tns:getSession_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getSession">
+      <soap:operation soapAction="STEPS_UI_Student_Query_WSD_getSession_WSD_Binder_getSession" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getSession_WSD">
+    <wsdl:port name="STEPS_UI_Student_Query_WSD_getSession_WSD_Port" binding="tns:STEPS_UI_Student_Query_WSD_getSession_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Query.WSD:getSession_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

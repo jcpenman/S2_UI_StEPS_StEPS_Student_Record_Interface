@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/GRASS_UI/StudentDetails/WSD/getPersonalDetails_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getPersonalDetails_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/StudentDetails/WSD/getPersonalDetails_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/GRASS_UI/StudentDetails/WSD/getPersonalDetails_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/StudentDetails/WSD/getPersonalDetails_WSD">
+          <xsd:complexType name="getPersonalDetails">
+            <xsd:sequence>
+              <xsd:element name="STUD_REF_NO" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getPersonalDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="TITLE" nillable="true" type="xsd:string"/>
+              <xsd:element name="FORENAMES" nillable="true" type="xsd:string"/>
+              <xsd:element name="SURNAME" nillable="true" type="xsd:string"/>
+              <xsd:element name="DOB" nillable="true" type="xsd:string"/>
+              <xsd:element name="SEX" nillable="true" type="xsd:string"/>
+              <xsd:element name="NI_NO" nillable="true" type="xsd:string"/>
+              <xsd:element name="INITIALS" nillable="true" type="xsd:string"/>
+              <xsd:element name="BIRTH_FORENAMES" nillable="true" type="xsd:string"/>
+              <xsd:element name="BIRTH_SURNAME" nillable="true" type="xsd:string"/>
+              <xsd:element name="MARITAL_STATUS" nillable="true" type="xsd:string"/>
+              <xsd:element name="MARRIAGE_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="BIRTH_COUNTRY_NAME" nillable="true" type="xsd:string"/>
+              <xsd:element name="RESIDENCE_COUNTRY_NAME" nillable="true" type="xsd:string"/>
+              <xsd:element name="NATION_COUNTRY_NAME" nillable="true" type="xsd:string"/>
+              <xsd:element name="DISTRICT_BIRTH_CERT_ISSUED" nillable="true" type="xsd:string"/>
+              <xsd:element name="EMAIL_ADDR" nillable="true" type="xsd:string"/>
+              <xsd:element name="MOBILE_TEL_NO" nillable="true" type="xsd:string"/>
+              <xsd:element name="SORT_CODE" nillable="true" type="xsd:string"/>
+              <xsd:element name="ACCOUNT_NO" nillable="true" type="xsd:string"/>
+              <xsd:element name="TELE_NO" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getPersonalDetails" type="tns:getPersonalDetails"/>
+			<xsd:element name="getPersonalDetailsResponse" type="tns:getPersonalDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getPersonalDetails_WSD_PortType_getPersonalDetails">
+    <wsdl:part name="parameters" element="tns:getPersonalDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getPersonalDetails_WSD_PortType_getPersonalDetailsResponse">
+    <wsdl:part name="parameters" element="tns:getPersonalDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getPersonalDetails_WSD_PortType">
+    <wsdl:operation name="getPersonalDetails">
+      <wsdl:input message="tns:getPersonalDetails_WSD_PortType_getPersonalDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:getPersonalDetails_WSD_PortType_getPersonalDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GRASS_UI_StudentDetails_WSD_getPersonalDetails_WSD_Binder" type="tns:getPersonalDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getPersonalDetails">
+      <soap:operation soapAction="GRASS_UI_StudentDetails_WSD_getPersonalDetails_WSD_Binder_getPersonalDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getPersonalDetails_WSD">
+    <wsdl:port name="GRASS_UI_StudentDetails_WSD_getPersonalDetails_WSD_Port" binding="tns:GRASS_UI_StudentDetails_WSD_getPersonalDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/GRASS_UI.StudentDetails.WSD:getPersonalDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

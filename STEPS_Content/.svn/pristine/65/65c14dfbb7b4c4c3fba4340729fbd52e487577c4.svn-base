@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Shared/WSD/checkProvisionalIncome_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="checkProvisionalIncome_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Shared/WSD/checkProvisionalIncome_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Shared/WSD/checkProvisionalIncome_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Shared/WSD/checkProvisionalIncome_WSD">
+          <xsd:complexType name="checkProvisionalIncome">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="pipelineOption" nillable="true" type="xsd:string" minOccurs="0"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="checkProvisionalIncomeResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="checkProvisionalIncome" type="tns:checkProvisionalIncome"/>
+			<xsd:element name="checkProvisionalIncomeResponse" type="tns:checkProvisionalIncomeResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="checkProvisionalIncome_WSD_PortType_checkProvisionalIncome">
+    <wsdl:part name="parameters" element="tns:checkProvisionalIncome">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="checkProvisionalIncome_WSD_PortType_checkProvisionalIncomeResponse">
+    <wsdl:part name="parameters" element="tns:checkProvisionalIncomeResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="checkProvisionalIncome_WSD_PortType">
+    <wsdl:operation name="checkProvisionalIncome">
+      <wsdl:input message="tns:checkProvisionalIncome_WSD_PortType_checkProvisionalIncome">
+    </wsdl:input>
+      <wsdl:output message="tns:checkProvisionalIncome_WSD_PortType_checkProvisionalIncomeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Shared_WSD_checkProvisionalIncome_WSD_Binder" type="tns:checkProvisionalIncome_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="checkProvisionalIncome">
+      <soap:operation soapAction="STEPS_UI_Student_Shared_WSD_checkProvisionalIncome_WSD_Binder_checkProvisionalIncome" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="checkProvisionalIncome_WSD">
+    <wsdl:port name="STEPS_UI_Student_Shared_WSD_checkProvisionalIncome_WSD_Port" binding="tns:STEPS_UI_Student_Shared_WSD_checkProvisionalIncome_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Shared.WSD:checkProvisionalIncome_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

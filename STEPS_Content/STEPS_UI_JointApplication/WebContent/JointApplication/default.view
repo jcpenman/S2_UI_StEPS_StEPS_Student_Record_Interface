@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='JointApplicationDefaultviewView' />
+  <property name='preferencesBean' value='JointApplication' />
+  <design-time-attribute name='portlet' value='JointApplication' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='jointApplicationForm' />
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{JointApplicationDefaultviewView.jointApplication.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+      <property name='id' value='jaPropertyGroup' />
+      <property name='label' value='Joint Application' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='commonFunctionalityScript' />
+        <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{JointApplicationDefaultviewView.createClientSideError}' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='jointApplicationForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{JointApplicationDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{JointApplicationDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{JointApplicationDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagErrorScript' />
+          <property name='value' value='#{JointApplicationDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getJAMembersListErrorScript' />
+          <property name='rendered' value='#{JointApplicationDefaultviewView.getJAMembersList.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{JointApplicationDefaultviewView.getJAMembersList.result.error_text}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='jaBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+          <property name='id' value='noJAPropertySubGroup' />
+          <property name='label' value='No Joint Assessment' />
+          <property name='rendered' value='#{JointApplicationDefaultviewView.getStudSessionJADetails.result.studSessionJADets.ja_case==&apos;N&apos;}' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='createJAPropertyLine' />
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{JointApplicationDefaultviewView.checkBenefactor}' />
+              <property name='id' value='requestCreateJAButton' />
+              <property name='onblur' value=' ' />
+              <property name='onclick' value='var benOne = CAF.model(&apos;#{activePageBean.clientIds[&apos;jaBenOneInputHidden&apos;]}&apos;).getValue();&#13;&#10;&#13;&#10;if (benOne != &quot;&quot; ) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenCreateJaCommand&apos;]}&apos;).raise();&#13;&#10;} &#13;&#10;' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='refresh' value='jointApplicationForm:jaPropertyGroup' />
+              <property name='value' value='Create Joint Assessment' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+              <property name='id' value='hiddenCreateJaCommand' />
+              <property name='refresh' value='jointApplicationForm:jaPropertyGroup' />
+              <property name='toggle' value='jointApplicationForm:createJAModalDialog' />
+            </control>
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+              <property name='id' value='jaBenOneInputHidden' />
+              <property name='value' value='#{JointApplicationDefaultviewView.getStudentBenefactorDetails.result.studentBenefactorDetails.ben1_id}' />
+            </control>
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+              <property name='id' value='jaBenTwoInputHidden' />
+              <property name='value' value='#{JointApplicationDefaultviewView.getStudentBenefactorDetails.result.studentBenefactorDetails.ben2_id}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+          <property name='id' value='jaPropertySubGroup' />
+          <property name='label' value='Current Joint Assessment' />
+          <property name='rendered' value='#{JointApplicationDefaultviewView.getStudSessionJADetails.result.studSessionJADets.ja_case==&apos;Y&apos;}' />
+          <facet name='label'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{JointApplicationDefaultviewView.update}' />
+              <property name='id' value='updateJAButton' />
+              <property name='onblur' value=' ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='refresh' value='jointApplicationForm:jaBlockPanel' />
+              <property name='value' value='Update' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='jaCaseType' />
+            <property name='label' value='JA Case Type' />
+            <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+              <property name='disabled' value='true' />
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='id' value='jaCaseDD' />
+              <property name='onblur' value=' ' />
+              <property name='onchange' value='var jaCaseDD = CAF.model(&quot;#{activePageBean.clientIds[&apos;jaCaseDD&apos;]}&quot;);&#13;&#10;var selecteditem = jaCaseDD.selected();&#13;&#10;&#13;&#10;var hiddenobject = CAF.model(&quot;#{activePageBean.clientIds[&apos;originalJACase&apos;]}&quot;);&#13;&#10;var original_value = hiddenobject.getValue();&#13;&#10;&#13;&#10;if(selecteditem!=&quot;P&quot; &amp;&amp; selecteditem!=&quot;S&quot;)&#13;&#10;{&#13;&#10;&#9;jaCaseDD.setSelected(original_value);&#13;&#10;} else {&#13;&#10;&#9;hiddenobject.setValue(selecteditem);&#13;&#10;}' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='readonly' value='true' />
+              <property name='value' value='#{JointApplicationDefaultviewView.getJACase.result.JACase.ja_case_type}' />
+              <property name='width' value='input20' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='currentJANullSelectItem' />
+                <property name='itemLabel' value='Please select...' />
+              </control>
+              <control component-type='javax.faces.SelectItems' renderer-type=''>
+                <property name='id' value='currentJAOptions' />
+                <property name='value' value='#{JointApplicationDefaultviewView.jaCaseTypesProvider}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+              <property name='id' value='originalJACase' />
+              <property name='value' value='#{JointApplicationDefaultviewView.getJACase.result.JACase.ja_case_type}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='totalSAASSupported' />
+            <property name='label' value='Total SAAS Supported' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='#{JointApplicationDefaultviewView.getJACase.result.JACase.total_saas_supported}' />
+              <property name='width' value='input6' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='totalNonSAASSupported' />
+            <property name='label' value='Total Non SAAS Supported' />
+            <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='#{JointApplicationDefaultviewView.getJACase.result.JACase.total_non_saas_supported}' />
+              <property name='width' value='input6' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='allRegistered' />
+            <property name='label' value='All Registered' />
+            <control component-type='javax.faces.HtmlSelectOneRadio' renderer-type='javax.faces.Radio'>
+              <property name='disabled' value='true' />
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='value' value='#{JointApplicationDefaultviewView.getJACase.result.JACase.all_registered}' />
+              <property name='width' value='input20' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='jaAllRegYesSelectItem' />
+                <property name='itemLabel' value='Yes' />
+                <property name='itemValue' value='Y' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='jaAllRegNoSelectItem' />
+                <property name='itemLabel' value='No' />
+                <property name='itemValue' value='N' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+            <property name='footerClass' value='portlet-section-footer' />
+            <property name='headerClass' value='portlet-section-subheader' />
+            <property name='id' value='jaMemberTable' />
+            <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+            <property name='rows' value='10' />
+            <property name='selectedRowClass' value='portlet-section-selected' />
+            <property name='value' value='#{JointApplicationDefaultviewView.jaMembersListProvider}' />
+            <property name='var' value='JAMembersList' />
+            <property name='width' value='100%' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='Joint Assessment Members' />
+              </control>
+            </facet>
+            <facet name='footer'>
+              <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                  <property name='style' value='text-align:center;' />
+                  <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  </control>
+                </control>
+              </control>
+            </facet>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Stud_ref_no' />
+              <property name='sort' value='#{JAMembersList.stud_ref_no}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText8' />
+                  <property name='value' value='Student reference' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText9' />
+                <property name='value' value='#{JAMembersList.stud_ref_no}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Forename' />
+              <property name='sort' value='#{JAMembersList.forename}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText6' />
+                  <property name='value' value='Forename' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText7' />
+                <property name='value' value='#{JAMembersList.forename}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Surname' />
+              <property name='sort' value='#{JAMembersList.surname}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText4' />
+                  <property name='value' value='Surname' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText5' />
+                <property name='value' value='#{JAMembersList.surname}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Sex' />
+              <property name='sort' value='#{JAMembersList.sex}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText2' />
+                  <property name='value' value='Sex' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText3' />
+                <property name='value' value='#{JAMembersList.sex}' />
+              </control>
+            </control>
+            <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Dob' />
+              <property name='sort' value='#{JAMembersList.dob}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='id' value='htmlOutputText' />
+                  <property name='value' value='Date of Birth' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <converter converter-id='javax.faces.DateTime'>
+                  <property name='pattern' value='#{user.profile[&quot;user.default.date.format&quot;]}' />
+                </converter>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='#{JAMembersList.dob}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+              <property name='label' value='Ja_stud_type' />
+              <property name='sort' value='#{JAMembersList.ja_stud_type}' />
+              <facet name='header'>
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                  <property name='value' value='JA Student Type' />
+                </control>
+              </facet>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='#{JAMembersList.ja_stud_type}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='createJAModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='htmlOutputText' />
+          <property name='value' value='New Joint Assessment' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{JointApplicationDefaultviewView.createJointAssessment}' />
+          <property name='id' value='createJAButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='toggle' value='jointApplicationForm:createJAModalDialog' />
+          <property name='value' value='Apply' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='jointApplicationForm:createJAModalDialog' />
+          <property name='id' value='cancelCreateJAButton' />
+          <property name='value' value='Cancel' />
+          <property name='way' value='hide' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='createJABlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <property name='id' value='propertyGroup3' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <property name='id' value='propertySubGroup' />
+            <property name='label' value='Student Type' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine1' />
+              <control component-type='javax.faces.HtmlSelectOneMenu' renderer-type='javax.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='jaStudTypeSelectOneMenu' />
+                <property name='onblur' value=' ' />
+                <property name='onchange' value='var jaStudTypeSelectOneMenu = CAF.model(&quot;#{activePageBean.clientIds[&apos;jaStudTypeSelectOneMenu&apos;]}&quot;);&#13;&#10;var caseType = CAF.model(&quot;#{activePageBean.clientIds[&apos;caseTypeHidden&apos;]}&quot;);&#13;&#10;var selecteditem = jaStudTypeSelectOneMenu.selected();&#13;&#10;&#13;&#10;if(selecteditem!=&quot;P&quot; &amp;&amp; selecteditem!=&quot;S&quot; &amp;&amp; selecteditem!=&quot;C&quot;)&#13;&#10;{&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;createJAButton&apos;]}&quot;).setDisabled(true);&#13;&#10;} else {   &#13;&#10;   if (caseType == &apos;P&apos;) {&#13;&#10;&#9;&#9;&#9;if (selecteditem == &apos;S&apos;) {&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;createJAButton&apos;]}&quot;).setDisabled(true);&#13;&#10;&#9;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;createJAButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#9;&#9;&#13;&#10;&#9;&#9;&#9;}   &#13;&#10;   } else if (caseType == &apos;S&apos; ) {&#13;&#10;&#9;&#9;&#9;if (selecteditem == &apos;P&apos; || selecteditem == &apos;C&apos;) {&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;createJAButton&apos;]}&quot;).setDisabled(true);&#9;  &#9;   &#9;&#13;&#10;&#9;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;createJAButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#9;&#9;&#13;&#10;&#9;&#9;&#9;}         &#13;&#10;   } else {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;createJAButton&apos;]}&quot;).setDisabled(false);&#9;&#9;&#9;   &#13;&#10;   }   &#13;&#10;}&#13;&#10;' />
+                <property name='onclick' value=' ' />
+                <property name='ondblclick' value=' ' />
+                <property name='onfocus' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='value' value='#{JointApplicationDefaultviewView.setStudSessionJADetails.parameters.setStudSessionJADetails.studSessionJADets.ja_stud_type}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItem' renderer-type=''>
+                  <property name='id' value='jaStudTypeNullSelectItem' />
+                  <property name='itemLabel' value='Please select...' />
+                </control>
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='jaStudTypeOptions' />
+                  <property name='value' value='#{JointApplicationDefaultviewView.jaStudTypesProvider}' />
+                </control>
+              </control>
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+                <property name='id' value='originalJAStudType' />
+                <property name='value' value='#{JointApplicationDefaultviewView.getStudSessionJADetails.result.studSessionJADets.ja_stud_type}' />
+              </control>
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+                <property name='id' value='caseTypeHidden' />
+                <property name='value' value='#{JointApplicationDefaultviewView.getJACase.result.JACase.ja_case_type}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <property name='id' value='propertySubGroup1' />
+            <property name='label' value='Joint Assessment Case' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine3' />
+              <property name='label' value='Total SAAS Supported' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='totSAASSupportedText' />
+                <property name='value' value='#{JointApplicationDefaultviewView.insertJACase.parameters.insertJACase.JACase.total_saas_supported}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine2' />
+              <property name='label' value='Total Non SAAS Supported' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='totNonSAASSupportedText' />
+                <property name='value' value='#{JointApplicationDefaultviewView.insertJACase.parameters.insertJACase.JACase.total_non_saas_supported}' />
+                <property name='width' value='input20' />
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='initialiseModalScript' />
+          <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&quot;totSAASSupportedText&quot;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&quot;totSAASSupportedText&quot;]}&apos;).setValue(&quot;1&quot;);&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&apos;#{activePageBean.clientIds[&quot;totNonSAASSupportedText&quot;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&quot;totNonSAASSupportedText&quot;]}&apos;).setValue(&quot;0&quot;);&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&apos;#{activePageBean.clientIds[&quot;createJAButton&quot;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&quot;createJAButton&quot;]}&apos;).setDisabled(true);&#13;&#10;}' />
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

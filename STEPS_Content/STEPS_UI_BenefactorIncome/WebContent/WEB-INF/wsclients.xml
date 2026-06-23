@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice authenticationMethod="-1" isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:validateBenefactorIncome_WSD" name="validateBenefactorIncome_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.validatebenefactorincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/validatebenefactorincome_wsd/validateBenefactorIncome_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:validateBenefactorIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.validatebenefactorincome_wsd.IvalidateBenefactorIncome_WSD_PortType">
+<wsclient managedBean="ValidateBenefactorIncome" operation="validateBenefactorIncome"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatebenefactorincome_wsd\IvalidateBenefactorIncome_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatebenefactorincome_wsd\validateBenefactorIncome_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatebenefactorincome_wsd\validateBenefactorIncomeResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatebenefactorincome_wsd\BenefactorIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatebenefactorincome_wsd\validateBenefactorIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\validatebenefactorincome_wsd\validateBenefactorIncome_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:insertBenefactorIncome_WSD" name="insertBenefactorIncome_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.insertbenefactorincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/insertbenefactorincome_wsd/insertBenefactorIncome_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:insertBenefactorIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.insertbenefactorincome_wsd.IinsertBenefactorIncome_WSD_PortType">
+<wsclient managedBean="InsertBenefactorIncome" operation="insertBenefactorIncome"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\insertbenefactorincome_wsd\IinsertBenefactorIncome_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\insertbenefactorincome_wsd\insertBenefactorIncome_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\insertbenefactorincome_wsd\BenefactorIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\insertbenefactorincome_wsd\insertBenefactorIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\insertbenefactorincome_wsd\insertBenefactorIncomeResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\insertbenefactorincome_wsd\insertBenefactorIncome_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.204:5555" isService="STEPS_UI_Student.Shared.WSD:checkProvisionalIncome_WSD" name="checkProvisionalIncome_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.checkprovisionalincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/wsd/checkprovisionalincome_wsd/checkProvisionalIncome_WSD.wsdl" wsdlURL="http://192.168.186.204:5555/ws/STEPS_UI_Student.Shared.WSD:checkProvisionalIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.checkprovisionalincome_wsd.IcheckProvisionalIncome_WSD_PortType">
+<wsclient managedBean="CheckProvisionalIncome" operation="checkProvisionalIncome"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.204:5555/ws/STEPS_UI_Student.Income.WSD:updateAllProvisionalIncome_WSD?WSDL" isService="STEPS_UI_Student.Income.WSD:updateAllProvisionalIncome_WSD" name="updateAllProvisionalIncome_WSD" package="com.webmethods.caf.wsclient.steps_ui_student.income.wsd.updateallprovisionalincome_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_ui_student/income/wsd/updateallprovisionalincome_wsd/updateAllProvisionalIncome_WSD.wsdl" wsdlURL="http://192.168.186.204:5555/ws/STEPS_UI_Student.Income.WSD:updateAllProvisionalIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_ui_student.income.wsd.updateallprovisionalincome_wsd.IupdateAllProvisionalIncome_WSD_PortType">
+<wsclient managedBean="UpdateAllProvisionalIncome" operation="updateAllProvisionalIncome"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\income\wsd\updateallprovisionalincome_wsd\IupdateAllProvisionalIncome_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\income\wsd\updateallprovisionalincome_wsd\updateAllProvisionalIncome_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\income\wsd\updateallprovisionalincome_wsd\updateAllProvisionalIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\income\wsd\updateallprovisionalincome_wsd\updateAllProvisionalIncomeResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_ui_student\income\wsd\updateallprovisionalincome_wsd\updateAllProvisionalIncome_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.204:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://192.168.186.204:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:getBenefactorIncomeInfo_WSD" name="getBenefactorIncomeInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getbenefactorincomeinfo_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/getbenefactorincomeinfo_wsd/getBenefactorIncomeInfo_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:getBenefactorIncomeInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getbenefactorincomeinfo_wsd.IgetBenefactorIncomeInfo_WSD_PortType">
+<wsclient managedBean="GetBenefactorIncomeInfo" operation="getBenefactorIncomeInfo"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenefactorincomeinfo_wsd\IgetBenefactorIncomeInfo_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenefactorincomeinfo_wsd\getBenefactorIncomeInfo_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenefactorincomeinfo_wsd\getBenefactorIncomeInfo.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenefactorincomeinfo_wsd\StudentsBenefactorDetails.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenefactorincomeinfo_wsd\BenefactorIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenefactorincomeinfo_wsd\getBenefactorIncomeInfoResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenefactorincomeinfo_wsd\RenderIncomePanels.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenefactorincomeinfo_wsd\SummaryOfIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getbenefactorincomeinfo_wsd\getBenefactorIncomeInfo_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:getIncomeMenuInfo_WSD" name="getIncomeMenuInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getincomemenuinfo_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/getincomemenuinfo_wsd/getIncomeMenuInfo_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:getIncomeMenuInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.getincomemenuinfo_wsd.IgetIncomeMenuInfo_WSD_PortType">
+<wsclient managedBean="GetIncomeMenuInfo" operation="getIncomeMenuInfo"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getincomemenuinfo_wsd\IgetIncomeMenuInfo_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getincomemenuinfo_wsd\getIncomeMenuInfo_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getincomemenuinfo_wsd\getIncomeMenuInfoOutput.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getincomemenuinfo_wsd\getIncomeMenuInfo.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getincomemenuinfo_wsd\GenericDD.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\getincomemenuinfo_wsd\getIncomeMenuInfo_WSD.map</generatedfile>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://192.168.186.93:5555" isService="STEPS_UI_Student.Income.WSD:setBenefactorIncome_WSD" name="setBenefactorIncome_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.setbenefactorincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/income/wsd/setbenefactorincome_wsd/setBenefactorIncome_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/STEPS_UI_Student.Income.WSD:setBenefactorIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.income.wsd.setbenefactorincome_wsd.IsetBenefactorIncome_WSD_PortType">
+<wsclient managedBean="SetBenefactorIncome" operation="setBenefactorIncome"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setbenefactorincome_wsd\IsetBenefactorIncome_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setbenefactorincome_wsd\setBenefactorIncome_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setbenefactorincome_wsd\setBenefactorIncomeResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setbenefactorincome_wsd\setBenefactorIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setbenefactorincome_wsd\BenefactorIncome.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\income\wsd\setbenefactorincome_wsd\setBenefactorIncome_WSD.map</generatedfile>
+</webservice>
+</wsclients>

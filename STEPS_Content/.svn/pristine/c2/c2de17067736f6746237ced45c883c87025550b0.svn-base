@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/CaseNotes/WSD/setProblemCase_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="setProblemCase_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/CaseNotes/WSD/setProblemCase_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/CaseNotes/WSD/setProblemCase_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/CaseNotes/WSD/setProblemCase_WSD">
+          <xsd:complexType name="setProblemCase">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="problem_case_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="user_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setProblemCaseResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setProblemCase" type="tns:setProblemCase"/>
+			<xsd:element name="setProblemCaseResponse" type="tns:setProblemCaseResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setProblemCase_WSD_PortType_setProblemCaseResponse">
+    <wsdl:part name="parameters" element="tns:setProblemCaseResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setProblemCase_WSD_PortType_setProblemCase">
+    <wsdl:part name="parameters" element="tns:setProblemCase">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setProblemCase_WSD_PortType">
+    <wsdl:operation name="setProblemCase">
+      <wsdl:input message="tns:setProblemCase_WSD_PortType_setProblemCase">
+    </wsdl:input>
+      <wsdl:output message="tns:setProblemCase_WSD_PortType_setProblemCaseResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_CaseNotes_WSD_setProblemCase_WSD_Binder" type="tns:setProblemCase_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setProblemCase">
+      <soap:operation soapAction="STEPS_UI_Student_CaseNotes_WSD_setProblemCase_WSD_Binder_setProblemCase" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setProblemCase_WSD">
+    <wsdl:port name="STEPS_UI_Student_CaseNotes_WSD_setProblemCase_WSD_Port" binding="tns:STEPS_UI_Student_CaseNotes_WSD_setProblemCase_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:setProblemCase_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

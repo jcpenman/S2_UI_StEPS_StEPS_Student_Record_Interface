@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getAwarded_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getAwarded_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getAwarded_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getAwarded_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getAwarded_WSD">
+          <xsd:complexType name="getAwarded">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getAwardedResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="awarded" nillable="true" type="tns:Awarded"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Awarded">
+            <xsd:sequence>
+              <xsd:element name="calc_fee" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="assess_loan" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_loan" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_bursary" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_sma" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_dep_grant" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_lpg" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_lpcg" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="nmsb_init_expenses" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_nmsb" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_spa" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_cesb" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_pgedpsych_grant" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_pgedpsych_fees" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_pgedpsych_qeps" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_sag" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_pgedpsych_grant_phd" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="calc_pgedpsych_fees_phd" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="prev_study_ineligible" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getAwarded" type="tns:getAwarded"/>
+			<xsd:element name="getAwardedResponse" type="tns:getAwardedResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getAwarded_WSD_PortType_getAwardedResponse">
+    <wsdl:part name="parameters" element="tns:getAwardedResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAwarded_WSD_PortType_getAwarded">
+    <wsdl:part name="parameters" element="tns:getAwarded">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getAwarded_WSD_PortType">
+    <wsdl:operation name="getAwarded">
+      <wsdl:input message="tns:getAwarded_WSD_PortType_getAwarded">
+    </wsdl:input>
+      <wsdl:output message="tns:getAwarded_WSD_PortType_getAwardedResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Award_WSD_getAwarded_WSD_Binder" type="tns:getAwarded_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getAwarded">
+      <soap:operation soapAction="STEPS_UI_Student_Award_WSD_getAwarded_WSD_Binder_getAwarded" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getAwarded_WSD">
+    <wsdl:port name="STEPS_UI_Student_Award_WSD_getAwarded_WSD_Port" binding="tns:STEPS_UI_Student_Award_WSD_getAwarded_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Award.WSD:getAwarded_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

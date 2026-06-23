@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<wsdl:definitions name="STEPS_UI_Student_SuppGrants_Flow" targetNamespace="http://172.26.33.35/"
+			xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+			xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+			xmlns:wsdns1="http://localhost/STEPS_UI_Student/SuppGrants/Flow/setSAG"
+			xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+			xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+			xmlns:tns="http://172.26.33.35/">
+	<wsdl:types>
+        <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://localhost/STEPS_UI_Student/SuppGrants/Flow/setSAG" xmlns:tns="http://localhost/STEPS_UI_Student/SuppGrants/Flow/setSAG">
+          <xsd:complexType name="__setSAGInput">
+            <xsd:sequence>
+              <xsd:element name="summerAccomGrant" nillable="true" type="tns:__SAG"/>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="employee_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="__SAG">
+            <xsd:sequence>
+              <xsd:element name="accommodationInformal" nillable="true" type="xsd:string"/>
+              <xsd:element name="accommodationFormal" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="__setSAGOutput">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:schema>
+
+	</wsdl:types>
+	
+	<wsdl:message name="setSAGInput">
+		<wsdl:part name="summerAccomGrant" type="wsdns1:__SAG"/>
+		<wsdl:part name="stud_session_id_in" type="xsd:string"/>
+		<wsdl:part name="employee_in" type="xsd:string"/>
+		<wsdl:part name="error_boolean" type="xsd:string"/>
+		<wsdl:part name="error_text" type="xsd:string"/>
+	</wsdl:message>
+	
+	<wsdl:message name="setSAGOutput">
+		<wsdl:part name="error_boolean" type="xsd:string"/>
+		<wsdl:part name="error_text" type="xsd:string"/>
+	</wsdl:message>
+	<wsdl:portType name="STEPS_UI_Student_SuppGrants_FlowPortType">
+		<wsdl:operation name="setSAG">
+			<wsdl:input message="tns:setSAGInput"/>
+			<wsdl:output message="tns:setSAGOutput"/>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="STEPS_UI_Student_SuppGrants_FlowBinding" type="tns:STEPS_UI_Student_SuppGrants_FlowPortType">
+		<soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="setSAG">
+			<soap:operation soapAction=""/>
+			<wsdl:input>
+				<soap:body encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" namespace="http://172.26.33.35/STEPS_UI_Student.SuppGrants.Flow" use="encoded"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" namespace="http://172.26.33.35/STEPS_UI_Student.SuppGrants.Flow" use="encoded"/>
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="STEPS_UI_Student_SuppGrants_FlowService">
+		<wsdl:port name="STEPS_UI_Student_SuppGrants_FlowPort0" binding="tns:STEPS_UI_Student_SuppGrants_FlowBinding">
+			<soap:address location="http://172.26.33.35:5555/soap/rpc"/>
+		</wsdl:port>
+	</wsdl:service>
+	</wsdl:definitions>

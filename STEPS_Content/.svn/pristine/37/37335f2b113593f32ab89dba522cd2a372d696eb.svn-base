@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<ui:composition>
+	<caf_f:view pageManagedBean="StudentPaymentDefaultviewView"
+		preferencesBean="StudentPayment">
+		<caf_f:design-time-attribute name="portlet" value="StudentPayment"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="convertedFile" value="true"></caf_f:design-time-attribute>
+		<caf_h:formattedMessages></caf_h:formattedMessages>
+		<caf_h:form defaultFocus="_first" id="studentPaymentForm">
+			<caf_h:panelBlock id="sharedMessagingBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<caf_h:asyncCommandHidden
+					refresh="studentPaymentForm:clientSideErrorBlockPanel"
+					action="#{StudentPaymentDefaultviewView.createClientSideError}"
+					id="clientSideMessageHiddenCmd"></caf_h:asyncCommandHidden>
+				<caf_h:panelBlock id="clientSideErrorBlockPanel">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<h:inputHidden id="hiddenClientSideErrorTitle"
+						value="#{StudentPaymentDefaultviewView.clientSideError.title}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorStyle"
+						value="#{StudentPaymentDefaultviewView.clientSideError.style}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorMessage"
+						value="#{StudentPaymentDefaultviewView.clientSideError.message}"></h:inputHidden>
+					<caf_h:scriptBlock id="createErrorTagScript"
+						value="#{StudentPaymentDefaultviewView.createErrorTag.result.sharedMessage}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+				<caf_h:panelBlock id="errorBlockPanel">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<caf_h:scriptBlock
+						rendered='#{StudentPaymentDefaultviewView.getStudentPayments.result.error_boolean == "true"}'
+						id="getStudentPaymentsErrorScript"
+						value="#{StudentPaymentDefaultviewView.getStudentPayments.result.error_text}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+			</caf_h:panelBlock>
+			<caf_h:panelPropertyGroup id="studentPaymentPropertyGroup"
+				label="Student Payment and Receipts">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="label"></f:facet>
+				<caf_h:panelBlock
+					rendered='#{StudentPaymentDefaultviewView.isStudentPaid != "true"}'
+					id="noStudentPaymentsBlockPanel">
+					<caf_h:outputText
+						style="font-size: 12px; color: #FF0000; font-weight: bold"
+						id="noPaymentsText"
+						value="The student has not received any payments through StEPS yet."></caf_h:outputText>
+				</caf_h:panelBlock>
+				<caf_h:panelBlock
+					rendered='#{StudentPaymentDefaultviewView.isStudentPaid == "true"}'
+					id="studentPaymentsBlockPanel">
+				<caf_h:dataTree rows="10" var="studentPaymentList" width="100%" headerClass="portlet-section-subheader" footerClass="portlet-section-footer" rowClasses="portlet-section-body,portlet-section-alternate" selectedRowClass="portlet-section-selected" id="tree" value="#{StudentPaymentDefaultviewView.studentPaymentListProvider}">
+					<f:facet name="caption"></f:facet>
+					<f:facet name="header">
+						<caf_h:outputText value="#{StudentPaymentDefaultviewView.studentPaymentListProvider.rowCount} Student Payment and Receipts" raw="true" id="htmlOutputText"></caf_h:outputText>
+					</f:facet>
+					<f:facet name="footer">
+						<caf_h:dataPrevNext id="prevNext">
+							<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+								<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+							</caf_h:panelBlock>
+						</caf_h:dataPrevNext>
+					</f:facet>
+					<f:facet name="empty"></f:facet>
+					<caf_h:dataTreeToggle id="treeControl" rendered="true" sort="#{studentPaymentList.dateSort}">
+						<f:facet name="header">
+							<caf_h:outputText value="Date" raw="true" id="htmlOutputTextDate9"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.paymentDate}" raw="true" id="htmlOutputTextDate10"></caf_h:outputText>
+					</caf_h:dataTreeToggle>
+					<!--  					<caf_h:columnStandard id="htmlTableColumn"
+						sort="#{studentPaymentList.rowFilterValueBinding}"
+						label="Row Filter Value Binding">
+						<f:facet name="header">
+							<caf_h:outputText value="Row Filter Value Binding" raw="true"
+								id="htmlOutputText1"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText
+							value="#{studentPaymentList.rowFilterValueBinding}" raw="true"
+							id="htmlOutputText2"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="htmlTableColumn1"
+						sort="#{studentPaymentList.rowFilterValueBindingAsString}"
+						label="Row Filter Value Binding As String">
+						<f:facet name="header">
+							<caf_h:outputText value="Row Filter Value Binding As String"
+								raw="true" id="htmlOutputText3"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText
+							value="#{studentPaymentList.rowFilterValueBindingAsString}"
+							raw="true" id="htmlOutputText4"></caf_h:outputText>
+					</caf_h:columnStandard>
+-->
+
+					<caf_h:columnHidden id="htmlTableColumn2" sort="#{studentPaymentList.parentRowId}" label="Parent Row Id">
+						<f:facet name="header">
+							<caf_h:outputText value="Parent Row Id" raw="true" id="htmlOutputText5"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.parentRowId}" raw="true" id="htmlOutputText6"></caf_h:outputText>
+					</caf_h:columnHidden>
+					<caf_h:columnHidden id="htmlTableColumn5" sort="#{studentPaymentList.parentPaymentId}" label="Parent Payment Id">
+						<f:facet name="header">
+							<caf_h:outputText value="Parent Payment Id" raw="true" id="htmlOutputText11"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.parentPaymentId}" raw="true" id="htmlOutputText12"></caf_h:outputText>
+					</caf_h:columnHidden>
+					<caf_h:columnStandard id="htmlTableColumn6" label="Payment Ref">
+						<f:facet name="header">
+							<caf_h:outputText value="Payment Ref" raw="true" id="htmlOutputText13"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.paymentRef}" raw="true" id="htmlOutputText14"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="htmlTableColumn7" label="Receipt Ref">
+						<f:facet name="header">
+							<caf_h:outputText value="Receipt Ref" raw="true" id="htmlOutputText15"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.receiptRef}" raw="true" id="htmlOutputText16"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="htmlTableColumn8" label="Batch Ref">
+						<f:facet name="header">
+							<caf_h:outputText value="Batch Ref" raw="true" id="htmlOutputText17"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.batchRef}" raw="true" id="htmlOutputText18"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="htmlTableColumn9" label="Payee Ref">
+						<f:facet name="header">
+							<caf_h:outputText value="Payee Ref" raw="true" id="htmlOutputText19"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.payeeRef}" raw="true" id="htmlOutputText20"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="htmlTableColumn10" label="Payee Name">
+						<f:facet name="header">
+							<caf_h:outputText value="Payee Name" raw="true" id="htmlOutputText21"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.payeeName}" raw="true" id="htmlOutputText22"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="htmlTableColumn11" label="Account Number">
+						<f:facet name="header">
+							<caf_h:outputText value="Account Number" raw="true" id="htmlOutputText23"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.accountNumber}" raw="true" id="htmlOutputText24"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="htmlTableColumn12" label="Sort Code">
+						<f:facet name="header">
+							<caf_h:outputText value="Sort Code" raw="true" id="htmlOutputText25"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.sortCode}" raw="true" id="htmlOutputText26"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="htmlTableColumn13" label="Payment Receipt Method">
+						<f:facet name="header">
+							<caf_h:outputText value="Payment/Receipt Method" raw="true" id="htmlOutputText27"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.paymentReceiptMethod}" raw="true" id="htmlOutputText28"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard id="htmlTableColumn14" sort="#{studentPaymentList.payAmountSort}" label="Payment Amount" align="right">
+						<f:facet name="header">
+							<caf_h:outputText value="Payment Amount" raw="true" id="htmlOutputText29"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.paymentAmount}" raw="true" id="htmlOutputText30"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnHidden id="htmlTableColumn15" sort="#{studentPaymentList.payAmountSort}" label="Pay Amount Sort">
+						<f:facet name="header">
+							<caf_h:outputText value="Pay Amount Sort" raw="true" id="htmlOutputText31"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.payAmountSort}" raw="true" id="htmlOutputText32">
+						</caf_h:outputText>
+					</caf_h:columnHidden>
+					<caf_h:columnStandard id="htmlTableColumn16" sort="#{studentPaymentList.recAmountSort}" label="Receipt Amount" align="right">
+						<f:facet name="header">
+							<caf_h:outputText value="Receipt Amount" raw="true" id="htmlOutputText33"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.receiptAmount}" raw="true" id="htmlOutputText34"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnHidden id="htmlTableColumn17" sort="#{studentPaymentList.recAmountSort}" label="Rec Amount Sort">
+						<f:facet name="header">
+							<caf_h:outputText value="Rec Amount Sort" raw="true" id="htmlOutputText35"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.recAmountSort}" raw="true" id="htmlOutputText36">
+						</caf_h:outputText>
+					</caf_h:columnHidden>
+					<caf_h:columnStandard id="htmlTableColumn18" sort="#{studentPaymentList.session}" label="Session">
+						<f:facet name="header">
+							<caf_h:outputText value="Session" raw="true" id="htmlOutputText37"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.session}" raw="true" id="htmlOutputText38"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnHidden id="htmlTableColumn19" sort="#{studentPaymentList.dateSort}" label="Date Sort">
+						<f:facet name="header">
+							<caf_h:outputText value="Date Sort" raw="true" id="htmlOutputText39"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText value="#{studentPaymentList.dateSort}" raw="true" id="htmlOutputText40">
+							<f:convertDateTime pattern='#{user.profile["user.default.date.format"]}'></f:convertDateTime>
+						</caf_h:outputText>
+					</caf_h:columnHidden>
+				</caf_h:dataTree></caf_h:panelBlock>
+			</caf_h:panelPropertyGroup>
+		</caf_h:form>
+		<caf_h:panelBlock id="spacerBlockPanel">
+			<caf_h:formattedText id="formattedText" value="&#10;&#10;"></caf_h:formattedText>
+		</caf_h:panelBlock>
+		<caf_h:form defaultFocus="_first" id="cassUpdaterForm">
+			<caf_h:panelPropertyGroup id="propertyGroup"
+				label="CURRENT ACCOUNT SWITCH SERVICE UPDATES">
+				<f:facet name="label"></f:facet>
+				<caf_h:panelBlock
+					rendered="#{StudentPaymentDefaultviewView.cassUpdatesResultProvider.noOfResults == 0}"
+					id="blockPanelNoUpdates">
+					<caf_h:formattedText id="formattedText1" value="&#10;"></caf_h:formattedText>
+					<caf_h:outputText raw="true" id="htmlOutputText"
+						value="There have been no automatic bank account updates for this student by the Current Account Switch Service"></caf_h:outputText>
+					<caf_h:formattedText id="formattedText11" value="&#10;"></caf_h:formattedText>
+				</caf_h:panelBlock>
+				<caf_h:panelBlock
+					rendered="#{StudentPaymentDefaultviewView.cassUpdatesResultProvider.noOfResults != 0}"
+					id="blockPanelCASSUpdates">
+					<caf_h:dataAsyncTable
+						rowClasses="portlet-section-body,portlet-section-alternate"
+						id="cassUpdatesTable"
+						value="#{StudentPaymentDefaultviewView.cassUpdatesResultProvider.cassRecordList}"
+						var="cassRecordList" rows="10"
+						headerClass="portlet-section-subheader"
+						footerClass="portlet-section-footer"
+						selectedRowClass="portlet-section-selected" width="100%"
+						style="width:100%">
+						<f:facet name="caption"></f:facet>
+						<f:facet name="header">
+							<caf_h:outputText raw="true" rendered="false" id="htmlOutputText"
+								value="Cass Record List"></caf_h:outputText>
+						</f:facet>
+						<f:facet name="footer">
+							<caf_h:dataPrevNext id="prevNext">
+								<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+									<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+								</caf_h:panelBlock>
+							</caf_h:dataPrevNext>
+						</f:facet>
+						<f:facet name="empty"></f:facet>
+						<caf_h:columnStandard label="Updated On" allowToggle="false"
+							id="cassUpdatedOnColumn">
+							<f:facet name="header">
+								<caf_h:outputText raw="true" id="htmlOutputText41"
+									value="Updated On"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText raw="true" id="htmlOutputText42"
+								value="#{cassRecordList.updatedOn}"></caf_h:outputText>
+						</caf_h:columnStandard>
+						<caf_h:columnStandard label="Payer Sort Code" allowToggle="false"
+							id="cassPreviousSortCodeColumn">
+							<f:facet name="header">
+								<caf_h:outputText raw="true" id="htmlOutputText19"
+									value="Previous Sort Code"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText raw="true" id="htmlOutputText20"
+								value="#{cassRecordList.payerSortCode}"></caf_h:outputText>
+						</caf_h:columnStandard>
+						<caf_h:columnStandard label="Payer Account Number"
+							allowToggle="false" id="cassPreviousAccNoColumn">
+							<f:facet name="header">
+								<caf_h:outputText raw="true" id="htmlOutputText17"
+									value="Previous Account Number"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText raw="true" id="htmlOutputText18"
+								value="#{cassRecordList.payerAccountNumber}"></caf_h:outputText>
+						</caf_h:columnStandard>
+						<caf_h:columnStandard label="Payer New Sort Code"
+							allowToggle="false" id="cassNewSortCodeColumn">
+							<f:facet name="header">
+								<caf_h:outputText raw="true" id="htmlOutputText29"
+									value="New Sort Code"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText raw="true" id="htmlOutputText30"
+								value="#{cassRecordList.payerNewSortCode}"></caf_h:outputText>
+						</caf_h:columnStandard>
+						<caf_h:columnStandard label="Payer New Account Number"
+							allowToggle="false" id="cassNewAccNoColumn">
+							<f:facet name="header">
+								<caf_h:outputText raw="true" id="htmlOutputText27"
+									value="New Account Number"></caf_h:outputText>
+							</f:facet>
+							<caf_h:outputText raw="true" id="htmlOutputText28"
+								value="#{cassRecordList.payerNewAccountNumber}"></caf_h:outputText>
+						</caf_h:columnStandard>
+					</caf_h:dataAsyncTable>
+				</caf_h:panelBlock>
+			</caf_h:panelPropertyGroup>
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

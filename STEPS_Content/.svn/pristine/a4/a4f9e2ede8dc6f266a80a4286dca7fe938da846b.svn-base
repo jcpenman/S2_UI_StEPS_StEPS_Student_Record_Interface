@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ManualPayments/WSD/setAwardInstalment_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="setAwardInstalment_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ManualPayments/WSD/setAwardInstalment_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ManualPayments/WSD/setAwardInstalment_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ManualPayments/WSD/setAwardInstalment_WSD">
+          <xsd:complexType name="setAwardInstalment">
+            <xsd:sequence>
+              <xsd:element name="amendedAwardInstalment" nillable="true" type="tns:AwardInstalment"/>
+              <xsd:element name="employee_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="pipelineOption" nillable="true" type="xsd:string" minOccurs="0"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="AwardInstalment">
+            <xsd:sequence>
+              <xsd:element name="AwardInstalmentId" nillable="true" type="xsd:string"/>
+              <xsd:element name="SortableDateString" nillable="true" type="xsd:string"/>
+              <xsd:element name="Date" nillable="true" type="xsd:string"/>
+              <xsd:element name="AwardType" nillable="true" type="xsd:string"/>
+              <xsd:element name="InstalmentAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="Contribution" nillable="true" type="xsd:string"/>
+              <xsd:element name="Debt" nillable="true" type="xsd:string"/>
+              <xsd:element name="NetAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="Status" nillable="true" type="xsd:string"/>
+              <xsd:element name="PayeeReference" nillable="true" type="xsd:string"/>
+              <xsd:element name="Returned" nillable="true" type="xsd:string"/>
+              <xsd:element name="CHAPS" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="install_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="adhocType" nillable="true" type="xsd:string"/>
+              <xsd:element name="adhocTypeDescription" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setAwardInstalmentResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setAwardInstalment" type="tns:setAwardInstalment"/>
+			<xsd:element name="setAwardInstalmentResponse" type="tns:setAwardInstalmentResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setAwardInstalment_WSD_PortType_setAwardInstalmentResponse">
+    <wsdl:part name="parameters" element="tns:setAwardInstalmentResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setAwardInstalment_WSD_PortType_setAwardInstalment">
+    <wsdl:part name="parameters" element="tns:setAwardInstalment">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setAwardInstalment_WSD_PortType">
+    <wsdl:operation name="setAwardInstalment">
+      <wsdl:input message="tns:setAwardInstalment_WSD_PortType_setAwardInstalment">
+    </wsdl:input>
+      <wsdl:output message="tns:setAwardInstalment_WSD_PortType_setAwardInstalmentResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_ManualPayments_WSD_setAwardInstalment_WSD_Binder" type="tns:setAwardInstalment_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setAwardInstalment">
+      <soap:operation soapAction="STEPS_UI_Student_ManualPayments_WSD_setAwardInstalment_WSD_Binder_setAwardInstalment" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setAwardInstalment_WSD">
+    <wsdl:port name="STEPS_UI_Student_ManualPayments_WSD_setAwardInstalment_WSD_Port" binding="tns:STEPS_UI_Student_ManualPayments_WSD_setAwardInstalment_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.ManualPayments.WSD:setAwardInstalment_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

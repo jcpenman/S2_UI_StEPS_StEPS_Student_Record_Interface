@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<wm-portlet-app version="1.0">
+	<wm-portlet>
+		<portlet-name>StudyAbroad</portlet-name>
+		<portlet-preferences>
+			<preference>
+				<name>stud_crse_year_id</name>
+				<display-name>Stud Crse Year Id</display-name>
+				<description></description>
+				<scope>session</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>editMode</name>
+				<display-name>Edit Mode</display-name>
+				<description></description>
+				<scope>session</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+		</portlet-preferences>
+	</wm-portlet>
+</wm-portlet-app>
+

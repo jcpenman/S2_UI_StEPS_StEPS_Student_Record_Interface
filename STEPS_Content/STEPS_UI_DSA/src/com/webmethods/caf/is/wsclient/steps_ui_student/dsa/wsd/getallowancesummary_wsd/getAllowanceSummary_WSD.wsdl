@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getAllowanceSummary_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getAllowanceSummary_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getAllowanceSummary_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getAllowanceSummary_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getAllowanceSummary_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="getAllowanceSummary">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getAllowanceSummaryResponse">
+            <xsd:sequence>
+              <xsd:element name="AllowanceSummaries" nillable="true" type="tns:ArrayOfallowanceSummary"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="allowanceSummary">
+            <xsd:sequence>
+              <xsd:element name="DSATypeId" nillable="true" type="xsd:string"/>
+              <xsd:element name="DSAType" nillable="true" type="xsd:string"/>
+              <xsd:element name="Maximum" nillable="true" type="xsd:string"/>
+              <xsd:element name="Paid" nillable="true" type="xsd:string"/>
+              <xsd:element name="Available" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfallowanceSummary">
+<xsd:sequence>
+			<xsd:element name="ArrayOfallowanceSummaryItem" type="tns:allowanceSummary" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getAllowanceSummary" type="tns:getAllowanceSummary"/>
+			<xsd:element name="getAllowanceSummaryResponse" type="tns:getAllowanceSummaryResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getAllowanceSummary_WSD_PortType_getAllowanceSummaryResponse">
+    <wsdl:part name="parameters" element="tns:getAllowanceSummaryResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAllowanceSummary_WSD_PortType_getAllowanceSummary">
+    <wsdl:part name="parameters" element="tns:getAllowanceSummary">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getAllowanceSummary_WSD_PortType">
+    <wsdl:operation name="getAllowanceSummary">
+      <wsdl:input message="tns:getAllowanceSummary_WSD_PortType_getAllowanceSummary">
+    </wsdl:input>
+      <wsdl:output message="tns:getAllowanceSummary_WSD_PortType_getAllowanceSummaryResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_WSD_getAllowanceSummary_WSD_Binder" type="tns:getAllowanceSummary_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getAllowanceSummary">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_WSD_getAllowanceSummary_WSD_Binder_getAllowanceSummary" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getAllowanceSummary_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_WSD_getAllowanceSummary_WSD_Port" binding="tns:STEPS_UI_Student_DSA_WSD_getAllowanceSummary_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.DSA.WSD:getAllowanceSummary_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.DocRegister.WSD:getDocReg_WSD" name="getDocReg_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.docregister.wsd.getdocreg_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/docregister/wsd/getdocreg_wsd/getDocReg_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.DocRegister.WSD:getDocReg_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.docregister.wsd.getdocreg_wsd.IgetDocReg_WSD_PortType">
+<wsclient managedBean="GetDocReg" operation="getDocReg"/>
+</wsproxy>
+</webservice>
+</wsclients>

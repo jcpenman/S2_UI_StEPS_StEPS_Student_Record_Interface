@@ -1,0 +1,458 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='IncomeDefaultviewView' />
+  <property name='preferencesBean' value='Income' />
+  <design-time-attribute name='portlet' value='Income' />
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='grassIncomeForm' />
+    <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='staticRow' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+        <property name='id' value='staticCell' />
+        <property name='width' value='50%' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='propertyGroup' />
+          <property name='label' value='INCOME' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine1' />
+            <property name='label' value='Benefactor Contribution Exempt' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='benContExempt' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.PARENT_CONTRIB_EXEMPT}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine' />
+            <property name='label' value='Bursary Override' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='bursaryOverride' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.PAY_YSB}' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+        <property name='id' value='staticCell1' />
+        <property name='width' value='50%' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='propertyGroup1' />
+          <property name='label' value='STUDENT' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine4' />
+            <property name='label' value='Unearned Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText4' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.NET_INCOME}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine3' />
+            <property name='label' value='Pension Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText3' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.PENSION_INCOME}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine2' />
+            <property name='label' value='Trust Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.TRUST_INCOME}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='staticRow1' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+        <property name='id' value='staticCell2' />
+        <property name='width' value='50%' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='propertyGroup2' />
+          <property name='label' value='BENEFACTOR 1' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine5' />
+            <property name='label' value='Paye Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOnePayeIncome' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.PAYE_INCOME}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine6' />
+            <property name='label' value='P 60' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='pSixty' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.p60_REQ}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine7' />
+            <property name='label' value='Sched E' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='schedE' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.SCHED_E_REQ}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine8' />
+            <property name='label' value='Self Employment' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOneSelfEmp' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.SELF_EMPLOYMENT}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine9' />
+            <property name='label' value='Property' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOneProperty' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.PROPERTY}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine10' />
+            <property name='label' value='Pension' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOnePension' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.PENSION}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine11' />
+            <property name='label' value='DSS Benefits' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOneBenefit' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.BENEFIT}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine12' />
+            <property name='label' value='NAT Savings' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOneSavings' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.NAT_SAVING_INTEREST}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine13' />
+            <property name='label' value='Bank Interest' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOneBankInterest' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.BANK_INTEREST}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine14' />
+            <property name='label' value='Dividend' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOneDividend' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.DIVIDEND}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine15' />
+            <property name='label' value='Other Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOneOtherIncome' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.OTHER_INCOME}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine16' />
+            <property name='label' value='Deductions' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benOneOtherDeduct' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.OTHER_DEDUCT}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine17' />
+            <property name='label' value='Unemployed' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='unemployed' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.UNEMPLOYED}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine18' />
+            <property name='label' value='Retired' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='retired' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.RETIRED}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine19' />
+            <property name='label' value='Income Status' />
+            <control component-type='javax.faces.HtmlSelectOneRadio' renderer-type='javax.faces.Radio'>
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='id' value='benOneIncStatus' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.INCOME_STATUS}' />
+              <property name='width' value='input20' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='selectItem' />
+                <property name='itemLabel' value='Provisional' />
+                <property name='itemValue' value='P' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='Final' />
+                <property name='itemLabel' value='Final' />
+                <property name='itemValue' value='F' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine20' />
+            <property name='label' value='Income Type' />
+            <control component-type='javax.faces.HtmlSelectOneRadio' renderer-type='javax.faces.Radio'>
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='id' value='benOneIncType' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.INCOME_TYPE}' />
+              <property name='width' value='input20' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='selectItem3' />
+                <property name='itemLabel' value='Previous Year Income' />
+                <property name='itemValue' value='P' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='selectItem4' />
+                <property name='itemLabel' value='Current Year Income' />
+                <property name='itemValue' value='C' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine21' />
+            <property name='label' value='Req Sent Date' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenOneIncome.result.REQ_SENT_DATE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine39' />
+            <property name='label' value='Total Household Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='totalBenOneIncome' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+        <property name='id' value='staticCell3' />
+        <property name='width' value='50%' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <property name='id' value='propertyGroup3' />
+          <property name='label' value='BENEFACTOR 2' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine22' />
+            <property name='label' value='Paye Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoPayeIncome' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.PAYE_INCOME}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine23' />
+            <property name='label' value='P 60' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='benPsixty' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.p60_REQ}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine24' />
+            <property name='label' value='Sched E' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='benSchedE' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.SCHED_E_REQ}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine25' />
+            <property name='label' value='Self Employment' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoSelfEmp' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.SELF_EMPLOYMENT}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine26' />
+            <property name='label' value='Property' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoProperty' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.PROPERTY}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine27' />
+            <property name='label' value='Pension' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoPension' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.PENSION}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine28' />
+            <property name='label' value='DSS Benefits' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoBenefit' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.BENEFIT}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine29' />
+            <property name='label' value='NAT Savings' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoSavings' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.NAT_SAVING_INTEREST}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine30' />
+            <property name='label' value='Bank Interest' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoBankInterest' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.BANK_INTEREST}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine31' />
+            <property name='label' value='Dividend' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoDividend' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.DIVIDEND}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine32' />
+            <property name='label' value='Other Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoOtherIncome' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.OTHER_INCOME}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine33' />
+            <property name='label' value='Deductions' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='benTwoOtherDeduct' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.OTHER_DEDUCT}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine34' />
+            <property name='label' value='Unemployed' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='benUnemployed' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.UNEMPLOYED}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine35' />
+            <property name='label' value='Retired' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='javax.faces.Checkbox'>
+              <converter converter-id='javax.faces.Boolean'>
+              </converter>
+              <property name='id' value='benRetired' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.RETIRED}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine36' />
+            <property name='label' value='Income Status' />
+            <control component-type='javax.faces.HtmlSelectOneRadio' renderer-type='javax.faces.Radio'>
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='id' value='benTwoIncStatus' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.INCOME_STATUS}' />
+              <property name='width' value='input20' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='selectItem1' />
+                <property name='itemLabel' value='Provisional' />
+                <property name='itemValue' value='P' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='selectItem2' />
+                <property name='itemLabel' value='Final' />
+                <property name='itemValue' value='F' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine37' />
+            <property name='label' value='Income Type' />
+            <control component-type='javax.faces.HtmlSelectOneRadio' renderer-type='javax.faces.Radio'>
+              <property name='disabledClass' value='disabled' />
+              <property name='enabledClass' value='enabled' />
+              <property name='id' value='benTwoIncType' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.INCOME_TYPE}' />
+              <property name='width' value='input20' />
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='selectItem5' />
+                <property name='itemLabel' value='Previous Year Income' />
+                <property name='itemValue' value='P' />
+              </control>
+              <control component-type='javax.faces.SelectItem' renderer-type=''>
+                <property name='id' value='selectItem6' />
+                <property name='itemLabel' value='Current Year Income' />
+                <property name='itemValue' value='C' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine38' />
+            <property name='label' value='Req Sent date' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText8' />
+              <property name='value' value='#{IncomeDefaultviewView.getBenTwoIncome.result.REQ_SENT_DATE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+            <property name='id' value='propertyLine40' />
+            <property name='label' value='Total Household Income' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='totalBenTwoIncome' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+  <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+    <property name='id' value='script' />
+    <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&quot;benContExempt&quot;]}&apos;).setDisabled (true);  &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;bursaryOverride&quot;]}&apos;).setDisabled (true);  &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;pSixty&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;schedE&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;unemployed&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;retired&quot;]}&apos;).setDisabled (true);  &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;benPsixty&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;benSchedE&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;benUnemployed&quot;]}&apos;).setDisabled (true);  &#9;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneIncStatus&quot;]}&apos;).setDisabled (true);  &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneIncType&quot;]}&apos;).setDisabled (true);  &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;benRetired&quot;]}&apos;).setDisabled (true);  &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoIncStatus&quot;]}&apos;).setDisabled (true);  &#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoIncType&quot;]}&apos;).setDisabled (true);  &#13;&#10;&#13;&#10;&#13;&#10;var benOnePayeIncome = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOnePayeIncome&quot;]}&apos;);&#13;&#10;var benOnePayeIncomeValue = benOnePayeIncome.getValue();&#13;&#10;&#13;&#10;&#13;&#10;var benOneSelfEmp = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneSelfEmp&quot;]}&apos;);&#13;&#10;var benOneSelfEmpValue = benOneSelfEmp.getValue();&#13;&#10;&#13;&#10;&#13;&#10;var benOneProperty = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneProperty&quot;]}&apos;);&#13;&#10;var benOnePropertyValue = benOneProperty.getValue();&#13;&#10;&#13;&#10;&#13;&#10;var benOnePension = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOnePension&quot;]}&apos;);&#13;&#10;var benOnePensionValue = benOnePension.getValue();&#13;&#10;&#13;&#10;&#13;&#10;var benOneBenefit = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneBenefit&quot;]}&apos;);&#13;&#10;var benOneBenefitValue = benOneBenefit.getValue();&#13;&#10;&#13;&#10;var benOneSavings = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneSavings&quot;]}&apos;);&#13;&#10;var benOneSavingsValue = benOneSavings.getValue();&#13;&#10;&#13;&#10;var benOneBankInterest = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneBankInterest&quot;]}&apos;);&#13;&#10;var benOneBankInterestValue = benOneBankInterest.getValue();&#13;&#10;&#13;&#10;var benOneDividend = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneDividend&quot;]}&apos;);&#13;&#10;var benOneDividendValue = benOneDividend.getValue();&#13;&#10;&#13;&#10;var benOneOtherIncome = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneOtherIncome&quot;]}&apos;);&#13;&#10;var benOneOtherIncomeValue = benOneOtherIncome.getValue();&#13;&#10;&#13;&#10;var benOneOtherDeduct = CAF.model(&apos;#{activePageBean.clientIds[&quot;benOneOtherDeduct&quot;]}&apos;);&#13;&#10;var benOneOtherDeductValue = benOneOtherDeduct.getValue();&#13;&#10;&#13;&#10;var benTwoPayeIncome = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoPayeIncome&quot;]}&apos;);&#13;&#10;var benTwoPayeIncomeValue = benTwoPayeIncome.getValue();&#13;&#10;&#13;&#10;var benTwoSelfEmp = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoSelfEmp&quot;]}&apos;);&#13;&#10;var benTwoSelfEmpValue = benTwoSelfEmp.getValue();&#13;&#10;&#13;&#10;var benTwoProperty = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoProperty&quot;]}&apos;);&#13;&#10;var benTwoPropertyValue = benTwoProperty.getValue();&#13;&#10;&#13;&#10;var benTwoPension = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoPension&quot;]}&apos;);&#13;&#10;var benTwoPensionValue = benTwoPension.getValue();&#13;&#10;&#13;&#10;var benTwoBenefit = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoBenefit&quot;]}&apos;);&#13;&#10;var benTwoBenefitValue = benTwoBenefit.getValue();&#13;&#10;&#13;&#10;var benTwoSavings = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoSavings&quot;]}&apos;);&#13;&#10;var benTwoSavingsValue = benTwoSavings.getValue();&#13;&#10;&#13;&#10;var benTwoBankInterest = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoBankInterest&quot;]}&apos;);&#13;&#10;var benTwoBankInterestValue = benTwoBankInterest.getValue();&#13;&#10;&#13;&#10;var benTwoDividend = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoDividend&quot;]}&apos;);&#13;&#10;var benTwoDividendValue = benTwoDividend.getValue();&#13;&#10;&#13;&#10;var benTwoOtherIncome = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoOtherIncome&quot;]}&apos;);&#13;&#10;var benTwoOtherIncomeValue = benTwoOtherIncome.getValue();&#13;&#10;&#13;&#10;var benTwoOtherDeduct = CAF.model(&apos;#{activePageBean.clientIds[&quot;benTwoOtherDeduct&quot;]}&apos;);&#13;&#10;var benTwoOtherDeductValue = benTwoOtherDeduct.getValue();&#13;&#10;&#13;&#10;var totalBenOneIncome =(parseFloat(benOnePayeIncomeValue) + parseFloat(benOneSelfEmpValue) + parseFloat(benOnePropertyValue) + parseFloat(benOnePensionValue) +parseFloat(benOneBenefitValue) +  parseFloat(benOneSavingsValue) + parseFloat(benOneBankInterestValue) + parseFloat(benOneDividendValue) + parseFloat(benOneOtherIncomeValue)) - parseFloat(benOneOtherDeductValue);&#13;&#10;var totalBenTwoIncome = (parseFloat(benTwoPayeIncomeValue) + parseFloat(benTwoSelfEmpValue) + parseFloat(benTwoPropertyValue) + parseFloat(benTwoPensionValue) +parseFloat(benTwoBenefitValue) +  parseFloat(benTwoSavingsValue) + parseFloat(benTwoBankInterestValue) + parseFloat(benTwoDividendValue) + parseFloat(benTwoOtherIncomeValue)) -parseFloat(benTwoOtherDeductValue);&#13;&#10;&#13;&#10;&#13;&#10;if (totalBenOneIncome != &quot;&quot;)&#13;&#10;{&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;totalBenOneIncome&quot;]}&apos;).setValue(&quot;&#163;&quot;+ totalBenOneIncome);&#13;&#10;}&#13;&#10;&#13;&#10;if (totalBenTwoIncome != &quot;&quot;)&#13;&#10;{&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;totalBenTwoIncome&quot;]}&apos;).setValue( &quot;&#163;&quot;+totalBenTwoIncome);&#13;&#10;}&#13;&#10;&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;totalBenOneIncome&quot;]}&apos;).setValue( totalBenOneIncome);&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&quot;totalBenTwoIncome&quot;]}&apos;).setValue( totalBenTwoIncome);' />
+  </control>
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+</view>

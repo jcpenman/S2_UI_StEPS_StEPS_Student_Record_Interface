@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getInterruptionToStudy_WSD" targetNamespace="http://saas204/STEPS_UI_Student.CourseDetails.WSD:getInterruptionToStudy_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://saas204/STEPS_UI_Student.CourseDetails.WSD:getInterruptionToStudy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns1="http://saas204/STEPS_UI_Student.CourseDetails.WSD:getInterruptionToStudy_WSD">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas204/STEPS_UI_Student.CourseDetails.WSD:getInterruptionToStudy_WSD" xmlns:tns="http://saas204/STEPS_UI_Student.CourseDetails.WSD:getInterruptionToStudy_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="getInterruptionToStudy" type="tns:getInterruptionToStudy"/>
+          <xsd:element name="getInterruptionToStudyResponse" type="tns:getInterruptionToStudyResponse"/>
+          <xsd:complexType name="getInterruptionToStudy">
+            <xsd:sequence>
+              <xsd:element name="studRefNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="sessionCode" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getInterruptionToStudyResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="interruptionToStudy" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getInterruptionToStudy_PortType_getInterruptionToStudyResponse">
+    <wsdl:part name="parameters" element="tns1:getInterruptionToStudyResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getInterruptionToStudy_PortType_getInterruptionToStudy">
+    <wsdl:part name="parameters" element="tns1:getInterruptionToStudy">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getInterruptionToStudy_PortType">
+    <wsdl:operation name="getInterruptionToStudy">
+      <wsdl:input message="tns1:getInterruptionToStudy_PortType_getInterruptionToStudy">
+    </wsdl:input>
+      <wsdl:output message="tns1:getInterruptionToStudy_PortType_getInterruptionToStudyResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_CourseDetails_WSD_getInterruptionToStudy_Binder" type="tns1:getInterruptionToStudy_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getInterruptionToStudy">
+      <soap:operation soapAction="STEPS_UI_Student_CourseDetails_WSD_getInterruptionToStudy_Binder_getInterruptionToStudy" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.CourseDetails.WSD.getInterruptionToStudy_WSD">
+    <wsdl:port name="STEPS_UI_Student_CourseDetails_WSD_getInterruptionToStudy_Port" binding="tns1:STEPS_UI_Student_CourseDetails_WSD_getInterruptionToStudy_Binder">
+      <soap:address location="http://saas204:5555/ws/STEPS_UI_Student.CourseDetails.WSD:getInterruptionToStudy_WSD/STEPS_UI_Student_CourseDetails_WSD_getInterruptionToStudy_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

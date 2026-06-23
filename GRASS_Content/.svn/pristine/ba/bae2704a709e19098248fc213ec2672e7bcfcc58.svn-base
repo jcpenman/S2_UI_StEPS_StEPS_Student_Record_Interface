@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/GRASS_UI/Courses/WSD/getCourseTree_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getCourseTree_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/Courses/WSD/getCourseTree_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/GRASS_UI/Courses/WSD/getCourseTree_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/GRASS_UI/Courses/WSD/getCourseTree_WSD">
+          
+          <xsd:complexType name="getSessionsAvailableCourseTree">
+            <xsd:sequence>
+              <xsd:element name="session_code_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getSessionsAvailableCourseTreeResponse">
+            <xsd:sequence>
+              <xsd:element name="CourseDetailsTree" nillable="true" type="tns:ArrayOfCourseDetailsTree"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CourseDetailsTree">
+            <xsd:sequence>
+              <xsd:element name="rowId" nillable="true" type="xsd:string"/>
+              <xsd:element name="parentRowId" nillable="true" type="xsd:string"/>
+              <xsd:element name="nodeName" nillable="true" type="xsd:string"/>
+              <xsd:element name="DEFAULT_TERMS" nillable="true" type="xsd:string"/>
+              <xsd:element name="TERM_NO" nillable="true" type="xsd:string"/>
+              <xsd:element name="START_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="END_DATE" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfCourseDetailsTree">
+<xsd:sequence>
+			<xsd:element name="ArrayOfCourseDetailsTreeItem" type="tns:CourseDetailsTree" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getSessionsAvailableCourseTree" type="tns:getSessionsAvailableCourseTree"/>
+			<xsd:element name="getSessionsAvailableCourseTreeResponse" type="tns:getSessionsAvailableCourseTreeResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getCourseTree_WSD_PortType_getSessionsAvailableCourseTree">
+    <wsdl:part name="parameters" element="tns:getSessionsAvailableCourseTree">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getCourseTree_WSD_PortType_getSessionsAvailableCourseTreeResponse">
+    <wsdl:part name="parameters" element="tns:getSessionsAvailableCourseTreeResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getCourseTree_WSD_PortType">
+    <wsdl:operation name="getCourseTree">
+      <wsdl:input message="tns:getCourseTree_WSD_PortType_getSessionsAvailableCourseTree">
+    </wsdl:input>
+      <wsdl:output message="tns:getCourseTree_WSD_PortType_getSessionsAvailableCourseTreeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GRASS_UI_Courses_WSD_getCourseTree_WSD_Binder" type="tns:getCourseTree_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getCourseTree">
+      <soap:operation soapAction="GRASS_UI_Courses_WSD_getCourseTree_WSD_Binder_getCourseTree" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getCourseTree_WSD">
+    <wsdl:port name="GRASS_UI_Courses_WSD_getCourseTree_WSD_Port" binding="tns:GRASS_UI_Courses_WSD_getCourseTree_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/GRASS_UI.Courses.WSD:getCourseTree_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

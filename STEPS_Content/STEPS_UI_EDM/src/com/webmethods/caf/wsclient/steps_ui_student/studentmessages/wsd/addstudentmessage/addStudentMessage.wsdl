@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="addStudentMessage" targetNamespace="http://saas204/STEPS_UI_Student.StudentMessages.WSD:addStudentMessage" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:tns="http://saas204/STEPS_UI_Student.StudentMessages.WSD:addStudentMessage" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas204/STEPS_UI_Student.StudentMessages.WSD:addStudentMessage" xmlns:tns="http://saas204/STEPS_UI_Student.StudentMessages.WSD:addStudentMessage" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="addStudentMessage" type="tns:addStudentMessage"/>
+          <xsd:element name="addStudentMessageResponse" type="tns:addStudentMessageResponse"/>
+          <xsd:complexType name="addStudentMessage">
+            <xsd:sequence>
+              <xsd:element name="newStudMsg" nillable="true" type="tns:StudMessage"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudMessage">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="stud_msg_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="created_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="message_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="display_from" nillable="true" type="xsd:string"/>
+              <xsd:element name="display_to" nillable="true" type="xsd:string"/>
+              <xsd:element name="subject" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="addStudentMessageResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="addStudentMessage_PortType_addStudentMessageResponse">
+    <wsdl:part name="parameters" element="tns:addStudentMessageResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addStudentMessage_PortType_addStudentMessage">
+    <wsdl:part name="parameters" element="tns:addStudentMessage">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="addStudentMessage_PortType">
+    <wsdl:operation name="addStudentMessage">
+      <wsdl:input message="tns:addStudentMessage_PortType_addStudentMessage">
+    </wsdl:input>
+      <wsdl:output message="tns:addStudentMessage_PortType_addStudentMessageResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentMessages_WSD_addStudentMessage_Binder" type="tns:addStudentMessage_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="addStudentMessage">
+      <soap:operation soapAction="STEPS_UI_Student_StudentMessages_WSD_addStudentMessage_Binder_addStudentMessage" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.StudentMessages.WSD.addStudentMessage">
+    <wsdl:port name="STEPS_UI_Student_StudentMessages_WSD_addStudentMessage_Port" binding="tns:STEPS_UI_Student_StudentMessages_WSD_addStudentMessage_Binder">
+      <soap:address location="http://saas93:5555/ws/STEPS_UI_Student.StudentMessages.WSD.addStudentMessage/STEPS_UI_Student_StudentMessages_WSD_addStudentMessage_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,1477 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='AwardDefaultviewView' />
+  <property name='preferencesBean' value='Award' />
+  <design-time-attribute name='portlet' value='award' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='awardForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{AwardDefaultviewView.createClientSideError}' signature='java.lang.String action()' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='awardForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{AwardDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{AwardDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{AwardDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{AwardDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getAwardedErrorScript' />
+          <property name='rendered' value='#{AwardDefaultviewView.getAwarded.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{AwardDefaultviewView.getAwarded.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setAwardedErrorScript' />
+          <property name='rendered' value='#{AwardDefaultviewView.setAwarded.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{AwardDefaultviewView.setAwarded.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getValidationInfoErrorScript' />
+          <property name='rendered' value='#{AwardDefaultviewView.getValidationInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{AwardDefaultviewView.getValidationInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getAwardGeneralInfoErrorScript' />
+          <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setAwardGeneralInfoErrorScript' />
+          <property name='rendered' value='#{AwardDefaultviewView.setAwardGeneralInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{AwardDefaultviewView.setAwardGeneralInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getDebtInfoErrorScript' />
+          <property name='rendered' value='#{AwardDefaultviewView.getDebtInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{AwardDefaultviewView.getDebtInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='processDuplicateRequestErrorScript' />
+          <property name='value' value='#{AwardDefaultviewView.processDuplicateRequest.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getSuspendInfoErrorScript' />
+          <property name='rendered' value='#{AwardDefaultviewView.getSuspendInfo.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{AwardDefaultviewView.getSuspendInfo.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='setAwardGivenErrorScript' />
+          <property name='rendered' value='#{AwardDefaultviewView.setAwardGiven.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{AwardDefaultviewView.setAwardGiven.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='createPaymentMessageBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='createPaymentMessage' />
+        <property name='rendered' value='#{AwardDefaultviewView.checkManPayments == &apos;false&apos;}' />
+        <property name='value' value=' if(CAF.model(&quot;#{activePageBean.clientIds[&apos;paymentMessageModalBox&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;paymentMessageModalBox&apos;]}&quot;).show();&#13;&#10;} &#13;&#10;' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{AwardDefaultviewView.award.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+      <property name='id' value='propertyGroup' />
+      <property name='label' value='Award Notice' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine13' />
+        <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+          <property name='id' value='htmlSelectBooleanCheckbox1' />
+          <property name='label' value='Suppress Award Letter' />
+          <property name='onchange' value='//if(CAF.model(&apos;#{activePageBean.clientIds[&apos;setAwardgeneralInfoHiddenCmd&apos;]}&apos;)!=null) {&#13;&#10;//&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;setAwardgeneralInfoHiddenCmd&apos;]}&apos;).raise();&#13;&#10;//}' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.sal_destination}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+          <property name='action' value='#{AwardDefaultviewView.setAwardGeneralInfo.refresh}' signature='java.lang.String action()' />
+          <property name='id' value='setAwardgeneralInfoHiddenCmd' />
+          <property name='refresh' value='awardForm:propertyGroup' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine14' />
+        <property name='label' value='Remark' />
+        <control component-type='com.webmethods.caf.faces.standard.HtmlInputTextarea' renderer-type='com.webmethods.caf.faces.Textarea'>
+          <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+            <property name='customErrorMsg' value='Maximum 500 characters' />
+            <property name='pattern' value='^.{0,500}$' />
+          </validator>
+          <property name='cols' value='100' />
+          <property name='id' value='remarkAwardNotice' />
+          <property name='onblur' value=' ' />
+          <property name='onchange' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='onselect' value=' ' />
+          <property name='rows' value='5' />
+          <property name='validator' value='#{AwardDefaultviewView.remarkAwardNotice_validator}' signature='void validate(javax.faces.context.FacesContext, javax.faces.component.UIComponent, java.lang.Object)' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.remark}' />
+          <property name='width' value='input20' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine19' />
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.updateGeneralInfo}' signature='java.lang.String action()' />
+          <property name='id' value='button' />
+          <property name='value' value='Update' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <property name='disabled' value='#{AwardDefaultviewView.award.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+      <property name='id' value='careExperiencedPropertyGroup' />
+      <property name='label' value='Timing of Payments' />
+      <property name='rendered' value='#{AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isTOPVisible}' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='timingOfPaymentsPropertyLine' />
+        <control component-type='com.webmethods.caf.faces.select.SelectOneRadio' renderer-type='com.webmethods.caf.faces.Radio'>
+          <property name='disabled' value='#{((!securityRoles[&quot;STEPSTLRole&quot;]) &amp;&amp; (AwardDefaultviewView.timingOfPaymentsOption != &quot;D&quot;))}' />
+          <property name='disabledClass' value='disabled' />
+          <property name='enabledClass' value='enabled' />
+          <property name='id' value='timingOfPaymentsRBG' />
+          <property name='value' value='#{AwardDefaultviewView.timingOfPaymentsOption}' />
+          <property name='width' value='input20' />
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='twelveMonthInstalmentsOption' />
+            <property name='itemLabel' value='12 Month Instalments' />
+            <property name='itemValue' value='Y' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='courseTermInstalmentsOption' />
+            <property name='itemLabel' value='Course Term Instalments' />
+            <property name='itemValue' value='N' />
+          </control>
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='defaultInstalmentOption' />
+            <property name='itemLabel' value='Default Instalments' />
+            <property name='itemValue' value='D' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='paymentOptionLastChangedPropertyLine' />
+        <property name='label' value='Payment Option Last Changed' />
+        <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+          <property name='dir' value='RTL' />
+          <property name='disabled' value='true' />
+          <property name='id' value='paymentOptionLastChangedDate' />
+          <property name='readonly' value='true' />
+          <property name='showTime' value='false' />
+          <property name='showTimezone' value='false' />
+          <property name='title' value='Payment Option Last Changed' />
+          <property name='value' value='#{AwardDefaultviewView.timingOfPaymentsLastChanged}' />
+          <property name='valuePattern' value='dd/MM/yyyy' />
+          <property name='width' value='input6' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='updateTimingOfPaymentsPropertyLine' />
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.updateTimingOfPaymentsWarningsCheckButton}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{((!securityRoles[&quot;STEPSTLRole&quot;]) &amp;&amp; (AwardDefaultviewView.timingOfPaymentsOption != &quot;D&quot;))}' />
+          <property name='id' value='updateTimingOfPaymentsWarningsCheckButton' />
+          <property name='refresh' value='awardForm:careExperiencedPropertyGroup' />
+          <property name='value' value='Update' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='timingOfPaymentsBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='timingOfPaymentsWarningScript' />
+          <property name='rendered' value='#{AwardDefaultviewView.displayTOPWarning==true}' />
+          <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;confirmInstalmentChangeModal&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;confirmInstalmentChangeModal&apos;]}&quot;).refresh();&#13;&#10;} &#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;confirmInstalmentChangeModal&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;confirmInstalmentChangeModal&apos;]}&quot;).show();&#13;&#10;} ' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{AwardDefaultviewView.award.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+      <property name='id' value='awardTypesPropertyGroup' />
+      <property name='label' value='Award Types' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine43' />
+        <property name='rendered' value='#{!AwardDefaultviewView.getValidationInfo.result.availableGroups.isUgPgGroupVisible &amp;&amp; !AwardDefaultviewView.getValidationInfo.result.availableGroups.isNMSBGroupVisible}' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText14' />
+          <property name='raw' value='true' />
+          <property name='rendered' value='' />
+          <property name='value' value='Please enter  course details on Course Details page to view Award types.' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='propertySubGroup1' />
+        <property name='rendered' value='#{AwardDefaultviewView.getValidationInfo.result.availableGroups.isUgPgGroupVisible}' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText19' />
+          <property name='rendered' value='#{AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+          <property name='styleClass' value='portlet-section-text' />
+          <property name='value' value='Undergraduate &amp; Postgraduate' />
+        </control>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText13' />
+          <property name='rendered' value='#{AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent == true}' />
+          <property name='styleClass' value='portlet-section-text' />
+          <property name='value' value='Graduate Apprentice' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow3' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell5' />
+            <property name='width' value='330px' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='tuitionFeesPropertyLine' />
+              <property name='label' value='Tuition Fees' />
+              <property name='rendered' value='#{(AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code&gt;=&apos;2021&apos; &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent==true)|| AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isTuitionFeesVisible}' />
+                <property name='id' value='tuitionFeesCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_fee}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='assessLoanPropertyLine' />
+              <property name='label' value='Assess Loan' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isAssesLoanVisible}' />
+                <property name='id' value='assessLoanCheckbox' />
+                <property name='onclick' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;assessLoanCheckbox&apos;]}&quot;)!=null) {&#13;&#10;&#9;if(!CAF.model(&quot;#{activePageBean.clientIds[&apos;assessLoanCheckbox&apos;]}&quot;).getValue()) {&#9;&#13;&#10;&#9;&#9;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;studentLoanCheckbox&apos;]}&quot;)!=null) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;studentLoanCheckbox&apos;]}&quot;).setValue(false);&#13;&#10;&#9;&#9;}&#9;&#9;&#13;&#10;&#9;} &#13;&#10;}  ' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.assess_loan}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='studentLoanPropertyLine' />
+              <property name='label' value='Student Loan' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isStudentLoanVisible}' />
+                <property name='id' value='studentLoanCheckbox' />
+                <property name='onblur' value=' ' />
+                <property name='onchange' value=' ' />
+                <property name='onclick' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;studentLoanCheckbox&apos;]}&quot;)!=null) {&#13;&#10;&#9;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;studentLoanCheckbox&apos;]}&quot;).getValue()) {&#9;&#13;&#10;&#9;&#9;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;assessLoanCheckbox&apos;]}&quot;)!=null) {&#13;&#10;&#9;&#9;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;assessLoanCheckbox&apos;]}&quot;).setValue(true);&#13;&#10;&#9;&#9;}&#9;&#9;&#13;&#10;&#9;} &#13;&#10;}  ' />
+                <property name='ondblclick' value=' ' />
+                <property name='onfocus' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_loan}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='bursaryPropertyLine' />
+              <property name='label' value='Bursary' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isBursaryVisible}' />
+                <property name='id' value='bursaryCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_bursary}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='smaPropertyLine' />
+              <property name='label' value='SMA' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code==&apos;2011&apos; || AwardDefaultviewView.getAwardGeneralInfo.result.session_code==&apos;2012&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isSMAVisible}' />
+                <property name='id' value='htmlSelectBooleanCheckbox2' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_sma}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='dependantsAllowancePropertyLine' />
+              <property name='label' value='Dependants Allowance' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &gt; &apos;2012&apos; &amp;&amp; AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;=&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isDependantsAllowanceVisible}' />
+                <property name='id' value='dependantsGrantCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_dep_grant}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='dependantsAllowancePropertyLine2012' />
+              <property name='label' value='Dependants Grant' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;=&apos;2012&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.nmsbGroup.isDependantsAllowanceVisible}' />
+                <property name='id' value='htmlSelectBooleanCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_dep_grant}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='loneParentGrantPropertyLine' />
+              <property name='label' value='Lone Parents Grant' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isLPGVisible}' />
+                <property name='id' value='loneParentCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_lpg}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='loneParentChildCareGrantPropertyLine' />
+              <property name='label' value='Lone Parents Childcare Grant' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code==&apos;2011&apos; || AwardDefaultviewView.getAwardGeneralInfo.result.session_code==&apos;2012&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isLPCGVisible}' />
+                <property name='id' value='loneParentChildCareCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_lpcg}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='cesbPropertyLine' />
+              <property name='label' value='Care Experienced Student Bursary' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isCESBVisible}' />
+                <property name='id' value='careExpBursaryCheckBox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_cesb}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='pgEdPsychMScFeesCBPropertyLine' />
+              <property name='label' value='MSc Fees Grant' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;=&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isPgEdPsychFeesVisible}' />
+                <property name='id' value='pgEdPsychMScFeesCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_pgedpsych_fees}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='pgEdPsychQepsFeesCBPropertyLine' />
+              <property name='label' value='QEP(S) Fees Grant' />
+              <property name='rendered' value='false' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='id' value='pgEdPsychQepsFeesCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_pgedpsych_qeps}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='pgEdPsychLivingCostsGrantCBPropertyLine' />
+              <property name='label' value='Educational Psychology Living Costs Grant' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;=&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='id' value='pgEdPsychLivingCostsGrantCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_pgedpsych_grant}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='phdEdPsychFeesCBPropertyLine' />
+              <property name='label' value='PhD Fees Grant' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &gt;&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isPgEdPsychFeesVisible}' />
+                <property name='id' value='phdEdPsychFeesCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_pgedpsych_fees_phd}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='phdEdPsychLivingCostsGrantCBPropertyLine' />
+              <property name='label' value='PhD Educational Psychology Living Costs Grant' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &gt;&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='id' value='phdEdPsychLivingCostsGrantCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_pgedpsych_grant_phd}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='summAccomGrantPropertyLine' />
+              <property name='label' value='Summer Accommodation Grant' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isSAGVisable}' />
+                <property name='id' value='summAccomGrantCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_sag}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell6' />
+            <property name='width' value='326px' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine21' />
+              <property name='rendered' value='#{(AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code&gt;=&apos;2021&apos; &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent==true)|| AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='feesCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.fees}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='feesStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;feesStatusList&apos;]}&quot;);&#13;&#10;var originalFeesStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;feesCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalFeesStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalFeesStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalFeesStatus.getValue()==&apos;&apos;){&#13;&#10;originalFeesStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalFeesStatus.getValue() ==&apos;Assessed&apos; || originalFeesStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.fees}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems2' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine22' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true}' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine23' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='loanCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.loan}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='loanStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;loanStatusList&apos;]}&quot;);&#13;&#10;var originalLoanStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;loanCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalLoanStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalLoanStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalLoanStatus.getValue()==&apos;&apos;){&#13;&#10;originalLoanStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalLoanStatus.getValue() ==&apos;Assessed&apos; || originalLoanStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalLoanStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalLoanStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.loan}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems3' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine24' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='bursaryCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.bursary}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='bursaryStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;bursaryStatusList&apos;]}&quot;);&#13;&#10;var originalBursaryStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;bursaryCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalBursaryStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalBursaryStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalBursaryStatus.getValue()==&apos;&apos;){&#13;&#10;originalBursaryStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalBursaryStatus.getValue() ==&apos;Assessed&apos; || originalBursaryStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalBursaryStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalBursaryStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.bursary}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems4' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine25' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code==&apos;2011&apos; || AwardDefaultviewView.getAwardGeneralInfo.result.session_code==&apos;2012&apos;}' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine26' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &gt; &apos;2012&apos; &amp;&amp; AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;=&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='depGrantCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.depGrant}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='depGrantStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;depGrantStatusList&apos;]}&quot;);&#13;&#10;var originalDepGrantStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;depGrantCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalDepGrantStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalDepGrantStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalDepGrantStatus.getValue()==&apos;&apos;){&#13;&#10;originalDepGrantStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalDepGrantStatus.getValue() ==&apos;Assessed&apos; || originalDepGrantStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalDepGrantStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalDepGrantStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.depGrant}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems5' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine27' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;=&apos;2012&apos;}' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine28' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='lpGrantCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.lpGrant}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='lpGrantStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;lpGrantStatusList&apos;]}&quot;);&#13;&#10;var originalLpGrantStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;lpGrantCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalLpGrantStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalLpGrantStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalLpGrantStatus.getValue()==&apos;&apos;){&#13;&#10;originalLpGrantStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalLpGrantStatus.getValue() ==&apos;Assessed&apos; || originalLpGrantStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalLpGrantStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalLpGrantStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.lpGrant}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems6' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine29' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code==&apos;2011&apos; || AwardDefaultviewView.getAwardGeneralInfo.result.session_code==&apos;2012&apos;}' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine45' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych!=true &amp;&amp; AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isGaStudent!=true}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='careExpCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.careExpBursary}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='careExpStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;careExpStatusList&apos;]}&quot;);&#13;&#10;var originalCareExpStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;careExpCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalCareExpStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalCareExpStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalCareExpStatus.getValue()==&apos;&apos;){&#13;&#10;originalCareExpStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalCareExpStatus.getValue() ==&apos;Assessed&apos; || originalCareExpStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalCareExpStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalCareExpStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='useClientSideValidation' value='false' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.careExpBursary}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems11' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='pgEdPsychMScFeesDDPropertyLine' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;=&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='pgEdPsychMScFeesCurrentStatus' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='pgEdPsychMScFeesStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychMScFeesStatusList&apos;]}&quot;);&#13;&#10;var originalPgEdPsychMScFeesStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychMScFeesCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalPgEdPsychMScFeesStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalPgEdPsychMScFeesStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychMScFeesStatus.getValue()==&apos;&apos;){&#13;&#10;originalPgEdPsychMScFeesStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychMScFeesStatus.getValue() ==&apos;Assessed&apos; || originalPgEdPsychMScFeesStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychMScFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychMScFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.pgEdPsychFees}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='pgEdPsychMScFeesOptionGroup' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='pgEdPsychQepsFeesDDPropertyLine' />
+              <property name='rendered' value='false' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='pgEdPsychQepsFeesCurrentStatus' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='pgEdPsychQepsFeesStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychQepsFeesStatusList&apos;]}&quot;);&#13;&#10;var originalPgEdPsychQepsFeesStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychQepsFeesCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalPgEdPsychQepsFeesStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalPgEdPsychQepsFeesStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychQepsFeesStatus.getValue()==&apos;&apos;){&#13;&#10;originalPgEdPsychQepsFeesStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychQepsFeesStatus.getValue() ==&apos;Assessed&apos; || originalPgEdPsychQepsFeesStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychQepsFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychQepsFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}&#13;&#10;' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.pgEdPsychQeps}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='pgEdPsychQepsFeesOptionGroup' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='pgEdPsychLivingCostsGrantDDPropertyLine' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;=&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='pgEdPsychLivingCostsGrantCurrentStatus' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='pgEdPsychLivingCostsGrantStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychLivingCostsGrantStatusList&apos;]}&quot;);&#13;&#10;var originalPgEdPsychGrantStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychLivingCostsGrantCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalPgEdPsychGrantStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalPgEdPsychGrantStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychGrantStatus.getValue()==&apos;&apos;){&#13;&#10;originalPgEdPsychGrantStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychGrantStatus.getValue() ==&apos;Assessed&apos; || originalPgEdPsychGrantStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychGrantStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychGrantStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}&#13;&#10;' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.pgEdPsychGrant}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='pgEdPsychLivingCostsGrantOptionGroup' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='phdEdPsychFeesDDPropertyLine' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &gt;&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='phdEdPsychFeesCurrentStatus' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='phdEdPsychFeesStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychMScFeesStatusList&apos;]}&quot;);&#13;&#10;var originalPgEdPsychMScFeesStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychMScFeesCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalPgEdPsychMScFeesStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalPgEdPsychMScFeesStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychMScFeesStatus.getValue()==&apos;&apos;){&#13;&#10;originalPgEdPsychMScFeesStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychMScFeesStatus.getValue() ==&apos;Assessed&apos; || originalPgEdPsychMScFeesStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychMScFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychMScFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.pgEdPsychFees}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='phdEdPsychFeesOptionGroup' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='phdEdPsychLivingCostsGrantDDPropertyLine' />
+              <property name='rendered' value='#{AwardDefaultviewView.isPgEdPsych==true &amp;&amp; AwardDefaultviewView.getAwardGeneralInfo.result.session_code &gt;&apos;2024&apos;}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='phdEdPsychLivingCostsGrantCurrentStatus' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='phdEdPsychLivingCostsGrantStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychLivingCostsGrantStatusList&apos;]}&quot;);&#13;&#10;var originalPgEdPsychGrantStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;pgEdPsychLivingCostsGrantCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalPgEdPsychGrantStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalPgEdPsychGrantStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychGrantStatus.getValue()==&apos;&apos;){&#13;&#10;originalPgEdPsychGrantStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalPgEdPsychGrantStatus.getValue() ==&apos;Assessed&apos; || originalPgEdPsychGrantStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychGrantStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalPgEdPsychGrantStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}&#13;&#10;' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.pgEdPsychGrant}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='phdEdPsychLivingCostsGrantOptionGroup' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='dir' value='rtl' />
+            <property name='height' value='15px' />
+            <property name='id' value='staticCell3' />
+            <property name='width' value='341px' />
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{AwardDefaultviewView.showAwardStatusMessages_action}' signature='java.lang.String action()' />
+              <property name='id' value='showAwardStatusMessages' />
+              <property name='refresh' value='awardForm:modalDialog' />
+              <property name='toggle' value='awardForm:modalDialog' />
+              <property name='value' value='SHOW AWARD STATUS MESSAGES' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='height' value='35px' />
+          <property name='id' value='staticRow2' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='height' value='4px' />
+            <property name='id' value='staticCell9' />
+            <property name='width' value='672px' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='dir' value='rtl' />
+            <property name='height' value='17px' />
+            <property name='id' value='staticCell4' />
+            <property name='width' value='226px' />
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{AwardDefaultviewView.updateAwardStatus_action}' signature='java.lang.String action()' />
+              <property name='id' value='updateAwardStatus' />
+              <property name='value' value='UPDATE' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='propertySubGroup2' />
+        <property name='rendered' value='#{AwardDefaultviewView.getValidationInfo.result.availableGroups.isNMSBGroupVisible}' />
+        <facet name='label'>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText15' />
+            <property name='value' value='Nursing &amp; Midwifery' />
+          </control>
+        </facet>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow4' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell7' />
+            <property name='width' value='330px' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='nmsbTuitionFeesPropertyLine' />
+              <property name='label' value='Tuition Fees' />
+              <property name='rendered' value='#{AwardDefaultviewView.getValidationInfo.result.nmsbGroup.isTuitionFeesVisible==true}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='' />
+                <property name='id' value='nmsbTuitionFeesCheckbox' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_fee}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='initialExpensesPropertyLine' />
+              <property name='label' value='Initial Expenses' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.nmsbGroup.isInitialExpensesVisible}' />
+                <property name='id' value='htmlSelectBooleanCheckbox20' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.nmsb_init_expenses}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='nmsbPropertyLine' />
+              <property name='label' value='NMSB' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.nmsbGroup.isNMSBVisible}' />
+                <property name='id' value='htmlSelectBooleanCheckbox21' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_nmsb}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='dependantsAllowanceNMSB' />
+              <property name='label' value='Dependants Allowance' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &gt; &apos;2012&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isDependantsAllowanceVisible}' />
+                <property name='id' value='dependantsGrantCheckbox2' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_dep_grant}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='dependantsAllowanceNMSB2012' />
+              <property name='label' value='Dependants Grant' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;= &apos;2012&apos;}' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isDependantsAllowanceVisible}' />
+                <property name='id' value='dependantsGrantCheckbox1' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_dep_grant}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='singleParentsAllowancePropertyLine' />
+              <property name='label' value='Single Parents Allowance' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.nmsbGroup.isSPAVisible}' />
+                <property name='id' value='htmlSelectBooleanCheckbox22' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_spa}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='childcareAllowancePropertyLine' />
+              <property name='label' value='Childcare Allowance for Parents' />
+              <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                <property name='disabled' value='#{!AwardDefaultviewView.getValidationInfo.result.nmsbGroup.isCAPVisible}' />
+                <property name='id' value='htmlSelectBooleanCheckbox23' />
+                <property name='value' value='#{AwardDefaultviewView.getAwarded.result.awarded.calc_lpcg}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell8' />
+            <property name='width' value='326px' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine211' />
+              <property name='rendered' value='#{AwardDefaultviewView.getValidationInfo.result.nmsbGroup.isTuitionFeesVisible==true}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='nmsbFeesCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.fees}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='nmsbFeesStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;feesStatusList&apos;]}&quot;);&#13;&#10;var originalFeesStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;feesCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalFeesStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalFeesStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalFeesStatus.getValue()==&apos;&apos;){&#13;&#10;originalFeesStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalFeesStatus.getValue() ==&apos;Assessed&apos; || originalFeesStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalFeesStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.fees}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems21' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine35' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine34' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='nmsbBursaryCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.nmsbBursary}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='nmsbBursaryStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;nmsbBursaryStatusList&apos;]}&quot;);&#13;&#10;var originalNmsbBursaryStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;nmsbBursaryCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalNmsbBursaryStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalNmsbBursaryStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalNmsbBursaryStatus.getValue()==&apos;&apos;){&#13;&#10;originalNmsbBursaryStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalNmsbBursaryStatus.getValue() ==&apos;Assessed&apos; || originalNmsbBursaryStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalNmsbBursaryStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalNmsbBursaryStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.nmsbBursary}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems7' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine33' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &gt; &apos;2012&apos;}' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='nmsbDepAllowCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.nmsbDepAllow}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='nmsbDepAllowStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;nmsbDepAllowStatusList&apos;]}&quot;);&#13;&#10;var originalNmsbDepAllowStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;nmsbDepAllowCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalNmsbDepAllowStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalNmsbDepAllowStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalNmsbDepAllowStatus.getValue()==&apos;&apos;){&#13;&#10;originalNmsbDepAllowStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalNmsbDepAllowStatus.getValue() ==&apos;Assessed&apos; || originalNmsbDepAllowStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalNmsbDepAllowStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalNmsbDepAllowStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.nmsbDepAllow}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems8' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine32' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;= &apos;2012&apos;}' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine31' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='nmsbSpAllowCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.nmsbSPAllow}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='nmsbSpAllowStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;nmsbSpAllowStatusList&apos;]}&quot;);&#13;&#10;var originalNmsbSpAllowStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;nmsbSpAllowCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalNmsbSpAllowStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalNmsbSpAllowStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalNmsbSpAllowStatus.getValue()==&apos;&apos;){&#13;&#10;originalNmsbSpAllowStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalNmsbSpAllowStatus.getValue() ==&apos;Assessed&apos; || originalNmsbSpAllowStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalNmsbSpAllowStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalNmsbSpAllowStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.nmsbSPAllow}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems9' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine30' />
+              <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+                <property name='id' value='nmsbChildcareAllowCurrentStatus' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.nmsbChildcareAllow}' />
+              </control>
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='nmsbChildcareAllowStatusList' />
+                <property name='onchange' value='var dropdown = CAF.model(&quot;#{activePageBean.clientIds[&apos;nmsbChildcareAllowStatusList&apos;]}&quot;);&#13;&#10;var originalNmsbChildcareAllowStatus = CAF.model(&quot;#{activePageBean.clientIds[&apos;nmsbChildcareAllowCurrentStatus&apos;]}&quot;);&#13;&#10;&#13;&#10;function keepChange() {&#13;&#10;&#9;originalNmsbChildcareAllowStatus.setValue(dropdown.selected());&#13;&#10;}&#13;&#10;&#13;&#10;function revertChange() {&#13;&#10;&#9;dropdown.setSelected(originalNmsbChildcareAllowStatus);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalNmsbChildcareAllowStatus.getValue()==&apos;&apos;){&#13;&#10;originalNmsbChildcareAllowStatus.setValue(&apos; &apos;);&#13;&#10;}&#13;&#10;&#13;&#10;if(originalNmsbChildcareAllowStatus.getValue() ==&apos;Assessed&apos; || originalNmsbChildcareAllowStatus.getValue() ==&apos;Assessed(NMT)&apos; ) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalNmsbChildcareAllowStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;} else if(dropdown.getValue() == &apos;Assessed&apos; || dropdown.getValue() == &apos;Assessed(NMT)&apos; || dropdown.getValue() == &apos; &apos; || dropdown.getValue() == &apos;Rejected(SYS)&apos;) {&#13;&#10;&#9;alert(&apos;Invalid Selection. \nStatus cannot be updated from &quot;&apos; +originalNmsbChildcareAllowStatus + &apos;&quot;  to &quot;&apos; + dropdown.getValue() + &apos;&quot;.&apos;);&#13;&#10;&#9;revertChange();&#13;&#10;}&#13;&#10;else {&#13;&#10;&#9;keepChange();&#13;&#10;}' />
+                <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.nmsbChildcareAllow}' />
+                <property name='width' value='input20' />
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems10' />
+                  <property name='value' value='#{AwardDefaultviewView.awardStatusTypes.statusList}' />
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell12' />
+            <property name='width' value='351px' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine36' />
+              <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                <property name='action' value='#{AwardDefaultviewView.showAwardStatusMessages_action}' signature='java.lang.String action()' />
+                <property name='id' value='showAwardStatusMessages1' />
+                <property name='refresh' value='awardForm:modalDialog' />
+                <property name='toggle' value='awardForm:modalDialog' />
+                <property name='value' value='SHOW AWARD STATUS MESSAGES' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine37' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine38' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &gt; &apos;2012&apos;}' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine39' />
+              <property name='rendered' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.session_code &lt;= &apos;2012&apos;}' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine40' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine42' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine41' />
+              <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                <property name='action' value='#{AwardDefaultviewView.updateAwardStatusNmsb_action}' signature='java.lang.String action()' />
+                <property name='id' value='updateAwardStatusNmsb' />
+                <property name='value' value='UPDATE' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{AwardDefaultviewView.award.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+      <property name='id' value='awardInformationPropertyGroup' />
+      <property name='label' value='Award Information' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine' />
+        <property name='label' value='Date Application Received' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText1' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.date_app_rcvd}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine1' />
+        <property name='label' value='Date Web Application Submitted' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText2' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.date_web_app_sub}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine2' />
+        <property name='label' value='Original Processing Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText3' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.orig_proc_date}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine3' />
+        <property name='label' value='Last Employee' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText4' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.last_employee}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine4' />
+        <property name='label' value='Original Employee' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText5' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.original_employee}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine5' />
+        <property name='label' value='Last Calculation Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText6' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.last_calc_date}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine6' />
+        <property name='label' value='Last Letter Date' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText7' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.last_letter_date}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine20' />
+        <property name='label' value='Student Status' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.studentStatus}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine7' />
+        <property name='label' value='No Award Letters Issued' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText8' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.no_award_ltrs_issued}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine8' />
+        <property name='label' value='Award Given' />
+        <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+          <property name='disabledClass' value='disabled' />
+          <property name='enabledClass' value='enabled' />
+          <property name='id' value='awardGivenSelectOneMenu' />
+          <property name='onchange' value='var awardgivenobject = CAF.model(&quot;#{activePageBean.clientIds[&apos;awardGivenSelectOneMenu&apos;]}&quot;);&#13;&#10;var selecteditem = awardgivenobject.selected();&#13;&#10;&#13;&#10;var hiddenobject = CAF.model(&quot;#{activePageBean.clientIds[&apos;originalAwardGivenInputHidden&apos;]}&quot;);&#13;&#10;var original_value = hiddenobject.getValue();&#13;&#10;&#13;&#10;if(selecteditem==&quot;A&quot; || selecteditem==&quot;B&quot; || selecteditem==&quot;C&quot;)&#13;&#10;{&#13;&#10;&#9;awardgivenobject.setSelected(original_value);&#13;&#10;} else {&#13;&#10;&#9;hiddenobject.setValue(selecteditem);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;awardGivenHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}' />
+          <property name='onclick' value=' ' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.award_given}' />
+          <control component-type='javax.faces.SelectItem' renderer-type=''>
+            <property name='id' value='nullSelectItem' />
+            <property name='value' value='Please select...' />
+          </control>
+          <control component-type='javax.faces.SelectItems' renderer-type=''>
+            <property name='id' value='selectItems1' />
+            <property name='value' value='#{AwardDefaultviewView.awardDDProvider}' />
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='originalAwardGivenInputHidden' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.award_given}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+          <property name='action' value='#{AwardDefaultviewView.updateAwardGiven}' signature='java.lang.String action()' />
+          <property name='id' value='awardGivenHiddenCmd' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='pgEdPsychDeclarationPropertyLine' />
+        <property name='label' value='PG Educational Psychology Declaration Date' />
+        <property name='rendered' value='#{AwardDefaultviewView.getValidationInfo.result.ugpgGroup.isPgEdPsychDeclarationVisible==true}' />
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='pgEdPsychDeclarationDateText' />
+          <property name='raw' value='true' />
+          <property name='value' value='#{AwardDefaultviewView.getAwardGeneralInfo.result.date_web_app_sub}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='calcMessageBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow' />
+          <property name='width' value='100%' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='align' value='center' />
+            <property name='id' value='staticCell' />
+            <property name='width' value='100%' />
+            <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+              <property name='footerClass' value='portlet-section-footer' />
+              <property name='headerClass' value='portlet-section-subheader' />
+              <property name='id' value='asyncTable' />
+              <property name='onclick' value=' ' />
+              <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+              <property name='rows' value='10' />
+              <property name='selectedRowClass' value='portlet-section-selected' />
+              <property name='value' value='#{AwardDefaultviewView.calcErrorMsgProvider}' />
+              <property name='var' value='errorMsg' />
+              <property name='width' value='100%' />
+              <facet name='footer'>
+                <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+                  <property name='id' value='prevNext' />
+                </control>
+              </facet>
+              <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                <property name='id' value='htmlTableColumn' />
+                <property name='label' value='Error Msg' />
+                <property name='sort' value='#{errorMsg}' />
+                <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <property name='id' value='htmlOutputText' />
+                  <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold' />
+                  <property name='value' value='#{errorMsg}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='script' />
+        <property name='value' value='CAF.model(&quot;#{activePageBean.clientIds[&apos;calcMessageBlockPanel&apos;]}&quot;).refresh();' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='finalYearWarningModalScript' />
+        <property name='rendered' value='#{AwardDefaultviewView.displayFinalYearWarning==true}' />
+        <property name='value' value='if(CAF.model(&quot;#{activePageBean.clientIds[&apos;finalYearTOPModal&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;finalYearTOPModal&apos;]}&quot;).refresh();&#13;&#10;} &#13;&#10;&#13;&#10;if(CAF.model(&quot;#{activePageBean.clientIds[&apos;finalYearTOPModal&apos;]}&quot;)!=null) {&#13;&#10;&#9;CAF.model(&quot;#{activePageBean.clientIds[&apos;finalYearTOPModal&apos;]}&quot;).show();&#13;&#10;} ' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='blockEdgePanel' />
+      <facet name='leftEdge'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.checkFinalYearBeforeCalc}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{AwardDefaultviewView.award.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+          <property name='id' value='calcButton' />
+          <property name='refresh' value='awardForm' />
+          <property name='toggle' value='_none' />
+          <property name='value' value='CALCULATE AWARD' />
+        </control>
+      </facet>
+      <facet name='rightEdge'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.duplicateAwardNotice}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+          <property name='id' value='dupAWButton' />
+          <property name='value' value='DUPLICATE AWARD NOTICE' />
+        </control>
+      </facet>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='disabled' value='#{AwardDefaultviewView.award.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+      <property name='id' value='debtPropertyGroup' />
+      <property name='label' value='Debt' />
+      <facet name='label'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.updateDebt}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{AwardDefaultviewView.award.editMode!=&apos;true&apos;}' />
+          <property name='id' value='debtUpdateButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='awardForm:debtPropertyGroup' />
+          <property name='value' value='UPDATE' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow1' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='align' value='left' />
+          <property name='id' value='staticCell1' />
+          <property name='width' value='50%' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <property name='id' value='propertySubGroup3' />
+            <property name='label' value='Student Debt' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine9' />
+              <property name='label' value='Active Debt' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText9' />
+                <property name='value' value='#{AwardDefaultviewView.getDebtInfo.result.debt_amount}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine10' />
+              <property name='label' value='Debt Passed To Recoveries Team' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='Only numeric values  to two decimal places can be entered' />
+                  <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                </validator>
+                <property name='id' value='studDebtDef' />
+                <property name='maxlength' value='9' />
+                <property name='onblur' value=' ' />
+                <property name='onchange' value=' ' />
+                <property name='onclick' value=' ' />
+                <property name='ondblclick' value=' ' />
+                <property name='onfocus' value=' ' />
+                <property name='onkeydown' value=' ' />
+                <property name='onkeypress' value=' ' />
+                <property name='onkeyup' value=' ' />
+                <property name='onmousedown' value=' ' />
+                <property name='onmousemove' value=' ' />
+                <property name='onmouseout' value=' ' />
+                <property name='onmouseover' value=' ' />
+                <property name='onmouseup' value=' ' />
+                <property name='onselect' value=' ' />
+                <property name='size' value='9' />
+                <property name='value' value='#{AwardDefaultviewView.getDebtInfo.result.deferred_amount}' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine15' />
+              <property name='label' value='Total Debt' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='Only numeric values  to two decimal places can be entered' />
+                  <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                </validator>
+                <property name='id' value='htmlInputText2' />
+                <property name='maxlength' value='9' />
+                <property name='size' value='9' />
+                <property name='value' value='#{AwardDefaultviewView.getDebtInfo.result.total_debt}' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='align' value='left' />
+          <property name='id' value='staticCell2' />
+          <property name='width' value='50%' />
+          <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+            <property name='id' value='propertySubGroup' />
+            <property name='label' value='NMSB Debt' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine16' />
+              <property name='label' value='Active Debt' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlInputText3' />
+                <property name='value' value='#{AwardDefaultviewView.getNmsbDebtInfo.result.nmsb_debt_amount}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine17' />
+              <property name='label' value='NMSB Debt Passed To Recoveries Team' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='Only numeric values  to two decimal places can be entered' />
+                  <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                </validator>
+                <property name='id' value='htmlInputText4' />
+                <property name='maxlength' value='9' />
+                <property name='size' value='9' />
+                <property name='value' value='#{AwardDefaultviewView.getNmsbDebtInfo.result.nmsb_deferred_amount}' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+              <property name='id' value='propertyLine18' />
+              <property name='label' value='Total Debt' />
+              <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                  <property name='customErrorMsg' value='Only numeric values  to two decimal places can be entered' />
+                  <property name='pattern' value='^([0-9]{0,6}|[0-9]{0,6}\.[0-9]{0,2})$' />
+                </validator>
+                <property name='id' value='htmlInputText5' />
+                <property name='maxlength' value='9' />
+                <property name='size' value='9' />
+                <property name='value' value='#{AwardDefaultviewView.getNmsbDebtInfo.result.nmsb_total_debt}' />
+                <property name='width' value='input6' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='setTotalDeferredDebtErrorScript' />
+        <property name='rendered' value='#{AwardDefaultviewView.setTotalDeferredDebt.result.error_boolean==&apos;true&apos;}' />
+        <property name='value' value='#{AwardDefaultviewView.setTotalDeferredDebt.result.error_text}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='setNMSBTotalDebtErrorScript' />
+        <property name='rendered' value='#{AwardDefaultviewView.setNmsbTotalDeferredDebt.result.error_boolean == &apos;true&apos;}' />
+        <property name='value' value='#{AwardDefaultviewView.setNmsbTotalDeferredDebt.result.error_text}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+        <property name='id' value='propertyLine11' />
+        <property name='label' value='Debt Status' />
+        <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+          <property name='disabledClass' value='disabled' />
+          <property name='enabledClass' value='enabled' />
+          <property name='id' value='htmlInputText1' />
+          <property name='onblur' value=' ' />
+          <property name='onchange' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='value' value='#{AwardDefaultviewView.getDebtInfo.result.debt_status}' />
+          <control component-type='javax.faces.SelectItems' renderer-type=''>
+            <property name='id' value='selectItems' />
+            <property name='value' value='#{AwardDefaultviewView.debtstatusDDProvider}' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <property name='disabled' value='' />
+        <property name='id' value='debtOnlypropertyGroup' />
+        <property name='label' value='Debt Only' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='debtOnlyStaticRow' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='debtOnlyStaticCell' />
+            <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+              <property name='id' value='blockEdgePanel1' />
+              <facet name='leftEdge'>
+                <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+                  <property name='disabled' value='#{AwardDefaultviewView.award.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+                  <property name='id' value='debtOnlySelectBooleanCheckbox' />
+                  <property name='label' value='Debt Only' />
+                  <property name='useClientSideValidation' value='false' />
+                  <property name='value' value='#{AwardDefaultviewView.getDebtOnly.result.debtOnly}' />
+                </control>
+              </facet>
+              <facet name='rightEdge'>
+                <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+                  <property name='action' value='#{AwardDefaultviewView.debtOnlybutton_action}' signature='java.lang.String action()' />
+                  <property name='disabled' value='#{AwardDefaultviewView.award.editMode!=&apos;true&apos; || securityRoles[&quot;STEPSRegRole&quot;] || (!securityRoles[&quot;STEPSCWRole&quot;])}' />
+                  <property name='id' value='debtOnlybutton' />
+                  <property name='value' value='UPDATE' />
+                </control>
+              </facet>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='paymentMessageModalBox' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText11' />
+          <property name='value' value='Manual Payments' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.calculateAward}' signature='java.lang.String action()' />
+          <property name='id' value='button1' />
+          <property name='refresh' value='awardForm' />
+          <property name='toggle' value='awardForm:paymentMessageModalBox' />
+          <property name='value' value='Continue' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.resetManPayments}' signature='java.lang.String action()' />
+          <property name='id' value='cancelButton' />
+          <property name='refresh' value='_none' />
+          <property name='toggle' value='awardForm:paymentMessageModalBox' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+        <property name='id' value='htmlOutputText10' />
+        <property name='style' value='font-size: 11; font-weight: bold;' />
+        <property name='value' value='Manual payments have been set up for this student, these may be affected by this calculation. Do you wish to Continue?' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='modalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText12' />
+          <property name='raw' value='true' />
+          <property name='value' value='Award Status Messages' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='button3' />
+          <property name='rendered' value='false' />
+          <property name='value' value='Apply' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='modalDialog' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='value' value='OK' />
+        </control>
+      </facet>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='confirmInstalmentChangeModal' />
+      <property name='progressFlashOnComplete' value='false' />
+      <property name='width' value='30%' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='confirmInstalmentChangeHeaderText' />
+          <property name='raw' value='true' />
+          <property name='value' value='Warning' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='confirmInstalmentChangeModal' />
+          <property name='id' value='cancelChangeInstalmentScheduleButton' />
+          <property name='style' value='margin-right:10px' />
+          <property name='value' value='No' />
+          <property name='width' value='button8' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.updateTimingOfPaymentsNoWarningsButton}' signature='java.lang.String action()' />
+          <property name='id' value='confirmChangeInstalmentScheduleButton' />
+          <property name='refresh' value='awardForm:careExperiencedPropertyGroup' />
+          <property name='rendered' value='' />
+          <property name='toggle' value='awardForm:confirmInstalmentChangeModal' />
+          <property name='value' value='Yes' />
+          <property name='width' value='button8' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <property name='id' value='confirmInstalmentChangePropertyGroup' />
+        <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+          <property name='id' value='blankLine01FormattedText' />
+          <property name='value' value='&#13;&#10;' />
+        </control>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='warningMessagChangeInstalment01Text' />
+          <property name='raw' value='true' />
+          <property name='value' value='The instalment schedule for this student has previously been changed.' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+          <property name='id' value='blankLine02FormattedText' />
+          <property name='value' value='&#13;&#10;' />
+        </control>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='warningMessagChangeInstalment02Text' />
+          <property name='raw' value='true' />
+          <property name='value' value='Do you wish to continue?' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.FormattedText' renderer-type='com.webmethods.caf.faces.output.FormattedText'>
+          <property name='id' value='blankLine03FormattedText' />
+          <property name='value' value='&#13;&#10;' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <property name='id' value='finalYearTOPModal' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText' />
+          <property name='label' value='Important' />
+          <property name='raw' value='true' />
+          <property name='value' value='Important' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.ignoreFinalYearWarningButton_action}' signature='java.lang.String action()' />
+          <property name='id' value='ignoreFinalYearWarningButton' />
+          <property name='refresh' value='awardForm' />
+          <property name='toggle' value='awardForm:finalYearTOPModal' />
+          <property name='value' value='Yes - calculate award' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{AwardDefaultviewView.finalYearNoButton_action}' signature='java.lang.String action()' />
+          <property name='id' value='finalYearNoButton' />
+          <property name='toggle' value='awardForm:finalYearTOPModal' />
+          <property name='value' value='No' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+        <property name='id' value='htmlOutputText16' />
+        <property name='label' value='finalYearModalText' />
+        <property name='raw' value='true' />
+        <property name='value' value='Current course year is ineligible for 12 months payment option - do you wish to proceed?' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='script1' />
+        <property name='value' value='#{AwardDefaultviewView.displayFinalYearWarning==&apos;false&apos;}' />
+      </control>
+    </control>
+  </control>
+</view>

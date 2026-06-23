@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getStudentIncomeInfo_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/getStudentIncomeInfo_WSD" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/getStudentIncomeInfo_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/getStudentIncomeInfo_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Income/WSD/getStudentIncomeInfo_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+          
+          <xsd:complexType name="getStudentIncomeInfo">
+            <xsd:sequence>
+              <xsd:element name="studSessionId" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudentIncomeInfoResponse">
+            <xsd:sequence>
+              <xsd:element name="StudentIncomeFlags" nillable="true" type="tns:ComplexStudentIncomeFlags"/>
+              <xsd:element name="StudentIncome" nillable="true" type="tns:ArrayOfComplexStudentIncome"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ComplexStudentIncomeFlags">
+            <xsd:sequence>
+              <xsd:element name="studentHEIBursaryConsent" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="benefactorExempt" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="benefactorExemptAvailable" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="YSBOverride" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ISBOverride" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="careLeaver" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ComplexStudentIncome">
+            <xsd:sequence>
+              <xsd:element name="studIncomeId" nillable="true" type="xsd:string"/>
+              <xsd:element name="studSessionId" nillable="true" type="xsd:string"/>
+              <xsd:element name="incomeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="lastUpdatedBy" nillable="true" type="xsd:string"/>
+              <xsd:element name="lastUpdatedOn" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfComplexStudentIncome">
+<xsd:sequence>
+			<xsd:element name="ArrayOfComplexStudentIncomeItem" type="tns:ComplexStudentIncome" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getStudentIncomeInfo" type="tns:getStudentIncomeInfo"/>
+			<xsd:element name="getStudentIncomeInfoResponse" type="tns:getStudentIncomeInfoResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudentIncomeInfo_WSD_PortType_getStudentIncomeInfoResponse">
+    <wsdl:part name="parameters" element="tns:getStudentIncomeInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudentIncomeInfo_WSD_PortType_getStudentIncomeInfo">
+    <wsdl:part name="parameters" element="tns:getStudentIncomeInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudentIncomeInfo_WSD_PortType">
+    <wsdl:operation name="getStudentIncomeInfo">
+      <wsdl:input message="tns:getStudentIncomeInfo_WSD_PortType_getStudentIncomeInfo">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudentIncomeInfo_WSD_PortType_getStudentIncomeInfoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Income_WSD_getStudentIncomeInfo_WSD_Binder" type="tns:getStudentIncomeInfo_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudentIncomeInfo">
+      <soap:operation soapAction="STEPS_UI_Student_Income_WSD_getStudentIncomeInfo_WSD_Binder_getStudentIncomeInfo" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudentIncomeInfo_WSD">
+    <wsdl:port name="STEPS_UI_Student_Income_WSD_getStudentIncomeInfo_WSD_Port" binding="tns:STEPS_UI_Student_Income_WSD_getStudentIncomeInfo_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Income.WSD:getStudentIncomeInfo_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

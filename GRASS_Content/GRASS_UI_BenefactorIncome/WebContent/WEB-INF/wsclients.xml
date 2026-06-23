@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.Income.WSD:getBenTwoIncome_WSD" name="getBenTwoIncome_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.income.wsd.getbentwoincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/income/wsd/getbentwoincome_wsd/getBenTwoIncome_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.Income.WSD:getBenTwoIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.income.wsd.getbentwoincome_wsd.IgetBenTwoIncome_WSD_PortType">
+<wsclient managedBean="GetBenTwoIncome" operation="getBenTwoIncome"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.Income.WSD:getBenOneIncome_WSD" name="getBenOneIncome_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.income.wsd.getbenoneincome_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/income/wsd/getbenoneincome_wsd/getBenOneIncome_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.Income.WSD:getBenOneIncome_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.income.wsd.getbenoneincome_wsd.IgetBenOneIncome_WSD_PortType">
+<wsclient managedBean="GetBenOneIncome" operation="getBenOneIncome"/>
+</wsproxy>
+</webservice>
+</wsclients>

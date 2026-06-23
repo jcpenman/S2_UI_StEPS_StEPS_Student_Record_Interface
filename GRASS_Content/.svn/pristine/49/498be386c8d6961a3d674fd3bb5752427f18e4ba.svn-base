@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.Benefactor.WSD:getBenDep_WSD" name="getBenDep_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.benefactor.wsd.getbendep_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/benefactor/wsd/getbendep_wsd/getBenDep_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.Benefactor.WSD:getBenDep_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.benefactor.wsd.getbendep_wsd.IgetBenDep_WSD_PortType">
+<wsclient managedBean="GetBenDep" operation="getBenDep"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.Benefactor.WSD:getBenTwoDetails_WSD" name="getBenTwoDetails_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.benefactor.wsd.getbentwodetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/benefactor/wsd/getbentwodetails_wsd/getBenTwoDetails_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.Benefactor.WSD:getBenTwoDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.benefactor.wsd.getbentwodetails_wsd.IgetBenTwoDetails_WSD_PortType">
+<wsclient managedBean="GetBenTwoDetails" operation="getBenTwoDetails"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.Benefactor.WSD:getBenOneDetails_WSD" name="getBenOneDetails_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.benefactor.wsd.getbenonedetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/benefactor/wsd/getbenonedetails_wsd/getBenOneDetails_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.Benefactor.WSD:getBenOneDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.benefactor.wsd.getbenonedetails_wsd.IgetBenOneDetails_WSD_PortType">
+<wsclient managedBean="GetBenOneDetails" operation="getBenOneDetails"/>
+</wsproxy>
+</webservice>
+</wsclients>

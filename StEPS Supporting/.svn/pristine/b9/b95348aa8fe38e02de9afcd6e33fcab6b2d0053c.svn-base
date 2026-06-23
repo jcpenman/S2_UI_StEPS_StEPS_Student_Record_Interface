@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getStudentData_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/getStudentData_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/getStudentData_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/getStudentData_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Navigation/WSD/getStudentData_WSD">
+          <xsd:complexType name="getStudentData">
+            <xsd:sequence>
+              <xsd:element name="studCrseYearId" nillable="true" type="xsd:string"/>
+              <xsd:element name="db" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudentDataResponse">
+            <xsd:sequence>
+              <xsd:element name="studentName" nillable="true" type="xsd:string"/>
+              <xsd:element name="schemeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="debtOnlyMessage" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getStudentData" type="tns:getStudentData"/>
+			<xsd:element name="getStudentDataResponse" type="tns:getStudentDataResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudentData_WSD_PortType_getStudentDataResponse">
+    <wsdl:part name="parameters" element="tns:getStudentDataResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudentData_WSD_PortType_getStudentData">
+    <wsdl:part name="parameters" element="tns:getStudentData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudentData_WSD_PortType">
+    <wsdl:operation name="getStudentData">
+      <wsdl:input message="tns:getStudentData_WSD_PortType_getStudentData">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudentData_WSD_PortType_getStudentDataResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Navigation_WSD_getStudentData_WSD_Binder" type="tns:getStudentData_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudentData">
+      <soap:operation soapAction="STEPS_UI_Student_Navigation_WSD_getStudentData_WSD_Binder_getStudentData" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudentData_WSD">
+    <wsdl:port name="STEPS_UI_Student_Navigation_WSD_getStudentData_WSD_Port" binding="tns:STEPS_UI_Student_Navigation_WSD_getStudentData_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:getStudentData_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getPaymentTypeCount_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getPaymentTypeCount_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getPaymentTypeCount_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getPaymentTypeCount_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Award/WSD/getPaymentTypeCount_WSD">
+          <xsd:complexType name="getPaymentTypeCount">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="session_code_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="installment_type_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getPaymentTypeCountResponse">
+            <xsd:sequence>
+              <xsd:element name="payment_count_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_TEXT" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getPaymentTypeCount" type="tns:getPaymentTypeCount"/>
+			<xsd:element name="getPaymentTypeCountResponse" type="tns:getPaymentTypeCountResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getPaymentTypeCount_WSD_PortType_getPaymentTypeCountResponse">
+    <wsdl:part name="parameters" element="tns:getPaymentTypeCountResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getPaymentTypeCount_WSD_PortType_getPaymentTypeCount">
+    <wsdl:part name="parameters" element="tns:getPaymentTypeCount">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getPaymentTypeCount_WSD_PortType">
+    <wsdl:operation name="getPaymentTypeCount">
+      <wsdl:input message="tns:getPaymentTypeCount_WSD_PortType_getPaymentTypeCount">
+    </wsdl:input>
+      <wsdl:output message="tns:getPaymentTypeCount_WSD_PortType_getPaymentTypeCountResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Award_WSD_getPaymentTypeCount_WSD_Binder" type="tns:getPaymentTypeCount_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getPaymentTypeCount">
+      <soap:operation soapAction="STEPS_UI_Student_Award_WSD_getPaymentTypeCount_WSD_Binder_getPaymentTypeCount" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getPaymentTypeCount_WSD">
+    <wsdl:port name="STEPS_UI_Student_Award_WSD_getPaymentTypeCount_WSD_Port" binding="tns:STEPS_UI_Student_Award_WSD_getPaymentTypeCount_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Award.WSD:getPaymentTypeCount_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,5 @@
+com.webmethods.caf
+com.webmethods.caf.employeeactivity
+com.webmethods.caf.is.wsclient.steps_ui_core.employeeactivity.wsd.auditemployeeactivitywsd
+com.webmethods.caf.is.wsclient.steps_ui_core.employeeactivity.wsd.getadhocemployeeactivity_wsd
+com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.generatestudentadhocqaprocess_wsd

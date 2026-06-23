@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='DsaDisabilityDetailsView' />
+  <property name='preferencesBean' value='Dsa' />
+  <design-time-attribute name='portlet' value='DSA' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='disabilityDetailsForm' />
+    <property name='rendered' value='false' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='blockPanel' />
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='script' />
+        <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#9;&#13;&#10;}&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{DsaDisabilityDetailsView.createClientSideMessage}' signature='java.lang.String action()' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='disabilityDetailsForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{DsaDisabilityDetailsView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{DsaDisabilityDetailsView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{DsaDisabilityDetailsView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{DsaDisabilityDetailsView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='errorBlockPanel' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <property name='id' value='propertyGroup' />
+      <property name='label' value='Disability Groups' />
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='disabilitiesblockPanel' />
+        <control component-type='com.webmethods.caf.faces.tree.Tree' renderer-type='com.webmethods.caf.faces.tree.Tree'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='disabilityTree' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{DsaDisabilityDetailsView.disabilityListProvider}' />
+          <property name='var' value='disabilityList' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText11' />
+              <property name='raw' value='true' />
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.tree.TreeControl' renderer-type='com.webmethods.caf.faces.tree.TreeControl'>
+            <property name='id' value='treeControl' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{DsaDisabilityDetailsView.disabilityListProvider.categoryName}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='hiddenParentId' />
+            <property name='rendered' value='' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='categoryIdOutputText' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{disabilityList.parentId}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn2' />
+            <property name='nowrap' value='true' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='disabilitryHeaderText' />
+                <property name='raw' value='true' />
+                <property name='value' value='Disability Type' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='typeNameOutputText' />
+              <property name='raw' value='true' />
+              <property name='value' value='#{disabilityList.typeName}' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='typeId' />
+              <property name='raw' value='true' />
+              <property name='rendered' value='false' />
+              <property name='value' value='#{disabilityList.typeId}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn' />
+            <property name='nowrap' value='true' />
+            <property name='width' value='50%' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+              <property name='disabled' value='' />
+              <property name='id' value='selectRowIndividualCheckbox' />
+              <property name='onclick' value='if(CAF.model(&apos;#{activePageBean.clientIds[&quot;selectRowIndividualCheckbox&quot;]}&apos;) != null) {&#13;&#10;&#9;const rowSelect = CAF.model(&apos;#{activePageBean.clientIds[&quot;selectRowIndividualCheckbox&quot;]}&apos;)&#13;&#10;&#9;const notListed = CAF.model(&apos;#{activePageBean.clientIds[&quot;notListedInputText&quot;]}&apos;)&#13;&#10;&#13;&#10;&#9;if (notListed != null ) {&#13;&#10;&#9;&#9;console.log(&quot;NOT LISTED &quot;)&#13;&#10;&#9;&#9;if (rowSelect.getValue() == &apos;true&apos;) {&#13;&#10;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&quot;notListedInputText&quot;]}&apos;).setDisabled(false)&#13;&#10;&#9;&#9;&#9;console.log(&quot;NOT LISTED &amp;&amp; TRUE&quot;)&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&quot;notListedInputText&quot;]}&apos;).setDisabled(true)&#13;&#10;&#9;&#9;&#9;console.log(&quot;NOT LISTED &amp;&amp; FALSE&quot;)&#13;&#10;&#9;&#9;}&#13;&#10;&#9;}&#13;&#10;}' />
+              <property name='rendered' value='#{DsaDisabilityDetailsView.disabilityListProvider.typeName != &quot;&quot;}' />
+              <property name='selected' value='' />
+              <property name='value' value='#{disabilityList.selected}' />
+            </control>
+            <control component-type='com.webmethods.caf.faces.table.SelectRowLink' renderer-type='com.webmethods.caf.faces.table.SelectRowLink'>
+              <property name='id' value='selectRowLink' />
+              <property name='rendered' value='#{DsaDisabilityDetailsView.disabilityListProvider.typeName != &quot;&quot;}' />
+            </control>
+            <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='disabled' value='#{!DsaDisabilityDetailsView.disabilityListProvider.selected}' />
+              <property name='id' value='notListedInputText' />
+              <property name='maxlength' value='100' />
+              <property name='rendered' value='#{DsaDisabilityDetailsView.disabilityListProvider.typeName == &quot;Not listed above&quot; }' />
+              <property name='value' value='#{disabilityList.notListedInfo}' />
+              <property name='width' value='input50' />
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+        <property name='action' value='#{DsaDisabilityDetailsView.updateDisabilityTypes}' signature='java.lang.String action()' />
+        <property name='id' value='updateDisabilitybutton' />
+        <property name='refresh' value='disabilityDetailsForm:disabilitiesblockPanel' />
+        <property name='value' value='UPDATE' />
+      </control>
+    </control>
+  </control>
+</view>

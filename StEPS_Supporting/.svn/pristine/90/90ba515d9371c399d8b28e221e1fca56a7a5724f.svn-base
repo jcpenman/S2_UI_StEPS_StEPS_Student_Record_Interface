@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Core/RecordLocking/WSD/isLocked_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="isLocked_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Core/RecordLocking/WSD/isLocked_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Core/RecordLocking/WSD/isLocked_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Core/RecordLocking/WSD/isLocked_WSD">
+          <xsd:complexType name="isLocked">
+            <xsd:sequence>
+              <xsd:element name="reference_id" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="isLockedResponse">
+            <xsd:sequence>
+              <xsd:element name="isLocked" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="isLocked" type="tns:isLocked"/>
+			<xsd:element name="isLockedResponse" type="tns:isLockedResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="isLocked_WSD_PortType_isLockedResponse">
+    <wsdl:part name="parameters" element="tns:isLockedResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="isLocked_WSD_PortType_isLocked">
+    <wsdl:part name="parameters" element="tns:isLocked">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="isLocked_WSD_PortType">
+    <wsdl:operation name="isLocked">
+      <wsdl:input message="tns:isLocked_WSD_PortType_isLocked">
+    </wsdl:input>
+      <wsdl:output message="tns:isLocked_WSD_PortType_isLockedResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Core_RecordLocking_WSD_isLocked_WSD_Binder" type="tns:isLocked_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="isLocked">
+      <soap:operation soapAction="STEPS_UI_Core_RecordLocking_WSD_isLocked_WSD_Binder_isLocked" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="isLocked_WSD">
+    <wsdl:port name="STEPS_UI_Core_RecordLocking_WSD_isLocked_WSD_Port" binding="tns:STEPS_UI_Core_RecordLocking_WSD_isLocked_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Core.RecordLocking.WSD:isLocked_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

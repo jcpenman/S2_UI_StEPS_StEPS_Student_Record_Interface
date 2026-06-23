@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/setAllowanceDetails_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="setAllowanceDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/setAllowanceDetails_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/setAllowanceDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/setAllowanceDetails_WSD">
+          <xsd:complexType name="setAllowanceDetails">
+            <xsd:sequence>
+              <xsd:element name="user_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="dsa_all_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="category_id_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="max_amt_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setAllowanceDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="row_count_da" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="setAllowanceDetails" type="tns:setAllowanceDetails"/>
+			<xsd:element name="setAllowanceDetailsResponse" type="tns:setAllowanceDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setAllowanceDetails_WSD_PortType_setAllowanceDetails">
+    <wsdl:part name="parameters" element="tns:setAllowanceDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setAllowanceDetails_WSD_PortType_setAllowanceDetailsResponse">
+    <wsdl:part name="parameters" element="tns:setAllowanceDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setAllowanceDetails_WSD_PortType">
+    <wsdl:operation name="setAllowanceDetails">
+      <wsdl:input message="tns:setAllowanceDetails_WSD_PortType_setAllowanceDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:setAllowanceDetails_WSD_PortType_setAllowanceDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_WSD_setAllowanceDetails_WSD_Binder" type="tns:setAllowanceDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setAllowanceDetails">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_WSD_setAllowanceDetails_WSD_Binder_setAllowanceDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="setAllowanceDetails_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_WSD_setAllowanceDetails_WSD_Port" binding="tns:STEPS_UI_Student_DSA_WSD_setAllowanceDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.DSA.WSD:setAllowanceDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

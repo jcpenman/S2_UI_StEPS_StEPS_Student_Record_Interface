@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/getLoanAwardDetails_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getLoanAwardDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/getLoanAwardDetails_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/getLoanAwardDetails_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Instalments/WSD/getLoanAwardDetails_WSD">
+          
+          <xsd:complexType name="getLoanAwardDetails">
+            <xsd:sequence>
+              <xsd:element name="stud_crse_year_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getLoanAwardDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="loanAwarded" nillable="true" type="tns:ArrayOfLoanAwarded"/>
+              <xsd:element name="total_amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="LoanAwarded">
+            <xsd:sequence>
+              <xsd:element name="AwardType" nillable="true" type="xsd:string"/>
+              <xsd:element name="Amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="ContribAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="UnclaimedAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="NetAmount" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfLoanAwarded">
+<xsd:sequence>
+			<xsd:element name="ArrayOfLoanAwardedItem" type="tns:LoanAwarded" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getLoanAwardDetails" type="tns:getLoanAwardDetails"/>
+			<xsd:element name="getLoanAwardDetailsResponse" type="tns:getLoanAwardDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getLoanAwardDetails_WSD_PortType_getLoanAwardDetailsResponse">
+    <wsdl:part name="parameters" element="tns:getLoanAwardDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getLoanAwardDetails_WSD_PortType_getLoanAwardDetails">
+    <wsdl:part name="parameters" element="tns:getLoanAwardDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getLoanAwardDetails_WSD_PortType">
+    <wsdl:operation name="getLoanAwardDetails">
+      <wsdl:input message="tns:getLoanAwardDetails_WSD_PortType_getLoanAwardDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:getLoanAwardDetails_WSD_PortType_getLoanAwardDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Instalments_WSD_getLoanAwardDetails_WSD_Binder" type="tns:getLoanAwardDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getLoanAwardDetails">
+      <soap:operation soapAction="STEPS_UI_Student_Instalments_WSD_getLoanAwardDetails_WSD_Binder_getLoanAwardDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getLoanAwardDetails_WSD">
+    <wsdl:port name="STEPS_UI_Student_Instalments_WSD_getLoanAwardDetails_WSD_Port" binding="tns:STEPS_UI_Student_Instalments_WSD_getLoanAwardDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Instalments.WSD:getLoanAwardDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

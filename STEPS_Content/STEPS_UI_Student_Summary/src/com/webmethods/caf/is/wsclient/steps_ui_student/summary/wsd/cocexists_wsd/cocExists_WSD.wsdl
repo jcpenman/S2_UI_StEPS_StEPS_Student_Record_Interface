@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Summary/WSD/cocExists_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="cocExists_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Summary/WSD/cocExists_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Summary/WSD/cocExists_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Summary/WSD/cocExists_WSD">
+          <xsd:complexType name="cocExists">
+            <xsd:sequence>
+              <xsd:element name="studRefNo" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="cocExistsResponse">
+            <xsd:sequence>
+              <xsd:element name="exists" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="cocExists" type="tns:cocExists"/>
+			<xsd:element name="cocExistsResponse" type="tns:cocExistsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="cocExists_WSD_PortType_cocExistsResponse">
+    <wsdl:part name="parameters" element="tns:cocExistsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="cocExists_WSD_PortType_cocExists">
+    <wsdl:part name="parameters" element="tns:cocExists">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="cocExists_WSD_PortType">
+    <wsdl:operation name="cocExists">
+      <wsdl:input message="tns:cocExists_WSD_PortType_cocExists">
+    </wsdl:input>
+      <wsdl:output message="tns:cocExists_WSD_PortType_cocExistsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Summary_WSD_cocExists_WSD_Binder" type="tns:cocExists_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="cocExists">
+      <soap:operation soapAction="STEPS_UI_Student_Summary_WSD_cocExists_WSD_Binder_cocExists" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="cocExists_WSD">
+    <wsdl:port name="STEPS_UI_Student_Summary_WSD_cocExists_WSD_Port" binding="tns:STEPS_UI_Student_Summary_WSD_cocExists_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Summary.WSD:cocExists_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

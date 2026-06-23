@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getDefaultDisabilities_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.DSA.Flow.Application" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://s5957v/STEPS_UI_Student.DSA.Flow.Application" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns1="http://WMSTEPSIS/STEPS_UI_Student.DSA.Flow.Application">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/STEPS_UI_Student.DSA.Flow.Application" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student.DSA.Flow.Application" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="getDefaultDisabilities" type="tns:getDefaultDisabilities"/>
+          <xsd:element name="getDefaultDisabilitiesResponse" type="tns:getDefaultDisabilitiesResponse"/>
+          <xsd:complexType name="getDefaultDisabilities">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getDefaultDisabilitiesResponse">
+            <xsd:sequence>
+              <xsd:element maxOccurs="unbounded" name="DisabilityMap" nillable="true" type="tns:DisabilityMap"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="DisabilityMap">
+            <xsd:sequence>
+              <xsd:element name="categoryId" nillable="true" type="xsd:string"/>
+              <xsd:element name="categoryName" nillable="true" type="xsd:string"/>
+              <xsd:element name="typeId" nillable="true" type="xsd:string"/>
+              <xsd:element name="typeName" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getDefaultDisabilities_WSD_PortType_getDefaultDisabilities">
+    <wsdl:part name="parameters" element="tns1:getDefaultDisabilities">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getDefaultDisabilities_WSD_PortType_getDefaultDisabilitiesResponse">
+    <wsdl:part name="parameters" element="tns1:getDefaultDisabilitiesResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getDefaultDisabilities_WSD_PortType">
+    <wsdl:operation name="getDefaultDisabilities">
+      <wsdl:input message="tns1:getDefaultDisabilities_WSD_PortType_getDefaultDisabilities">
+    </wsdl:input>
+      <wsdl:output message="tns1:getDefaultDisabilities_WSD_PortType_getDefaultDisabilitiesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_Flow_Application_getDefaultDisabilities_WSD_Binder" type="tns1:getDefaultDisabilities_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getDefaultDisabilities">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_Flow_Application_getDefaultDisabilities_WSD_Binder_getDefaultDisabilities" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.DSA.WSD.getDefaultDisabilities_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_Flow_Application_getDefaultDisabilities_WSD_Port" binding="tns1:STEPS_UI_Student_DSA_Flow_Application_getDefaultDisabilities_WSD_Binder">
+      <soap:address location="http://s5957v:5555/ws/STEPS_UI_Student.DSA.WSD:getDefaultDisabilities_WSD/STEPS_UI_Student_DSA_Flow_Application_getDefaultDisabilities_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

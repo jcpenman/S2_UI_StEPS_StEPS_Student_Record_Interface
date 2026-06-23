@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/checkDuplicateBenefactor_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="checkDuplicateBenefactor_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/checkDuplicateBenefactor_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/checkDuplicateBenefactor_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Benefactor/WSD/checkDuplicateBenefactor_WSD">
+          
+          <xsd:complexType name="checkDuplicateBenefactor">
+            <xsd:sequence>
+              <xsd:element name="forename_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="checkDuplicateBenefactorResponse">
+            <xsd:sequence>
+              <xsd:element name="possible_duplicates" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="row_count" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="checkDuplicateBenefactor" type="tns:checkDuplicateBenefactor"/>
+			<xsd:element name="checkDuplicateBenefactorResponse" type="tns:checkDuplicateBenefactorResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="checkDuplicateBenefactor_WSD_PortType_checkDuplicateBenefactor">
+    <wsdl:part name="parameters" element="tns:checkDuplicateBenefactor">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="checkDuplicateBenefactor_WSD_PortType_checkDuplicateBenefactorResponse">
+    <wsdl:part name="parameters" element="tns:checkDuplicateBenefactorResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="checkDuplicateBenefactor_WSD_PortType">
+    <wsdl:operation name="checkDuplicateBenefactor">
+      <wsdl:input message="tns:checkDuplicateBenefactor_WSD_PortType_checkDuplicateBenefactor">
+    </wsdl:input>
+      <wsdl:output message="tns:checkDuplicateBenefactor_WSD_PortType_checkDuplicateBenefactorResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Benefactor_WSD_checkDuplicateBenefactor_WSD_Binder" type="tns:checkDuplicateBenefactor_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="checkDuplicateBenefactor">
+      <soap:operation soapAction="STEPS_UI_Student_Benefactor_WSD_checkDuplicateBenefactor_WSD_Binder_checkDuplicateBenefactor" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="checkDuplicateBenefactor_WSD">
+    <wsdl:port name="STEPS_UI_Student_Benefactor_WSD_checkDuplicateBenefactor_WSD_Port" binding="tns:STEPS_UI_Student_Benefactor_WSD_checkDuplicateBenefactor_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Benefactor.WSD:checkDuplicateBenefactor_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

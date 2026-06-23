@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<wm-portlet-app version="1.0">
+	<wm-portlet>
+		<portlet-name>ManualPayments</portlet-name>
+		<portlet-preferences>
+			<preference>
+				<name>stud_crse_year_id</name>
+				<display-name>Student Crse Year id</display-name>
+				<description></description>
+				<scope>session</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference>
+			<preference>
+				<name>editMode</name>
+				<display-name>Edit mode</display-name>
+				<description></description>
+				<scope>session</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference></portlet-preferences></wm-portlet></wm-portlet-app>
+

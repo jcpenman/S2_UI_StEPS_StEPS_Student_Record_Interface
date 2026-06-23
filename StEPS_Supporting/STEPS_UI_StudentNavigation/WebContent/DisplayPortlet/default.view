@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='DisplayPortletDefaultviewView' />
+  <property name='preferencesBean' value='DisplayPortlet' />
+  <design-time-attribute name='portlet' value='DisplayPortlet' />
+  <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+    <property name='id' value='displayBlockPanel' />
+    <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+      <property name='id' value='header' />
+      <property name='rendered' value='#{DisplayPortletDefaultviewView.displayPortlet.showDebug==&apos;true&apos;}' />
+      <property name='value' value='#{DisplayPortletDefaultviewView.portletReceive}' />
+    </control>
+    <control component-type='com.webmethods.caf.faces.component.portlet.PortletInclude' renderer-type='com.webmethods.caf.faces.render.html.output.PortletIncludeRenderer'>
+      <property name='id' value='displayPortletInclude' />
+      <property name='portlet' value='#{DisplayPortletDefaultviewView.portletReceive}' />
+      <property name='rendered' value='#{DisplayPortletDefaultviewView.portletReceive!=&quot;&quot;}' />
+    </control>
+  </control>
+</view>

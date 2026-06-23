@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getDeceasedFlag_WSD" targetNamespace="http://saas93/STEPS_UI_Student.StudentDetails.Flow.DeceasedStudent" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:tns="http://saas93/STEPS_UI_Student.StudentDetails.Flow.DeceasedStudent" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas93/STEPS_UI_Student.StudentDetails.Flow.DeceasedStudent" xmlns:tns="http://saas93/STEPS_UI_Student.StudentDetails.Flow.DeceasedStudent" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="getDeceasedFlag" type="tns:getDeceasedFlag"/>
+          <xsd:element name="getDeceasedFlagResponse" type="tns:getDeceasedFlagResponse"/>
+          <xsd:complexType name="getDeceasedFlag">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getDeceasedFlagResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="withdraw_date_out" nillable="true" type="xsd:string"/>
+              <xsd:element name="Deceased_flag" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="stud_crse_year_id" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getDeceasedFlag_WSD_PortType_getDeceasedFlag">
+    <wsdl:part name="parameters" element="tns:getDeceasedFlag">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getDeceasedFlag_WSD_PortType_getDeceasedFlagResponse">
+    <wsdl:part name="parameters" element="tns:getDeceasedFlagResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getDeceasedFlag_WSD_PortType">
+    <wsdl:operation name="getDeceasedFlag">
+      <wsdl:input message="tns:getDeceasedFlag_WSD_PortType_getDeceasedFlag">
+    </wsdl:input>
+      <wsdl:output message="tns:getDeceasedFlag_WSD_PortType_getDeceasedFlagResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentDetails_Flow_DeceasedStudent_getDeceasedFlag_WSD_Binder" type="tns:getDeceasedFlag_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getDeceasedFlag">
+      <soap:operation soapAction="STEPS_UI_Student_StudentDetails_Flow_DeceasedStudent_getDeceasedFlag_WSD_Binder_getDeceasedFlag" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.StudentDetails.WSD.getDeceasedFlag_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudentDetails_Flow_DeceasedStudent_getDeceasedFlag_WSD_Port" binding="tns:STEPS_UI_Student_StudentDetails_Flow_DeceasedStudent_getDeceasedFlag_WSD_Binder">
+      <soap:address location="http://saas93:5555/ws/STEPS_UI_Student.StudentDetails.WSD.getDeceasedFlag_WSD/STEPS_UI_Student_StudentDetails_Flow_DeceasedStudent_getDeceasedFlag_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

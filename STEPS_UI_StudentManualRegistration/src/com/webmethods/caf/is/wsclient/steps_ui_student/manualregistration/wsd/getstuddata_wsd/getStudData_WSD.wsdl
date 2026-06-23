@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ManualRegistration/WSD/getStudData_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getStudData_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ManualRegistration/WSD/getStudData_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/ManualRegistration/WSD/getStudData_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/ManualRegistration/WSD/getStudData_WSD">
+          <xsd:complexType name="getStudData">
+            <xsd:sequence>
+              <xsd:element name="StudRefNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="SessionCode" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudDataResponse">
+            <xsd:sequence>
+              <xsd:element name="isExisting" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="RegistrationInformation" nillable="true" type="tns:RegistrationInfo"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="RegistrationInfo">
+            <xsd:sequence>
+              <xsd:element name="StudRefNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="Student" nillable="true" type="tns:StudentInfo"/>
+              <xsd:element name="HomeAddress" nillable="true" type="tns:Address"/>
+              <xsd:element name="TermLocation" nillable="true" type="xsd:string"/>
+              <xsd:element name="TermAddress" nillable="true" type="tns:Address"/>
+              <xsd:element name="Course" nillable="true" type="tns:CourseInfo"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudentInfo">
+            <xsd:sequence>
+              <xsd:element name="Nino" nillable="true" type="xsd:string"/>
+              <xsd:element name="Title" nillable="true" type="xsd:string"/>
+              <xsd:element name="Forenames" nillable="true" type="xsd:string"/>
+              <xsd:element name="Surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="Dob" nillable="true" type="xsd:string"/>
+              <xsd:element name="Sex" nillable="true" type="xsd:string"/>
+              <xsd:element name="MaritalStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="BirthDistrict" nillable="true" type="xsd:string"/>
+              <xsd:element name="BirthCountry" nillable="true" type="xsd:string"/>
+              <xsd:element name="Nationality" nillable="true" type="xsd:string"/>
+              <xsd:element name="ResidenceCountry" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Address">
+            <xsd:sequence>
+              <xsd:element name="HouseNameNo" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL1" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL2" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL3" nillable="true" type="xsd:string"/>
+              <xsd:element name="AddrL4" nillable="true" type="xsd:string"/>
+              <xsd:element name="PostCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="Mailsort" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CourseInfo">
+            <xsd:sequence>
+              <xsd:element name="SchemeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="SessionCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="InstCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="CrseCode" nillable="true" type="xsd:string"/>
+              <xsd:element name="CrseYearNo" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getStudData" type="tns:getStudData"/>
+			<xsd:element name="getStudDataResponse" type="tns:getStudDataResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudData_WSD_PortType_getStudData">
+    <wsdl:part name="parameters" element="tns:getStudData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudData_WSD_PortType_getStudDataResponse">
+    <wsdl:part name="parameters" element="tns:getStudDataResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudData_WSD_PortType">
+    <wsdl:operation name="getStudData">
+      <wsdl:input message="tns:getStudData_WSD_PortType_getStudData">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudData_WSD_PortType_getStudDataResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_ManualRegistration_WSD_getStudData_WSD_Binder" type="tns:getStudData_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudData">
+      <soap:operation soapAction="STEPS_UI_Student_ManualRegistration_WSD_getStudData_WSD_Binder_getStudData" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudData_WSD">
+    <wsdl:port name="STEPS_UI_Student_ManualRegistration_WSD_getStudData_WSD_Port" binding="tns:STEPS_UI_Student_ManualRegistration_WSD_getStudData_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.ManualRegistration.WSD:getStudData_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

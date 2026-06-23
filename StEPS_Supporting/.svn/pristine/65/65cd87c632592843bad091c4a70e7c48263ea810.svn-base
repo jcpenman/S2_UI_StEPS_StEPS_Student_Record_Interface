@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Navigation.WSD:getLatestSession_WSD" name="getLatestSession_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getlatestsession_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/navigation/wsd/getlatestsession_wsd/getLatestSession_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:getLatestSession_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getlatestsession_wsd.IgetLatestSession_WSD_PortType">
+<wsclient annotated="true" managedBean="GetLatestSess" operation="getLatestSession"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.PreviousStudyReport.WSD:createPreviousStudyReport_WSD?WSDL" isService="STEPS_UI_Student.PreviousStudyReport.WSD:createPreviousStudyReport_WSD" name="createPreviousStudyReport_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.previousstudyreport.wsd.createpreviousstudyreport_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="wss" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/previousstudyreport/wsd/createpreviousstudyreport_wsd/createPreviousStudyReport_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.PreviousStudyReport.WSD:createPreviousStudyReport_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.previousstudyreport.wsd.createpreviousstudyreport_wsd.STEPS_UI_StudentPreviousStudyReportWSDCreatePreviousStudyReport_WSDStub">
+<wsclient annotated="false" managedBean="CreatePreviousStudyReport" operation="createPreviousStudyReport"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\previousstudyreport\wsd\createpreviousstudyreport_wsd\STEPS_UI_StudentPreviousStudyReportWSDCreatePreviousStudyReport_WSDStub.java</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Navigation.WSD:setSuspendSession_WSD" name="setSuspendSession_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.setsuspendsession_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/navigation/wsd/setsuspendsession_wsd/setSuspendSession_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:setSuspendSession_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.setsuspendsession_wsd.IsetSuspendSession_WSD_PortType">
+<wsclient annotated="true" managedBean="SetSuspendSess" operation="setSuspendSession"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Navigation.WSD:getStudentCrseYears_WSD" name="getStudentCrseYears_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getstudentcrseyears_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/navigation/wsd/getstudentcrseyears_wsd/getStudentCrseYears_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:getStudentCrseYears_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getstudentcrseyears_wsd.IgetStudentCrseYears_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudentCrseYrs" operation="getStudentCrseYears"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Navigation.WSD:getStudentSessions_WSD" name="getStudentSessions_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getstudentsessions_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/navigation/wsd/getstudentsessions_wsd/getStudentSessions_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:getStudentSessions_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getstudentsessions_wsd.IgetStudentSessions_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudentSess" operation="getStudentSessions"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Navigation.WSD:getSuspendedSessions_WSD" name="getSuspendedSessions_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getsuspendedsessions_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/navigation/wsd/getsuspendedsessions_wsd/getSuspendedSessions_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:getSuspendedSessions_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getsuspendedsessions_wsd.IgetSuspendedSessions_WSD_PortType">
+<wsclient annotated="true" managedBean="GetSuspendedSess" operation="getSuspendedSessions"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Core.RecordLocking.WSD:dropAllLocks_WSD" name="dropAllLocks_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_core.recordlocking.wsd.dropalllocks_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_core/recordlocking/wsd/dropalllocks_wsd/dropAllLocks_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Core.RecordLocking.WSD:dropAllLocks_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_core.recordlocking.wsd.dropalllocks_wsd.IdropAllLocks_WSD_PortType">
+<wsclient annotated="true" managedBean="DropLocks" operation="dropAllLocks"/>
+<wsclient annotated="true" managedBean="DropAllLocks" operation="dropAllLocks"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.CaseNotes.WSD:getProblemCase_WSD" name="getProblemCase_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.getproblemcase_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/casenotes/wsd/getproblemcase_wsd/getProblemCase_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.CaseNotes.WSD:getProblemCase_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.casenotes.wsd.getproblemcase_wsd.IgetProblemCase_WSD_PortType">
+<wsclient annotated="true" managedBean="GetProblemCase" operation="getProblemCase"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.DSA.WSD:WSD_getDSACorrespondence?WSDL" isService="STEPS_UI_Student.DSA.WSD:WSD_getDSACorrespondence" name="WSD_getDSACorrespondence" package="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.wsd_getdsacorrespondence" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/dsa/wsd/wsd_getdsacorrespondence/WSD_getDSACorrespondence.wsdl" wsdlURL="http://172.26.33.35:5555/ws/STEPS_UI_Student.DSA.WSD:WSD_getDSACorrespondence?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.dsa.wsd.wsd_getdsacorrespondence.IWSD_getDSACorrespondence_PortType">
+<wsclient annotated="true" managedBean="getDsaCorrespondence" operation="FS_getDSACorrespondence"/>
+<wsclient annotated="true" managedBean="getDsaCorrespondence_1" operation="FS_getDSACorrespondence"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\wsd_getdsacorrespondence\IWSD_getDSACorrespondence_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\wsd_getdsacorrespondence\WSD_getDSACorrespondenceHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\wsd_getdsacorrespondence\FS_getDSACorrespondanceInput.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\wsd_getdsacorrespondence\FS_getDSACorrespondanceOutput.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\dsa\wsd\wsd_getdsacorrespondence\WSD_getDSACorrespondence.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="GRASS_UI.StudentDetails.WSD:getPersonalDetails_WSD" name="getPersonalDetails_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.studentdetails.wsd.getpersonaldetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/studentdetails/wsd/getpersonaldetails_wsd/getPersonalDetails_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.StudentDetails.WSD:getPersonalDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.studentdetails.wsd.getpersonaldetails_wsd.IgetPersonalDetails_WSD_PortType">
+<wsclient annotated="true" managedBean="GetGRASSPersonalDetails" operation="getPersonalDetails"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Shared.WSD:checkStudMatchesCrseYear_WSD" name="checkStudMatchesCrseYear_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.checkstudmatchescrseyear_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/shared/wsd/checkstudmatchescrseyear_wsd/checkStudMatchesCrseYear_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Shared.WSD:checkStudMatchesCrseYear_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.shared.wsd.checkstudmatchescrseyear_wsd.IcheckStudMatchesCrseYear_WSD_PortType">
+<wsclient annotated="true" managedBean="CheckStudMatchesCrseYear" operation="checkStudMatchesCrseYear"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Navigation.WSD:getContentPortlets_WSD" name="getContentPortlets_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getcontentportlets_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/navigation/wsd/getcontentportlets_wsd/getContentPortlets_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:getContentPortlets_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getcontentportlets_wsd.IgetContentPortlets_WSD_PortType">
+<wsclient annotated="true" managedBean="GetContentPortlets" operation="getContentPortlets"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Navigation.WSD:getStudentData_WSD" name="getStudentData_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getstudentdata_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/navigation/wsd/getstudentdata_wsd/getStudentData_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:getStudentData_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getstudentdata_wsd.IgetStudentData_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudentData" operation="getStudentData"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\navigation\wsd\getstudentdata_wsd\IgetStudentData_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\navigation\wsd\getstudentdata_wsd\getStudentData_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\navigation\wsd\getstudentdata_wsd\getStudentData.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\navigation\wsd\getstudentdata_wsd\getStudentDataResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\navigation\wsd\getstudentdata_wsd\getStudentData_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Navigation.WSD:getLatestStudCrseYear_WSD" name="getLatestStudCrseYear_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getlateststudcrseyear_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/navigation/wsd/getlateststudcrseyear_wsd/getLatestStudCrseYear_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Navigation.WSD:getLatestStudCrseYear_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.navigation.wsd.getlateststudcrseyear_wsd.IgetLatestStudCrseYear_WSD_PortType">
+<wsclient annotated="true" managedBean="GetLatestSCY" operation="getLatestCrseYear"/>
+</wsproxy>
+</webservice>
+</wsclients>

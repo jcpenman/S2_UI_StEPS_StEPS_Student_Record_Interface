@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.StudentPayment.WSD:getStudentPayments_WSD" name="getStudentPayments_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.studentpayment.wsd.getstudentpayments_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/studentpayment/wsd/getstudentpayments_wsd/getStudentPayments_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentPayment.WSD:getStudentPayments_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.studentpayment.wsd.getstudentpayments_wsd.IgetStudentPayments_WSD_PortType">
+<wsclient annotated="true" managedBean="GetStudentPayments" operation="getStudentPayments"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="zzSureshSharada.studentpayment.StudentPaymentReturns.WSD:getStudPayRec" name="getStudPayRec" package="com.webmethods.caf.is.wsclient.zzsureshsharada.studentpayment.studentpaymentreturns.wsd.getstudpayrec" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/zzsureshsharada/studentpayment/studentpaymentreturns/wsd/getstudpayrec/getStudPayRec.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/zzSureshSharada.studentpayment.StudentPaymentReturns.WSD:getStudPayRec?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.zzsureshsharada.studentpayment.studentpaymentreturns.wsd.getstudpayrec.IgetStudPayRec_PortType">
+<wsclient annotated="true" managedBean="GetStudentPaymentsReturns4" operation="getStudentPaymentsReturns"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.StudentPaymentReturns.WSD:GetStudPayRec" name="GetStudPayRec" package="com.webmethods.caf.is.wsclient.steps_ui_student.studentpaymentreturns.wsd.getstudpayrec" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/studentpaymentreturns/wsd/getstudpayrec/GetStudPayRec.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentPaymentReturns.WSD:GetStudPayRec?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.studentpaymentreturns.wsd.getstudpayrec.IGetStudPayRec_PortType">
+<wsclient annotated="true" managedBean="GetStudentPaymentsReturns2" operation="getStudentPaymentsReturns"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.93:5555/ws/StEPS_CASS_Updater.wsd:getCASSUpdatesBySRN_WSD?WSDL" isService="StEPS_CASS_Updater.wsd:getCASSUpdatesBySRN_WSD" name="getCASSUpdatesBySRN_WSD" package="com.webmethods.caf.wsclient.steps_cass_updater.wsd.getcassupdatesbysrn_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/wsclient/steps_cass_updater/wsd/getcassupdatesbysrn_wsd/getCASSUpdatesBySRN_WSD.wsdl" wsdlURL="http://192.168.186.93:5555/ws/StEPS_CASS_Updater.wsd:getCASSUpdatesBySRN_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.wsclient.steps_cass_updater.wsd.getcassupdatesbysrn_wsd.IgetCASSUpdatesBySRN_WSD_PortType">
+<wsclient annotated="true" managedBean="GetCASSUpdatesBySRN" operation="getCASSUpdatesBySRN"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\wsclient\steps_cass_updater\wsd\getcassupdatesbysrn_wsd\IgetCASSUpdatesBySRN_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_cass_updater\wsd\getcassupdatesbysrn_wsd\getCASSUpdatesBySRN_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_cass_updater\wsd\getcassupdatesbysrn_wsd\getCASSUpdatesBySRN.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_cass_updater\wsd\getcassupdatesbysrn_wsd\CASSRecord.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_cass_updater\wsd\getcassupdatesbysrn_wsd\getCASSUpdatesBySRNResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\wsclient\steps_cass_updater\wsd\getcassupdatesbysrn_wsd\getCASSUpdatesBySRN_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.StudentPaymentReturns.WSD:getStudentPaymentReturn_wsd" name="getStudentPaymentReturn_wsd" package="com.webmethods.caf.is.wsclient.steps_ui_student.studentpaymentreturns.wsd.getstudentpaymentreturn_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/studentpaymentreturns/wsd/getstudentpaymentreturn_wsd/getStudentPaymentReturn_wsd.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentPaymentReturns.WSD:getStudentPaymentReturn_wsd?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.studentpaymentreturns.wsd.getstudentpaymentreturn_wsd.IgetStudentPaymentReturn_wsd_PortType">
+<wsclient annotated="true" managedBean="GetStudentPaymentsReturns" operation="getStudentPaymentsReturns"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.StudentPaymentReturns.WSD:getStudentPayRec" name="getStudentPayRec" package="com.webmethods.caf.is.wsclient.steps_ui_student.studentpaymentreturns.wsd.getstudentpayrec" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/studentpaymentreturns/wsd/getstudentpayrec/getStudentPayRec.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentPaymentReturns.WSD:getStudentPayRec?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.studentpaymentreturns.wsd.getstudentpayrec.IgetStudentPayRec_PortType">
+<wsclient annotated="true" managedBean="GetStudentPaymentsReturns3" operation="getStudentPaymentsReturns"/>
+<wsclient annotated="true" managedBean="GetStudentPaymentsReturns5" operation="getStudentPaymentsReturns"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="1" isConnectionURL="http://192.168.186.204:5555/ws/STEPS_UI_Student.StudentPaymentReturns.WSD:getStudentPaymentsReturns_WSD?WSDL" isService="STEPS_UI_Student.StudentPaymentReturns.WSD:getStudentPaymentsReturns_WSD" name="getStudentPaymentsReturns_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.studentpaymentreturns.wsd.getstudentpaymentsreturns_wsd" password="{AES}Y5IgMqjfvkgbg7p5VUZztw==" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/studentpaymentreturns/wsd/getstudentpaymentsreturns_wsd/getStudentPaymentsReturns_WSD.wsdl" wsdlURL="http://192.168.186.204:5555/ws/STEPS_UI_Student.StudentPaymentReturns.WSD:getStudentPaymentsReturns_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.studentpaymentreturns.wsd.getstudentpaymentsreturns_wsd.IgetStudentPaymentsReturns_WSD_PortType">
+<wsclient annotated="true" managedBean="getStudentPaymentsReturns_WSC" operation="getStudentPaymentsReturns"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\studentpaymentreturns\wsd\getstudentpaymentsreturns_wsd\IgetStudentPaymentsReturns_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\studentpaymentreturns\wsd\getstudentpaymentsreturns_wsd\getStudentPaymentsReturns_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\studentpaymentreturns\wsd\getstudentpaymentsreturns_wsd\StudentPaymentReturns.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\studentpaymentreturns\wsd\getstudentpaymentsreturns_wsd\getStudentPaymentsResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\studentpaymentreturns\wsd\getstudentpaymentsreturns_wsd\getStudentPayments.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\studentpaymentreturns\wsd\getstudentpaymentsreturns_wsd\getStudentPaymentsReturns_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient annotated="true" managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+</wsclients>

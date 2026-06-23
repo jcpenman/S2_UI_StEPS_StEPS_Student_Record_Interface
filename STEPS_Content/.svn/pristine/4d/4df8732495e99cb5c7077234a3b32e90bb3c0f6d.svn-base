@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="selectAllFromFutureReview_WSD" targetNamespace="http://WMSTEPSIS/StEPS_FutureReview.WSD:selectAllFromFutureReview_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://WMSTEPSIS/StEPS_FutureReview.WSD:selectAllFromFutureReview_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://WMSTEPSIS/StEPS_FutureReview.WSD:selectAllFromFutureReview_WSD" xmlns:tns="http://WMSTEPSIS/StEPS_FutureReview.WSD:selectAllFromFutureReview_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="FS_selectAllFromFutureReview" type="tns:FS_selectAllFromFutureReview"/>
+          <xsd:element name="FS_selectAllFromFutureReviewResponse" type="tns:FS_selectAllFromFutureReviewResponse"/>
+          <xsd:complexType name="FS_selectAllFromFutureReview">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="FS_selectAllFromFutureReviewResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element maxOccurs="unbounded" name="fr_cursor" nillable="true" type="tns:fr_cursor"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="fr_cursor">
+            <xsd:sequence>
+              <xsd:element name="created_on" nillable="true" type="xsd:string"/>
+              <xsd:element name="future_review_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="created_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="last_updated_on" nillable="true" type="xsd:string"/>
+              <xsd:element name="last_updated_by" nillable="true" type="xsd:string"/>
+              <xsd:element name="action_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="review_reason" nillable="true" type="xsd:string"/>
+              <xsd:element name="other_info" nillable="true" type="xsd:string"/>
+              <xsd:element name="task_stop" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="selectAllFromFutureReview_WSD_PortType_FS_selectAllFromFutureReview">
+    <wsdl:part name="parameters" element="tns:FS_selectAllFromFutureReview">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="selectAllFromFutureReview_WSD_PortType_FS_selectAllFromFutureReviewResponse">
+    <wsdl:part name="parameters" element="tns:FS_selectAllFromFutureReviewResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="selectAllFromFutureReview_WSD_PortType">
+    <wsdl:operation name="FS_selectAllFromFutureReview">
+      <wsdl:input message="tns:selectAllFromFutureReview_WSD_PortType_FS_selectAllFromFutureReview">
+    </wsdl:input>
+      <wsdl:output message="tns:selectAllFromFutureReview_WSD_PortType_FS_selectAllFromFutureReviewResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="StEPS_FutureReview_WSD_selectAllFromFutureReview_WSD_Binder" type="tns:selectAllFromFutureReview_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="FS_selectAllFromFutureReview">
+      <soap:operation soapAction="StEPS_FutureReview_WSD_selectAllFromFutureReview_WSD_Binder_FS_selectAllFromFutureReview" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="StEPS_FutureReview.WSD.selectAllFromFutureReview_WSD">
+    <wsdl:port name="StEPS_FutureReview_WSD_selectAllFromFutureReview_WSD_Port" binding="tns:StEPS_FutureReview_WSD_selectAllFromFutureReview_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/StEPS_FutureReview.WSD:selectAllFromFutureReview_WSD/StEPS_FutureReview_WSD_selectAllFromFutureReview_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

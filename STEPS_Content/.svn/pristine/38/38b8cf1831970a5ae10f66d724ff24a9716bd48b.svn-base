@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getDSACategory_DDInfo_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getDSACategory_DDInfo_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getDSACategory_DDInfo_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getDSACategory_DDInfo_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/DSA/WSD/getDSACategory_DDInfo_WSD">
+          
+          <xsd:complexType name="getDSACategory_DDInfo">
+            <xsd:sequence>
+              <xsd:element name="Dsa_type_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="pipelineOption" nillable="true" type="xsd:string" minOccurs="0"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getDSACategory_DDInfoResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="category" nillable="true" type="tns:categoryDDdetails"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="categoryDDdetails">
+            <xsd:sequence>
+              <xsd:element name="Categories" nillable="true" type="tns:ArrayOfCategories"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Categories">
+            <xsd:sequence>
+              <xsd:element name="Value" nillable="true" type="xsd:string"/>
+              <xsd:element name="Label" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfCategories">
+<xsd:sequence>
+			<xsd:element name="ArrayOfCategoriesItem" type="tns:Categories" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getDSACategory_DDInfo" type="tns:getDSACategory_DDInfo"/>
+			<xsd:element name="getDSACategory_DDInfoResponse" type="tns:getDSACategory_DDInfoResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getDSACategory_DDInfo_WSD_PortType_getDSACategory_DDInfoResponse">
+    <wsdl:part name="parameters" element="tns:getDSACategory_DDInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getDSACategory_DDInfo_WSD_PortType_getDSACategory_DDInfo">
+    <wsdl:part name="parameters" element="tns:getDSACategory_DDInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getDSACategory_DDInfo_WSD_PortType">
+    <wsdl:operation name="getDSACategory_DDInfo">
+      <wsdl:input message="tns:getDSACategory_DDInfo_WSD_PortType_getDSACategory_DDInfo">
+    </wsdl:input>
+      <wsdl:output message="tns:getDSACategory_DDInfo_WSD_PortType_getDSACategory_DDInfoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_WSD_getDSACategory_DDInfo_WSD_Binder" type="tns:getDSACategory_DDInfo_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getDSACategory_DDInfo">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_WSD_getDSACategory_DDInfo_WSD_Binder_getDSACategory_DDInfo" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getDSACategory_DDInfo_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_WSD_getDSACategory_DDInfo_WSD_Port" binding="tns:STEPS_UI_Student_DSA_WSD_getDSACategory_DDInfo_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.DSA.WSD:getDSACategory_DDInfo_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

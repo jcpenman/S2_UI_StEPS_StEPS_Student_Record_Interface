@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Summary/WSD/getAttendanceConfirmation_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getAttendanceConfirmation_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Summary/WSD/getAttendanceConfirmation_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Summary/WSD/getAttendanceConfirmation_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Summary/WSD/getAttendanceConfirmation_WSD">
+          <xsd:complexType name="getAttendanceConfirmation">
+            <xsd:sequence>
+              <xsd:element name="studCrseYearID" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getAttendanceConfirmationResponse">
+            <xsd:sequence>
+              <xsd:element name="attendanceConfirmation" nillable="true" type="tns:attendanceConfirmation"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="attendanceConfirmation">
+            <xsd:sequence>
+              <xsd:element name="RESTRICT_PAYMENTS_ENROL" nillable="true" type="xsd:string"/>
+              <xsd:element name="RELEASE_PAYMENTS_ENROL" nillable="true" type="xsd:string"/>
+              <xsd:element name="RESTRICT_PAYMENTS_ATTEND" nillable="true" type="xsd:string"/>
+              <xsd:element name="RELEASE_PAYMENTS_ATTEND" nillable="true" type="xsd:string"/>
+              <xsd:element name="RESTRICT_FEE_ATTEND" nillable="true" type="xsd:string"/>
+              <xsd:element name="RELEASE_FEE_ATTEND" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getAttendanceConfirmation" type="tns:getAttendanceConfirmation"/>
+			<xsd:element name="getAttendanceConfirmationResponse" type="tns:getAttendanceConfirmationResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getAttendanceConfirmation_WSD_PortType_getAttendanceConfirmation">
+    <wsdl:part name="parameters" element="tns:getAttendanceConfirmation">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAttendanceConfirmation_WSD_PortType_getAttendanceConfirmationResponse">
+    <wsdl:part name="parameters" element="tns:getAttendanceConfirmationResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getAttendanceConfirmation_WSD_PortType">
+    <wsdl:operation name="getAttendanceConfirmation">
+      <wsdl:input message="tns:getAttendanceConfirmation_WSD_PortType_getAttendanceConfirmation">
+    </wsdl:input>
+      <wsdl:output message="tns:getAttendanceConfirmation_WSD_PortType_getAttendanceConfirmationResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Summary_WSD_getAttendanceConfirmation_WSD_Binder" type="tns:getAttendanceConfirmation_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getAttendanceConfirmation">
+      <soap:operation soapAction="STEPS_UI_Student_Summary_WSD_getAttendanceConfirmation_WSD_Binder_getAttendanceConfirmation" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getAttendanceConfirmation_WSD">
+    <wsdl:port name="STEPS_UI_Student_Summary_WSD_getAttendanceConfirmation_WSD_Port" binding="tns:STEPS_UI_Student_Summary_WSD_getAttendanceConfirmation_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Summary.WSD:getAttendanceConfirmation_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

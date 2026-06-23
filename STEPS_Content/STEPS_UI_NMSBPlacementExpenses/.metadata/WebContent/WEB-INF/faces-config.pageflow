@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12646759781880" configfile="/STEPS_UI_NMSBPlacementExpenses/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="Nmsbplacementexpenses/*" x="122" y="178" id="pf13171313719920" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf13171313719931" path="Nmsbplacementexpenses/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="Nmsbplacementexpenses/default.view" x="338" y="178" id="pf13171313719932" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf13171313719931" path="/Nmsbplacementexpenses/default.view"/>
+  <links id="pf13171313719931" target="pf13171313719932" source="pf13171313719920" outcome="default"/>
+</pageflow:Pageflow>

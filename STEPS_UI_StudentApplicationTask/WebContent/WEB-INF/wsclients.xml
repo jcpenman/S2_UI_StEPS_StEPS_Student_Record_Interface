@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:reassignToWQ_WSD" name="reassignToWQ_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.reassigntowq_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/reassigntowq_wsd/reassignToWQ_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:reassignToWQ_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.reassigntowq_wsd.IreassignToWQ_WSD_PortType">
+<wsclient managedBean="ReassignToWorkQ" operation="reassignToWorkQ"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:getQACount_WSD" name="getQACount_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.getqacount_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/getqacount_wsd/getQACount_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getQACount_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.getqacount_wsd.IgetQACount_WSD_PortType">
+<wsclient managedBean="GetQACount" operation="getQACount"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:getWorkQueues_WSD" name="getWorkQueues_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.getworkqueues_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/getworkqueues_wsd/getWorkQueues_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getWorkQueues_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.getworkqueues_wsd.IgetWorkQueues_WSD_PortType">
+<wsclient managedBean="GetWorkQueues" operation="getWorkQueues"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:reassignToUser_WSD" name="reassignToUser_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.reassigntouser_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/reassigntouser_wsd/reassignToUser_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:reassignToUser_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.reassigntouser_wsd.IreassignToUser_WSD_PortType">
+<wsclient managedBean="ReassignToUser" operation="reassignToUser"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:getTaskPendStatuses_WSD" name="getTaskPendStatuses_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.gettaskpendstatuses_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/gettaskpendstatuses_wsd/getTaskPendStatuses_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getTaskPendStatuses_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.gettaskpendstatuses_wsd.IgetTaskPendStatuses_WSD_PortType">
+<wsclient managedBean="GetTaskPendStatuses" operation="getTaskPendStatuses"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:isApplicationNew_WSD" name="isApplicationNew_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.isapplicationnew_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/isapplicationnew_wsd/isApplicationNew_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:isApplicationNew_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.isapplicationnew_wsd.IisApplicationNew_WSD_PortType">
+<wsclient managedBean="IsApplicationNew" operation="isApplicationNew"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:reassignToTLQ_WSD" name="reassignToTLQ_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.reassigntotlq_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/reassigntotlq_wsd/reassignToTLQ_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:reassignToTLQ_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.reassigntotlq_wsd.IreassignToTLQ_WSD_PortType">
+<wsclient managedBean="ReassignToTLQ" operation="reassignToTLQ"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:incrementFailedQA_WSD" name="incrementFailedQA_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.incrementfailedqa_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/incrementfailedqa_wsd/incrementFailedQA_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:incrementFailedQA_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.incrementfailedqa_wsd.IincrementFailedQA_WSD_PortType">
+<wsclient managedBean="IncrementFailedQA" operation="incrementFailedQA"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:getReassignReason_WSD" name="getReassignReason_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.getreassignreason_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/getreassignreason_wsd/getReassignReason_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getReassignReason_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.getreassignreason_wsd.IgetReassignReason_WSD_PortType">
+<wsclient managedBean="GetReassignmentReasons" operation="getReassignmentReasons"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:getTaskTypeCategories_WSD" name="getTaskTypeCategories_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.gettasktypecategories_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/gettasktypecategories_wsd/getTaskTypeCategories_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getTaskTypeCategories_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.gettasktypecategories_wsd.IgetTaskTypeCategories_WSD_PortType">
+<wsclient managedBean="GetTaskTypeCategories" operation="getTaskTypeCategories"/>
+<wsclient managedBean="GetTaskTypeCategoriesForInbox" operation="getTaskTypeCategories"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:setQACount_WSD" name="setQACount_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.setqacount_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/setqacount_wsd/setQACount_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:setQACount_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.setqacount_wsd.IsetQACount_WSD_PortType">
+<wsclient managedBean="SetQACount" operation="setQACount"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="StEPS_DiscovererReporting.WSD:auditCompleteTask_WSD" name="auditCompleteTask_WSD" package="com.webmethods.caf.is.wsclient.steps_discovererreporting.wsd.auditcompletetask_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_discovererreporting/wsd/auditcompletetask_wsd/auditCompleteTask_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/StEPS_DiscovererReporting.WSD:auditCompleteTask_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_discovererreporting.wsd.auditcompletetask_wsd.IauditCompleteTask_WSD_PortType">
+<wsclient managedBean="AuditCompleteTask" operation="auditCompleteTask"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:getAvailableWorkQaByUserRole_WSD" name="getAvailableWorkQaByUserRole_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.getavailableworkqabyuserrole_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/getavailableworkqabyuserrole_wsd/getAvailableWorkQaByUserRole_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getAvailableWorkQaByUserRole_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.getavailableworkqabyuserrole_wsd.IgetAvailableWorkQaByUserRole_WSD_PortType">
+<wsclient managedBean="GetAvailableWorkQsByUserRole" operation="getAvailableWorkQsByUserRole"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Core.EmployeeActivity.WSD:auditEmployeeActivityWSD" name="auditEmployeeActivityWSD" package="com.webmethods.caf.is.wsclient.steps_ui_core.employeeactivity.wsd.auditemployeeactivitywsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_core/employeeactivity/wsd/auditemployeeactivitywsd/auditEmployeeActivityWSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Core.EmployeeActivity.WSD:auditEmployeeActivityWSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_core.employeeactivity.wsd.auditemployeeactivitywsd.IauditEmployeeActivityWSD_PortType">
+<wsclient managedBean="AuditEmployeeActivity" operation="auditEmployeeActivity"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:getTaskTypes" name="getTaskTypes" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.gettasktypes" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/gettasktypes/getTaskTypes.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getTaskTypes?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.gettasktypes.IgetTaskTypes_PortType">
+<wsclient managedBean="GetTaskTypes" operation="getTaskTypes"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Student.Task.WSD:getTaskStatuses_WSD" name="getTaskStatuses_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.gettaskstatuses_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/task/wsd/gettaskstatuses_wsd/getTaskStatuses_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Task.WSD:getTaskStatuses_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.task.wsd.gettaskstatuses_wsd.IgetTaskStatuses_WSD_PortType">
+<wsclient managedBean="GetTaskStatuses" operation="getTaskStatuses"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Core.RecordLocking.WSD:requestLock_WSD" name="requestLock_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_core.recordlocking.wsd.requestlock_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_core/recordlocking/wsd/requestlock_wsd/requestLock_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Core.RecordLocking.WSD:requestLock_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_core.recordlocking.wsd.requestlock_wsd.IrequestLock_WSD_PortType">
+<wsclient managedBean="RequestLock" operation="requestLock"/>
+</wsproxy>
+</webservice>
+</wsclients>

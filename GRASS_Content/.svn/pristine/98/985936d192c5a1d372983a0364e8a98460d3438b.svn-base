@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/GRASS_UI/Benefactor/WSD/getBenDep_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getBenDep_WSD" targetNamespace="http://WMSTEPSIS/GRASS_UI/Benefactor/WSD/getBenDep_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/GRASS_UI/Benefactor/WSD/getBenDep_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/GRASS_UI/Benefactor/WSD/getBenDep_WSD">
+          
+          <xsd:complexType name="getBenDep">
+            <xsd:sequence>
+              <xsd:element name="stud_session_id_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getBenDepResponse">
+            <xsd:sequence>
+              <xsd:element name="benDepOutput" nillable="true" type="tns:benDepOutput"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="benDepOutput">
+            <xsd:sequence>
+              <xsd:element name="benDep" nillable="true" type="tns:ArrayOfbenDep"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="benDep">
+            <xsd:sequence>
+              <xsd:element name="relationship" nillable="true" type="xsd:string"/>
+              <xsd:element name="dob" nillable="true" type="xsd:string"/>
+              <xsd:element name="age" nillable="true" type="xsd:string"/>
+              <xsd:element name="bed_id" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfbenDep">
+<xsd:sequence>
+			<xsd:element name="ArrayOfbenDepItem" type="tns:benDep" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getBenDep" type="tns:getBenDep"/>
+			<xsd:element name="getBenDepResponse" type="tns:getBenDepResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getBenDep_WSD_PortType_getBenDepResponse">
+    <wsdl:part name="parameters" element="tns:getBenDepResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getBenDep_WSD_PortType_getBenDep">
+    <wsdl:part name="parameters" element="tns:getBenDep">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getBenDep_WSD_PortType">
+    <wsdl:operation name="getBenDep">
+      <wsdl:input message="tns:getBenDep_WSD_PortType_getBenDep">
+    </wsdl:input>
+      <wsdl:output message="tns:getBenDep_WSD_PortType_getBenDepResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GRASS_UI_Benefactor_WSD_getBenDep_WSD_Binder" type="tns:getBenDep_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getBenDep">
+      <soap:operation soapAction="GRASS_UI_Benefactor_WSD_getBenDep_WSD_Binder_getBenDep" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getBenDep_WSD">
+    <wsdl:port name="GRASS_UI_Benefactor_WSD_getBenDep_WSD_Port" binding="tns:GRASS_UI_Benefactor_WSD_getBenDep_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/GRASS_UI.Benefactor.WSD:getBenDep_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.CourseDetails.WSD:determineStudTypeWrapper_WSD" name="determineStudTypeWrapper_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.coursedetails.wsd.determinestudtypewrapper_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/coursedetails/wsd/determinestudtypewrapper_wsd/determineStudTypeWrapper_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.CourseDetails.WSD:determineStudTypeWrapper_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.coursedetails.wsd.determinestudtypewrapper_wsd.IdetermineStudTypeWrapper_WSD_PortType">
+<wsclient annotated="true" managedBean="DetermineStudTypeWrapper" operation="determineStudTypeWrapper"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Summary.WSD:cocExists_WSD" name="cocExists_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.summary.wsd.cocexists_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/summary/wsd/cocexists_wsd/cocExists_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Summary.WSD:cocExists_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.summary.wsd.cocexists_wsd.IcocExists_WSD_PortType">
+<wsclient annotated="true" managedBean="CocExists" operation="cocExists"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Summary.WSD:getAttendanceConfirmation_WSD" name="getAttendanceConfirmation_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.summary.wsd.getattendanceconfirmation_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/summary/wsd/getattendanceconfirmation_wsd/getAttendanceConfirmation_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Summary.WSD:getAttendanceConfirmation_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.summary.wsd.getattendanceconfirmation_wsd.IgetAttendanceConfirmation_WSD_PortType">
+<wsclient annotated="true" managedBean="GetAttendanceConfirmation" operation="getAttendanceConfirmation"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Summary.WSD:getSummaryInfo_WSD" name="getSummaryInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.summary.wsd.getsummaryinfo_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/summary/wsd/getsummaryinfo_wsd/getSummaryInfo_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Summary.WSD:getSummaryInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.summary.wsd.getsummaryinfo_wsd.IgetSummaryInfo_WSD_PortType">
+<wsclient annotated="true" managedBean="GetSummaryInfo" operation="getSummaryInfo"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\summary\wsd\getsummaryinfo_wsd\IgetSummaryInfo_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\summary\wsd\getsummaryinfo_wsd\getSummaryInfo_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\summary\wsd\getsummaryinfo_wsd\PersonalInfo.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\summary\wsd\getsummaryinfo_wsd\Course.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\summary\wsd\getsummaryinfo_wsd\StudentSessionInfo.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\summary\wsd\getsummaryinfo_wsd\getSummaryInfo.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\summary\wsd\getsummaryinfo_wsd\getSummaryInfoResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_student\summary\wsd\getsummaryinfo_wsd\getSummaryInfo_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://172.26.33.73:5555" isService="STEPS_UI_Student.Summary.WSD:getSuspendInfo_WSD" name="getSuspendInfo_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_student.summary.wsd.getsuspendinfo_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_student/summary/wsd/getsuspendinfo_wsd/getSuspendInfo_WSD.wsdl" wsdlURL="http://172.26.33.73:5555/ws/STEPS_UI_Student.Summary.WSD:getSuspendInfo_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_student.summary.wsd.getsuspendinfo_wsd.IgetSuspendInfo_WSD_PortType">
+<wsclient annotated="true" managedBean="GetSuspendInfo" operation="getSuspendInfo"/>
+</wsproxy>
+</webservice>
+</wsclients>

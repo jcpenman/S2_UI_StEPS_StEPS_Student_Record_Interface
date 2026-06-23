@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/validateContactDetails_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="validateContactDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/validateContactDetails_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/validateContactDetails_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/StudentDetails/WSD/validateContactDetails_WSD">
+          
+          <xsd:complexType name="validateContactDetails">
+            <xsd:sequence>
+              <xsd:element name="Contact" nillable="true" type="tns:ContactDetails"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ContactDetails">
+            <xsd:sequence>
+              <xsd:element name="MobileNumber" nillable="true" type="xsd:string"/>
+              <xsd:element name="Email" nillable="true" type="xsd:string"/>
+              <xsd:element name="CorrespondenceSLC" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateContactDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="validationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="validateContactDetails" type="tns:validateContactDetails"/>
+			<xsd:element name="validateContactDetailsResponse" type="tns:validateContactDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateContactDetails_WSD_PortType_validateContactDetails">
+    <wsdl:part name="parameters" element="tns:validateContactDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateContactDetails_WSD_PortType_validateContactDetailsResponse">
+    <wsdl:part name="parameters" element="tns:validateContactDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateContactDetails_WSD_PortType">
+    <wsdl:operation name="validateContactDetails">
+      <wsdl:input message="tns:validateContactDetails_WSD_PortType_validateContactDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:validateContactDetails_WSD_PortType_validateContactDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_StudentDetails_WSD_validateContactDetails_WSD_Binder" type="tns:validateContactDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateContactDetails">
+      <soap:operation soapAction="STEPS_UI_Student_StudentDetails_WSD_validateContactDetails_WSD_Binder_validateContactDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateContactDetails_WSD">
+    <wsdl:port name="STEPS_UI_Student_StudentDetails_WSD_validateContactDetails_WSD_Port" binding="tns:STEPS_UI_Student_StudentDetails_WSD_validateContactDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.StudentDetails.WSD:validateContactDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

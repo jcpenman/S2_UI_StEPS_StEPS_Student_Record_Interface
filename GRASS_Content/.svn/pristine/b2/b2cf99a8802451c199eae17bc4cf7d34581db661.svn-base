@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf14110383176800" configfile="/GRASS_UI_JointApplication/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="JointApplication/*" x="122" y="178" id="pf14110393460311" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf14110393460322" path="JointApplication/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="JointApplication/default.view" x="338" y="178" id="pf14110393460323" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf14110393460322" path="/JointApplication/default.view"/>
+  <links id="pf14110393460322" target="pf14110393460323" source="pf14110393460311" outcome="default"/>
+</pageflow:Pageflow>

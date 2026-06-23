@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="GRASS_UI.CaseNotes.WSD:getStudNotes_WSD" name="getStudNotes_WSD" package="com.webmethods.caf.is.wsclient.grass_ui.casenotes.wsd.getstudnotes_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/grass_ui/casenotes/wsd/getstudnotes_wsd/getStudNotes_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/GRASS_UI.CaseNotes.WSD:getStudNotes_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.grass_ui.casenotes.wsd.getstudnotes_wsd.IgetStudNotes_WSD_PortType">
+<wsclient managedBean="GetStudNotes" operation="getStudNotes"/>
+</wsproxy>
+</webservice>
+</wsclients>

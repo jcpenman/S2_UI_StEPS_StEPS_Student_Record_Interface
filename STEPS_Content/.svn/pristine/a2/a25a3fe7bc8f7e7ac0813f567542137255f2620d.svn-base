@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/AttendanceData/WSD/updateAttendanceData_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="updateAttendanceData_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/AttendanceData/WSD/updateAttendanceData_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/AttendanceData/WSD/updateAttendanceData_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/AttendanceData/WSD/updateAttendanceData_WSD">
+          <xsd:complexType name="updateAttendanceData">
+            <xsd:sequence>
+              <xsd:element name="updateAttendance" nillable="true" type="tns:updateAttendance"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="updateAttendance">
+            <xsd:sequence>
+              <xsd:element name="ATTENDANCE_DATA_ID" nillable="true" type="xsd:string"/>
+              <xsd:element name="ENROL_RECEIVED_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="ENROL_APPLIED_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="ENROL_UPDATED_BY" nillable="true" type="xsd:string"/>
+              <xsd:element name="ENROL_CONFIRMED" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ONGOING_ATTENDANCE_CONFIRMED" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ATTEND_RECEIVED_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="ATTEND_APPLIED_DATE" nillable="true" type="xsd:string"/>
+              <xsd:element name="ATTEND_UPDATED_BY" nillable="true" type="xsd:string"/>
+              <xsd:element name="LAST_UPDATED_BY" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="updateAttendanceDataResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="updateAttendanceData" type="tns:updateAttendanceData"/>
+			<xsd:element name="updateAttendanceDataResponse" type="tns:updateAttendanceDataResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="updateAttendanceData_WSD_PortType_updateAttendanceDataResponse">
+    <wsdl:part name="parameters" element="tns:updateAttendanceDataResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateAttendanceData_WSD_PortType_updateAttendanceData">
+    <wsdl:part name="parameters" element="tns:updateAttendanceData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="updateAttendanceData_WSD_PortType">
+    <wsdl:operation name="updateAttendanceData">
+      <wsdl:input message="tns:updateAttendanceData_WSD_PortType_updateAttendanceData">
+    </wsdl:input>
+      <wsdl:output message="tns:updateAttendanceData_WSD_PortType_updateAttendanceDataResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_AttendanceData_WSD_updateAttendanceData_WSD_Binder" type="tns:updateAttendanceData_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="updateAttendanceData">
+      <soap:operation soapAction="STEPS_UI_Student_AttendanceData_WSD_updateAttendanceData_WSD_Binder_updateAttendanceData" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="updateAttendanceData_WSD">
+    <wsdl:port name="STEPS_UI_Student_AttendanceData_WSD_updateAttendanceData_WSD_Port" binding="tns:STEPS_UI_Student_AttendanceData_WSD_updateAttendanceData_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.AttendanceData.WSD:updateAttendanceData_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
